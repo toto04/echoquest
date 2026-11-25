@@ -31,6 +31,7 @@ namespace EchoQuest.Story
         public Vector3? MoveTo;        // null = does not move
         public float MoveSeconds;      // 0 = over the whole clip
         public float Volume = 1f;
+        public bool InFocus;          // the instrument being taught: directional, without distance attenuation
         public float LowpassHz;        // 0 = automatic, from the distance
         public float? Wait;            // seconds before the next item starts; null = whole clip
         public bool Loop;              // sounds: keep repeating (a background bed)
@@ -111,6 +112,7 @@ namespace EchoQuest.Story
                     MoveTo = Vec("a_x", "a_y", "a_z"),
                     MoveSeconds = Num("secondi_movimento") ?? 0,
                     Volume = Num("volume") ?? 1,
+                    InFocus = Get("primo_piano").ToLowerInvariant() is "sì" or "si" or "x" or "1" or "yes",
                     LowpassHz = Num("filtro_hz") ?? 0,
                     Wait = Num("attesa"),
                     Loop = Get("ripeti").ToLowerInvariant() is "sì" or "si" or "x" or "1" or "yes",

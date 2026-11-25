@@ -257,7 +257,7 @@ public static class TamburoRuntimeChecks
     }
 
     /// <summary>Scene 4: "are they the same?" (the gallop backwards), then the battle: two long rounds on
-    /// loop A, round 3 moves to loop B with short exchanges, help after two misses, "together" after
+    /// loop A, round 3 moves to loop B with short exchanges, instrumental retries, "together" after
     /// three; the bass walks home to F and round 4 (the gallop) is a short exchange on the home loop.</summary>
     public static async Task<string> RunScene4()
     {
@@ -281,7 +281,7 @@ public static class TamburoRuntimeChecks
         await Until(() => Logged(p, "t04_int_03 passed"), "round 2", 15);
         Check(p.BattleLayers == 2, "two rounds won, two layers");
 
-        // Round 3: loop B on the exchange boundary, short exchanges; three misses lead to help and "together".
+        // Round 3: loop B on the exchange boundary; instrumental retries, then "together".
         await Round(p, "t04_int_04");
         Check(Logged(p, "battle loop changes from x_t04_base_a to x_t04_base_b"), "round 3 moves to loop B");
         Check(Math.Abs(p.ExchangeStart - p.BattleStart) < 1e-6, "loop B starts on the exchange boundary");
@@ -290,7 +290,8 @@ public static class TamburoRuntimeChecks
         {
             double ex = p.ExchangeStart;
             if (miss == 3)
-                Check(p.Active.Any(s => s != null && s.Label == "eq_t04_extra_02_colibri"), "after two misses the Maestro says the syllables");
+                Check(p.Active.Any(s => s != null && s.Label == "x_t03_due_tamburi") &&
+                      p.Active.All(s => s == null || s.Label != "eq_t04_extra_02_colibri"), "after two misses the instrument demonstrates without repeated syllables");
             await Echo(p, new[] { 1, 1, 1 }, new[] { 0, 0.3, 0.6 }, calls: 1);   // index only: the wrong drums
             await Until(() => p.Log.Count(l => l.Contains("t04_int_04 not passed")) == miss, "miss " + miss, 15);
             if (miss < 3)
@@ -300,7 +301,7 @@ public static class TamburoRuntimeChecks
                 Check(Math.Abs(bars - 2 * Math.Round(bars / 2)) < 1e-6, $"short exchanges: every two bars ({bars:F6} bars later)");
             }
         }
-        Check(p.BattleLayers == 0, "the help loop is the bare one");
+        Check(p.BattleLayers == 0, "two misses leave the bare loop");
         await Until(() => p.WaitingRetryChoice, "shall we play it together?", 20);
         p.PressLogical(StoryInteractionRules.Yes);
         await Until(() => Logged(p, "t04_int_04 passed together"), "together wins the round", 20);
@@ -445,8 +446,8 @@ public static class TamburoRuntimeChecks
             await At(p.ExchangeStart + .12);
             var spoken = p.Active.FirstOrDefault(s => s != null && s.Label == "eq_t03_word_" + words[i]);
             var call = p.Active.FirstOrDefault(s => s != null && s.Label == "x_t03_" + words[i]);
-            Check(spoken != null && spoken.Source.isPlaying, words[i] + " spoken on the first attempt");
-            Check(call == null || !call.Source.isPlaying, words[i] + " no percussion over the spoken syllables");
+            Check(spoken != null && spoken.Source.isPlaying && spoken.Source.timeSamples > 0, words[i] + " spoken on the first attempt");
+            Check(call == null || call.Source.timeSamples == 0, words[i] + " no percussion over the spoken syllables");
             Check(Math.Abs(spoken.Source.time - (p.Now - p.ExchangeStart)) < .06, words[i] + " voice starts on the downbeat");
             if (i == 0)
             {
@@ -457,10 +458,36 @@ public static class TamburoRuntimeChecks
             }
             p.ForcePass();
         }
+        await Round(p, "t03_int_04");
+        await At(p.ExchangeStart + .12);
+        Check(p.Active.Any(s => s != null && s.Label == "x_t03_due_tamburi" && s.Source.timeSamples > 0), "two timbres use the instrumental model");
+        Check(p.Active.All(s => s == null || s.Label != "eq_t03_word_colibri" || s.Source.timeSamples == 0), "colibri syllables are not repeated for two timbres");
         return $"Drum word timing: {checks} checks passed";
     }
 
-    public static async Task<string> RunHelpVoiceOnly()
+    public static async Task<string> RunWordDemonstrations()
+    {
+        checks = 0;
+        var p = await Load("C2_03_Scena3", "t03");
+        p.JumpTo("t03_int_01");
+        await Round(p, "t03_int_01");
+        double ex = p.ExchangeStart;
+        await At(ex + .12);
+        Check(p.Active.Any(s => s != null && s.Label == "eq_t03_word_mela" && s.Source.timeSamples > 0), "one spoken model");
+        Check(p.Active.All(s => s == null || s.Label != "x_t03_mela" || s.Source.timeSamples == 0), "no drums over syllables");
+        await At(ex + p.BattleBarSeconds + .12);
+        Check(p.Active.Any(s => s != null && s.Label == "x_t03_mela" && s.Source.timeSamples > 0), "instrumental model after the spoken one");
+        Check(p.Active.All(s => s == null || s.Label != "eq_t03_word_mela" || s.Source.timeSamples == 0), "no second spoken model");
+        // Let the response time out, then check the retry instead of skipping the failed path.
+        await Until(() => Logged(p, "t03_int_01 not passed"), "missed response", 15);
+        await Until(() => p.WaitingInteractionInput && p.ExchangeStart > ex, "retry", 20);
+        await At(p.ExchangeStart + .12);
+        Check(p.Active.Any(s => s != null && s.Label == "x_t03_mela" && s.Source.timeSamples > 0), "retry uses the instrument");
+        Check(p.Active.All(s => s == null || s.Label != "eq_t03_word_mela" || s.Source.timeSamples == 0), "retry does not repeat syllables");
+        return $"Drum demonstrations: {checks} checks passed";
+    }
+
+    public static async Task<string> RunBattleInstrumentOnly()
     {
         checks = 0;
         var p = await Load("C2_04_Scena4", "t04");
@@ -475,8 +502,8 @@ public static class TamburoRuntimeChecks
             await Until(() => p.WaitingInteractionInput && p.ExchangeStart > ex, "next help exchange", 30);
         }
         await At(p.ExchangeStart + .15);
-        Check(p.Active.Any(s => s != null && s.Label == "eq_t04_extra_02_colibri" && s.Source.isPlaying), "spoken help after two misses");
-        Check(p.Active.All(s => s == null || s.Label != "x_t03_due_tamburi" || !s.Source.isPlaying), "no call over the help syllables");
-        return $"Drum help voice only: {checks} checks passed";
+        Check(p.Active.Any(s => s != null && s.Label == "x_t03_due_tamburi" && s.Source.timeSamples > 0), "instrumental model remains after two misses");
+        Check(p.Active.All(s => s == null || s.Label != "eq_t04_extra_02_colibri" || s.Source.timeSamples == 0), "battle does not repeat the spoken word");
+        return $"Drum battle instrument only: {checks} checks passed";
     }
 }

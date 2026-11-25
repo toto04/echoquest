@@ -1,6 +1,6 @@
 # Roadmap and status
 
-Last updated: 2026-11-17.
+Last updated: 2026-11-25.
 
 ## Where we are
 
@@ -202,6 +202,10 @@ full headphone listening and controller/child playtests remain pending.
 ### Chapter 2 percussion and spoken rhythm (2026-11-25)
 
 Four contrasting button sounds (acoustic snare, timpani, crash, cowbell), stronger
-feedback, and spoken syllables aligned to the 100 BPM call grid. Demonstrations and
-help use voice alone over the backing; the child's answer uses the percussion kit.
+feedback, and spoken syllables aligned to the 100 BPM call grid. Each new word is
+spoken once, followed by an instrumental model; retries and the two-timbre variation
+do not repeat the spoken word. The three Maestro instructions have matching recordings.
+Across all three chapters, button sounds and foreground instrument examples lead
+the quieter backing, retaining the bell’s directional listening games. See
+[foreground instrument mix](music/strumenti-in-primo-piano.md).
 See [percussion kit and checks](music/percussion-kit.md).

@@ -75,7 +75,8 @@ namespace EchoQuest.Story
         public float Tolerance = 0.3f;
         /// <summary>Beat: how many of the beats in Times must get a press (quota).</summary>
         public int Quota;
-        /// <summary>Beat: counting after a miss. Practice: spoken syllables on every call. Battle: help after two misses.</summary>
+        /// <summary>Beat: counting after a miss. Practice: one spoken model, then the instrument.
+        /// Battle: help after two misses. Each model voice is demonstrated once per playback.</summary>
         public string[] Help = new string[0];
 
         private static string[] Split(string text) =>

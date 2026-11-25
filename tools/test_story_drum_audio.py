@@ -70,6 +70,21 @@ class DrumAudioChecks(unittest.TestCase):
                     self.assertEqual(row[column], '', 'Direct sound without distance, reverb or filtering')
                 self.assertEqual(float(row['volume']), float(staging['x_t01_tamburo_re']['volume']))
 
+    def test_buttons_stand_above_their_beds_in_every_chapter(self):
+        for prefix, suffixes, bed in [
+            ('x_piano_', ['re_grave', 'fa_grave', 'la_grave', 'do_grave', 're_acuto', 'fa_acuto', 'la_acuto', 'do_acuto'], 'x_s03_base_l0_grave'),
+            ('x_t01_tamburo_', ['re', 'fa', 'la', 'do'], 'x_t03_allenamento_l0'),
+            ('x_c01_campanella_', ['re', 'fa', 'la', 'do'], 'x_c03_allenamento_l0')]:
+            rate, backing = read(args.audio_dir / 'Sfx' / (bed + '.wav'))
+            bed_level = rms(backing[:round(.15 * rate)]) * .4
+            for suffix in suffixes:
+                with self.subTest(button=prefix+suffix):
+                    rate, hit = read(args.audio_dir / 'Sfx' / (prefix+suffix+'.wav'))
+                    level = rms(hit[:round(.15*rate)])
+                    self.assertGreaterEqual(level, .16)
+                    self.assertGreaterEqual(level, 2.8 * bed_level, 'About 9 dB above the backing attack')
+                    self.assertLessEqual(max(abs(x) for x in hit), round(.86*32768))
+
     def test_story_calls_the_group_percussions(self):
         with (args.audio_dir.parent / 'Script/capitolo_02_voci.csv').open() as f:
             voices = {r['id']: r['testo_tts'].lower() for r in csv.DictReader(f)}
@@ -80,6 +95,24 @@ class DrumAudioChecks(unittest.TestCase):
             self.assertNotIn('crash', text, 'Use piatto in the Italian narration')
             self.assertNotIn('cowbell', text, 'Use campanaccio in the Italian narration')
             self.assertNotIn('il nostro è un timpano', text)
+
+    def test_bell_duration_comparison_keeps_the_same_attack(self):
+        rate, long = read(args.audio_dir / 'Sfx/x_c01_lungo.wav')
+        _, short = read(args.audio_dir / 'Sfx/x_c01_corto.wav')
+        self.assertEqual(long[:round(.1*rate)], short[:round(.1*rate)])
+        self.assertGreater(len(long), 4 * len(short))
+
+    def test_instructions_describe_the_single_spoken_model(self):
+        with (args.audio_dir.parent / 'Script/capitolo_02_voci.csv').open() as f:
+            voices = {r['id']: r['testo_tts'].lower() for r in csv.DictReader(f)}
+        for id in ['t03_maes_01', 't03_maes_02', 't03_maes_03']:
+            text = voices[id]
+            self.assertIn('una volta', text)
+            self.assertIn('rullante', text)
+            self.assertNotIn('due volte', text)
+        with (args.audio_dir.parent / 'Script/capitolo_02_regia.csv').open() as f:
+            rows = {r['id']: r for r in csv.DictReader(f)}
+        self.assertEqual(rows['t04_int_05']['aiuto'], '', 'Do not suggest colibri over the gallop')
 
     def test_cowbell_is_a_recording(self):
         source = args.audio_dir / 'Sfx/_originali/v_cowbell_acoustic_v3.wav'

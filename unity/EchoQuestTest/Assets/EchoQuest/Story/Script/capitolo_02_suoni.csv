@@ -2,7 +2,7 @@ id,sezione,ramo,descrizione,dentro_battuta,file_audio,stato,riga_copione
 t00_sfx_01,t00,,"La sala della musica. Il pianoforte suona piano il pezzo ritrovato nel capitolo 1 (le prime due battute della canzone, centro Fa). Poi, da sinistra, il rullante prova a battere il tempo: tum... tum-tum... una pausa troppo lunga... tum. I colpi non stanno mai alla stessa distanza.",,,da trovare,11
 t00_sfx_02,t00,,Passi verso sinistra. Le percussioni si avvicinano.,,,da trovare,21
 t01_sfx_01,t01,,"Quattro colpi ben separati: rullante, timpano, piatto, campanaccio, nello stesso ordine della spiegazione e dei pulsanti.",,,da trovare,31
-t01_sfx_02,t01,,"Quattro colpi regolari e morbidi, come un cuore che batte.",,,da trovare,37
+t01_sfx_02,t01,,"Quattro colpi regolari del rullante, come un cuore che batte.",,,da trovare,37
 t01_sfx_03,t01,,"Due esempi dello stesso rullante, con lo stesso volume, separati da una pausa. Prima quattro colpi regolari; poi quattro colpi, uno troppo presto e uno troppo tardi. Cambiano solo le distanze fra i colpi.",,,da trovare,55
 t02_sfx_01,t02,,Il rullante dell'orchestra ricomincia a battere insieme all'ultimo battito del bambino: quattro colpi regolari.,,,da trovare,79
 t02_sfx_02,t02,,"Quattro colpi di rullante a 100 battiti al minuto, una pausa, poi gli stessi quattro colpi a 130 battiti al minuto.",,,da trovare,85

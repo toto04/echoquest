@@ -39,6 +39,7 @@ namespace EchoQuest.Story
 
         private Battle m_Battle;
         private int m_BattleSuccessIndex, m_BattleTauntIndex;
+        private readonly HashSet<string> m_DemonstratedRhythmVoices = new HashSet<string>();
         public bool BattleRunning => m_Battle != null;
         public int BattleLayers => m_Battle?.Layers ?? 0;
         public double BattleBarSeconds => m_Battle?.Bar ?? 0;
@@ -192,12 +193,14 @@ namespace EchoQuest.Story
                     m_Battle.ExchangeBars = ExchangeBarsFor(settings);
                     ExchangeStart = exchange;
                     // After two misses in a row: the help (04, Failure): a barer loop and the Maestro saying the
-                    // syllables over the call.
+                    // syllables before an instrumental model.
                     bool help = settings.Help.Length > 0 && missesInARow >= 2;
                     if (help && m_Battle.Layers > 0) m_Battle.Layers = 0;
                     // The attack round: the first try has no call at all; after a miss the call comes once.
                     bool withCall = !(settings.Attack && failedTries == 0);
-                    yield return EchoExchange(settings, exchange, help, withCall, piece);
+                    bool spokenModel = withCall && settings.Help.Length > 0 && (settings.Practice || help) &&
+                        m_DemonstratedRhythmVoices.Add(settings.Help[0]);
+                    yield return EchoExchange(settings, exchange, spokenModel, withCall, piece);
                     failedTries++;
                     EndInteractionCapture();
                     if (Interrupted) yield break;
@@ -284,7 +287,7 @@ namespace EchoQuest.Story
         private int ExchangeBarsFor(InteractionSettings settings) =>
             settings.CallBars * (settings.ShortExchange || settings.Attack ? 2 : 4);
 
-        private IEnumerator EchoExchange(InteractionSettings settings, double ex, bool help = false, bool withCall = true, int piece = 0)
+        private IEnumerator EchoExchange(InteractionSettings settings, double ex, bool spokenModel = false, bool withCall = true, int piece = 0)
         {
             var b = m_Battle;
             double beat = b.Beat;
@@ -295,7 +298,7 @@ namespace EchoQuest.Story
             double echoBar = ex + calls * phrase;
             for (int i = 0; i < calls && withCall; i++)
             {
-                if (help || (settings.Practice && settings.Help.Length > 0))
+                if (spokenModel && i == 0)
                     ScheduleBattleVoice(settings.Help[0], ex + i * phrase);
                 else
                     ScheduleBattleClip(call, ex + i * phrase);
@@ -308,8 +311,8 @@ namespace EchoQuest.Story
             BeginInteractionCapture(false);
             Status = settings.FreeAnswer ? "Ascolta la domanda; al TOC rispondi come vuoi" + (settings.RetryVoices.Length > 0 ? ", finendo sul medio" : "") :
                      (!withCall ? "Nessuno la suona prima: al TOC suonala a memoria" :
-                      calls == 1 ? "Ascolta la frase una volta; al TOC ripetila" : "Ascolta la frase due volte; al TOC ripetila") +
-                     (help ? " (aiuto: il Maestro dice le sillabe)" : "");
+                      spokenModel ? "Ascolta le sillabe una volta, poi il ritmo suonato; al TOC ripetilo" :
+                      calls == 1 ? "Ascolta la frase una volta; al TOC ripetila" : "Ascolta la frase due volte; al TOC ripetila");
             var taps = new List<(int button, double time)>();
             bool forced = false;
             while (!Interrupted)

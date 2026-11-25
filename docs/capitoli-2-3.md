@@ -123,8 +123,9 @@ dei due capitoli.
   il tamburo riconquista le battute 3-4 (il galoppo, `A A C - A A F -`), la campanella le battute 7-8
   (la domanda `C A C A C - A -` e la risposta `A - C - F - - -`). Ogni chiamata della sfida è un pezzo,
   una variazione o una versione «scombinata da Sbuffo» di quel pezzo.
-- **Prima il ritmo, poi le note** (02): il tamburo insegna *co-li-brì* su un tamburo solo, poi su due,
-  poi lo mette sulle note del galoppo. Le parole italiane hanno l'accento sulla nota lunga, come chiedono
+- **Prima il ritmo, poi le note** (02): le percussioni insegnano *co-li-brì* sul rullante, poi su piatto e rullante,
+  poi lo sviluppano nel galoppo. Ogni parola viene scandita una sola volta, seguita
+  da un esempio strumentale; nei tentativi successivi si sente lo strumento. Le parole italiane hanno l'accento sulla nota lunga, come chiedono
   i documenti (*co-li-BRÌ*, *tar-ta-RU-GA*).
 - **Una sincope si sente prima nella base e solo dopo in una chiamata** (02): il 3+3+2 entra nel basso
   quando la musica torna a casa, e solo il livello extra lo chiede al bambino. Se il bambino lo
@@ -133,7 +134,8 @@ dei due capitoli.
   [07, D3](music/07-open-questions.md): lunghi agli stadi 1-2, corti dallo stadio 3.
 - **Le domande finiscono aperte, le risposte tornano a casa** (02, menu delle cadenze): è il cuore del
   capitolo della campanella. La risposta libera vale se l'ultima nota è il Fa.
-- **Registri**: il tamburo suona un'ottava sotto, la campanella un'ottava sopra (04, schede); le basi
+- **Registri**: i quattro pulsanti delle percussioni identificano rullante, timpano, piatto e campanaccio;
+  la campanella suona un'ottava sopra il registro normale (04, schede); le basi
   sono scritte per quei registri, con la zona della chiamata sempre libera.
 - **Il cambio Re → Fa sotto la stessa frase** è il segnale «l'hai domato» (01): nel tamburo succede
   prima dell'ultimo turno, così il galoppo vero arriva sulla base di casa.

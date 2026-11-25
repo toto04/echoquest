@@ -211,6 +211,7 @@ namespace EchoQuest.Story
             if (m_Run != null) StopCoroutine(m_Run);
             EndInteractionCapture();
             m_EncouragementIndex = 0;
+            m_DemonstratedRhythmVoices.Clear();
             StopBattle();
             foreach (var s in Active.ToArray()) s.Stop();
             m_Foreground.Clear();
@@ -265,9 +266,9 @@ namespace EchoQuest.Story
                 foreach (var s in Active)
                     if (s != null && s.IsVoice && s.Source.isPlaying) { voicePlaying = true; break; }
             foreach (var (bed, _) in m_Beds)
-                if (bed != null) bed.TargetGain = voicePlaying ? duckGain : 1f;
+                if (bed != null) bed.TargetGain = voicePlaying && !bed.InFocus ? duckGain : 1f;
             m_Tails.RemoveAll(t => t == null);
-            foreach (var tail in m_Tails) tail.TargetGain = voicePlaying ? soundDuckGain : 1f;
+            foreach (var tail in m_Tails) tail.TargetGain = voicePlaying && !tail.InFocus ? soundDuckGain : 1f;
             UpdateBattleLayers(voicePlaying);
 
             var pad = EchoQuestController.current;

@@ -34,7 +34,7 @@ Eccoci. Qui ci aspetta una piccola famiglia di percussioni: strumenti che suonan
 
 Sai qual è il lavoro delle percussioni nell'orchestra? Tenere il passo. Sono come il cuore: battono con regolarità, e gli altri strumenti possono seguirle. Ascolta il rullante.
 
-*[AUDIO: Quattro colpi regolari e morbidi, come un cuore che batte.]*
+*[AUDIO: Quattro colpi regolari del rullante, come un cuore che batte.]*
 
 **MAESTRO BATTUTA:**
 
@@ -104,19 +104,19 @@ Te lo dico in segreto: io, quando dirigo, a volte vado veloce come un coniglio a
 
 **MAESTRO BATTUTA:**
 
-Le percussioni non parlano come noi. Ma possiamo dare delle parole ai loro ritmi. Ascolta: dirò le sillabe a tempo con la musica, due volte. Poi senti il mio TOC: vuol dire «tocca a te». Tu ripeti il ritmo con l'indice, sul rullante. Cominciamo con mela: due colpi alla stessa distanza.
+Le percussioni non parlano come noi. Ma possiamo dare delle parole ai loro ritmi. Prima dirò le sillabe una volta, a tempo con la musica. Poi sentirai lo stesso ritmo suonato sul rullante. Dopo il mio TOC, tocca a te: ripetilo con l’indice. Cominciamo con mela: due colpi alla stessa distanza.
 
-*[INTERAZIONE: Eco di allenamento (t_mela) sopra loop_allenamento_tamburo: il Maestro dice le sillabe due volte, il TOC, il bambino la ripete con l'indice, poi le percussioni la ripetono. Si valutano l'ordine e il ritmo relativo, come nella sfida del capitolo 1. Sbuffo non c'è: dopo un errore la frase torna nello scambio successivo, senza prese in giro. Due tentativi, poi si prosegue.]*
+*[INTERAZIONE: Eco di allenamento (t_mela) sopra loop_allenamento_tamburo: il Maestro dice le sillabe una sola volta, poi il rullante suona il ritmo una volta. Il TOC, il bambino lo ripete con l’indice, poi il rullante risponde. Nei tentativi successivi si sentono solo gli esempi strumentali, senza ripetere le sillabe. Si valutano l'ordine e il ritmo relativo, come nella sfida del capitolo 1. Sbuffo non c'è: dopo un errore la frase torna nello scambio successivo, senza prese in giro. Due tentativi, poi si prosegue.]*
 
 **MAESTRO BATTUTA:**
 
-Seconda parola: colibrì. Due colpi veloci e uno lungo. Ascolta soltanto le sillabe, poi ripeti il ritmo sul rullante.
+Seconda parola: colibrì. Due colpi veloci, poi uno seguito da una pausa più lunga. Prima le sillabe, una volta sola. Poi ascolta il rullante e prova tu dopo il TOC.
 
 *[INTERAZIONE: Eco di allenamento (t_colibri): Re Re Re, ti-ti ta, con l'indice. Stesse regole.]*
 
 **MAESTRO BATTUTA:**
 
-Terza parola, la più lunga: tartaruga. Due colpi veloci e due lunghi. Ascolta le sillabe a tempo con la musica, poi ripeti il ritmo.
+Terza parola: tartaruga. Due colpi vicini, poi altri due più distanziati. Ascolta le sillabe una volta, poi il ritmo sul rullante. Al TOC, prova tu.
 
 *[INTERAZIONE: Eco di allenamento (t_tartaruga): Re Re Re Re, ti-ti ta ta. Stesse regole.]*
 
@@ -124,7 +124,7 @@ Terza parola, la più lunga: tartaruga. Due colpi veloci e due lunghi. Ascolta l
 
 Sei già un piccolo percussionista! Adesso la stessa parola cambia suono: i due colpi veloci sul piatto, con l'anulare. Quello lungo sul rullante, con l'indice. Ascolta, poi prova tu!
 
-*[INTERAZIONE: Eco di allenamento (t_due_tamburi): La La Re, ti-ti ta: anulare, anulare, indice. Stesse regole. Risposta: «Due suoni, una parola sola!»]*
+*[INTERAZIONE: Eco di allenamento (t_due_tamburi): La La Re, ti-ti ta: anulare, anulare, indice. Solo esempi strumentali: le sillabe di colibrì sono già state presentate. Risposta: «Due suoni, una parola sola!»]*
 
 **MAESTRO BATTUTA:**
 

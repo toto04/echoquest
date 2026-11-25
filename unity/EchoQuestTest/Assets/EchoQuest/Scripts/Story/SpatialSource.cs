@@ -9,6 +9,7 @@ namespace EchoQuest.Story
         public string Label { get; private set; }
         public bool Is3D { get; private set; }
         public bool IsVoice { get; private set; }
+        public bool InFocus { get; private set; }
         /// <summary>Multiplies the staging volume; the player lowers it under voices (ducking).</summary>
         public float TargetGain { get; set; } = 1f;
         public float Gain => m_Gain;
@@ -45,6 +46,7 @@ namespace EchoQuest.Story
             Label = label;
             Is3D = staging.Position.HasValue;
             IsVoice = isVoice;
+            InFocus = staging.InFocus;
             m_Volume = staging.Volume;
             m_Gain = TargetGain = startGain;
 
@@ -69,11 +71,18 @@ namespace EchoQuest.Story
                 Source.minDistance = 2.5f;
                 Source.maxDistance = 60f;
                 Source.spread = 0f;
-                Source.reverbZoneMix = 1f;
-
-                m_Lowpass = gameObject.AddComponent<AudioLowPassFilter>();
-                m_FixedCutoff = staging.LowpassHz;
-                UpdateLowpass();
+                Source.reverbZoneMix = InFocus ? 0f : 1f;
+                if (InFocus)
+                {
+                    Source.rolloffMode = AudioRolloffMode.Custom;
+                    Source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, AnimationCurve.Linear(0f, 1f, 1f, 1f));
+                }
+                else
+                {
+                    m_Lowpass = gameObject.AddComponent<AudioLowPassFilter>();
+                    m_FixedCutoff = staging.LowpassHz;
+                    UpdateLowpass();
+                }
 
                 if (marker != null)
                 {

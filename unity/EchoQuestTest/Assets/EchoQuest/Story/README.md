@@ -75,6 +75,10 @@ e *Take* (versione preferita delle voci, `a` o `b`).
   in base alla distanza), `attesa` (secondi prima che parta la cosa successiva: serve a far parlare
   qualcuno sopra a una musica, a un vento o alla coda di un suono; il suono continua sotto la voce e si
   abbassa un po' mentre si parla).
+- `primo_piano` = `si` sui pulsanti e sugli strumenti da ascoltare: mantiene direzione e
+  movimento, con volume costante senza attenuazione per distanza, riverbero o filtro.
+  Non abbassa questi suoni sotto le voci. Lasciare vuoto per ambienti, vento, voci
+  e allontanamenti che devono conservare la distanza. Le basi restano sotto il protagonista.
 - `ripeti` = `sì` su un suono: continua in loop, come sottofondo, finché non parte l'elemento scritto in `fino_a`.
 - `sottofondo` su una battuta: l'ID di un suono che va in loop sotto quella battuta (per esempio la canzone
   spezzata mentre il Narratore dice «la canzone continua, ma non è più la stessa»).

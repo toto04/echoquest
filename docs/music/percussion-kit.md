@@ -19,15 +19,21 @@ Il nuovo rullante è circa 0,24, gli altri pulsanti circa 0,22, con picchi sotto
 I pulsanti e gli esempi didattici delle Scene 1–2 restano al centro, senza
 attenuazione per distanza, riverbero o filtro. Le presentazioni e i confronti
 usano il colpo dell’indice con identica dinamica e volume; cambia solo il tempo.
-La spazializzazione del prologo resta parte del racconto. Le chiamate strumentali
+Il prologo mantiene la direzione del suono; il rullante resta in primo piano. Le chiamate strumentali
 sono rigenerate con i timbri dei pulsanti; non si alza indiscriminatamente il master.
 
 ## Voce e ritmo
 
-Il Maestro pronuncia le sillabe da solo durante le dimostrazioni, sulla base musicale:
-nessun colpo della chiamata si sovrappone alla voce. Le percussioni si sentono quando
-il bambino risponde e nella replica strumentale. Anche l'aiuto dopo due errori usa
-la voce senza la chiamata strumentale sovrapposta.
+Per ogni parola nuova il Maestro pronuncia le sillabe una sola volta, sulla base
+musicale e senza colpi sovrapposti. Nella battuta successiva il rullante suona il
+ritmo una volta, poi arriva il TOC e risponde il bambino. I tentativi successivi
+usano solo il modello strumentale. La variante piatto/rullante non ripete colibrì:
+la parola è già stata presentata. La sfida e il galoppo usano esempi strumentali;
+non viene sovrapposto un suggerimento di colibrì al galoppo.
+
+Le tre consegne del Maestro sono registrate nuovamente con la stessa voce.
+Il programma ricorda le parole già presentate fino al riavvio o a un salto esplicito
+della riproduzione. Il pulsante Ripeti può quindi far riascoltare la spiegazione.
 
 A 100 BPM gli attacchi sono: mela 0 / 0,6 s; colibrì 0 / 0,3 / 0,6 s;
 tartaruga 0 / 0,3 / 0,6 / 1,2 s. Le sillabe sono estratte con gli allineamenti di
@@ -64,17 +70,19 @@ libreria. Tutti e quattro i pulsanti usano quindi strumenti acustici registrati.
 
 ## Verifiche
 
-`tools/test_story_drum_audio.py` controlla presenza e margine dei quattro colpi, attacchi
-delle sillabe e spazio prima del TOC. La verifica di presenza fallisce sui vecchi quattro
-campioni e passa sui nuovi. `TamburoRuntimeChecks.RunWordTiming` controlla la partenza
-sulla griglia, il feedback e l'assenza di percussioni sotto le sillabe; `RunHelpVoiceOnly`
-controlla la stessa separazione nell'aiuto della sfida. Il timbro preferito e il volume
-percepito vanno confermati in ascolto sul dispositivo usato dal bambino.
+`tools/test_story_drum_audio.py` verifica gli attacchi dei pulsanti nei tre capitoli,
+il margine rispetto alla base, gli undici esempi del rullante, il copione e la griglia
+delle sillabe. I casi nuovi sono stati verificati anche prima della correzione:
+fallivano l'esempio strumentale dopo la voce e tre attacchi delle campanelle.
 
-Verifica locale completata: 10 controlli di voce/griglia/feedback, 2 sull’aiuto senza
-chiamata sovrapposta e 5 sul flusso della Scena 3; i sei test sugli asset passano.
-Il checker dei 13 brani non segnala errori e conserva l’avviso W8 già presente sulla
-somiglianza di contorno fra colibrì e la sua variante su due pulsanti.
+`RunWordDemonstrations` verifica modello parlato, modello suonato e tentativo
+successivo senza ripetere le sillabe. `RunWordTiming` controlla le tre parole e
+la variante a due timbri; `RunBattleInstrumentOnly` controlla il modello dopo due
+errori. Le sorgenti programmate possono avere `isPlaying=true` prima dell'attacco:
+i controlli sulle sovrapposizioni verificano anche l'avanzamento dei campioni.
+
+Il mix comune e le prove nei tre capitoli sono descritti in
+[strumenti-in-primo-piano.md](strumenti-in-primo-piano.md).
 
 ## Coerenza del racconto
 
@@ -90,7 +98,7 @@ viene eseguito sullo stesso kit; Sbuffo può suonare da solo il suo flauto di Pa
 come stabilisce il personaggio. Il suggerimento del turno da memoria riprende il
 ritmo del pianoforte sul kit, e il colpo finale fa suonare insieme i quattro strumenti.
 
-Dopo la revisione completa del racconto passano anche i 27 controlli delle Scene 1,
+La revisione precedente del racconto era stata verificata con 27 controlli delle Scene 1,
 4 e 5 (8 + 11 + 8). Tutti i 78 elementi del capitolo hanno gli audio richiesti;
 le 38 battute del copione coincidono con il foglio di registrazione e hanno file mono.
 I controlli tecnici non sostituiscono l’ascolto completo con bambini ed educatori.
@@ -101,5 +109,5 @@ esempi con il pulsante e verifica volume e regia senza effetti spaziali.
 spazializzazione, riverbero e filtro dei sei esempi narrativi con il feedback reale
 dell’indice.
 
-Verifica della correzione degli esempi: 7 test sugli asset e 6 confronti
-delle impostazioni effettive in Play mode superati.
+La correzione precedente degli esempi era stata verificata con 7 test sugli asset e
+6 confronti delle impostazioni effettive in Play mode.

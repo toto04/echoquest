@@ -800,7 +800,7 @@ for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):
     for register in ("normale",) + CHOSEN:
         name = f"x_piano_{nome}" + ("" if register == "normale" else f"_{register}")
         if selected(name):
-            save(name, key_note(register, letter), -8)
+            save(name, key_note(register, letter), -4)
 
 if selected(cue2(1)):  # the last soft notes of Scene 1; one of them stays in the air and fades
     x = phrase([(0.0, "D4", 0.5), (0.5, "F4", 0.6)], 0.35, 1.2)
@@ -1125,13 +1125,27 @@ def drum_button(note, dur=0.6, vel=0.8):
     return [v * gain for v in x]
 
 
+def compressed_chime(name):
+    data = array("h", subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", f"{MONO}/{name}.wav",
+        "-af", "acompressor=threshold=0.04:ratio=6:attack=0.3:release=80",
+        "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]))
+    return onset_trimmed([v / 32768 for v in data])
+
+
 def campana(note, dur=3.0, vel=0.7, damp=None):
-    """A real hand bell tuned to `note`. `damp` stops it with the hand after that many seconds."""
+    """Acoustic bell: consistent attack level, with the original pitch and ringing tail.
+    Normalise before damping so the long/short exercise changes duration alone.
+    """
     name, base = CHIMES[note]
-    x = pitched(onset_trimmed(cached(load, name)), NOTE[note] / base)
+    x = pitched(cached(compressed_chime, name), NOTE[note] / base)
+    attack = x[:int(.15 * SR)]
+    rms = math.sqrt(sum(v * v for v in attack) / len(attack))
+    gain = min(.25 * vel / rms, .85 / max(abs(v) for v in x))
+    x = [v * gain for v in x]
     stop = damp if damp is not None else dur
     x = x[: int((stop + (0.06 if damp is not None else 0.6)) * SR)]
-    return [v * vel for v in fade(x, 0.0, 0.06 if damp is not None else 0.6)]
+    return fade(x, 0.0, 0.06 if damp is not None else 0.6)
 
 
 def call_with(spec, register, instrument, tail=1.5, vel=0.8):
@@ -1188,7 +1202,7 @@ def song(bars, register, layers=("L0", "L1", "L2"), tail=2.0):
 
 def gallop_on_drums():
     """The gallop (song bar 3) on the tamburo, as a layer to mix over song()."""
-    return call_with(SPECS_T["t_galoppo"], REG_T, drum_button, tail=1.0, vel=0.6)
+    return call_with(SPECS_T["t_galoppo"], REG_T, drum_button, tail=1.0, vel=0.8)
 
 
 def gust(length=0.7, gain=1.0):
@@ -1231,6 +1245,8 @@ for register in CHOSEN:
     if selected(f"{ct(5, 1)}_{register}"):  # fanfare, then the song up to the gallop, Sbuffo's cell softly at the end
         x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
         rep = song([0, 1, 2, 3], register, tail=2.5)
+        bed_gain = .3 / max(abs(v) for v in rep)
+        rep = [v * bed_gain for v in rep]
         mix(rep, gallop_on_drums(), 2 * BAR)
         for t, n, d in ((3 * BAR + 4 * EIGHTH, "C6", 0.3), (3 * BAR + 5 * EIGHTH, "A5", 0.3), (3 * BAR + 6 * EIGHTH, "D5", 0.9)):
             mix(rep, music.synth.pan_flute(NOTE[n], d, 0.3), t)
@@ -1238,7 +1254,9 @@ for register in CHOSEN:
         save(f"{ct(5, 1)}_{register}", fade(x, 0, 1.5), -3)
     if selected(f"t99_sfx_01_{register}"):  # a calm, regular drum under the song up to the gallop
         x = song([0, 1, 2, 3], register, tail=2.5)
-        mix(x, rhythm_hits([k * BEAT for k in range(16)], 0.35), 0.0)
+        bed_gain = .3 / max(abs(v) for v in x)
+        x = [v * bed_gain for v in x]
+        mix(x, rhythm_hits([k * BEAT for k in range(16)], 0.8), 0.0)
         mix(x, gallop_on_drums(), 2 * BAR)
         save(f"t99_sfx_01_{register}", fade(x, 0, 2.0), -5)
 if selected(ct(0, 2)):  # footsteps to the left, the drum getting closer
@@ -1300,6 +1318,8 @@ if any(selected(f"x_t02_conta_{k}") for k in range(1, 5)):  # the help after a m
         save_fixed(f"x_t02_conta_{k}", word, 1.0)
 if selected(ct(3, 1)):  # memory of the gallop (song bars 3-4, drum and piano), then today's drum stumbling
     x = song([2, 3], "normale", tail=1.0)
+    bed_gain = .3 / max(abs(v) for v in x)
+    x = [v * bed_gain for v in x]
     mix(x, gallop_on_drums(), 0.0)
     x = memory(x) + silence(0.8)
     broken = silence(1.8)
@@ -1373,7 +1393,7 @@ def cc(sec, n):
 
 for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):  # the bells under the four fingers
     if selected(f"x_c01_campanella_{nome}"):
-        save(f"x_c01_campanella_{nome}", campana(reg_note(music.BUTTON_NOTES[letter], REG_C), 1.6, 0.8), -10)
+        save_fixed(f"x_c01_campanella_{nome}", campana(reg_note(music.BUTTON_NOTES[letter], REG_C), 1.6, 0.8), 1.0)
 question = call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, tail=2.0) if any(
     selected(n) for n in (cc(0, 1) + "_grave", cc(0, 1) + "_acuto", cc(0, 2))) else None
 for register in CHOSEN:
@@ -1385,14 +1405,18 @@ for register in CHOSEN:
     if selected(f"{cc(5, 3)}_{register}"):  # fanfare, then the song with the bell's question and, at last, its answer
         x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
         rep = song([0, 1, 6, 7], register, tail=2.5)
-        mix(rep, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.5), 2 * BAR)
-        mix(rep, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.5), 3 * BAR)
+        bed_gain = .3 / max(abs(v) for v in rep)
+        rep = [v * bed_gain for v in rep]
+        mix(rep, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.8), 2 * BAR)
+        mix(rep, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.8), 3 * BAR)
         mix(x, rep, 2 * BAR)
         save(f"{cc(5, 3)}_{register}", fade(x, 0, 1.5), -3)
     if selected(f"c99_sfx_01_{register}"):
         x = song([0, 1, 6, 7], register, tail=2.5)
-        mix(x, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.5), 2 * BAR)
-        mix(x, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.5), 3 * BAR)
+        bed_gain = .3 / max(abs(v) for v in x)
+        x = [v * bed_gain for v in x]
+        mix(x, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.8), 2 * BAR)
+        mix(x, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.8), 3 * BAR)
         save(f"c99_sfx_01_{register}", fade(x, 0, 2.0), -5)
 if selected(cc(0, 2)):  # the question once more, softer, almost sad
     save(cc(0, 2), [v * 0.6 for v in question], -10)
@@ -1428,14 +1452,16 @@ for sid in ("c_ciao", "c_motto", "c_altalena", "c_domanda", "c_risposta", "c_r1"
     scene = 3 if sid in ("c_ciao", "c_motto", "c_altalena") else 4 if sid in ("c_domanda", "c_risposta") else 5
     name = f"x_c{scene:02d}_{sid[2:]}"
     if selected(name):
-        save_call(name, call_with(SPECS_C[sid], REG_C, campana))
+        save_call(name, call_with(SPECS_C[sid], REG_C, campana), gain=0.8)
 if selected(cc(3, 1)):  # the bell's motto (open), a pause, then the swing (closed)
     x = call_with(SPECS_C["c_motto"], REG_C, campana) + silence(0.6)
     save(cc(3, 1), x + call_with(SPECS_C["c_altalena"], REG_C, campana), -5)
 if selected(cc(4, 1)):  # memory of song bars 7-8: the question and its answer, bell and piano
     x = song([6, 7], "normale", tail=1.0)
-    mix(x, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.6), 0.0)
-    mix(x, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.6), BAR)
+    bed_gain = .3 / max(abs(v) for v in x)
+    x = [v * bed_gain for v in x]
+    mix(x, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.8), 0.0)
+    mix(x, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.8), BAR)
     save(cc(4, 1), memory(x), -5)
 if selected(cc(5, 1)):  # the wind arrives from the right and goes round the listener, then Sbuffo's signature
     x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 200), 0.4, 1.0)
@@ -1491,7 +1517,7 @@ for half, bars in (("a", slice(0, 2)), ("b", slice(2, 4))):  # the lullaby in tw
     name = f"x_c05_ninna_{half}"
     if selected(name):
         spec = dict(SPECS_C["c_ninna_nanna"], id=f"c_ninna_nanna_{half}", bars=SPECS_C["c_ninna_nanna"]["bars"][bars])
-        save_call(name, call_with(spec, REG_C, campana))
+        save_call(name, call_with(spec, REG_C, campana), gain=0.8)
 stems(SPECS_C["loop_ninna_nanna"], REG_C, ("L0",), "x_c05_ninna_base")
 if selected("x_c05_applauso"):  # a very soft applause, "so as not to wake anyone"
     x = silence(2.2)

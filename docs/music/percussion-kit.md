@@ -16,7 +16,10 @@ stesso ordine. La presentazione non identifica il gruppo con un solo timpano.
 I vecchi attacchi nei primi 150 ms avevano RMS tra 0,074 e 0,120; la base di allenamento
 arrivava a circa 0,14 nello stesso intervallo. Il feedback poteva quindi essere coperto.
 Il nuovo rullante è circa 0,24, gli altri pulsanti circa 0,22, con picchi sotto 0,9.
-I pulsanti restano al centro, senza attenuazione per distanza. Le chiamate strumentali
+I pulsanti e gli esempi didattici delle Scene 1–2 restano al centro, senza
+attenuazione per distanza, riverbero o filtro. Le presentazioni e i confronti
+usano il colpo dell’indice con identica dinamica e volume; cambia solo il tempo.
+La spazializzazione del prologo resta parte del racconto. Le chiamate strumentali
 sono rigenerate con i timbri dei pulsanti; non si alza indiscriminatamente il master.
 
 ## Voce e ritmo
@@ -91,3 +94,12 @@ Dopo la revisione completa del racconto passano anche i 27 controlli delle Scene
 4 e 5 (8 + 11 + 8). Tutti i 78 elementi del capitolo hanno gli audio richiesti;
 le 38 battute del copione coincidono con il foglio di registrazione e hanno file mono.
 I controlli tecnici non sostituiscono l’ascolto completo con bambini ed educatori.
+
+`test_examples_match_button_audio_and_playback` confronta il colpo degli undici
+esempi con il pulsante e verifica volume e regia senza effetti spaziali.
+`TamburoRuntimeChecks.RunExampleSound` confronta in Play mode volume,
+spazializzazione, riverbero e filtro dei sei esempi narrativi con il feedback reale
+dell’indice.
+
+Verifica della correzione degli esempi: 7 test sugli asset e 6 confronti
+delle impostazioni effettive in Play mode superati.

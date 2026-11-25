@@ -63,6 +63,29 @@ public static class TamburoRuntimeChecks
 
     static bool Logged(StoryPlayer p, string text) => p.Log.Any(line => line.Contains(text));
 
+    public static async Task<string> RunExampleSound()
+    {
+        checks = 0;
+        var p = await Load("C2_00_Prologo", "t00");
+        p.JumpTo("t01_int_01");
+        await Until(() => p.WaitingInteractionInput, "free play", 5);
+        p.PressLogical(1);
+        await Until(() => p.Active.Any(s => s != null && s.Label == "x_t01_tamburo_re"), "index feedback", 3);
+        var hit = p.Active.First(s => s != null && s.Label == "x_t01_tamburo_re");
+        float blend = hit.Source.spatialBlend, reverb = hit.Source.reverbZoneMix, cutoff = hit.CutoffHz;
+        float volume = hit.Source.volume;
+        foreach (var id in new[] { "t01_sfx_01", "t01_sfx_02", "t01_sfx_03", "t02_sfx_01", "t02_sfx_02", "t02_sfx_03" })
+        {
+            p.JumpTo(id);
+            await Until(() => p.Active.Any(s => s != null && s.Label == id), id, 5);
+            var demo = p.Active.First(s => s != null && s.Label == id);
+            Check(demo.Source.spatialBlend == blend && demo.Source.reverbZoneMix == reverb &&
+                  demo.CutoffHz == cutoff && Mathf.Approximately(demo.Source.volume, volume),
+                  id + " uses the index playback settings");
+        }
+        return $"PASS: {checks} demonstration playback checks";
+    }
+
     /// <summary>Prologue and Scene 1: the chapter's own scenes and section names, the prologue playing on
     /// into Scene 1, free play on the drums (the child's tempo is measured), the little finger, and the
     /// "is it regular?" comparison.</summary>

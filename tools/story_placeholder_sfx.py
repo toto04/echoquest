@@ -1249,27 +1249,27 @@ if selected(ct(1, 1)):  # hear the four instruments in the order just described
     x = silence(4.2)
     for k, note in enumerate(("D3", "F3", "A3", "C4")):
         mix(x, drum_button(note, 0.6, 0.8), k * 1.1)
-    save_fixed(ct(1, 1), x, 0.9)
-regular = rhythm_hits([k * BEAT for k in range(4)], 0.7)
-stumbling = rhythm_hits([0.0, 0.45, 1.5, 1.9], 0.7)  # the second stroke early, the third late
+    save_fixed(ct(1, 1), x, 1.0)
+regular = rhythm_hits([k * BEAT for k in range(4)], 0.8)
+stumbling = rhythm_hits([0.0, 0.45, 1.5, 1.9], 0.8)  # the second stroke early, the third late
 if selected(ct(1, 2)):
-    save_fixed(ct(1, 2), rhythm_hits([k * BEAT for k in range(4)], 0.5), 0.9)  # four soft strokes, a heartbeat
+    save_fixed(ct(1, 2), rhythm_hits([k * BEAT for k in range(4)], 0.8), 1.0)  # same stroke as the index
 if selected("x_t01_regolare"):
-    save_fixed("x_t01_regolare", regular, 0.9)
+    save_fixed("x_t01_regolare", regular, 1.0)
 if selected("x_t01_inciampa"):
-    save_fixed("x_t01_inciampa", stumbling, 0.9)
+    save_fixed("x_t01_inciampa", stumbling, 1.0)
 if selected(ct(1, 3)):
-    save_fixed(ct(1, 3), regular + silence(1.0) + stumbling, 0.9)
+    save_fixed(ct(1, 3), regular + silence(1.0) + stumbling, 1.0)
 if selected(ct(2, 1)):
-    save_fixed(ct(2, 1), rhythm_hits([k * BEAT for k in range(4)], 0.7), 0.9)
-tempo_hits = {bpm: rhythm_hits([k * 60.0 / bpm for k in range(4)], 0.7) for bpm in (80, 100, 130)}
+    save_fixed(ct(2, 1), rhythm_hits([k * BEAT for k in range(4)], 0.8), 1.0)
+tempo_hits = {bpm: rhythm_hits([k * 60.0 / bpm for k in range(4)], 0.8) for bpm in (80, 100, 130)}
 for bpm, x in tempo_hits.items():
     if selected(f"x_t02_tempo_{bpm}"):
-        save_fixed(f"x_t02_tempo_{bpm}", x, 0.9)
+        save_fixed(f"x_t02_tempo_{bpm}", x, 1.0)
 if selected(ct(2, 2)):
-    save_fixed(ct(2, 2), tempo_hits[100] + silence(1.0) + tempo_hits[130], 0.9)
+    save_fixed(ct(2, 2), tempo_hits[100] + silence(1.0) + tempo_hits[130], 1.0)
 if selected(ct(2, 3)):
-    save_fixed(ct(2, 3), tempo_hits[100] + silence(1.0) + tempo_hits[80], 0.9)
+    save_fixed(ct(2, 3), tempo_hits[100] + silence(1.0) + tempo_hits[80], 1.0)
 if selected("x_t02_battito"):  # keep the beat: the count-in bar, then loop_battito (bars 3-4 thin to the shaker)
     kit = baton_kit()
     x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(BAR * SR)]

@@ -53,6 +53,23 @@ class DrumAudioChecks(unittest.TestCase):
         correlation = sum(x*y for x,y in zip(a,b)) / math.sqrt(sum(x*x for x in a) * sum(y*y for y in b))
         self.assertGreater(correlation, .999, 'The demonstration must use the current button snare')
 
+    def test_examples_match_button_audio_and_playback(self):
+        ids = ['t01_sfx_01', 't01_sfx_02', 't01_sfx_03', 'x_t01_regolare',
+               'x_t01_inciampa', 't02_sfx_01', 't02_sfx_02', 't02_sfx_03',
+               'x_t02_tempo_80', 'x_t02_tempo_100', 'x_t02_tempo_130']
+        rate, button = read(args.audio_dir / 'Sfx/x_t01_tamburo_re.wav')
+        with (args.audio_dir.parent / 'Script/capitolo_02_regia.csv').open() as f:
+            staging = {r['id']: r for r in csv.DictReader(f)}
+        for name in ids:
+            with self.subTest(example=name):
+                _, example = read(args.audio_dir / 'Sfx' / f'{name}.wav')
+                count = round(.4 * rate)  # Before the next stroke, including the fastest 130 BPM example.
+                self.assertEqual(button[:count], example[:count], 'Same stroke and gain as the index')
+                row = staging[name]
+                for column in ['x', 'y', 'z', 'a_x', 'a_y', 'a_z', 'filtro_hz']:
+                    self.assertEqual(row[column], '', 'Direct sound without distance, reverb or filtering')
+                self.assertEqual(float(row['volume']), float(staging['x_t01_tamburo_re']['volume']))
+
     def test_story_calls_the_group_percussions(self):
         with (args.audio_dir.parent / 'Script/capitolo_02_voci.csv').open() as f:
             voices = {r['id']: r['testo_tts'].lower() for r in csv.DictReader(f)}

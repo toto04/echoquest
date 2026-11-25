@@ -38,6 +38,7 @@ import random
 import re
 import struct
 import sys
+import subprocess
 import wave
 from array import array
 
@@ -1086,6 +1087,44 @@ def tamburo(note, dur=1.6, vel=0.8):
     return [v * vel for v in fade(x, 0.0, 0.8)]
 
 
+
+def acoustic_percussion(filename, compression=""):
+    source = __file__.rsplit("/tools/", 1)[0] + "/unity/EchoQuestTest/Assets/EchoQuest/Story/Audio/Sfx/_originali/" + filename
+    if compression:
+        data = array("h", subprocess.check_output([
+            "ffmpeg", "-v", "error", "-i", source,
+            "-af", compression,
+            "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]))
+    else:
+        with wave.open(source) as w:
+            assert w.getframerate() == SR and w.getnchannels() == 1 and w.getsampwidth() == 2
+            data = array("h", w.readframes(w.getnframes()))
+    return onset_trimmed([v / 32768 for v in data])
+
+
+def drum_button(note, dur=0.6, vel=0.8):
+    """Chapter 2's acoustic percussion kit, from VCSL recordings (CC0)."""
+    if note == "D3":
+        x = cached(acoustic_percussion, "v_snare_modern_v7.wav", "acompressor=threshold=0.04:ratio=6:attack=0.5:release=80")[:int(0.55 * SR)]
+    elif note == "F3":
+        x = tamburo(note, min(dur, 0.6), vel)[:int((min(dur, 0.6) + 0.12) * SR)]
+    elif note == "A3":
+        x = cached(acoustic_percussion, "v_cymbal_acoustic_mf1.wav", "acompressor=threshold=0.04:ratio=4:attack=0.2:release=80")[:int(min(dur + 0.12, 0.7) * SR)]
+    elif note == "C4":
+        x = cached(acoustic_percussion, "v_cowbell_acoustic_v3.wav", "acompressor=threshold=0.04:ratio=4:attack=0.2:release=80")[:int(min(dur + 0.12, 0.7) * SR)]
+    else:
+        raise ValueError("Chapter 2 percussion button: " + note)
+    x = fade(x, 0.001, 0.04)
+    # Bring the body forward as well as the transient; a peak-only boost leaves timpani buried.
+    peak = max(abs(v) for v in x) or 1.0
+    if note == "F3":
+        x = [math.tanh(3 * v / peak) for v in x]
+    rms = math.sqrt(sum(v * v for v in x[:int(0.15 * SR)]) / min(len(x), int(0.15 * SR)))
+    target = (0.35 if note == "D3" else 0.275) * vel
+    gain = min(target / max(rms, 1e-9), 0.85 / max(abs(v) for v in x))
+    return [v * gain for v in x]
+
+
 def campana(note, dur=3.0, vel=0.7, damp=None):
     """A real hand bell tuned to `note`. `damp` stops it with the hand after that many seconds."""
     name, base = CHIMES[note]
@@ -1115,6 +1154,15 @@ def hits(times, note="D3", vel=0.8, dur=1.0):
     return out
 
 
+def rhythm_hits(times, vel=0.8):
+    """One identical acoustic snare stroke per onset: before/after changes timing only."""
+    out = silence(max(times) + 0.8)
+    stroke = drum_button("D3", 0.6, vel)
+    for t in times:
+        mix(out, stroke, t)
+    return out
+
+
 SONG_PIECES = ["C - A - F - - .", "D - . . F D - .", "A A C - A A F -", "C - - - A - - .",
                "C - A - F - - .", "D - . . F D - .", "C A C A C - A -", "A - C - F - - -"]
 SONG_BASS = ["F2 - - - C2 - - -", "D2 - - - A1 - - -", "Bb1 - - - F2 - - -", "C2 - - - G1 - - -",
@@ -1140,7 +1188,7 @@ def song(bars, register, layers=("L0", "L1", "L2"), tail=2.0):
 
 def gallop_on_drums():
     """The gallop (song bar 3) on the tamburo, as a layer to mix over song()."""
-    return call_with(SPECS_T["t_galoppo"], REG_T, tamburo, tail=1.0, vel=0.6)
+    return call_with(SPECS_T["t_galoppo"], REG_T, drum_button, tail=1.0, vel=0.6)
 
 
 def gust(length=0.7, gain=1.0):
@@ -1169,7 +1217,7 @@ def ct(sec, n):
 
 for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):  # the drums under the four fingers
     if selected(f"x_t01_tamburo_{nome}"):
-        save(f"x_t01_tamburo_{nome}", tamburo(reg_note(music.BUTTON_NOTES[letter], REG_T), 0.9, 0.8), -8)
+        save_fixed(f"x_t01_tamburo_{nome}", drum_button(reg_note(music.BUTTON_NOTES[letter], REG_T), 0.6, 0.8), 1.0)
 if selected("x_t01_marcia"):  # free play: six bars of the practice march (bordun and soft marcia) under the child's drums
     loop = music.render(SPECS_T["loop_allenamento_tamburo"], REG_T, only_layers={"L0"})
     x = (loop + loop)[: int(6 * BAR * SR)] + silence(0.8)
@@ -1178,7 +1226,7 @@ for register in CHOSEN:
     if selected(f"{ct(0, 1)}_{register}"):  # the piano's recovered piece, then a drum that cannot keep its step
         x = song([0, 1], register, layers=("L2",), tail=0.5)
         x = [v * 0.6 for v in x]
-        mix(x, hits([0.0, 0.9, 1.15, 2.9, 3.35], "D3", 0.7), len(x) / SR + 0.3)
+        mix(x, rhythm_hits([0.0, 0.9, 1.15, 2.9, 3.35], 0.7), len(x) / SR + 0.3)
         save(f"{ct(0, 1)}_{register}", x, -6)
     if selected(f"{ct(5, 1)}_{register}"):  # fanfare, then the song up to the gallop, Sbuffo's cell softly at the end
         x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
@@ -1190,35 +1238,38 @@ for register in CHOSEN:
         save(f"{ct(5, 1)}_{register}", fade(x, 0, 1.5), -3)
     if selected(f"t99_sfx_01_{register}"):  # a calm, regular drum under the song up to the gallop
         x = song([0, 1, 2, 3], register, tail=2.5)
-        mix(x, hits([k * BEAT for k in range(16)], "D3", 0.35, 0.5), 0.0)
+        mix(x, rhythm_hits([k * BEAT for k in range(16)], 0.35), 0.0)
         mix(x, gallop_on_drums(), 2 * BAR)
         save(f"t99_sfx_01_{register}", fade(x, 0, 2.0), -5)
 if selected(ct(0, 2)):  # footsteps to the left, the drum getting closer
     x = steps([0.55 * k for k in range(8)], vel=0.9)
-    mix(x, hits([1.6, 3.1], "D3", 0.25), 0.0)
+    mix(x, rhythm_hits([1.6, 3.1], 0.25), 0.0)
     save(ct(0, 2), fade(x, 0, 0.5), -5)
-if selected(ct(1, 1)):  # one deep stroke, left to ring
-    save(ct(1, 1), tamburo("D3", 3.5, 0.9), -4)
-regular = hits([k * BEAT for k in range(4)], "D3", 0.7)
-stumbling = hits([0.0, 0.45, 1.5, 1.9], "D3", 0.7)  # the second stroke early, the third late
+if selected(ct(1, 1)):  # hear the four instruments in the order just described
+    x = silence(4.2)
+    for k, note in enumerate(("D3", "F3", "A3", "C4")):
+        mix(x, drum_button(note, 0.6, 0.8), k * 1.1)
+    save_fixed(ct(1, 1), x, 0.9)
+regular = rhythm_hits([k * BEAT for k in range(4)], 0.7)
+stumbling = rhythm_hits([0.0, 0.45, 1.5, 1.9], 0.7)  # the second stroke early, the third late
 if selected(ct(1, 2)):
-    save(ct(1, 2), hits([k * BEAT for k in range(4)], "D3", 0.5), -6)  # four soft strokes, a heartbeat
+    save_fixed(ct(1, 2), rhythm_hits([k * BEAT for k in range(4)], 0.5), 0.9)  # four soft strokes, a heartbeat
 if selected("x_t01_regolare"):
-    save("x_t01_regolare", regular, -5)
+    save_fixed("x_t01_regolare", regular, 0.9)
 if selected("x_t01_inciampa"):
-    save("x_t01_inciampa", stumbling, -5)
+    save_fixed("x_t01_inciampa", stumbling, 0.9)
 if selected(ct(1, 3)):
-    save(ct(1, 3), regular + silence(1.0) + stumbling, -5)
+    save_fixed(ct(1, 3), regular + silence(1.0) + stumbling, 0.9)
 if selected(ct(2, 1)):
-    save(ct(2, 1), hits([k * BEAT for k in range(4)], "D3", 0.7), -5)
-tempo_hits = {bpm: hits([k * 60.0 / bpm for k in range(4)], "D3", 0.7) for bpm in (80, 100, 130)}
+    save_fixed(ct(2, 1), rhythm_hits([k * BEAT for k in range(4)], 0.7), 0.9)
+tempo_hits = {bpm: rhythm_hits([k * 60.0 / bpm for k in range(4)], 0.7) for bpm in (80, 100, 130)}
 for bpm, x in tempo_hits.items():
     if selected(f"x_t02_tempo_{bpm}"):
-        save(f"x_t02_tempo_{bpm}", x, -5)
+        save_fixed(f"x_t02_tempo_{bpm}", x, 0.9)
 if selected(ct(2, 2)):
-    save(ct(2, 2), tempo_hits[100] + silence(1.0) + tempo_hits[130], -5)
+    save_fixed(ct(2, 2), tempo_hits[100] + silence(1.0) + tempo_hits[130], 0.9)
 if selected(ct(2, 3)):
-    save(ct(2, 3), tempo_hits[100] + silence(1.0) + tempo_hits[80], -5)
+    save_fixed(ct(2, 3), tempo_hits[100] + silence(1.0) + tempo_hits[80], 0.9)
 if selected("x_t02_battito"):  # keep the beat: the count-in bar, then loop_battito (bars 3-4 thin to the shaker)
     kit = baton_kit()
     x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(BAR * SR)]
@@ -1251,18 +1302,21 @@ if selected(ct(3, 1)):  # memory of the gallop (song bars 3-4, drum and piano), 
     x = song([2, 3], "normale", tail=1.0)
     mix(x, gallop_on_drums(), 0.0)
     x = memory(x) + silence(0.8)
-    mix(x, hits([0.0, 0.3], "A3", 0.7) + silence(0.6), len(x) / SR)
-    mix(x, tamburo("C4", 0.4, 0.4), len(x) / SR - 0.5)
+    broken = silence(1.8)
+    for at in (0.0, 0.3):
+        mix(broken, drum_button("A3", 0.3, 0.7), at)
+    mix(x, broken, len(x) / SR)
     save(ct(3, 1), x + silence(0.5), -5)
 for sid in ("t_mela", "t_colibri", "t_tartaruga", "t_due_tamburi", "t_colibri_doppio", "t_galoppo", "t_habanera"):
     name = "x_t03_" + sid[2:] if sid in ("t_mela", "t_colibri", "t_tartaruga", "t_due_tamburi") else "x_t04_" + sid[2:]
     if selected(name):
-        save_call(name, call_with(SPECS_T[sid], REG_T, tamburo))
+        save_call(name, call_with(SPECS_T[sid], REG_T, drum_button), gain=0.8)
 if selected("x_t04_galoppo_sbuffo") or selected(ct(4, 2)) or selected(ct(4, 3)):
-    backwards = music.render(SPECS_T["t_galoppo_sbuffo"], "normale", tail=1.0)
-    save_call("x_t04_galoppo_sbuffo", backwards)
-    save(ct(4, 2), backwards, -4)
-    x = call_with(SPECS_T["t_galoppo"], REG_T, tamburo) + silence(0.8)
+    pan_flute_backwards = music.render(SPECS_T["t_galoppo_sbuffo"], "normale", tail=1.0)
+    backwards = call_with(SPECS_T["t_galoppo_sbuffo"], REG_T, drum_button)
+    save_call("x_t04_galoppo_sbuffo", backwards, gain=0.8)
+    save(ct(4, 2), pan_flute_backwards, -4)
+    x = call_with(SPECS_T["t_galoppo"], REG_T, drum_button) + silence(0.8)
     save(ct(4, 3), mix(x, backwards, len(x) / SR) + silence(0.3), -4)
 if selected(ct(4, 1)):  # the wind comes back from far away, then Sbuffo's signature
     x = fade(biquad(load("storm", 3.0, 7.0), "lp", 700), 2.0, 1.0)
@@ -1287,9 +1341,12 @@ stems(SPECS_T["loop_sfida_tamburo_A"], REG_T, ("L0", "L1", "L3"), "x_t04_base_a"
 stems(SPECS_T["loop_sfida_tamburo_B"], REG_T, ("L0", "L1", "L3"), "x_t04_base_b")
 stems(SPECS_T["loop_sfida_tamburo_casa"], REG_T, ("L0", "L1"), "x_t04_base_casa")
 if selected("x_t05_colpo"):  # the final stroke: the biggest drum, with a low timpani under it
-    x = mix(tamburo("D3", 3.0, 1.0), tamburo("A3", 2.0, 0.5), 0.0)
-    mix(x, music.synth.timpani(NOTE["D2"], 1.0), 0.0, 0.8)
+    x = silence(1.8)
+    for note in ("D3", "F3", "A3", "C4"):
+        mix(x, drum_button(note, 1.0, 0.8), 0.0)
     save("x_t05_colpo", x, -2)
+if selected("x_t05_attacco"):
+    save_call("x_t05_attacco", call_with(SPECS["sfida_piano_r2"], REG_T, drum_button), gain=0.8)
 if selected("x_t05_soffio"):  # one of Sbuffo's gusts, for the scene where he blows in time with the child
     save("x_t05_soffio", gust(0.7), -8)
 if selected("x_t05_bacchetta"):  # the final stroke's count: the baton and "uno, due, tre" on beats 1-3; beat 4 is the child's

@@ -309,10 +309,10 @@ public static class TamburoRuntimeChecks
         Check(Logged(p, "battle loop x_t04_base_casa"), "the attack round plays over the home loop");
         double ex = p.ExchangeStart;
         await At(ex + 0.2);
-        Check(p.Active.All(s => s == null || s.Label != "x_s03_r2"), "the first try has no call: from memory");
+        Check(p.Active.All(s => s == null || s.Label != "x_t05_attacco"), "the first try has no call: from memory");
         await Until(() => Logged(p, "t05_int_01 not passed"), "silence is a miss", 20);
         await Until(() => p.WaitingInteractionInput && p.ExchangeStart > ex, "after the hint the next try", 20);
-        Check(p.Active.Any(s => s != null && s.Label == "x_s03_r2"), "the piano plays the phrase once");
+        Check(p.Active.Any(s => s != null && s.Label == "x_t05_attacco"), "the percussion kit plays the phrase once");
         await Echo(p, new[] { 1, 2, 1 }, new[] { 0, 1.2, 1.5 }, calls: 1);
         await Until(() => Logged(p, "t05_int_01 passed"), "the attack round", 15);
 
@@ -405,5 +405,55 @@ public static class TamburoRuntimeChecks
         await Until(() => p.Current == null && p.Status.StartsWith("Fine del capitolo"), "the chapter ends", 10);
         p.SetSpeed(1f);
         return $"Tamburo Epilogue: {checks} checks passed";
+    }
+
+    /// <summary>The Maestro speaks alone from the first practice call, on its audio-clock downbeat.
+    /// Button feedback stays at the listener and remains audible during the exercise.</summary>
+    public static async Task<string> RunWordTiming()
+    {
+        checks = 0;
+        var p = await Load("C2_03_Scena3", "t03");
+        p.JumpTo("t03_int_01");
+        var words = new[] { "mela", "colibri", "tartaruga" };
+        for (int i = 0; i < words.Length; i++)
+        {
+            string id = "t03_int_0" + (i + 1);
+            await Round(p, id);
+            await At(p.ExchangeStart + .12);
+            var spoken = p.Active.FirstOrDefault(s => s != null && s.Label == "eq_t03_word_" + words[i]);
+            var call = p.Active.FirstOrDefault(s => s != null && s.Label == "x_t03_" + words[i]);
+            Check(spoken != null && spoken.Source.isPlaying, words[i] + " spoken on the first attempt");
+            Check(call == null || !call.Source.isPlaying, words[i] + " no percussion over the spoken syllables");
+            Check(Math.Abs(spoken.Source.time - (p.Now - p.ExchangeStart)) < .06, words[i] + " voice starts on the downbeat");
+            if (i == 0)
+            {
+                p.PressLogical(1);
+                await Until(() => p.Active.Any(s => s != null && s.Label == "x_t01_tamburo_re"), "snare feedback", 3);
+                var hit = p.Active.First(s => s != null && s.Label == "x_t01_tamburo_re");
+                Check(!hit.Is3D && hit.Source.volume >= .99, "button at the listener with full gain");
+            }
+            p.ForcePass();
+        }
+        return $"Drum word timing: {checks} checks passed";
+    }
+
+    public static async Task<string> RunHelpVoiceOnly()
+    {
+        checks = 0;
+        var p = await Load("C2_04_Scena4", "t04");
+        p.SetSpeed(2f);
+        p.JumpTo("t04_int_04");
+        await Round(p, "t04_int_04");
+        for (int miss = 1; miss <= 2; miss++)
+        {
+            double ex = p.ExchangeStart;
+            await Echo(p, new[] {1,1,1}, new[] {0d,.3,.6}, calls: 1);
+            await Until(() => p.Log.Count(l => l.Contains("t04_int_04 not passed")) == miss, "help miss " + miss, 20);
+            await Until(() => p.WaitingInteractionInput && p.ExchangeStart > ex, "next help exchange", 30);
+        }
+        await At(p.ExchangeStart + .15);
+        Check(p.Active.Any(s => s != null && s.Label == "eq_t04_extra_02_colibri" && s.Source.isPlaying), "spoken help after two misses");
+        Check(p.Active.All(s => s == null || s.Label != "x_t03_due_tamburi" || !s.Source.isPlaying), "no call over the help syllables");
+        return $"Drum help voice only: {checks} checks passed";
     }
 }

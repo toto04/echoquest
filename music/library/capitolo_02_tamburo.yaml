@@ -1,3 +1,7 @@
+# 2026-11-25: chapter 2 uses contrasting percussion: D/index=snare, F/middle=timpani,
+# A/ring=crash, C/little=cowbell. D/F/A/C below encode button identities and rhythms;
+# story_placeholder_sfx.drum_button renders the kit, overriding the pitched reference instrument.
+# This user-approved rhythm-chapter exception does not change piano or bell pitch mappings.
 # Chapter "Il tamburo": the rhythm chapter (docs/music/04-battle-cues.md, character sheet: "calls on one
 # pitch first"). Format and rules: docs/music/05-format-and-pipeline.md. Check with:
 #   python3 -m tools.music.check music/library/capitolo_02_tamburo.yaml

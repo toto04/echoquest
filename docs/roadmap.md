@@ -198,3 +198,10 @@ exchanges, free answers and the optional 3/4 lullaby are wired into the story. C
 bell choice opens chapter 3; the instrument epilogues offer the other unplayed chapter.
 See [chapter implementation notes](capitoli-2-3.md). Stereo settings, persistent progress,
 full headphone listening and controller/child playtests remain pending.
+
+### Chapter 2 percussion and spoken rhythm (2026-11-25)
+
+Four contrasting button sounds (acoustic snare, timpani, crash, cowbell), stronger
+feedback, and spoken syllables aligned to the 100 BPM call grid. Demonstrations and
+help use voice alone over the backing; the child's answer uses the percussion kit.
+See [percussion kit and checks](music/percussion-kit.md).

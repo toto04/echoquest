@@ -48,13 +48,13 @@ namespace EchoQuest.Editor
                 Staging = Root + "/Script/capitolo_02_regia.csv",
                 Scenes = new[]
                 {
-                    ("t00", "C2_00_Prologo", "Capitolo 2, il tamburo · dal Prologo"),
-                    ("t01", "C2_01_Scena1", "Capitolo 2, il tamburo · Scena 1"),
-                    ("t02", "C2_02_Scena2", "Capitolo 2, il tamburo · Scena 2"),
-                    ("t03", "C2_03_Scena3", "Capitolo 2, il tamburo · Scena 3"),
-                    ("t04", "C2_04_Scena4", "Capitolo 2, il tamburo · Scena 4"),
-                    ("t05", "C2_05_Scena5", "Capitolo 2, il tamburo · Scena 5"),
-                    ("t99", "C2_99_Epilogo", "Capitolo 2, il tamburo · Epilogo"),
+                    ("t00", "C2_00_Prologo", "Capitolo 2, le percussioni · dal Prologo"),
+                    ("t01", "C2_01_Scena1", "Capitolo 2, le percussioni · Scena 1"),
+                    ("t02", "C2_02_Scena2", "Capitolo 2, le percussioni · Scena 2"),
+                    ("t03", "C2_03_Scena3", "Capitolo 2, le percussioni · Scena 3"),
+                    ("t04", "C2_04_Scena4", "Capitolo 2, le percussioni · Scena 4"),
+                    ("t05", "C2_05_Scena5", "Capitolo 2, le percussioni · Scena 5"),
+                    ("t99", "C2_99_Epilogo", "Capitolo 2, le percussioni · Epilogo"),
                 },
             },
             // Chapter 3, the campanella (docs/capitoli-2-3.md): its own script and staging.

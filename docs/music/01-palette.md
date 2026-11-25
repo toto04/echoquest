@@ -20,6 +20,14 @@ Facts that shape every composition (interval arithmetic, not opinion):
 
 **Fixed for the whole game:** the same absolute pitches stay on the same buttons for every instrument and every session. Octave shifts of the whole set are the only allowed change. The story's "low or high register" choice for the piano (Scene 2) is such a shift, to D3–C4 or D5–C6. When the call register moves, the register map below moves with it. Why this rule exists, with sources, is in the [prior report](../../reports/Audio%20rhythm%20game%20music%20design.md#choose-la-do-mi-so-on-fast-attack-timbres-and-code-every-button-redundantly).
 
+### Eccezione del capitolo ritmico
+
+Dal 25 novembre 2026 il capitolo 2 usa rullante, timpano, crash e cowbell sui quattro
+pulsanti, su richiesta del gruppo. In quella griglia le note codificano i pulsanti,
+mentre il renderer sceglie i timbri; le percussioni non intonate non hanno un'altezza
+obbligatoria. La mappa fissa resta valida negli altri capitoli. Dettagli e sorgenti:
+[percussion-kit.md](percussion-kit.md).
+
 ## Two layers: "playable" and "world"
 
 | Layer | Who plays it | Allowed pitches |

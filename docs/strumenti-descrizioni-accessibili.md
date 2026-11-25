@@ -10,29 +10,31 @@ Un termine come «rotondo» viene accompagnato dal percorso: seguire il bordo,
 fare tutto il giro e tornare al punto di partenza. «Vibrare» viene spiegato come
 «tremare molto in fretta». Dopo la spiegazione arriva il suono dello strumento.
 
-## Aggiornamento del 23 novembre 2026
+## Aggiornamenti del 23 e 25 novembre 2026
 
 - **Pianoforte, Scena 2:** la storia di Cristofori è già presente. La presentazione
   spiega cassa di legno, gambe, corde e fila di leve lisce; alcuni tasti sono rialzati.
   Si conserva il rumore del tasto fra le due parti della registrazione.
 - **Tamburo, Prologo:** breve racconto dei tamburi di legno e pelle nell'antico Egitto,
   portati anche appesi al collo. Non si attribuisce a qualcuno l'invenzione del tamburo.
-- **Tamburo, Scena 1:** si distingue la famiglia dei tamburi dal timpano che si sente
-  nel gioco: recipiente di metallo cavo, bordo rotondo, pelle tesa e battente morbido.
+- **Percussioni, Scena 1:** la presentazione descrive rullante, timpano, crash e
+  campanaccio attraverso materiali, corpi cavi, bordi e vibrazioni; seguono quattro
+  esempi nello stesso ordine. Il timpano è uno dei quattro strumenti.
   La similitudine della fila che cammina «senza guardarsi» è sostituita da un gruppo
   che comincia a cantare in momenti diversi.
 - **Campanella:** breve richiamo alle campane dell'antica Roma; manico, corpo cavo,
   apertura rivolta in basso e batacchio che colpisce la parete dall'interno.
 
-Gli ID restano gli stessi: sei registrazioni del Maestro cambiano, senza rinumerare
-le battute, gli audio di scena o le interazioni. Voce Antonio Farina, modello e
-impostazioni delle registrazioni precedenti; file mono e pause elaborate dagli
-originali con `tools/stretch_pauses.py`.
+Gli ID restano gli stessi: le battute aggiornate vengono registrate di nuovo senza
+rinumerare scene o interazioni. Restano Antonio Farina per il Maestro, Corrado Noventa
+per il Narratore e Luca Brasi per Sbuffo; file mono e pause elaborate dagli originali
+con `tools/stretch_pauses.py`. Il capitolo 2 segue ora la famiglia delle percussioni
+dal prologo all’epilogo, con lo stesso kit nei confronti, nei ricordi e nella ripresa.
 
 ## Verifica delle registrazioni
 
-Le sei battute sono registrate con Antonio Farina (`eleven_v4`, stabilità 0,5,
-similarità 0,75), convertite in WAV mono a 44.100 Hz. Gli originali sono conservati
+Le nuove battute usano le voci originali con `eleven_v4`, stabilità 0,5 e similarità
+0,75, convertite in WAV mono a 44.100 Hz. Gli originali sono conservati
 in `Audio/Voice/_originali/`; gli stessi GUID degli audio riprodotti restano validi.
 Le pause interne vengono allungate di 0,35 secondi quando durano almeno 0,28 secondi.
 

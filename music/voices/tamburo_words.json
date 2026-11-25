@@ -1,0 +1,91 @@
+{
+  "tempo": 100,
+  "voice": "Antonio Farina",
+  "model": "eleven_v4",
+  "words": [
+    {
+      "id": "eq_t03_word_mela",
+      "source": "eq_t03_source_mela.wav",
+      "syllables": [
+        {
+          "text": "me",
+          "start": 0.24,
+          "end": 0.48,
+          "at": 0,
+          "duration": 0.575
+        },
+        {
+          "text": "la",
+          "start": 1.04,
+          "end": 1.28,
+          "at": 0.6,
+          "duration": 0.4
+        }
+      ]
+    },
+    {
+      "id": "eq_t03_word_colibri",
+      "source": "eq_t03_source_colibri.wav",
+      "syllables": [
+        {
+          "text": "co",
+          "start": 0.08,
+          "end": 0.32,
+          "at": 0,
+          "duration": 0.27499999999999997
+        },
+        {
+          "text": "li",
+          "start": 0.64,
+          "end": 0.88,
+          "at": 0.3,
+          "duration": 0.27499999999999997
+        },
+        {
+          "text": "brì",
+          "start": 1.28,
+          "end": 1.68,
+          "at": 0.6,
+          "duration": 0.4
+        }
+      ],
+      "aliases": [
+        "eq_t04_extra_02_colibri"
+      ]
+    },
+    {
+      "id": "eq_t03_word_tartaruga",
+      "source": "eq_t03_source_tartaruga.wav",
+      "syllables": [
+        {
+          "text": "tar",
+          "start": 0.08,
+          "end": 0.48,
+          "at": 0,
+          "duration": 0.27499999999999997
+        },
+        {
+          "text": "ta",
+          "start": 0.72,
+          "end": 0.96,
+          "at": 0.3,
+          "duration": 0.27499999999999997
+        },
+        {
+          "text": "rù",
+          "start": 1.36,
+          "end": 1.68,
+          "at": 0.6,
+          "duration": 0.575
+        },
+        {
+          "text": "ga",
+          "start": 1.92,
+          "end": 2.24,
+          "at": 1.2,
+          "duration": 0.4
+        }
+      ]
+    }
+  ]
+}

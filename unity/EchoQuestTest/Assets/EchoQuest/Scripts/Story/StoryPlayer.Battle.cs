@@ -295,8 +295,10 @@ namespace EchoQuest.Story
             double echoBar = ex + calls * phrase;
             for (int i = 0; i < calls && withCall; i++)
             {
-                ScheduleBattleClip(call, ex + i * phrase);
-                if (help) ScheduleBattleVoice(settings.Help[0], ex + i * phrase);
+                if (help || (settings.Practice && settings.Help.Length > 0))
+                    ScheduleBattleVoice(settings.Help[0], ex + i * phrase);
+                else
+                    ScheduleBattleClip(call, ex + i * phrase);
             }
             ScheduleBattleClip("x_s03_toc", echoBar - beat);
             double open = echoBar - beat - 0.15;                                       // from the TOC on, presses count

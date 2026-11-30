@@ -113,7 +113,11 @@ namespace EchoQuest.Caregiver
                     m_Speech.Stop();
                     m_Speech.Speak(m_Speech.Enabled ? "Guida vocale attiva. Tab per spostarti, Invio per scegliere. F3 per rileggere la schermata."
                         : "Guida vocale spenta. F2 per riaccenderla.", true);
-                    if (m_KeyboardHelp != null) m_KeyboardHelp.text = KeyboardHelp();
+                    if (m_KeyboardHelp != null)
+                    {
+                        m_KeyboardHelp.text = KeyboardHelp();
+                        m_Accessibility?.UpdateText(m_KeyboardHelp, m_KeyboardHelp.text);
+                    }
                 }
                 if (kb.escapeKey.wasPressedThisFrame)
                 {
@@ -453,7 +457,9 @@ namespace EchoQuest.Caregiver
             Button(nav, text, () => { if (Page != page) show(); }, "nav-button" + (Page == page ? " current" : ""), page + "-tab",
                 text + (Page == page ? ", pagina attuale" : ""));
         }
-        private string KeyboardHelp() => Page == "playing" ? "Tab: scene e controlli · Invio: scegli · Esc: pausa e menu · F4: riduci movimento" :
+        private string KeyboardHelp() => Page == "playing" ?
+            "Tab: scene e controlli · Invio: scegli · Esc: pausa e menu · F2: guida vocale " +
+            (m_Speech.Enabled ? "attiva" : "spenta") + " · F4: riduci movimento" :
             "Tab: sposta il focus   ·   Invio: scegli   ·   Esc: pausa / riprendi   ·   F2: guida vocale " +
             (m_Speech.Enabled ? "attiva" : "spenta") + "   ·   F3: rileggi   ·   F4: riduci movimento";
         private void RenderProfiles(VisualElement parent)

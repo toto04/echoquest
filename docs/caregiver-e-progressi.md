@@ -197,9 +197,25 @@ computer), F3 rilegge sempre la schermata; all'apertura un solo avviso dice di p
 Con "Inizia", "Riprendi" o "Continua" resta la schermata viola «In ascolto», con capitolo,
 sezione attuale e navigazione delle scene. La frase esplicativa sulle cuffie è stata rimossa.
 Il pulsante «← Torna alla storia» nell’header riapre la scelta degli strumenti mettendo
-in pausa il gioco; «Riprendi il gioco» torna alla stessa scena. Il controller continua
-a servire il gioco; Tab e Invio raggiungono card e controlli, Esc apre il menu in pausa.
+in pausa il gioco; «Riprendi dalla pausa» continua dal punto esatto solo finché la
+sessione resta invariata. Il controller continua a servire il gioco; Tab e Invio raggiungono card e controlli, Esc apre il menu in pausa.
 Spazio e frecce della tastiera non rispondono anche al gioco quando il focus è su un controllo della navigazione. I salti di debug restano separati dai progressi.
+
+### Pausa e riapertura
+
+La ripresa dal punto esatto esiste solo in memoria, dopo una semplice pausa nella stessa
+sessione. Chiudere l’app, scegliere un profilo (anche lo stesso), avviare un capitolo o
+modificare le preferenze del profilo esclude la ripresa della vecchia pausa.
+
+Il file salva la scena e il suo stato narrativo d’ingresso, senza posizione audio o
+progresso interno all’esercizio. Dopo una riapertura, la scena salvata ricomincia dall’inizio.
+Il menu distingue «Riprendi dalla pausa» da «Riparti dalla scena», indicando quale scena
+viene rigiocata. Le azioni sulle card dei capitoli ripartono sempre dall’inizio della
+scena salvata; «Ricomincia» torna all’inizio dell’intero capitolo.
+
+`tools/pause_resume_checks.cs` copre 13 controlli sulla pausa a narrazione già iniziata,
+sul mantenimento della posizione audio, sull’invalidazione dopo cambi di preferenze e
+profilo e sulla ripartenza dallo stato d’ingresso dopo caricamento del salvataggio.
 
 ### Scene selezionabili durante l'ascolto
 

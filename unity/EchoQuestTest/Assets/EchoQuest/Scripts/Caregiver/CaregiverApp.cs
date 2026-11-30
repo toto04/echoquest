@@ -32,7 +32,7 @@ namespace EchoQuest.Caregiver
         private readonly MenuMotion m_Motion = new MenuMotion();
         private NoteMotion m_NoteMotion;
         private PlayerProfile m_Profile;
-        private bool m_Open, m_WasPaused;
+        private bool m_Open, m_ResumeFromPause;
         private bool LargeText => m_Profile?.largeText == true;
         private Label m_Error, m_DeviceLabel, m_KeyboardHelp, m_SectionLabel;
         private ChapterDefinition m_PlayingChapter;
@@ -167,7 +167,8 @@ namespace EchoQuest.Caregiver
                 break;
             }
         }
-        private bool CanResume => StorySession.Active && StorySession.Player != null &&
+        private bool CanResume => m_ResumeFromPause && StorySession.Active && StorySession.Profile == m_Profile &&
+            StorySession.Player != null && StorySession.Player.Paused &&
             (StorySession.Player.Current != null || StorySession.Transition.AtEnd);
 
         private void Open()
@@ -176,7 +177,7 @@ namespace EchoQuest.Caregiver
             if (!m_Open)
             {
                 var player = FindAnyObjectByType<StoryPlayer>();
-                m_WasPaused = player != null && player.Paused;
+                m_ResumeFromPause = player != null && StorySession.Owns(player);
                 if (player != null && !player.Paused) player.TogglePause();
                 player?.InvalidateVoiceWindow();
             }
@@ -223,6 +224,8 @@ namespace EchoQuest.Caregiver
         }
         public void SelectProfile(PlayerProfile profile)
         {
+            Open();
+            m_ResumeFromPause = false;
             if (StorySession.Active && StorySession.Profile != profile) StorySession.Reset();
             m_Profile = profile;
             m_Notice = "";
@@ -230,12 +233,14 @@ namespace EchoQuest.Caregiver
         }
         private void ResumeSession()
         {
+            if (!CanResume) return;
             m_Speech.Stop();
             ShowPlaying();
-            if (StorySession.Player != null && StorySession.Player.Paused && !m_WasPaused) StorySession.Player.TogglePause();
+            StorySession.Player.TogglePause();
         }
         public void StartChapter(ChapterDefinition chapter, bool restart)
         {
+            m_ResumeFromPause = false;
             try
             {
                 m_Speech.Stop();
@@ -321,6 +326,7 @@ namespace EchoQuest.Caregiver
         private void ShowPlaying()
         {
             m_Open = false;
+            m_ResumeFromPause = false;
             Page = "playing";
             Root.style.display = DisplayStyle.Flex;
             Render();
@@ -560,17 +566,25 @@ namespace EchoQuest.Caregiver
                 MenuDecor.Decorative(meter, "meter-step" + (m_Profile.Completed(chapter.id) ? " done" : ""));
             Text(info, $"{count} di {story.chapters.Length} capitoli completati", "hero-progress");
             var last = StoryCatalog.Find(m_Profile.lastChapter);
-            if (CanResume && StorySession.Profile == m_Profile)
-                Button(hero, "Riprendi il gioco", ResumeSession, "primary", "continue");
+            if (CanResume)
+            {
+                Text(info, "In pausa · " + StorySession.Chapter.title, "body-copy");
+                Button(hero, "Riprendi dalla pausa", ResumeSession, "primary", "continue");
+            }
             else if (last != null && m_Profile.Progress(last.id)?.section.Length > 0)
-                Button(hero, "Continua · " + last.title, () => StartChapter(last, false), "primary", "continue");
+            {
+                var section = last.sections.FirstOrDefault(s => s.id == m_Profile.Progress(last.id).section);
+                Text(info, "Dall’inizio di " + (section?.title ?? "scena salvata") + " · " + last.title, "body-copy");
+                Button(hero, "Riparti dalla scena", () => StartChapter(last, false), "primary", "continue",
+                    "Riparti dall'inizio di " + (section?.title ?? "scena salvata") + ", " + last.title);
+            }
             else
             {
                 var next = story.chapters.FirstOrDefault(c => m_Profile.Available(c) && !m_Profile.Completed(c.id)) ?? story.chapters[0];
                 Button(hero, count == 0 ? "Inizia dal pianoforte" : "Vai · " + next.title, () => StartChapter(next, true), "primary", "continue");
             }
             Text(parent, "Scegli uno strumento", "section-title", AccessibilityRole.Header);
-            Text(parent, "Puoi riprendere un capitolo o riascoltare quelli completati.", "body-copy");
+            Text(parent, "Le scene salvate ripartono dall’inizio. Puoi riascoltare i capitoli completati.", "body-copy");
             // Step = 1 + the deepest prerequisite. Chapters on the same step are parallel
             // branches (the child picks which first), so they share a row.
             var step = new Dictionary<string, int>();
@@ -612,8 +626,9 @@ namespace EchoQuest.Caregiver
                     if (inProgress)
                     {
                         var section = chapter.sections.FirstOrDefault(s => s.id == progress.section);
-                        Text(details, "Ripresa: " + (section?.title ?? "inizio capitolo"), "body-copy");
-                        Button(actions, "Riprendi", () => StartChapter(chapter, false), "secondary", "resume-" + chapter.id, "Riprendi " + chapter.title);
+                        Text(details, "Scena salvata: " + (section?.title ?? "inizio capitolo"), "body-copy");
+                        Button(actions, "Riparti dalla scena", () => StartChapter(chapter, false), "secondary", "resume-" + chapter.id,
+                            "Riparti dall'inizio di " + (section?.title ?? "scena salvata") + ", " + chapter.title);
                     }
                     Button(actions, m_Profile.Completed(chapter.id) ? "Rigioca" : inProgress ? "Ricomincia" : "Inizia",
                         () => StartChapter(chapter, true), "secondary", "start-" + chapter.id,
@@ -669,7 +684,8 @@ namespace EchoQuest.Caregiver
             DeviceInfo(parent);
             var actions = Element(parent, "settings-actions");
             Button(actions, "Torna alla storia", ShowHome, "primary", "back-home");
-            Text(parent, "Durante la gestione il gioco e il microfono sono in pausa. Premi Esc per tornare alla sessione in corso.", "body-copy");
+            Text(parent, CanResume ? "Il gioco e il microfono sono in pausa. Premi Esc per riprendere dal punto in cui eri."
+                : "Quando riparti, la scena salvata ricomincia dall’inizio.", "body-copy");
         }
         private void ToggleReducedMotion()
         {
@@ -739,6 +755,7 @@ namespace EchoQuest.Caregiver
         }
         private void SavePreferences()
         {
+            m_ResumeFromPause = false;
             try { Store.Save(m_Profile); m_Notice = "Preferenze salvate."; }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
             { m_Notice = "Preferenza applicata in memoria, ma non salvata. Controlla l'accesso alla cartella dei salvataggi e riprova."; }
@@ -768,7 +785,7 @@ namespace EchoQuest.Caregiver
             Page == "profiles" ?
             "EchoQuest. Chi gioca oggi? Scegli un profilo o scrivi un nome per crearne uno. Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
             Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") :
-            "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Scegli Continua o uno strumento. Tab per spostarti, Invio per scegliere.";
+            "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.";
         private static VisualElement Element(VisualElement parent, string classes)
         {
             var element = new VisualElement();

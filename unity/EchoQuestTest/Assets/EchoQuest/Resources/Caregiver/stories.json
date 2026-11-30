@@ -1,0 +1,250 @@
+{
+  "stories": [
+    {
+      "id": "sbuffo",
+      "title": "Sbuffo e la canzone rubata",
+      "description": "Cinque strumenti, una canzone da ritrovare.",
+      "chapters": [
+        {
+          "id": "piano",
+          "title": "Il pianoforte",
+          "description": "Ritrova il primo pezzo della canzone e conosci il Maestro.",
+          "folder": "Capitolo1_Pianoforte",
+          "sequence": "capitolo_01_sequenza",
+          "staging": "capitolo_01_regia",
+          "requires": [],
+          "sections": [
+            {
+              "id": "p00",
+              "scene": "C1_00_Intro",
+              "title": "Intro"
+            },
+            {
+              "id": "s01",
+              "scene": "C1_01_Scena1",
+              "title": "Scena 1"
+            },
+            {
+              "id": "s02",
+              "scene": "C1_02_Scena2",
+              "title": "Scena 2"
+            },
+            {
+              "id": "s03",
+              "scene": "C1_03_Scena3",
+              "title": "Scena 3"
+            },
+            {
+              "id": "s04",
+              "scene": "C1_04_Scena4",
+              "title": "Scena 4"
+            },
+            {
+              "id": "s05",
+              "scene": "C1_05_Scena5",
+              "title": "Scena 5"
+            },
+            {
+              "id": "e00",
+              "scene": "C1_99_Epilogo",
+              "title": "Epilogo"
+            }
+          ]
+        },
+        {
+          "id": "drum",
+          "title": "Il tamburo",
+          "description": "Segui il battito e scopri le percussioni.",
+          "folder": "Capitolo2_Tamburo",
+          "sequence": "capitolo_02_sequenza",
+          "staging": "capitolo_02_regia",
+          "requires": [
+            "piano"
+          ],
+          "sections": [
+            {
+              "id": "t00",
+              "scene": "C2_00_Prologo",
+              "title": "Prologo"
+            },
+            {
+              "id": "t01",
+              "scene": "C2_01_Scena1",
+              "title": "Scena 1"
+            },
+            {
+              "id": "t02",
+              "scene": "C2_02_Scena2",
+              "title": "Scena 2"
+            },
+            {
+              "id": "t03",
+              "scene": "C2_03_Scena3",
+              "title": "Scena 3"
+            },
+            {
+              "id": "t04",
+              "scene": "C2_04_Scena4",
+              "title": "Scena 4"
+            },
+            {
+              "id": "t05",
+              "scene": "C2_05_Scena5",
+              "title": "Scena 5"
+            },
+            {
+              "id": "t99",
+              "scene": "C2_99_Epilogo",
+              "title": "Epilogo"
+            }
+          ]
+        },
+        {
+          "id": "bell",
+          "title": "La campanella",
+          "description": "Ascolta le durate e le domande della campanella.",
+          "folder": "Capitolo3_Campanella",
+          "sequence": "capitolo_03_sequenza",
+          "staging": "capitolo_03_regia",
+          "requires": [
+            "piano"
+          ],
+          "sections": [
+            {
+              "id": "c00",
+              "scene": "C3_00_Prologo",
+              "title": "Prologo"
+            },
+            {
+              "id": "c01",
+              "scene": "C3_01_Scena1",
+              "title": "Scena 1"
+            },
+            {
+              "id": "c02",
+              "scene": "C3_02_Scena2",
+              "title": "Scena 2"
+            },
+            {
+              "id": "c03",
+              "scene": "C3_03_Scena3",
+              "title": "Scena 3"
+            },
+            {
+              "id": "c04",
+              "scene": "C3_04_Scena4",
+              "title": "Scena 4"
+            },
+            {
+              "id": "c05",
+              "scene": "C3_05_Scena5",
+              "title": "Scena 5"
+            },
+            {
+              "id": "c99",
+              "scene": "C3_99_Epilogo",
+              "title": "Epilogo"
+            }
+          ]
+        },
+        {
+          "id": "flute",
+          "title": "Il flauto",
+          "description": "Ritrova l’ultimo pezzo della canzone.",
+          "folder": "Capitolo4_Flauto",
+          "sequence": "capitolo_04_sequenza",
+          "staging": "capitolo_04_regia",
+          "requires": [
+            "drum",
+            "bell"
+          ],
+          "sections": [
+            {
+              "id": "f00",
+              "scene": "C4_00_Prologo",
+              "title": "Prologo"
+            },
+            {
+              "id": "f01",
+              "scene": "C4_01_Scena1",
+              "title": "Scena 1"
+            },
+            {
+              "id": "f02",
+              "scene": "C4_02_Scena2",
+              "title": "Scena 2"
+            },
+            {
+              "id": "f03",
+              "scene": "C4_03_Scena3",
+              "title": "Scena 3"
+            },
+            {
+              "id": "f04",
+              "scene": "C4_04_Scena4",
+              "title": "Scena 4"
+            },
+            {
+              "id": "f05",
+              "scene": "C4_05_Scena5",
+              "title": "Scena 5"
+            },
+            {
+              "id": "f99",
+              "scene": "C4_99_Epilogo",
+              "title": "Epilogo"
+            }
+          ]
+        },
+        {
+          "id": "concert",
+          "title": "Il concerto",
+          "description": "Suona con tutti gli amici della storia.",
+          "folder": "Capitolo5_Concerto",
+          "sequence": "capitolo_05_sequenza",
+          "staging": "capitolo_05_regia",
+          "requires": [
+            "flute"
+          ],
+          "sections": [
+            {
+              "id": "o00",
+              "scene": "C5_00_Prologo",
+              "title": "Prologo"
+            },
+            {
+              "id": "o01",
+              "scene": "C5_01_Scena1",
+              "title": "Scena 1"
+            },
+            {
+              "id": "o02",
+              "scene": "C5_02_Scena2",
+              "title": "Scena 2"
+            },
+            {
+              "id": "o03",
+              "scene": "C5_03_Scena3",
+              "title": "Scena 3"
+            },
+            {
+              "id": "o04",
+              "scene": "C5_04_Scena4",
+              "title": "Scena 4"
+            },
+            {
+              "id": "o05",
+              "scene": "C5_05_Scena5",
+              "title": "Scena 5"
+            },
+            {
+              "id": "o99",
+              "scene": "C5_99_Epilogo",
+              "title": "Epilogo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

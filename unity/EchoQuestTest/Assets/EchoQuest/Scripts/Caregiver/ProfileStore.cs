@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+
+namespace EchoQuest.Caregiver
+{
+    public sealed class ProfileStore
+    {
+        public readonly string DirectoryPath;
+        public readonly List<PlayerProfile> Profiles = new List<PlayerProfile>();
+        public readonly List<string> Problems = new List<string>();
+        private readonly HashSet<string> m_ReadOnly = new HashSet<string>();
+        public ProfileStore(string directory) { DirectoryPath = directory; }
+
+        public void Load()
+        {
+            Profiles.Clear(); Problems.Clear(); m_ReadOnly.Clear();
+            try
+            {
+                Directory.CreateDirectory(DirectoryPath);
+                // Include orphaned backups so an interrupted first replacement is recoverable.
+                var files = Directory.GetFiles(DirectoryPath, "*.json")
+                    .Concat(Directory.GetFiles(DirectoryPath, "*.json.bak").Select(p => p.Substring(0, p.Length - 4)))
+                    .Distinct().OrderBy(p => p, StringComparer.Ordinal);
+                foreach (string path in files) LoadProfile(path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            { Problems.Add("Non riesco a leggere i profili. Controlla l'accesso alla cartella dei salvataggi."); }
+        }
+
+        private void LoadProfile(string path)
+        {
+            string id = Path.GetFileNameWithoutExtension(path);
+            if (!Guid.TryParseExact(id, "N", out _)) return;
+            try { Profiles.Add(Read(path, id)); }
+            catch (FutureVersionException)
+            {
+                m_ReadOnly.Add(id);
+                Problems.Add("Un profilo richiede una versione più recente di EchoQuest. Il file è stato conservato.");
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                try
+                {
+                    Profiles.Add(Read(path + ".bak", id));
+                    // Preserve the damaged original and backup until the caregiver can inspect them.
+                    m_ReadOnly.Add(id);
+                    Problems.Add("Un profilo è stato recuperato dalla copia di sicurezza. È consultabile, ma non può salvare nuovi progressi finché il file danneggiato non viene ripristinato.");
+                }
+                catch (Exception backupError) when (backupError is IOException || backupError is UnauthorizedAccessException || backupError is ArgumentException || backupError is FutureVersionException)
+                { Problems.Add("Un profilo non è leggibile. I suoi file sono stati conservati; gli altri profili restano disponibili."); }
+            }
+        }
+
+        private static PlayerProfile Read(string path, string id)
+        {
+            var p = JsonUtility.FromJson<PlayerProfile>(File.ReadAllText(path));
+            if (p != null && p.version > 1) throw new FutureVersionException();
+            Validate(p, id);
+            return p;
+        }
+        private static void Validate(PlayerProfile p, string id)
+        {
+            if (p == null || p.version != 1 || p.id != id || string.IsNullOrWhiteSpace(p.name) ||
+                p.chapters == null || p.storyState == null || p.chapters.Any(c => c == null || string.IsNullOrEmpty(c.chapterId) || c.checkpoint == null) ||
+                p.chapters.Select(c => c.chapterId).Distinct().Count() != p.chapters.Count)
+                throw new ArgumentException("Salvataggio non valido.");
+        }
+        public bool CanSave(PlayerProfile p) => !m_ReadOnly.Contains(p.id);
+        public PlayerProfile Create(string name)
+        {
+            name = (name ?? "").Trim();
+            if (name.Length == 0 || name.Length > 40 || name.Any(char.IsControl))
+                throw new ArgumentException("Scrivi un nome da 1 a 40 caratteri.");
+            var profile = new PlayerProfile { id = Guid.NewGuid().ToString("N"), name = name };
+            Save(profile);
+            Profiles.Add(profile);
+            return profile;
+        }
+        public void Save(PlayerProfile profile)
+        {
+            if (!Guid.TryParseExact(profile.id, "N", out _)) throw new ArgumentException("ID profilo non valido.");
+            Validate(profile, profile.id);
+            if (!CanSave(profile)) throw new IOException("Il profilo recuperato è in sola lettura. Ripristina il salvataggio prima di giocare.");
+            Directory.CreateDirectory(DirectoryPath);
+            string path = Path.Combine(DirectoryPath, profile.id + ".json");
+            string temp = path + ".tmp";
+            string json = JsonUtility.ToJson(profile, true);
+            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(json);
+                stream.Write(bytes, 0, bytes.Length);
+                stream.Flush(true);
+            }
+            Read(temp, profile.id);
+            if (File.Exists(path)) File.Replace(temp, path, path + ".bak");
+            else File.Move(temp, path);
+        }
+        private sealed class FutureVersionException : Exception { }
+    }
+}

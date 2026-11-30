@@ -53,6 +53,7 @@ namespace EchoQuest.Story
 
         private void CaptureInteractionInput(InputEventPtr ev, InputDevice device)
         {
+            if (EchoQuest.Caregiver.CaregiverApp.IsOpen) return;
 #if UNITY_EDITOR
             if (UnityEditor.EditorApplication.isPaused) return;
 #endif

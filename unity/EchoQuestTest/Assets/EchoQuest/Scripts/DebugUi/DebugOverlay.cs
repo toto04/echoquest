@@ -144,6 +144,8 @@ namespace EchoQuest.DebugUi
             if (Event.current.type == EventType.Layout) m_Shown = visible && m_Panels.Count > 0;
             if (!m_Shown)
             {
+                // Keep the caregiver menu clean; F1 still opens the overlay.
+                if (EchoQuest.Caregiver.CaregiverApp.CoversScene) { if (repaint) Ui.EndRepaint(); return; }
                 m_Dock = new Rect(8f, 8f, 100f, 24f);
                 if (Ui.ButtonAt(m_Dock, "Debug (F1)")) visible = true;
                 if (repaint) Ui.EndRepaint();

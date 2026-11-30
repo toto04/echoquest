@@ -1,0 +1,109 @@
+# Chapter "Il concerto": the finale (docs/capitoli-4-5.md). Format and rules: docs/music/05-format-and-pipeline.md.
+# Check with:
+#   python3 -m tools.music.check music/library/capitolo_05_concerto.yaml
+# The child plays freely, with the instrument they chose, over the whole orchestra's song
+# (theme_canzone_del_concerto in capitolo_01.yaml, 06-worked-example.md §1). Every chord of the song is on
+# the safe list, so any button sounds right at any moment (01). These specs are the backing; the melody is
+# the song itself, played piece by piece by the instrument that won it back (piano bars 1-2, drums 3-4,
+# flute 5-6, bell 7-8), mixed by tools/story_placeholder_sfx.py with the real samples of each instrument.
+#
+# Sbuffo's bamboo wind chimes ring in the breaths between pieces and under the phrases, low and wooden, never
+# above the melody while it plays (children follow the highest voice, 03). In the finale his cell C A D
+# comes back slow and long over F instead of D: the same motif, at home (01, the mode wheel).
+
+- id: loop_concerto
+  role: loop
+  loop: false
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 8
+  chords: [F, Dm7, Bb, Csus4, F, Dm7, Gm7, F]
+  intent: "first pass of the concert: the song's harmony with a warm bass, a pad below C4 and a light marcia; the pieces of the four instruments go on top"
+  tracks:
+    bass:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars: ["F2 - - - C2 - - -", "D2 - - - A1 - - -", "Bb1 - - - F2 - - -", "C2 - - - G1 - - -",
+             "F2 - - - C2 - - -", "D2 - - - A1 - - -", "G1 - - - D2 - - -", "F2 - - - - - - -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["F2+C3+A3 - - - - - - -", "C3+F3+A3 - - - - - - -", "Bb2+D3+F3 - - - - - - -", "C3+F3+G3 - - - - - - -",
+             "F2+C3+A3 - - - - - - -", "C3+F3+A3 - - - - - - -", "G2+Bb2+D3+F3 - - - - - - -", "F2+C3+A3 - - - - - - -"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      gain: 0.7
+      lanes:
+        kick:     ["x . . . . . . . x . . . . . . .", "=1", "=1", "=1", "=1", "=1", "=1", "=1"]
+        block_hi: [". . . . x . . . . . . . x . . .", "=1", "=1", "=1", "=1", "=1", "=1", ". . . . x . . . . . . . x . x x"]
+
+- id: loop_concerto_pieno
+  role: loop
+  loop: false
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 8
+  chords: [F, Dm7, Bb, Csus4, F, Dm7, Gm7, F]
+  intent: "second pass, 'everyone plays everything': the same harmony with a walking root-fifth bass, timpani on the downbeats and shaker sixteenths; the pieces overlap as countermelodies on top (04, finale)"
+  tracks:
+    bass:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars: ["F2 . F2 C3 F2 . F2 C3", "D2 . D2 A2 D2 . D2 A2", "Bb1 . Bb1 F2 Bb1 . Bb1 F2", "C2 . C2 G2 C2 . A1 C2",
+             "F2 . F2 C3 F2 . F2 C3", "D2 . D2 A2 D2 . D2 A2", "G1 . G1 D2 G1 . A1 C2", "F2 - - - - - - -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["F2+C3+A3 - - - - - - -", "C3+F3+A3 - - - - - - -", "Bb2+D3+F3 - - - - - - -", "C3+F3+G3 - - - - - - -",
+             "F2+C3+A3 - - - - - - -", "C3+F3+A3 - - - - - - -", "G2+Bb2+D3+F3 - - - - - - -", "F2+C3+A3 - - - - - - -"]
+    hits:
+      instrument: timpani
+      layer: L3
+      register: normale
+      bars: ["F2 . . . . . . .", "D2 . . . . . . .", "Bb1 . . . . . . .", "C2 . . . . . . .",
+             "F2 . . . . . . .", "D2 . . . . . . .", "G1 . . . . . . .", "F2 - - - - - - -"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      lanes:
+        kick:   ["x . . . . . . . x . x . . . . .", "=1", "=1", "=1", "=1", "=1", "=1", "x . . . . . . . . . . . . . . ."]
+        snare:  [". . . . x . . . . . . . x . . .", "=1", "=1", "=1", "=1", "=1", ". . . . x . . . . . . . x . x x", ". . . . . . . . . . . . . . . ."]
+        shaker: ["x x x x x x x x x x x x x x x x", "=1", "=1", "=1", "=1", "=1", "=1", ". . . . . . . . . . . . . . . ."]
+
+- id: loop_prova
+  role: loop
+  loop: false
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 5
+  chords: [F5, F5, F5, F5, F5]
+  intent: "warming up the chosen instrument (scene 4) and playing the wind (scene 2): a soft F-C bordun under a pad, about ten seconds; any button fits"
+  tracks:
+    bordun:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      gain: 0.5
+      bars: ["F2+C3 - - - F2+C3 - - -", "=1", "=1", "=1", "F2+C3 - - - - - - -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["F2+C3+A3 - - - - - - -", "=1", "=1", "=1", "=1"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      gain: 0.3
+      lanes:
+        shaker: ["x . . . x . . . x . . . x . . .", "=1", "=1", "=1", ". . . . . . . . . . . . . . . ."]

@@ -782,9 +782,10 @@ def voice_48k(name):
     return [s / 32768 for s in data]
 
 
-def key_note(register, letter="D", dur=0.45, vel=0.6):
-    """What a button sounds like: a short piano note (the stake instrument, 06 §2)."""
-    return piano(NOTE[reg_note(music.BUTTON_NOTES[letter], register)], dur, vel, damp=dur * 0.5)
+def key_note(register, letter="D", dur=0.45, vel=0.6, held=False):
+    """What a button sounds like: a short piano note (the stake instrument, 06 §2). held = the whole natural
+    decay, about four seconds: Unity stops it, with a short fade, when the button is let go (regia tenuta)."""
+    return piano(NOTE[reg_note(music.BUTTON_NOTES[letter], register)], dur, vel, damp=None if held else dur * 0.5)
 
 
 def cue2(n):
@@ -800,7 +801,7 @@ for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):
     for register in ("normale",) + CHOSEN:
         name = f"x_piano_{nome}" + ("" if register == "normale" else f"_{register}")
         if selected(name):
-            save(name, key_note(register, letter), -4)
+            save(name, fade(key_note(register, letter, 4.0, held=True), 0, 0.3), -4)
 
 if selected(cue2(1)):  # the last soft notes of Scene 1; one of them stays in the air and fades
     x = phrase([(0.0, "D4", 0.5), (0.5, "F4", 0.6)], 0.35, 1.2)
@@ -1524,3 +1525,382 @@ if selected("x_c05_applauso"):  # a very soft applause, "so as not to wake anyon
     for k in range(9):
         mix(x, clap(), 0.12 + k * 0.19 + random.uniform(-0.03, 0.03), 0.5 + 0.5 * math.sin(math.pi * k / 8))
     save("x_c05_applauso", fade(biquad(x, "lp", 2500), 0.0, 0.4), -20)
+
+
+# ---- Chapter 4: the flute (docs/capitoli-4-5.md, music/library/capitolo_04_flauto.yaml)
+SPECS_F = music.load_specs(__file__.rsplit("/tools/", 1)[0] + "/music/library/capitolo_04_flauto.yaml")
+SPECS_O = music.load_specs(__file__.rsplit("/tools/", 1)[0] + "/music/library/capitolo_05_concerto.yaml")
+REG_F = "normale"  # the flute plays the buttons in the normal register, D4-C5
+# A real baroque tenor recorder (VCSL, CC0), sustained notes, tuned to the button pitches.
+RECORDER = [("v_TenRecorder_Sus_D4_rr1_Main", NOTE["D4"]), ("v_TenRecorder_Sus_E4_rr1_Main", NOTE["E4"]),
+            ("v_TenRecorder_Sus_A4_rr1_Main", NOTE["A4"]), ("v_TenRecorder_Sus_C5_rr1_Main", NOTE["C5"])]
+# Sbuffo's bamboo wind chimes: a wooden balafon (VCSL, CC0), soft mallet, tuned to D3 F3 A3 C4 and an octave up.
+BALAFON = [("v_EthnicXylo_softM_F3_vl2_rr1_Mid", NOTE["F3"]), ("v_EthnicXylo_softM_C4_vl2_rr1_Mid", NOTE["C4"]),
+           ("v_EthnicXylo_softM_F4_vl2_rr1_Mid", NOTE["F4"]), ("v_EthnicXylo_softM_C5_vl2_rr1_Mid", NOTE["C5"])]
+TUBES = {"D": ("D3", "D4"), "F": ("F3", "F4"), "A": ("A3", "A4"), "C": ("C4", "C5")}
+
+
+def cf(sec, n):
+    return f"f{sec:02d}_sfx_{n:02d}"
+
+
+def co(sec, n):
+    return f"o{sec:02d}_sfx_{n:02d}"
+
+
+def closest(samples, freq):
+    return min(samples, key=lambda s: abs(math.log(freq / s[1])))
+
+
+def flauto(note, dur=1.0, vel=0.7, staccato=False):
+    """The flute (a real recorder), `dur` seconds long; staccato = a note cut short, as if out of breath.
+    A slow-attack sound gets a tiny key 'tic' on its onset (the report: slow attacks need a transient)."""
+    f = NOTE[note]
+    name, base = closest(RECORDER, f)
+    x = pitched(cached(lambda n: onset_trimmed(load(n), 0.03), name), f / base)
+    length = 0.13 if staccato else dur
+    x = x[: int((length + 0.12) * SR)]
+    x = fade(x, 0.004, 0.05 if staccato else 0.12)
+    rms = math.sqrt(sum(v * v for v in x[: int(0.3 * SR)]) / max(1, min(len(x), int(0.3 * SR))))
+    gain = min(0.22 * vel / max(rms, 1e-9), 0.85 / max(abs(v) for v in x))
+    x = [v * gain for v in x]
+    mix(x, [v * 0.12 * vel for v in load("k_impactWood_light_002")[: int(0.03 * SR)]], 0.0)
+    return x
+
+
+def flute_notes(bars, register=REG_F, staccato=False, vel=0.75, start_bar=0):
+    """(time, note, length) of a grid's notes, with the real written lengths: '-' holds, '.' ends."""
+    step = EIGHTH
+    out, current = [], None
+    for b, bar in enumerate(bars):
+        for k, tok in enumerate(bar.split()):
+            t = (start_bar + b) * BAR + k * step
+            if tok in "DFAC":
+                if current:
+                    out.append(current)
+                current = [t, reg_note(music.BUTTON_NOTES[tok], register), step]
+            elif tok == "-" and current:
+                current[2] += step
+            else:
+                if current:
+                    out.append(current)
+                current = None
+    if current:
+        out.append(current)
+    return [(t, n, d) for t, n, d in out]
+
+
+def flute_call(bars, staccato=False, vel=0.75, tail=1.0):
+    notes = flute_notes(bars)
+    x = silence(len(bars) * BAR + tail)
+    for t, n, d in notes:
+        mix(x, flauto(n, d * 0.95, vel, staccato), t)
+    return x
+
+
+def tubo(note, vel=0.6):
+    """One bamboo tube knocked by the clapper: a soft wooden note."""
+    f = NOTE[note]
+    name, base = closest(BALAFON, f)
+    x = pitched(cached(lambda n: onset_trimmed(load(n)), name), f / base)
+    x = biquad(x, "lp", 3500)
+    return [v * vel for v in fade(x, 0.002, 0.25)]
+
+
+def chimes(seconds, density=6.0, weights=None, vel=0.5, seed=7):
+    """The wind chimes ringing by themselves: random knocks on the tubes, `density` per second.
+    `weights` favours some tubes (a button moves above all its own tube)."""
+    rnd = random.Random(seed)
+    letters = "DFAC"
+    w = weights or {l: 1.0 for l in letters}
+    out = silence(seconds + 1.2)
+    t = rnd.uniform(0.0, 0.08)
+    while t < seconds:
+        letter = rnd.choices(letters, [w[l] for l in letters])[0]
+        note = TUBES[letter][rnd.random() < 0.35]
+        mix(out, cached(tubo, note, 0.6), t, vel * rnd.uniform(0.45, 1.0))
+        t += rnd.expovariate(density)
+    return fade(out, 0.0, 0.8)
+
+
+def gallop_bars_3_4(vel=0.8):
+    """The drums' piece of the song (bars 3-4) on chapter 2's kit."""
+    spec = {"id": "song_bars_3_4", "role": "call", "stage": 3, "centre": "F", "tempo": 100, "bars": [SONG_BARS[2], SONG_BARS[3]]}
+    return call_with(spec, REG_T, drum_button, tail=1.0, vel=vel)
+
+
+def bell_bars_7_8(vel=0.8):
+    return call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=vel)[: int(BAR * SR)] + \
+        call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=vel)
+
+
+def orchestra_song(register, bed_spec=None, pieces=True, flute=True, chime_breaths=False, full=False, tail=2.5):
+    """The whole song, each instrument playing the piece it won back: piano bars 1-2, drums 3-4, flute 5-6, bell 7-8,
+    over the song's bass and pad (or a concert backing spec). full = everyone plays everything (the second pass)."""
+    if bed_spec is None:
+        bed = song(list(range(8)), register, layers=("L0", "L1"), tail=tail)
+    else:
+        bed = music.render(bed_spec, REG_F, tail=tail)
+    g = .3 / max(abs(v) for v in bed)
+    x = [v * g for v in bed]
+    if pieces:
+        mix(x, song([0, 1], register, layers=("L2",), tail=1.0), 0.0, 0.8)
+        mix(x, gallop_bars_3_4(), 2 * BAR)
+        if flute:
+            mix(x, flute_call(SONG_BARS[4:6]), 4 * BAR)
+        mix(x, bell_bars_7_8(), 6 * BAR)
+    if full:
+        mix(x, song([4, 5, 6, 7], register, layers=("L2",), tail=1.0), 4 * BAR, 0.45)   # the piano again under the flute and the bell
+        mix(x, flute_call(SONG_BARS[0:2], vel=0.5), 0.0)                                   # the flute under the piano
+        for b in (0, 1, 4, 5, 6, 7):                                                         # the drums keep the gallop going
+            mix(x, call_with({"id": f"g{b}", "role": "call", "stage": 3, "centre": "F", "tempo": 100, "bars": ["A A C - A A F -"]},
+                             REG_T, drum_button, tail=0.5, vel=0.45), b * BAR)
+        mix(x, chimes(8 * BAR, density=2.0, vel=0.25, seed=11), 0.0)
+    if chime_breaths:
+        for b in (1, 3, 5, 7):  # Sbuffo's chimes in the breath at the end of each piece, low and wooden
+            mix(x, chimes(1.1, density=7.0, vel=0.35, seed=20 + b), b * BAR + 6 * EIGHTH)
+    return x
+
+
+for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):  # the flute under the four fingers: long notes,
+    if selected(f"x_f01_flauto_{nome}"):                                       # held as long as the button (tenuta)
+        save_fixed(f"x_f01_flauto_{nome}", fade(flauto(reg_note(music.BUTTON_NOTES[letter], REG_F), 6.0, 0.8), 0, 0.6), 1.0)
+head = SPECS_F["f_testa"]["bars"]
+if selected("x_f02_senza_fiato") or selected(cf(0, 2)) or selected(cf(2, 1)):
+    breathless = flute_call(head, staccato=True, tail=0.6)
+    save_call("x_f02_senza_fiato", breathless, gain=0.8)
+    save(cf(0, 2), breathless, -5)
+if selected("x_f02_con_fiato") or selected(cf(2, 1)):
+    legato = flute_call(head, tail=1.0)
+    save_call("x_f02_con_fiato", legato, gain=0.8)
+    if selected(cf(2, 1)):  # the head without breath, a pause, then with it
+        save(cf(2, 1), flute_call(head, staccato=True, tail=0.6) + silence(0.8) + legato, -5)
+for sid, name in (("f_soffio", "x_f02_soffio"), ("f_piuma", "x_f02_piuma"), ("f_testa", "x_f03_testa"), ("f_tata", "x_f03_tata"),
+                  ("f_r1", "x_f04_r1"), ("f_r2", "x_f04_r2"), ("f_r3", "x_f04_r3"), ("f_un_fiato", "x_f05_un_fiato")):
+    if selected(name):
+        save_call(name, flute_call(SPECS_F[sid]["bars"]), gain=0.8)
+for register in CHOSEN:
+    if selected(f"{cf(0, 1)}_{register}"):  # the song with the pieces won back; at bars 5-6 only the breathless flute, then nothing
+        x = song([0, 1, 2, 3], register, tail=0.3)
+        g = .32 / max(abs(v) for v in x)
+        x = [v * g for v in x]
+        mix(x, gallop_bars_3_4(), 2 * BAR)
+        x = x[: int(4 * BAR * SR)]
+        x = fade(x, 0, 0.05) + flute_call(head, staccato=True, tail=0.3) + silence(0.6)
+        save(f"{cf(0, 1)}_{register}", x, -5)
+    if selected(f"{cf(4, 5)}_{register}"):  # fanfare, then for the first time the whole song; Sbuffo's notes return, long
+        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
+        rep = orchestra_song(register)
+        for t, n, d in ((7 * BAR + 4 * EIGHTH, "C6", 0.6), (7 * BAR + 5.5 * EIGHTH, "A5", 0.6), (7 * BAR + 7 * EIGHTH, "D5", 1.6)):
+            mix(rep, music.synth.pan_flute(NOTE[n], d, 0.25), t)
+        mix(x, rep, 2 * BAR)
+        save(f"{cf(4, 5)}_{register}", fade(x, 0, 1.5), -3)
+if selected(cf(0, 3)):  # far away, a small whistle of wind, then nothing
+    x = biquad(whistle(1.1, 1500, 900), "lp", 2000)
+    save(cf(0, 3), [v * 0.4 for v in x] + silence(0.6), -16)
+if selected(cf(0, 4)):  # steps away from the middle of the room, the light rustle of a curtain
+    x = steps([0.55 * k for k in range(7)], vel=0.9)
+    mix(x, load("k_cloth3"), 3.6, 0.7)
+    save(cf(0, 4), fade(x, 0, 0.6), -6)
+if selected(cf(1, 1)):  # one long, soft flute note (F4) that lasts as long as the breath, then fades
+    save(cf(1, 1), fade(flauto("F4", 3.2, 0.7), 0, 1.2), -6)
+if selected("x_f01_accordo"):  # free play on the flute: a soft F chord under long notes, eight bars
+    bed = {"id": "f01_accordo", "role": "loop", "loop": False, "input": "open", "centre": "F", "tempo": 100, "steps_per_bar": 8,
+           "tracks": {"pad": {"instrument": "strings", "layer": "L1", "bars": ["F2+C3+A3 - - - - - - -"] * 8},
+                      "bordun": {"instrument": "pizzicato_strings", "layer": "L0", "gain": 0.5,
+                                 "bars": ["F2+C3 - - - F2+C3 - - -"] * 7 + ["F2+C3 - - - - - - -"]}}}
+    save("x_f01_accordo", fade(music.render(bed, REG_F, tail=2.5), 0.8, 2.5), -12)
+if selected("x_f01_conta"):  # the Maestro counts "uno, due, tre, quattro" on the beat while the note is held
+    words = counted_words()
+    x = silence(4 * BEAT + 0.8)
+    for k in range(4):
+        mix(x, words[k], k * BEAT)
+        mix(x, music.synth.pizz(NOTE[("F2", "C3", "F2", "C3")[k]], 0.5, 0.35), k * BEAT)
+    save_fixed("x_f01_conta", x, 0.8 / max(abs(v) for v in x))
+if selected(cf(3, 1)):  # memory of song bars 5-6: the head returning, on the flute with its full breath
+    x = song([4, 5], "normale", layers=("L0", "L1"), tail=1.0)
+    g = .3 / max(abs(v) for v in x)
+    x = [v * g for v in x]
+    mix(x, flute_call(SONG_BARS[4:6], vel=0.8), 0.0)
+    save(cf(3, 1), memory(x), -5)
+if selected(cf(3, 2)) or selected(cf(5, 1)):  # the curtain moves, a breath of air passes (the regia moves it)
+    save(cf(3, 2), mix(gust(1.6, 0.8), load("k_cloth4"), 0.2, 0.5), -10)
+    save(cf(5, 1), [v * 0.4 for v in biquad(gust(2.5, 0.6), "lp", 1500)] + silence(0.5), -18)  # only a very light breath
+if selected(cf(4, 1)):  # the wind goes round the listener, then Sbuffo's signature
+    x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 200), 0.4, 1.0)
+    mix(x, music.render(SPECS["intro_sbuffo"], tail=1.5), 2.6)
+    save(cf(4, 1), x, -4)
+if selected(cf(4, 2)):  # Sbuffo plays his signature on the pan flute: C A D, breathy and a little shaky
+    save(cf(4, 2), music.render(SPECS_C["c_domanda_sbuffo"], "normale", tail=1.5), -6)
+if selected(cf(4, 3)):  # the count-in, two bars exactly; the duel's loop starts when it ends
+    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(2 * BAR * SR)]
+    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
+    x = x[: int(2 * BAR * SR)]
+    save_fixed(cf(4, 3), x, 0.8 / max(abs(v) for v in x))
+if selected(cf(4, 4)):  # one bar: the bass walks home from D to F (the new loop starts right after it)
+    x = silence(BAR + 0.3)
+    for k, n in enumerate(("D2", "C2", "A1", "C2")):
+        mix(x, music.synth.pizz(NOTE[n], 0.55, 0.7), k * BEAT)
+        mix(x, music.synth.kick(0.7), k * BEAT, 0.5)
+    save_fixed(cf(4, 4), x, 0.42 / max(abs(v) for v in x))
+stems(SPECS_F["loop_allenamento_flauto"], REG_F, ("L0",), "x_f03_allenamento")
+stems(SPECS_F["loop_sfida_flauto"], REG_F, ("L0", "L1", "L3"), "x_f04_base")
+stems(SPECS_F["loop_sfida_flauto_corto"], REG_F, ("L0", "L1", "L3"), "x_f04_corto")
+stems(SPECS_F["loop_sfida_flauto_casa"], REG_F, ("L0", "L1"), "x_f04_casa")
+if selected("x_f04_accordo_finale"):  # the final note on time: the orchestra's home chord swells under the child's flute
+    x = music.render({"id": "f04_finale", "role": "loop", "loop": False, "input": "open", "centre": "F", "tempo": 100, "steps_per_bar": 8,
+                      "tracks": {"pad": {"instrument": "strings", "layer": "L1", "bars": ["F2+C3+A3 - - - - - - -"]},
+                                 "bass": {"instrument": "pizzicato_strings", "layer": "L0", "bars": ["F2 - - - - - - -"]},
+                                 "hit": {"instrument": "timpani", "layer": "L3", "bars": ["F2 - - - - - - -"]}}}, REG_F, tail=2.0)
+    mix(x, campana("F5", 3.0, 0.4), 0.0)
+    mix(x, piano(NOTE["A3"], 3.0, 0.4), 0.0)
+    save("x_f04_accordo_finale", fade(x, 0, 1.2), -4)
+if selected("x_f04_nota_finale"):  # after two tries the flute holds the last note by itself, with the chord
+    x = fade(flauto("F4", 2.6, 0.8), 0, 0.8)
+    mix(x, campana("F5", 2.6, 0.3), 0.0)
+    mix(x, music.synth.strings([NOTE["F2"], NOTE["C3"], NOTE["A3"]], 2.6, 0.3), 0.0)
+    save("x_f04_nota_finale", x, -5)
+if selected("x_f05_insieme"):  # playing together with Sbuffo: his long pan-flute notes over a warm pad
+    save("x_f05_insieme", fade(music.render(SPECS_F["loop_insieme_sbuffo"], REG_F, tail=2.5), 0.6, 2.5), -10)
+if selected(cf(5, 2)):  # the wind goes away towards the window, with a long whistle that this time is a note: F
+    x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 250), 0.1, 1.5)
+    mix(x, biquad(music.synth.pan_flute(NOTE["F5"], 2.2, 0.3), "lp", 4000), 1.4)
+    save(cf(5, 2), fade(x, 0, 1.0), -8)
+if selected("f99_sfx_01"):  # the flute sings the head, long and cantabile, with the orchestra soft underneath
+    x = song([4, 5, 6, 7], "normale", layers=("L0", "L1"), tail=2.0)
+    g = .25 / max(abs(v) for v in x)
+    x = [v * g for v in x]
+    mix(x, flute_call(SONG_BARS[4:6], vel=0.85), 0.0)
+    mix(x, bell_bars_7_8(0.5), 2 * BAR)
+    save("f99_sfx_01", fade(x, 0, 2.0), -5)
+
+# ---- Chapter 5: the concert
+if selected(co(0, 1)):  # the room before the concert: a chair, an instrument trying a note each, the baton on the stand
+    x = silence(7.0)
+    mix(x, load("k_creak1"), 0.0, 0.5)
+    mix(x, piano(NOTE["A4"], 1.6, 0.4), 0.8)
+    mix(x, drum_button("F3", 0.6, 0.5), 1.9)
+    mix(x, campana("C6", 1.6, 0.4), 2.7)
+    for k, n in enumerate(("D4", "F4", "A4", "C5")):
+        mix(x, flauto(n, 0.32, 0.6), 3.7 + k * 0.3)
+    kit = baton_kit()
+    mix(x, kit["claves"](0.9), 5.6)
+    mix(x, kit["claves"](0.9), 5.9)
+    save(co(0, 1), fade(x, 0, 0.5), -6)
+if selected(co(0, 2)):  # silence, then three light taps on a window pane: tic, tic, tic
+    def tap():
+        n = int(0.12 * SR)
+        y = [math.sin(2 * math.pi * 2350 * i / SR) * math.exp(-i / (0.012 * SR)) + 0.3 * random.uniform(-1, 1) * math.exp(-i / (0.002 * SR)) for i in range(n)]
+        return biquad(y, "hp", 900)
+    x = silence(2.2)
+    for k in range(3):
+        mix(x, tap(), 0.9 + k * 0.32, 0.8)
+    save(co(0, 2), x, -10)
+if selected(co(0, 3)):  # the window opens slowly; a light breath comes in
+    x = mix(silence(3.0), load("k_creak2"), 0.0, 0.7)
+    mix(x, biquad(gust(2.2, 0.5), "lp", 2500), 0.6)
+    save(co(0, 3), fade(x, 0, 0.8), -9)
+if selected(co(1, 1)):  # far away, one after another: a breath, a window that bangs, pages that fly, a door that closes
+    x = silence(6.0)
+    mix(x, gust(1.2, 0.6), 0.0)
+    mix(x, fade(load("woodhit30", 1.9, 3.4), 0.003, 0.6), 1.3, 0.5)
+    mix(x, load("pages"), 2.4, 1.0)
+    mix(x, fade(load("woodhit30", 1.9, 3.4), 0.003, 0.4), 4.6, 0.35)
+    save(co(1, 1), biquad(x, "lp", 2200), -10)
+if selected(co(1, 2)) or selected("x_o01_domanda_sbuffo"):  # Sbuffo's small question again, softer and slower
+    spec = dict(SPECS_C["c_domanda_sbuffo"], id="o_domanda_sbuffo", tempo=90)
+    x = music.render(spec, "normale", tail=1.5)
+    save(co(1, 2), [v * 0.7 for v in x], -9)
+    save_call("x_o01_domanda_sbuffo", x)
+if selected(co(1, 3)):  # a happy breath goes all around the listener (the regia moves it), and nothing flies away
+    save(co(1, 3), gust(2.4, 0.8), -10)
+if selected(co(2, 1)):  # the bamboo wind chimes ring by themselves, moved by a light breath
+    x = chimes(5.0, density=5.0, vel=0.5, seed=3)
+    mix(x, biquad(gust(4.0, 0.3), "lp", 1800), 0.0)
+    save(co(2, 1), x, -6)
+if selected(co(2, 2)):  # Sbuffo blows: the chimes ring full and happy (the regia moves them from left to right)
+    x = chimes(5.5, density=10.0, vel=0.6, seed=4)
+    mix(x, gust(5.0, 0.5), 0.0)
+    save(co(2, 2), x, -5)
+for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):  # the child is the wind: each button moves above all
+    if selected(f"x_o02_canna_{nome}"):                                       # its own tube, the longer it is held the more tubes ring
+        w = {l: (6.0 if l == letter else 1.0) for l in "DFAC"}
+        x = chimes(6.0, density=4.0, weights=w, vel=0.55, seed=ord(letter))
+        save_fixed(f"x_o02_canna_{nome}", x, 0.6 / max(abs(v) for v in x))
+if selected("x_o02_vento") or selected("x_o04_prova"):  # the soft F bed of scene 2 (with a breath of wind) and of the warm-up
+    bed = music.render(SPECS_O["loop_prova"], REG_F, tail=2.5)
+    save("x_o04_prova", fade(bed, 0.6, 2.5), -12)
+    windy = list(bed)
+    mix(windy, biquad(gust(10.0, 0.2), "lp", 1500), 1.0)
+    save("x_o02_vento", fade(windy, 0.6, 2.5), -12)
+for register in CHOSEN:  # the roll call, piano first: bars 1-2 in the register the child chose
+    if selected(f"{co(3, 1)}_{register}"):
+        save(f"{co(3, 1)}_{register}", song([0, 1], register, layers=("L2",), tail=1.5), -5)
+drums_piece, flute_piece, bell_piece = None, None, None
+if any(selected(n) for n in (co(3, 2), "x_o03_percussioni")):
+    drums_piece = gallop_bars_3_4()
+    save(co(3, 2), drums_piece, -5)
+    save_call("x_o03_percussioni", drums_piece, gain=0.8)
+if any(selected(n) for n in (co(3, 3), "x_o03_campanella")):
+    bell_piece = bell_bars_7_8()
+    save(co(3, 3), bell_piece, -5)
+    save_call("x_o03_campanella", bell_piece, gain=0.8)
+if any(selected(n) for n in (co(3, 4), "x_o03_flauto")):
+    flute_piece = flute_call(SONG_BARS[4:6], vel=0.8)
+    save(co(3, 4), flute_piece, -5)
+    save_call("x_o03_flauto", flute_piece, gain=0.8)
+if selected(co(5, 1)):  # the count-in, two bars exactly
+    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(2 * BAR * SR)]
+    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
+    x = x[: int(2 * BAR * SR)]
+    save_fixed(co(5, 1), x, 0.8 / max(abs(v) for v in x))
+for register in CHOSEN:
+    if selected(f"x_o05_concerto_1_{register}"):  # first pass: each instrument its piece, the chimes in the breaths
+        x = orchestra_song(register, SPECS_O["loop_concerto"], chime_breaths=True)
+        save(f"x_o05_concerto_1_{register}", fade(x, 0, 2.0), -8)
+    if selected(f"x_o05_concerto_2_{register}"):  # second pass: everyone plays everything
+        x = orchestra_song(register, SPECS_O["loop_concerto_pieno"], full=True, chime_breaths=True)
+        save(f"x_o05_concerto_2_{register}", fade(x, 0, 2.0), -7)
+if selected("x_o05_finale"):  # "uno, due, tre" on the baton, then on four the whole orchestra's chord; the chimes ring on
+    kit, words = baton_kit(), counted_words()
+    x = silence(3 * BEAT + 6.0)
+    for k, n in enumerate(("F2", "C3", "F2")):
+        mix(x, kit["claves"](0.9), k * BEAT)
+        mix(x, words[k], k * BEAT)
+        mix(x, music.synth.pizz(NOTE[n], 0.5, 0.5), k * BEAT)
+    at = 3 * BEAT
+    mix(x, music.synth.strings([NOTE["F2"], NOTE["C3"], NOTE["A3"]], 3.5, 0.5), at)
+    mix(x, music.synth.timpani(NOTE["F2"], 0.8, 3.0), at)
+    mix(x, piano(NOTE["F3"], 3.0, 0.5), at)
+    mix(x, piano(NOTE["A3"], 3.0, 0.4), at)
+    mix(x, campana("F5", 3.5, 0.5), at)
+    mix(x, drum_button("A3", 0.6, 0.7), at)
+    mix(x, fade(flauto("C5", 2.4, 0.5), 0, 0.6), at)
+    mix(x, chimes(4.0, density=5.0, vel=0.35, seed=31), at + 1.0)
+    save("x_o05_finale", fade(x, 0, 1.0), -4)
+if selected(co(5, 2)):  # a big warm applause, the chimes ringing happily inside it
+    x = silence(5.0)
+    for k in range(70):
+        mix(x, clap(), random.uniform(0.0, 4.2), random.uniform(0.3, 0.8))
+    mix(x, chimes(4.0, density=6.0, vel=0.35, seed=41), 0.5)
+    save(co(5, 2), fade(biquad(x, "lp", 6000), 0.2, 1.0), -6)
+if selected(co(99, 1)):  # the chimes softly; underneath, the flute and the piano remember the head of the song
+    x = chimes(8.0, density=2.5, vel=0.4, seed=51)
+    mix(x, flute_call([SONG_BARS[0]], vel=0.45), 1.0)
+    mix(x, song([0], "normale", layers=("L2",), tail=1.0), 3.4, 0.35)
+    save(co(99, 1), fade(x, 0, 1.5), -8)
+if selected(co(99, 2)):  # the wind goes out of the window; the chimes ring one last time, alone
+    x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 250), 0.1, 1.5)
+    mix(x, chimes(3.0, density=4.0, vel=0.45, seed=61), 1.8)
+    save(co(99, 2), fade(x, 0, 0.8), -8)
+if selected(co(99, 3)):  # TAC, TAC... TOC, then the song's last chord, long, with the chimes
+    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(BAR * SR)]
+    at = BAR
+    x += silence(6.0)
+    mix(x, music.synth.strings([NOTE["F2"], NOTE["C3"], NOTE["A3"]], 4.0, 0.5), at)
+    mix(x, piano(NOTE["F3"], 3.5, 0.45), at)
+    mix(x, piano(NOTE["C4"], 3.5, 0.35), at)
+    mix(x, campana("F5", 4.0, 0.4), at)
+    mix(x, fade(flauto("A4", 3.0, 0.45), 0, 1.0), at)
+    mix(x, chimes(4.5, density=3.0, vel=0.35, seed=71), at + 0.6)
+    save(co(99, 3), fade(x, 0, 1.5), -5)

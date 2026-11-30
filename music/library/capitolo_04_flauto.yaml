@@ -1,0 +1,279 @@
+# Chapter "Il flauto": the chapter of long notes (docs/capitoli-4-5.md). Format and rules:
+# docs/music/05-format-and-pipeline.md. Check with:
+#   python3 -m tools.music.check music/library/capitolo_04_flauto.yaml
+# The piece this chapter wins back is the song's bars 5-6, where the head returns (06-worked-example.md §1):
+# C - A - F - - . | D - . . F D - . The flute plays it legato, and the length of the long notes becomes part
+# of the phrase the child repeats (the report: the flute is "where duration enters, late and with only two
+# classes", long and short).
+#
+# Register: the flute plays the buttons in the normal register (D4-C5), so it is not confused with the bell,
+# which plays an octave up. Every backing track is marked register: normale, and stays below C4 (H6).
+#
+# Sbuffo's versions are rhythm reversals of the flute's words (02-calls.md: Sbuffo scrambles with retrograde,
+# invert, rerhythm; a transposed copy would be the same song to a child, H7), and in round 3 his own cell
+# C A D (04) takes the place of the head.
+#
+# Centres: F for the practice; D for the duel; F again before round 4 ("you tamed it", 01).
+
+# ------------------------------------------------------------------ practice: long and short
+
+- id: f_soffio
+  role: call
+  stage: 2
+  centre: F
+  tempo: 100
+  instrument: flute
+  intent: "'sof-fiooo': a short note then a long one on the middle finger (ta ta-a). The surprise is the long second note; the child must hold it"
+  motif: {rhythm: "x - x - - - . .", contour: "*r"}
+  bars: ["F - F - - - . ."]
+
+- id: f_piuma
+  role: call
+  stage: 2
+  centre: F
+  tempo: 100
+  instrument: flute
+  intent: "'su... giùùù': mi then a long do, the softest close (02 cadence menu); same rhythm as f_soffio, one new note (W8 on purpose)"
+  motif: {rhythm: "x - x - - - . .", contour: "*d"}
+  bars: ["A - F - - - . ."]
+
+- id: f_testa
+  role: call
+  stage: 2
+  centre: F
+  tempo: 100
+  instrument: flute
+  intent: "song bar 5, the head returning: so-mi-do with a long do. The child knows it from the piano (chapter 1); here the last note must last"
+  motif: {rhythm: "x - x - x - - .", contour: "*dd"}
+  bars: ["C - A - F - - ."]
+
+- id: f_tata
+  role: call
+  stage: 3
+  centre: D
+  tempo: 100
+  instrument: flute
+  intent: "song bar 6, TA... TA-TA with the first note long (la held, then do-la). It stays open on la, as in the song: W5 is expected, the bar is a half-close"
+  motif: {rhythm: "x - - . x x - .", contour: "*ud"}
+  bars: ["D - - . F D - ."]
+
+- id: f_un_fiato
+  role: call
+  stage: 4
+  centre: F
+  tempo: 100
+  instrument: flute
+  open_ending: true
+  intent: "optional extra level: bars 5 and 6 in one breath, the two long notes kept (stage 4, 11 notes over 2 bars at most)"
+  bars: ["C - A - F - - .", "D - - . F D - ."]
+
+# ------------------------------------------------------------------ the duel with Sbuffo
+
+- id: f_r1
+  role: call
+  stage: 2
+  centre: D
+  tempo: 100
+  instrument: flute
+  intent: "round 1: Sbuffo turns 'sof-fiooo' round, long then short (rerhythm of f_soffio) on la, the battle tonic"
+  motif: {rhythm: "x - - - x - . .", contour: "*r"}
+  bars: ["D - - - D - . ."]
+
+- id: f_r2
+  role: call
+  stage: 2
+  centre: D
+  tempo: 100
+  instrument: flute
+  intent: "round 2: the feather turned round, mi long then la short (rerhythm of f_piuma; the strongest minor close, 02)"
+  motif: {rhythm: "x - - - x - . .", contour: "*d"}
+  bars: ["A - - - D - . ."]
+
+- id: f_r3
+  role: call
+  stage: 2
+  centre: D
+  tempo: 100
+  instrument: flute
+  intent: "round 3: Sbuffo puts his own cell C A D, short-short-long (04), where the head should be. Same pitches as the head, another rhythm: the child hears that it is not the song"
+  motif: {rhythm: "x x x - - - . .", contour: "*dd"}
+  bars: ["C A D - - - . ."]
+
+# ------------------------------------------------------------------ loops (normal register: backing below C4)
+
+- id: loop_allenamento_flauto
+  role: loop
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 4
+  call_bars: [1, 2]
+  chords: [F5, F5, F5, F5]
+  intent: "practice: an F-C chord bordun (03 level 1) under long flute notes, a soft marcia; one long exchange per pass"
+  tracks:
+    bordun:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars: ["F2+C3 - - - F2+C3 - - -", "=1", "=1", "F2+C3 - - - F2 - C3 -"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      gain: 0.6
+      lanes:
+        kick:     ["x . . . . . . . x . . . . . . .", "=1", "=1", "=1"]
+        block_hi: [". . . . x . . . . . . . x . . .", "=1", "=1", ". . . . x . . . . . . . x . x x"]
+
+- id: loop_sfida_flauto
+  role: loop
+  centre: D
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 8
+  call_bars: [1, 2, 5, 6]
+  chords: [Dm, Dm, Dm, Dm, C5, C5, C5, C5]
+  intent: "rounds 1-2, long exchanges: the two-chord ostinato Dm-C5 (03), a broken bordun and a light battaglia kit; Sbuffo plays, never scary"
+  tracks:
+    bass:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars:
+        - "D2 - A2 - D2 - A2 -"
+        - "=1"
+        - "=1"
+        - "D2 - A2 - D2 A2 D3 A2"
+        - "C2 - G2 - C2 - G2 -"
+        - "=5"
+        - "=5"
+        - "C2 - G2 - A2 - C3 -"
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["D3+F3+A3 - - - - - - -", "=1", "=1", "=1", "C3+G3 - - - - - - -", "=5", "=5", "=5"]
+    hits:
+      instrument: timpani
+      layer: L3
+      register: normale
+      bars: [". . . . . . . .", "=1", "D2 . . . . . . .", "=1", "=1", "=1", "C2 . . . . . . .", "=1"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      lanes:
+        kick:   ["x . . . . . . . x . x . . . . .", "=1", "=1", "=1", "=1", "=1", "=1", "=1"]
+        snare:  [". . . . x . . . . . . . x . . .", "=1", "=1", "=1", "=1", "=1", "=1", ". . . . x . . . . . . . x . x x"]
+        shaker: ["x . x . x . x . x . x . x . x .", "=1", "=1", "=1", "=1", "=1", "=1", "=1"]
+
+- id: loop_sfida_flauto_corto
+  role: loop
+  centre: D
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 8
+  call_bars: [1, 3, 5, 7]
+  chords: [Dm, Dm, C5, C5, Dm, Dm, C5, C5]
+  intent: "round 3, short exchanges (call · echo, stage 3, 07 D3): the same two chords, one per exchange"
+  tracks:
+    bass:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars: ["D2 - A2 - D2 - A2 -", "=1", "C2 - G2 - C2 - G2 -", "=3", "=1", "=1", "=3", "C2 - G2 - A2 - C3 -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["D3+F3+A3 - - - - - - -", "=1", "C3+G3 - - - - - - -", "=3", "=1", "=1", "=3", "=3"]
+    hits:
+      instrument: timpani
+      layer: L3
+      register: normale
+      bars: [". . . . . . . .", "D2 . . . . . . .", "=1", "C2 . . . . . . .", "=1", "=2", "=1", "=4"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      lanes:
+        kick:   ["x . . . . . . . x . x . . . . .", "=1", "=1", "=1", "=1", "=1", "=1", "=1"]
+        snare:  [". . . . x . . . . . . . x . . .", "=1", "=1", "=1", "=1", "=1", "=1", ". . . . x . . . . . . . x . x x"]
+        shaker: ["x . x . x . x . x . x . x . x .", "=1", "=1", "=1", "=1", "=1", "=1", "=1"]
+
+- id: loop_sfida_flauto_casa
+  role: loop
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 4
+  call_bars: [1, 3]
+  chords: [F6, F6, Bb, Bb]
+  intent: "round 4 and the attack round: the bass moves from D to F under the same kit, 'you tamed it' (01). F6 and Bb both hold D as a chord tone, so the attack phrase (song bar 6, ending on la) closes softly on either chord"
+  tracks:
+    bass:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars: ["F2 - C3 - F2 - C3 -", "=1", "Bb1 - F2 - Bb1 - F2 -", "Bb1 - F2 - C2 - D2 -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["F2+D3+A3 - - - - - - -", "=1", "Bb2+D3+F3 - - - - - - -", "=3"]
+    drums:
+      layer: L0
+      steps_per_bar: 16
+      lanes:
+        kick:   ["x . . . . . . . x . . . . . . .", "=1", "=1", "=1"]
+        snare:  [". . . . x . . . . . . . x . . .", "=1", "=1", ". . . . x . . . . . . . x . x x"]
+        shaker: ["x . x . x . x . x . x . x . x .", "=1", "=1", "=1"]
+
+- id: loop_nota_lunga
+  role: loop
+  loop: false
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 4
+  chords: [F, F, F, F]
+  intent: "the finisher (04: 'one big gesture on the beat ... or one held note'): the Maestro counts bars 1-3 on the baton, the child starts the long F on the downbeat of bar 4 and holds it while the orchestra's home chord swells under it"
+  tracks:
+    bass:
+      instrument: pizzicato_strings
+      layer: L0
+      register: normale
+      bars: ["F2 - C3 - F2 - C3 -", "=1", "=1", "F2 - - - - - - -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: [". . . . . . . .", "=1", "=1", "F2+C3+A3 - - - - - - -"]
+    baton:
+      layer: L0
+      lanes:
+        claves: ["x . x . x . x .", "=1", "=1", ". . . . . . . ."]
+
+- id: loop_insieme_sbuffo
+  role: loop
+  loop: false
+  centre: F
+  tempo: 100
+  meter: 4/4
+  steps_per_bar: 8
+  loop_bars: 8
+  chords: [F, F, Bb, Bb, F, F, Bb, F]
+  intent: "playing together with Sbuffo (scene 5, free play): his pan flute holds long notes on the button pitches an octave up (no call to protect, so it may sit above), over a warm F-Bb pad; nothing is judged"
+  tracks:
+    sbuffo:
+      instrument: pan_flute
+      layer: L2
+      bars: ["F5 - - - - - - -", "A5 - - - - - - -", "D5 - - - - - - -", "F5 - - - - - - -",
+             "A5 - - - C6 - - -", "A5 - - - - - - -", "F5 - - - D5 - - -", "F5 - - - - - - -"]
+    pad:
+      instrument: strings
+      layer: L1
+      register: normale
+      bars: ["F2+C3+A3 - - - - - - -", "=1", "Bb2+D3+F3 - - - - - - -", "=3", "=1", "=1", "=3", "=1"]

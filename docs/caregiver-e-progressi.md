@@ -196,9 +196,10 @@ computer), F3 rilegge sempre la schermata; all'apertura un solo avviso dice di p
 
 Con "Inizia", "Riprendi" o "Continua" resta la schermata viola «In ascolto», con capitolo,
 sezione attuale e navigazione delle scene. La frase esplicativa sulle cuffie è stata rimossa.
-Il controller continua a servire il gioco; Tab e Invio raggiungono card e controlli, Esc apre
-il menu in pausa. Spazio e frecce della tastiera non rispondono anche al gioco quando il
-focus è su un controllo della navigazione. I salti di debug restano separati dai progressi.
+Il pulsante «← Torna alla storia» nell’header riapre la scelta degli strumenti mettendo
+in pausa il gioco; «Riprendi il gioco» torna alla stessa scena. Il controller continua
+a servire il gioco; Tab e Invio raggiungono card e controlli, Esc apre il menu in pausa.
+Spazio e frecce della tastiera non rispondono anche al gioco quando il focus è su un controllo della navigazione. I salti di debug restano separati dai progressi.
 
 ### Scene selezionabili durante l'ascolto
 
@@ -243,7 +244,7 @@ non ricrea la pagina e non mostra un avviso di salvataggio riuscito. La fine del
 di attendere la scelta o il timer di conclusione.
 
 Controlli in `tools/scene_navigation_checks.cs`:
-21 casi su timer, progressione e migrazione e 22 in Play mode sulla navigazione,
+21 casi su timer, progressione e migrazione e 25 in Play mode sulla navigazione,
 compresi ingombri dei controlli, testo grande e pulsante a icona.
 Coprono: blocco delle scene future; fine naturale e sblocco; selezione manuale
 senza doppio passaggio al termine del timer; cancellazione del timer; pausa e focus;

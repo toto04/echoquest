@@ -269,8 +269,14 @@ namespace EchoQuest.Caregiver
             var brand = Element(header, "brand-block");
             MenuDecor.Wordmark(brand);
             m_Accessibility.Add(brand, "EchoQuest", AccessibilityRole.Header);
+            if (Page == "playing")
+            {
+                var back = Button(header, "← Torna alla storia", ShowHome, "secondary", "back-to-story",
+                    "Torna alla scelta degli strumenti e metti in pausa il gioco");
+                back.tooltip = "Metti in pausa e torna alla scelta degli strumenti.";
+            }
             // Without a chosen profile there is only one page, so no navigation.
-            if (m_Profile != null && Page != "setup" && Page != "playing")
+            else if (m_Profile != null && Page != "setup")
             {
                 var nav = Element(header, "navigation");
                 Tab(nav, "Profili", "profiles", ShowProfiles);
@@ -756,7 +762,7 @@ namespace EchoQuest.Caregiver
             return pad + "\n" + mic;
         }
         private string ScreenDescription() => Page == "playing" ?
-            (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Tab per scegliere i blocchi disponibili e il passaggio automatico. Esc per il menu in pausa." :
+            (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Torna alla storia riapre la scelta degli strumenti e mette in pausa il gioco. Tab per scegliere le scene disponibili e il passaggio automatico. Esc per il menu in pausa." :
             Page == "setup" ?
             "Nuovo profilo " + m_Profile.name + ". Due domande: risposte sì no a voce, e testo più grande. Si possono cambiare dopo nelle Impostazioni. Tab per spostarti, Invio per scegliere." :
             Page == "profiles" ?

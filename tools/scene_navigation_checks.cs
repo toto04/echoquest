@@ -155,6 +155,17 @@ public static class SceneNavigationChecks
             await Until(() => player.WaitingInteractionInput, "interaction waits for child");
             await Frames();
             Check(!StorySession.Transition.AtEnd && !app.Root.Q<Button>("scene-s03").enabledSelf, "unfinished interaction does not unlock next");
+            var back = app.Root.Q<Button>("back-to-story");
+            var playingViewport = app.Root.Q<ScrollView>("page-scroll").contentViewport.worldBound;
+            Check(back != null && playingViewport.Contains(back.worldBound.min) && playingViewport.Contains(back.worldBound.max),
+                "playing screen has a visible return-to-story button");
+            string checkpoint = profile.Progress("piano").section;
+            Click(back); await Frames();
+            Check(app.Page == "home" && player.Paused && StorySession.Active && profile.Progress("piano").section == checkpoint,
+                "return button pauses the game and keeps the current checkpoint");
+            Click(app.Root.Q<Button>("continue")); await Frames();
+            Check(app.Page == "playing" && !player.Paused && player.section == checkpoint,
+                "returning to the story allows resuming the same scene");
             Check(StorySession.GoToSection("p00") && StorySession.Active, "card navigation never enters development mode");
             var automatic = app.Root.Q<Button>("auto-advance");
             var scroll = app.Root.Q<ScrollView>("page-scroll");

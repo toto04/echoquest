@@ -15,4 +15,5 @@ t04_sfx_04,t04,,"Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta s
 t04_sfx_05,t04,,Sul confine dello scambio il basso scende da Re a Fa sotto la stessa batteria (loop_sfida_tamburo_casa): la musica «torna a casa». Nel basso entra il ritmo segreto 3+3+2.,,t04_sfx_05.wav,presente,187
 t05_sfx_01,t05,,"La fanfara di vittoria, poi la ripresa: la canzone fino al pezzo ritrovato (battute 1-4, il pianoforte e il galoppo delle percussioni), centro Fa, festosa. Nell'ultima battuta le tre note di Sbuffo tornano piano, quasi gentili.",,t05_sfx_01_acuto.wav t05_sfx_01_grave.wav,presente,215
 t05_sfx_02,t05,,"Il vento si allontana a raffiche: un soffio, una pausa, due soffi, una pausa lunga. Nessun passo regolare.",,t05_sfx_02.wav,presente,221
-t99_sfx_01,t99,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,t99_sfx_01_acuto.wav t99_sfx_01_grave.wav,presente,269
+t06_sfx_01,t06,A,"Un breve soffio di Sbuffo, dalla sua posizione nella sala; poi silenzio.",,t06_sfx_01.wav,presente,285
+t99_sfx_01,t99,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,t99_sfx_01_acuto.wav t99_sfx_01_grave.wav,presente,319

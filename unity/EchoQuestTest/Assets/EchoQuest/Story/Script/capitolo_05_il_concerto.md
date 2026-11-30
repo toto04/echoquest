@@ -219,6 +219,68 @@ Va bene! Il nostro duetto ti aspetterà per un'altra volta. Adesso scegliamo lo 
 
 *[CONVERGENZA: Dopo il duetto o il rinvio, tutti raggiungono la scelta dello strumento e il concerto originale.]*
 
+**SBUFFO:**
+
+Nelle percussioni mi avete lasciato cominciare. Da allora provo ad ascoltare anche fra uno sbuffo e l’altro.
+
+**SBUFFO:**
+
+Nelle percussioni mi avete proposto di seguirvi. Adesso, quando entro in orchestra, cerco il vostro tempo.
+
+**MAESTRO BATTUTA:**
+
+Con la campanella avevamo scelto di inventare un saluto. Vuoi provarlo anche con le campane a vento? Premi Sì per suonare ancora, oppure No per passare alla scelta del tuo strumento.
+
+*[INTERAZIONE: Bonus del saluto, disponibile solo dopo la scelta A della Scena 6 della campanella. Sì apre A; No apre B.]*
+
+### Ramo A — Un saluto di bambù
+
+**MAESTRO BATTUTA:**
+
+Adesso ogni dito fa risuonare un tubo di bambù. Puoi scegliere qualunque nota e tenerla quanto vuoi. Il saluto cambia voce: prova tu.
+
+*[INTERAZIONE: Suono libero con le campane di bambù sopra l’accompagnamento delle campane a vento. Nessun giudizio.]*
+
+**SBUFFO:**
+
+Legno, metallo... le voci cambiano, ma possiamo risponderci lo stesso.
+
+### Ramo B — Conserviamo il saluto
+
+**MAESTRO BATTUTA:**
+
+Lo terremo per un’altra volta. Adesso scegliamo lo strumento che suonerai con tutta l’orchestra.
+
+*[CONVERGENZA: Il bonus del saluto torna alla scelta dello strumento.]*
+
+**MAESTRO BATTUTA:**
+
+La campanella si ricorda il nostro nascondino! Vuoi cercarla ancora, prima del concerto? Premi Sì per cercarla, oppure No per scegliere subito il tuo strumento.
+
+*[INTERAZIONE: Bonus del nascondino, disponibile solo dopo la scelta B della Scena 6 della campanella. Sì apre A; No apre B.]*
+
+### Ramo A — Ritroviamo i rintocchi
+
+**MAESTRO BATTUTA:**
+
+Ascolta da dove arriva la campanella. Indice per sinistra, medio per destra. Sbuffo aspetta con noi, senza coprire il suo suono.
+
+*[INTERAZIONE: Rintocco a sinistra con domanda dopo l’ascolto. Due tentativi, poi si spiega il lato senza giudizio.]*
+
+*[INTERAZIONE: Rintocco a destra con la stessa regola.]*
+
+**SBUFFO:**
+
+Una volta cercavo i suoni per portarli via. Adesso li ritroviamo per suonare insieme.
+
+### Ramo B — Il concerto ci aspetta
+
+**MAESTRO BATTUTA:**
+
+Va bene. Lasciamo riposare la campanella e scegliamo il tuo strumento.
+
+*[CONVERGENZA: Anche questo bonus ritorna alla scelta dello strumento e al finale comune.]*
+
 ---
 
 ## Scena 4 — Il tuo strumento

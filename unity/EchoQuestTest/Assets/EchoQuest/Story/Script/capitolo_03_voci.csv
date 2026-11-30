@@ -32,5 +32,12 @@ c05_maes_07,c05,,MAESTRO BATTUTA,"Prima di salutarci, ho una sorpresa per i musi
 c05_maes_08,c05,A,MAESTRO BATTUTA,"Ascolta come dondola: una nota lunga e una corta, una lunga e una corta... e alla fine una nota lunga lunga, che si addormenta.",127,c05_maes_08_a.wav,registrata,229
 c05_maes_09,c05,A,MAESTRO BATTUTA,"Shhh... Credo che anche Sbuffo, da qualche parte, si sia addormentato. O forse sono io che mi sto addormentando.",112,c05_maes_09_a.wav,registrata,235
 c05_maes_10,c05,B,MAESTRO BATTUTA,Va bene! La ninna nanna ti aspetterà qui. Le campanelle hanno molta pazienza: possono risuonare per tanto tempo.,112,c05_maes_10_a.wav,registrata,241
-c99_narr_01,c99,,NARRATORE,"Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.",157,c99_narr_01_a.wav,registrata,253
-c99_maes_01,c99,,MAESTRO BATTUTA,"Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.",149,c99_maes_01_a.wav,registrata,257
+c06_maes_01,c06,,MAESTRO BATTUTA,"Ehi, Sbuffo, resta ancora un momento. La campanella ha voglia di giocare. Vuoi inventare un saluto per Sbuffo? Premi Sì. Se preferisci cercare da dove arrivano i rintocchi, premi No: facciamo un piccolo nascondino sonoro.",221,c06_maes_01_a.wav,registrata,251
+c06_maes_02,c06,A,MAESTRO BATTUTA,"I quattro pulsanti suonano campanelle. Puoi scegliere le note che vuoi, vicine o con una pausa fra loro. Lascia che risuonino, e inventa un saluto tutto tuo.",157,c06_maes_02_a.wav,registrata,259
+c06_vent_01,c06,A,VENTO,Io resto qui ad ascoltare. Un saluto non deve essere forte per arrivare lontano.,80,c06_vent_01_a.wav,registrata,263
+c06_vent_02,c06,A,VENTO,Mi piace quando la sala lascia risuonare i suoni piccoli. Al concerto vorrei provarci anch’io.,94,c06_vent_02_a.wav,registrata,269
+c06_maes_03,c06,B,MAESTRO BATTUTA,"La campanella si nasconde prima da una parte, poi dall’altra. Quando la senti a sinistra, premi l’indice. Quando la senti a destra, premi il medio. Dopo il rintocco ti rifaccio la domanda.",188,c06_maes_03_a.wav,registrata,275
+c06_vent_03,c06,B,VENTO,"Campanella, ti ho sentita anch’io! Questo nascondino mi piace: nessuno porta via niente.",88,c06_vent_03_a.wav,registrata,283
+c06_maes_04,c06,,MAESTRO BATTUTA,"Teniamo da parte il nostro gioco. Quando saremo tutti in orchestra, potremo ritrovarlo con altre voci.",102,c06_maes_04_a.wav,registrata,289
+c99_narr_01,c99,,NARRATORE,"Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.",157,c99_narr_01_a.wav,registrata,299
+c99_maes_01,c99,,MAESTRO BATTUTA,"Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.",149,c99_maes_01_a.wav,registrata,303

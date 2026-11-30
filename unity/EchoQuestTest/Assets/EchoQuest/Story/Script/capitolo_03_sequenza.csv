@@ -71,7 +71,19 @@ ordine,sezione,ramo,tipo,id,personaggio,testo,dentro_battuta,file_audio,riga_cop
 70,c05,A,voce,c05_maes_09,MAESTRO BATTUTA,"Shhh... Credo che anche Sbuffo, da qualche parte, si sia addormentato. O forse sono io che mi sto addormentando.",,c05_maes_09_a.wav,235
 71,c05,B,voce,c05_maes_10,MAESTRO BATTUTA,Va bene! La ninna nanna ti aspetterà qui. Le campanelle hanno molta pazienza: possono risuonare per tanto tempo.,,c05_maes_10_a.wav,241
 72,c05,,convergenza,c05_int_09,,I due rami proseguono qui.,,,245
-73,c99,,suono,c99_sfx_01,,"La campanella fa la sua domanda, e questa volta la risposta arriva subito. Sopra, il pianoforte suona la canzone con i pezzi ritrovati.",,c99_sfx_01_acuto.wav c99_sfx_01_grave.wav,251
-74,c99,,voce,c99_narr_01,NARRATORE,"Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.",,c99_narr_01_a.wav,253
-75,c99,,voce,c99_maes_01,MAESTRO BATTUTA,"Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.",,c99_maes_01_a.wav,257
-76,c99,,interazione,c99_int_01,,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",,,261
+73,c06,,voce,c06_maes_01,MAESTRO BATTUTA,"Ehi, Sbuffo, resta ancora un momento. La campanella ha voglia di giocare. Vuoi inventare un saluto per Sbuffo? Premi Sì. Se preferisci cercare da dove arrivano i rintocchi, premi No: facciamo un piccolo nascondino sonoro.",,c06_maes_01_a.wav,251
+74,c06,,interazione,c06_int_01,,"Sì apre A, inventare un saluto con le campanelle; No apre B, cercare due rintocchi nello spazio. Entrambe le scelte saranno ricordate nel concerto.",,,255
+75,c06,A,voce,c06_maes_02,MAESTRO BATTUTA,"I quattro pulsanti suonano campanelle. Puoi scegliere le note che vuoi, vicine o con una pausa fra loro. Lascia che risuonino, e inventa un saluto tutto tuo.",,c06_maes_02_a.wav,259
+76,c06,A,voce,c06_vent_01,VENTO,Io resto qui ad ascoltare. Un saluto non deve essere forte per arrivare lontano.,,c06_vent_01_a.wav,263
+77,c06,A,interazione,c06_int_02,,Suono libero delle quattro campanelle sull’accordo morbido di Fa. Nessun punteggio e nessuna frase da copiare.,,,267
+78,c06,A,voce,c06_vent_02,VENTO,Mi piace quando la sala lascia risuonare i suoni piccoli. Al concerto vorrei provarci anch’io.,,c06_vent_02_a.wav,269
+79,c06,B,voce,c06_maes_03,MAESTRO BATTUTA,"La campanella si nasconde prima da una parte, poi dall’altra. Quando la senti a sinistra, premi l’indice. Quando la senti a destra, premi il medio. Dopo il rintocco ti rifaccio la domanda.",,c06_maes_03_a.wav,275
+80,c06,B,interazione,c06_int_03,,"Un rintocco a sinistra; domanda esplicita dopo l’ascolto. Due tentativi, poi il Maestro indica il lato e si continua.",,,279
+81,c06,B,interazione,c06_int_04,,Un rintocco a destra; stessa regola. Le risposte sbagliate non cambiano lo storico della scelta. Dopo due tentativi si prosegue; nel silenzio si aspetta una risposta.,,,281
+82,c06,B,voce,c06_vent_03,VENTO,"Campanella, ti ho sentita anch’io! Questo nascondino mi piace: nessuno porta via niente.",,c06_vent_03_a.wav,283
+83,c06,,convergenza,c06_int_05,,Saluto e nascondino terminano nello stesso epilogo.,,,287
+84,c06,,voce,c06_maes_04,MAESTRO BATTUTA,"Teniamo da parte il nostro gioco. Quando saremo tutti in orchestra, potremo ritrovarlo con altre voci.",,c06_maes_04_a.wav,289
+85,c99,,suono,c99_sfx_01,,"La campanella fa la sua domanda, e questa volta la risposta arriva subito. Sopra, il pianoforte suona la canzone con i pezzi ritrovati.",,c99_sfx_01_acuto.wav c99_sfx_01_grave.wav,297
+86,c99,,voce,c99_narr_01,NARRATORE,"Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.",,c99_narr_01_a.wav,299
+87,c99,,voce,c99_maes_01,MAESTRO BATTUTA,"Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.",,c99_maes_01_a.wav,303
+88,c99,,interazione,c99_int_01,,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",,,307

@@ -246,6 +246,52 @@ Va bene! La ninna nanna ti aspetterà qui. Le campanelle hanno molta pazienza: p
 
 ---
 
+## Scena 6 — Un saluto o un nascondiglio
+
+**MAESTRO BATTUTA:**
+
+Ehi, Sbuffo, resta ancora un momento. La campanella ha voglia di giocare. Vuoi inventare un saluto per Sbuffo? Premi Sì. Se preferisci cercare da dove arrivano i rintocchi, premi No: facciamo un piccolo nascondino sonoro.
+
+*[INTERAZIONE: Sì apre A, inventare un saluto con le campanelle; No apre B, cercare due rintocchi nello spazio. Entrambe le scelte saranno ricordate nel concerto.]*
+
+### Ramo A — Il saluto inventato
+
+**MAESTRO BATTUTA:**
+
+I quattro pulsanti suonano campanelle. Puoi scegliere le note che vuoi, vicine o con una pausa fra loro. Lascia che risuonino, e inventa un saluto tutto tuo.
+
+**VENTO:**
+
+Io resto qui ad ascoltare. Un saluto non deve essere forte per arrivare lontano.
+
+*[INTERAZIONE: Suono libero delle quattro campanelle sull’accordo morbido di Fa. Nessun punteggio e nessuna frase da copiare.]*
+
+**VENTO:**
+
+Mi piace quando la sala lascia risuonare i suoni piccoli. Al concerto vorrei provarci anch’io.
+
+### Ramo B — Il nascondino dei rintocchi
+
+**MAESTRO BATTUTA:**
+
+La campanella si nasconde prima da una parte, poi dall’altra. Quando la senti a sinistra, premi l’indice. Quando la senti a destra, premi il medio. Dopo il rintocco ti rifaccio la domanda.
+
+*[INTERAZIONE: Un rintocco a sinistra; domanda esplicita dopo l’ascolto. Due tentativi, poi il Maestro indica il lato e si continua.]*
+
+*[INTERAZIONE: Un rintocco a destra; stessa regola. Le risposte sbagliate non cambiano lo storico della scelta. Dopo due tentativi si prosegue; nel silenzio si aspetta una risposta.]*
+
+**VENTO:**
+
+Campanella, ti ho sentita anch’io! Questo nascondino mi piace: nessuno porta via niente.
+
+*[CONVERGENZA: Saluto e nascondino terminano nello stesso epilogo.]*
+
+**MAESTRO BATTUTA:**
+
+Teniamo da parte il nostro gioco. Quando saremo tutti in orchestra, potremo ritrovarlo con altre voci.
+
+---
+
 ## Epilogo — La risposta ritrovata
 
 *[AUDIO: La campanella fa la sua domanda, e questa volta la risposta arriva subito. Sopra, il pianoforte suona la canzone con i pezzi ritrovati.]*

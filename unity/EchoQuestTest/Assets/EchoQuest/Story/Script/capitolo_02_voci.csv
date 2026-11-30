@@ -37,5 +37,13 @@ t05_maes_05,t05,,MAESTRO BATTUTA,"Prima di salutarci, ho una sorpresa per i perc
 t05_maes_06,t05,A,MAESTRO BATTUTA,"Ascolta bene: tre colpi sul timpano, un po' distanti. Poi arriva il rullante, con l'indice: quest'ultimo colpo è più vicino a quello prima. È il ritmo segreto!",159,t05_maes_06_a.wav,registrata,247
 t05_maes_07,t05,A,MAESTRO BATTUTA,Il ritmo segreto delle percussioni! Pochi musicisti lo sanno suonare al primo colpo. Io ci ho messo tre anni. E una carota.,123,t05_maes_07_a.wav,registrata,253
 t05_maes_08,t05,B,MAESTRO BATTUTA,"Va bene! Il ritmo segreto ti aspetterà qui. Le percussioni sono pazienti: hanno imparato a tenere il passo, non a correre.",122,t05_maes_08_a.wav,registrata,259
-t99_narr_01,t99,,NARRATORE,Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,113,t99_narr_01_a.wav,registrata,271
-t99_maes_01,t99,,MAESTRO BATTUTA,"Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.",139,t99_maes_01_a.wav,registrata,275
+t06_maes_01,t06,,MAESTRO BATTUTA,"Sbuffo si è fermato sulla porta. Proviamo un gioco diverso: scegliamo chi comincia. Vuoi lasciare a lui il primo soffio? Premi Sì. Se preferisci dare tu il via con le percussioni, premi No.",189,t06_maes_01_a.wav,registrata,269
+t06_maes_02,t06,A,MAESTRO BATTUTA,"Prima Sbuffo, poi i tuoi colpi. Ascolta questo breve soffio fino in fondo. Dopo, puoi rispondergli con le percussioni che vuoi.",127,t06_maes_02_a.wav,registrata,277
+t06_vent_01,t06,A,VENTO,Comincio io. Poi mi fermo e ascolto.,36,t06_vent_01_a.wav,registrata,281
+t06_vent_02,t06,A,VENTO,C’è posto per i miei soffi e per i tuoi colpi. Non devo riempire tutto io!,74,t06_vent_02_a.wav,registrata,289
+t06_maes_03,t06,B,MAESTRO BATTUTA,Questa volta inizi tu: dai alle percussioni il passo che preferisci. Sbuffo proverà a seguirti. Puoi anche cambiare ritmo.,122,t06_maes_03_a.wav,registrata,295
+t06_vent_03,t06,B,VENTO,Ti ascolto. Cerco un posto fra un colpo e l’altro.,50,t06_vent_03_a.wav,registrata,299
+t06_vent_04,t06,B,VENTO,Seguire qualcuno è diverso da correre da solo. Posso provarci ancora.,69,t06_vent_04_a.wav,registrata,305
+t06_maes_04,t06,,MAESTRO BATTUTA,"Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.",131,t06_maes_04_a.wav,registrata,311
+t99_narr_01,t99,,NARRATORE,Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,113,t99_narr_01_a.wav,registrata,321
+t99_maes_01,t99,,MAESTRO BATTUTA,"Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.",139,t99_maes_01_a.wav,registrata,325

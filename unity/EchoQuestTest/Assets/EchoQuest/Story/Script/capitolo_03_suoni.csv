@@ -11,4 +11,4 @@ c05_sfx_02,c05,,"Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta s
 c05_sfx_03,c05,,"La fanfara di vittoria, poi la ripresa: la canzone fino ai pezzi ritrovati, con la domanda della campanella e finalmente la sua risposta, centro Fa, festosa. Nell'ultima battuta le tre note di Sbuffo tornano piano.",,c05_sfx_03_acuto.wav c05_sfx_03_grave.wav,presente,195
 c05_sfx_04,c05,,"Sbuffo suona piano, sul suo flauto di Pan, una piccola domanda: Do La Re (c_domanda_sbuffo). Poi silenzio.",,c05_sfx_04.wav,presente,201
 c05_sfx_05,c05,,"Il vento si allontana piano, con un fischio breve che questa volta sembra quasi una nota.",,c05_sfx_05.wav,presente,213
-c99_sfx_01,c99,,"La campanella fa la sua domanda, e questa volta la risposta arriva subito. Sopra, il pianoforte suona la canzone con i pezzi ritrovati.",,c99_sfx_01_acuto.wav c99_sfx_01_grave.wav,presente,251
+c99_sfx_01,c99,,"La campanella fa la sua domanda, e questa volta la risposta arriva subito. Sopra, il pianoforte suona la canzone con i pezzi ritrovati.",,c99_sfx_01_acuto.wav c99_sfx_01_grave.wav,presente,297

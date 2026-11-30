@@ -9,6 +9,9 @@ La localizzazione inglese non fa parte di questo incremento.
   sessione. Condizioni `richiede_evento` e `esclude_evento` nella regia.
 - Due battute italiane alternative nel prologo delle percussioni ricordano la
   risposta alla domanda su Sbuffo del capitolo 1. Il percorso poi riconverge.
+- Due nuove scene divergenti nelle percussioni e nella campanella; il concerto
+  ricorda le scelte e offre un bonus personalizzato, accettabile o rimandabile.
+  Tutte le voci sono registrate: [diramazioni](diramazioni-storia.md).
 - Guidata/Standard/Sfida, selezionabili nel debug; snapshot all'inizio del
   tentativo, con consegne audio. Le varianti comprendono echi, turni a memoria
   e frasi a pezzi: cambiano numero di ascolti e disponibilità dell'aiuto, senza
@@ -30,11 +33,10 @@ La localizzazione inglese non fa parte di questo incremento.
    applicazione al tentativo successivo. La selezione nel debug non sostituisce
    l'interfaccia caregiver. Estendere le varianti ad altri esercizi solo con
    esempi audio e consegne coerenti.
-3. Scrivere altre scene divergenti, conseguenze ritardate e bonus opzionali.
-   Oggi ci sono uno stato comune e una prima coppia di battute condizionate,
-   non l'intera progressione narrativa prevista. Un duetto facoltativo nel concerto
-   è ora sbloccabile dai completamenti musicali: [dettagli](difficolta-e-bonus.md).
-   Finale principale comune.
+3. Ascoltare e valutare le nuove scene divergenti, i ricordi tardivi e i due
+   bonus alternativi del concerto. La prima espansione è implementata con stato
+   nascosto e finale comune; eventuali ulteriori varianti si aggiungeranno dopo
+   il riscontro sui nuovi percorsi.
 4. Completare le prove del binaurale in cuffia e sui player Windows/macOS.
    Plugin, licenze e build Linux sono integrati e verificati; il controllo
    del segnale non sostituisce la localizzazione percepita da chi ascolta.

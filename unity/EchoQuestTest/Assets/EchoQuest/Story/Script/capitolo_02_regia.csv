@@ -101,3 +101,8 @@ eq_t03_word_tartaruga,,,,,,,,1,,,,,,,,Sillabe a 100 BPM sugli stessi attacchi de
 x_t05_attacco,,,,,,,,1,,,,,,,,"Ritmo del pianoforte ripreso sul kit: rullante, timpano, rullante",,,,,,,,,,,,,,,,,,,,,,,,,,,,,si,,
 t00_maes_02,0,,3,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,choice:s04_int_02:A,
 t00_maes_03,0,,3,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,choice:s04_int_02:B,
+t06_int_01,,,,,,,,,,,,,,,5=A;6=B,,scelta,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+t06_sfx_01,6,1.5,10,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+t06_int_02,,,,,,,,,,,,,,,,,libero,,,,x_c01_accordo,,x_t01_tamburo_re;x_t01_tamburo_fa;x_t01_tamburo_la;x_t01_tamburo_do,,,,,,,,,,,,,,,,,,,,,,,,
+t06_int_03,,,,,,,,,,,,,,,,,libero,,,,x_t05_libero,,x_t01_tamburo_re;x_t01_tamburo_fa;x_t01_tamburo_la;x_t01_tamburo_do,,,,,,,,,,,,,,,,,,,,x_t05_soffio,,,,
+x_c01_accordo,,,,,,,,0.35,,,,,,,,"Accordo già esistente, sotto la risposta libera; Sbuffo lascia spazio",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -10,6 +10,7 @@ Start here if you are new to the project, human or AI.
 | [unity-test-scene.md](unity-test-scene.md) | The next milestone: a small Unity scene to try the controller end to end, and how it will be built |
 | [scena1-interattiva.md](scena1-interattiva.md) | Five approved Scene 1 changes, reuse of existing recordings, new voice lines and gameplay verification |
 | [capitoli-2-3.md](capitoli-2-3.md), [capitoli-4-5.md](capitoli-4-5.md) | Chapters 2-5 of the story: the drum, the bell, the flute and the final concert; interaction ladders, decisions and open questions |
+| [diramazioni-storia.md](diramazioni-storia.md) | Scene alternative, ricordi delle scelte e bonus personalizzati con le nuove voci italiane |
 | [continuita-capitoli.md](continuita-capitoli.md) | Raccordi narrativi, progressione di Sbuffo, registrazioni e verifiche dei due ordini di viaggio |
 | [audio-binaurale.md](audio-binaurale.md) | Steam Audio HRTF, configurazione, licenze e prova del vento in cuffia |
 | [risposte-a-voce.md](risposte-a-voce.md) | Risposte Sì/No offline con il microfono del computer, preparazione e limiti |

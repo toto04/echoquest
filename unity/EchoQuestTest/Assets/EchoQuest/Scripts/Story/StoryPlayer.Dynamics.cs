@@ -32,6 +32,8 @@ namespace EchoQuest.Story
         {
             Dynamics.Choose(item.Id, branch);
             Dynamics.Grant("choice:" + item.Id + ":" + branch);
+            string unlock = StagingFor(item).UnlockEvent;
+            if (unlock.Length > 0) Dynamics.Grant(unlock);
             if (StoryDynamicsSession.ProfileBound) DynamicsChanged?.Invoke();
         }
         private void RememberMusicalSuccess(StoryItem item)

@@ -252,3 +252,12 @@ existing ElevenLabs cast. Shorter handoffs preserve instrument discoveries;
 Sbuffo remembers earlier exchanges and his Pan flute. Epilogue No options stop
 the chapter without promising an unavailable menu. Both 2→3 and 3→2 routes
 reach chapter 4 and the concert; see [changes and checks](continuita-capitoli.md).
+
+### Branching scenes and delayed memories (2026-11-30)
+
+Percussion and bell each have a new scene with two distinct activities. Choices
+use hidden session events, which Sbuffo remembers before the concert. The bell
+choice replaces the generic optional duet with either a bamboo greeting or a
+directional bell game; both can be skipped and reach the common concert.
+Includes 27 Italian recordings with the existing cast.
+See [scope, audio and checks](diramazioni-storia.md).

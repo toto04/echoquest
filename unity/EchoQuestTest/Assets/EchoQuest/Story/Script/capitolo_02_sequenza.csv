@@ -75,7 +75,20 @@ ordine,sezione,ramo,tipo,id,personaggio,testo,dentro_battuta,file_audio,riga_cop
 74,t05,A,voce,t05_maes_07,MAESTRO BATTUTA,Il ritmo segreto delle percussioni! Pochi musicisti lo sanno suonare al primo colpo. Io ci ho messo tre anni. E una carota.,,t05_maes_07_a.wav,253
 75,t05,B,voce,t05_maes_08,MAESTRO BATTUTA,"Va bene! Il ritmo segreto ti aspetterà qui. Le percussioni sono pazienti: hanno imparato a tenere il passo, non a correre.",,t05_maes_08_a.wav,259
 76,t05,,convergenza,t05_int_06,,I due rami proseguono qui.,,,263
-77,t99,,suono,t99_sfx_01,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,t99_sfx_01_acuto.wav t99_sfx_01_grave.wav,269
-78,t99,,voce,t99_narr_01,NARRATORE,Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,,t99_narr_01_a.wav,271
-79,t99,,voce,t99_maes_01,MAESTRO BATTUTA,"Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.",,t99_maes_01_a.wav,275
-80,t99,,interazione,t99_int_01,,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",,,279
+77,t06,,voce,t06_maes_01,MAESTRO BATTUTA,"Sbuffo si è fermato sulla porta. Proviamo un gioco diverso: scegliamo chi comincia. Vuoi lasciare a lui il primo soffio? Premi Sì. Se preferisci dare tu il via con le percussioni, premi No.",,t06_maes_01_a.wav,269
+78,t06,,interazione,t06_int_01,,"Scelta del capogioco. Sì apre A, ascoltare Sbuffo prima di rispondergli; No apre B, proporre un passo che il vento proverà a seguire. Si aspetta senza richiami.",,,273
+79,t06,A,voce,t06_maes_02,MAESTRO BATTUTA,"Prima Sbuffo, poi i tuoi colpi. Ascolta questo breve soffio fino in fondo. Dopo, puoi rispondergli con le percussioni che vuoi.",,t06_maes_02_a.wav,277
+80,t06,A,voce,t06_vent_01,VENTO,Comincio io. Poi mi fermo e ascolto.,,t06_vent_01_a.wav,281
+81,t06,A,suono,t06_sfx_01,,"Un breve soffio di Sbuffo, dalla sua posizione nella sala; poi silenzio.",,t06_sfx_01.wav,285
+82,t06,A,interazione,t06_int_02,,"Risposta libera con le quattro percussioni, su un accordo morbido. Sbuffo lascia spazio; nessun soffio adattivo durante la risposta. Nessuna valutazione.",,,287
+83,t06,A,voce,t06_vent_02,VENTO,C’è posto per i miei soffi e per i tuoi colpi. Non devo riempire tutto io!,,t06_vent_02_a.wav,289
+84,t06,B,voce,t06_maes_03,MAESTRO BATTUTA,Questa volta inizi tu: dai alle percussioni il passo che preferisci. Sbuffo proverà a seguirti. Puoi anche cambiare ritmo.,,t06_maes_03_a.wav,295
+85,t06,B,voce,t06_vent_03,VENTO,Ti ascolto. Cerco un posto fra un colpo e l’altro.,,t06_vent_03_a.wav,299
+86,t06,B,interazione,t06_int_03,,Suono libero sulle percussioni. I soffi di Sbuffo cercano il passo del bambino con il comportamento adattivo già usato nel capitolo. Nessuna valutazione.,,,303
+87,t06,B,voce,t06_vent_04,VENTO,Seguire qualcuno è diverso da correre da solo. Posso provarci ancora.,,t06_vent_04_a.wav,305
+88,t06,,convergenza,t06_int_04,,Entrambi i capigioco tornano al viaggio; nessun ramo modifica il recupero della canzone.,,,309
+89,t06,,voce,t06_maes_04,MAESTRO BATTUTA,"Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.",,t06_maes_04_a.wav,311
+90,t99,,suono,t99_sfx_01,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,t99_sfx_01_acuto.wav t99_sfx_01_grave.wav,319
+91,t99,,voce,t99_narr_01,NARRATORE,Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,,t99_narr_01_a.wav,321
+92,t99,,voce,t99_maes_01,MAESTRO BATTUTA,"Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.",,t99_maes_01_a.wav,325
+93,t99,,interazione,t99_int_01,,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",,,329

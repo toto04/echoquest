@@ -24,7 +24,9 @@ non cambia il tentativo attuale. La preferenza nuova viene usata dal successivo.
 
 Un round completato registra un evento nascosto `completed:<id>`, una volta sola.
 La colonna facoltativa `sblocca_evento` assegna il bonus previsto dai contenuti.
-Anche una conclusione insieme al Maestro può sbloccarlo. Avanzamenti forzati,
+Anche una conclusione insieme al Maestro può sbloccarlo. La stessa colonna
+può assegnare un evento dopo una scelta narrativa: entrambi i rami della nuova
+scelta della campanella assegnano `bonus:bell-game`, senza giudizio di abilità. Avanzamenti forzati,
 errori e silenzio non assegnano un completamento musicale. Nessun punteggio
 viene mostrato al bambino; non ci sono penalità relazionali.
 
@@ -51,7 +53,10 @@ scelta dello strumento e del concerto. Tutte le righe nuove richiedono l'evento
 - **No:** il Maestro rimanda il duetto a un'altra volta.
 
 Entrambi i rami tornano alla scelta dello strumento e allo stesso concerto e
-finale originali. Il giro «ancora?» riparte dalla Scena 4, senza riproporre il
+finale originali. Se è presente `bonus:bell-game`, questo duetto generico viene
+sostituito dal gioco personalizzato derivato dalla scelta della campanella:
+[diramazioni e ricordi](diramazioni-storia.md). Non si accodano due inviti.
+Il giro «ancora?» riparte dalla Scena 4, senza riproporre il
 bonus ogni volta. Il No alla ripetizione del concerto conduce ancora ai saluti.
 
 Le quattro battute del bonus e la nuova consegna a memoria sono registrate con

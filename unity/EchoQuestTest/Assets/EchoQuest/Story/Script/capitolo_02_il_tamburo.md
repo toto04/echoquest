@@ -264,6 +264,56 @@ Va bene! Il ritmo segreto ti aspetterà qui. Le percussioni sono pazienti: hanno
 
 ---
 
+## Scena 6 — Chi comincia?
+
+**MAESTRO BATTUTA:**
+
+Sbuffo si è fermato sulla porta. Proviamo un gioco diverso: scegliamo chi comincia. Vuoi lasciare a lui il primo soffio? Premi Sì. Se preferisci dare tu il via con le percussioni, premi No.
+
+*[INTERAZIONE: Scelta del capogioco. Sì apre A, ascoltare Sbuffo prima di rispondergli; No apre B, proporre un passo che il vento proverà a seguire. Si aspetta senza richiami.]*
+
+### Ramo A — Prima il vento
+
+**MAESTRO BATTUTA:**
+
+Prima Sbuffo, poi i tuoi colpi. Ascolta questo breve soffio fino in fondo. Dopo, puoi rispondergli con le percussioni che vuoi.
+
+**VENTO:**
+
+Comincio io. Poi mi fermo e ascolto.
+
+*[AUDIO: Un breve soffio di Sbuffo, dalla sua posizione nella sala; poi silenzio.]*
+
+*[INTERAZIONE: Risposta libera con le quattro percussioni, su un accordo morbido. Sbuffo lascia spazio; nessun soffio adattivo durante la risposta. Nessuna valutazione.]*
+
+**VENTO:**
+
+C’è posto per i miei soffi e per i tuoi colpi. Non devo riempire tutto io!
+
+### Ramo B — Prima il tuo passo
+
+**MAESTRO BATTUTA:**
+
+Questa volta inizi tu: dai alle percussioni il passo che preferisci. Sbuffo proverà a seguirti. Puoi anche cambiare ritmo.
+
+**VENTO:**
+
+Ti ascolto. Cerco un posto fra un colpo e l’altro.
+
+*[INTERAZIONE: Suono libero sulle percussioni. I soffi di Sbuffo cercano il passo del bambino con il comportamento adattivo già usato nel capitolo. Nessuna valutazione.]*
+
+**VENTO:**
+
+Seguire qualcuno è diverso da correre da solo. Posso provarci ancora.
+
+*[CONVERGENZA: Entrambi i capigioco tornano al viaggio; nessun ramo modifica il recupero della canzone.]*
+
+**MAESTRO BATTUTA:**
+
+Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.
+
+---
+
 ## Epilogo — Il passo ritrovato
 
 *[AUDIO: Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.]*

@@ -1,0 +1,1957 @@
+EchoQuest — English recording script — chapters 1–5 and shared prompts
+DRAFT FOR REVIEW. Character names retained: Maestro Battuta, Sbuffo, Tocco.
+Only the text between ----- separators is spoken. Do not read headings or filenames.
+Destination: Audio/en; retain Italian recordings. The current recording tool is not language-aware:
+do not run it on this file until a separate English output destination is implemented.
+One English take per line; split lines remain separate for in-story sound insertions.
+Review accent, pronunciation and timing before recording the full batch.
+
+1. p00_narr_01_a.mp3 — Narratore
+-----
+Have you ever listened to a song and wished it would never end? Perhaps a song you love, the kind that makes you want to clap your hands, move your feet, or hum along, even when you don't know all the words. Songs have something special about them. Some make you want to run. Others make you want to sit quietly, perhaps under a blanket, and listen. And others... well, some are so strange that you can't quite decide what they make you want to do!
+-----
+
+2. p00_narr_02_a.mp3 — Narratore
+-----
+Like that one, for example. But do you know the most interesting thing? A song can be made of lots of different sounds. A sound can be long... Or short! It can be gentle, almost a whisper... Or loud and bold! Oh, that's right. I haven't told you about the music room yet. Come along. Let me tell you.
+-----
+
+3. p00_narr_03_a.mp3 — Narratore
+-----
+Imagine a very big room. So big that, if you clap your hands, the sound seems to carry on for a moment after you've stopped. This is where people come together to play musical instruments. Some play instruments that go boom, boom. Others play instruments that go ding, ding. And some make sounds so gentle that they almost seem to be sharing a secret. Together, they form an orchestra. An orchestra is a group of musicians who play together. Each has their own instrument, but they all listen to one another to make one piece of music. And today, in the music room, a very special song is about to begin.
+-----
+
+4. p00_lont_01_a.mp3 — Maestro Battuta
+-----
+Oh, for the love of music! Not again! Where did I put my baton?
+-----
+
+5. p00_lont_02_a.mp3 — Maestro Battuta
+-----
+No, that's a pencil. That's a pen. This... is this a carrot?! Who put a carrot on my music stand?!
+-----
+
+6. p00_narr_04_a.mp3 — Narratore
+-----
+Oh, I think the conductor is about to arrive.
+-----
+
+7. p00_maes_01_a.mp3 — Maestro Battuta
+-----
+Found it! Ladies and gentlemen, musicians one and all, instruments big, small, and every size in between... We're ready! On my signal! One... Two... Three...
+-----
+
+8. p00_narr_05_a.mp3 — Narratore
+-----
+Listen. First you hear one sound. Then another joins in. And another. Each instrument seems to have something to say, but they are all telling the same story. The music keeps growing... When, all of a sudden...
+-----
+
+9. p00_maes_02_a.mp3 — Maestro Battuta
+-----
+Wait a moment. What was that?
+-----
+
+10. p00_maes_03_a.mp3 — Maestro Battuta
+-----
+Hey! Hey, you! You can't just barge in like that! We're giving a concert!
+-----
+
+11. p00_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffffffff...
+-----
+
+12. p00_maes_04_a.mp3 — Maestro Battuta
+-----
+And above all, shut that door!
+-----
+
+13. p00_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffffff... NO!
+-----
+
+14. p00_narr_06_a.mp3 — Narratore
+-----
+Something is wrong. The song is still playing, but it isn't the same. Some sounds have disappeared. Others stop too soon. And the ones that remain can't seem to fit together any more.
+-----
+
+15. p00_maes_05_a.mp3 — Maestro Battuta
+-----
+No, no, no! Wait! Everybody stop!
+-----
+
+16. p00_maes_06_a.mp3 — Maestro Battuta
+-----
+Something's missing. Quite a few things are missing, actually. Where has our music gone?!
+-----
+
+17. p00_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+[laughs] Now I've got the music!
+-----
+
+18. p00_maes_07_a.mp3 — Maestro Battuta
+-----
+What?! Come back here at once!
+-----
+
+19. p00_vent_04_a.mp3 — Vento (Sbuffo)
+-----
+Catch me if you can! [exhales] Ffffffff!
+-----
+
+20. p00_maes_08_a.mp3 — Maestro Battuta
+-----
+That rude wind! First he interrupts the concert, then he takes our sounds, and finally he leaves without even saying goodbye! He could at least have said good morning.
+-----
+
+21. p00_narr_07_a.mp3 — Narratore
+-----
+And so, in the music room, a song has been left unfinished. The instruments are all still there. They can still make sounds. But something is missing. It's like someone telling you a story and stopping at the most exciting part. How will it end? And, more importantly... how do you find a missing song?
+-----
+
+22. s01_maes_01_a.mp3 — Maestro Battuta
+-----
+Hmm... Let's see... A sound here... A sound there... Two missing notes... A rhythm in a terrible muddle... And a baton that keeps slipping out of my hands!
+-----
+
+23. s01_maes_02_a.mp3 — Maestro Battuta
+-----
+Oh, honestly! Is nothing going to work today?!
+-----
+
+24. s01_maes_03_a.mp3 — Maestro Battuta
+-----
+There we are. Now, if only I knew where to begin... Ah! The piano! No, wait... The drum first? Or perhaps...
+-----
+
+25. s01_maes_04_a.mp3 — Maestro Battuta
+-----
+No, no, no! It can't be! That very note is missing! Wait a moment...
+-----
+
+26. s01_maes_05_a.mp3 — Maestro Battuta
+-----
+But... is somebody there? Oh! You! How long have you been here? Don't tell me you heard everything! Even the bit when I was looking for my baton? Even the carrot bit?!
+-----
+
+27. s01_maes_06_a.mp3 — Maestro Battuta
+-----
+Oh dear. How embarrassing. I promise I'm usually a very serious person. Extremely serious! I'm so serious that...
+-----
+
+28. s01_maes_07_a.mp3 — Maestro Battuta
+-----
+Let's start again, shall we?
+-----
+
+29. s01_maes_08_a.mp3 — Maestro Battuta
+-----
+Ahem! Allow me to introduce myself properly. I'm Maestro Battuta! Conductor of this orchestra! Music lover, instrument expert, and, apparently, hopeless at keeping hold of batons.
+-----
+
+30. s01_maes_09_a.mp3 — Maestro Battuta
+-----
+Ah! That's much better. Before every concert, I always tap my baton three times. It's my way of telling the musicians, "Here I am! Listen! We're about to begin!" When you hear those three taps, you can recognise me before I even say a word. Just like that!
+-----
+
+31. s01_maes_10_a.mp3 — Maestro Battuta
+-----
+That's me!
+-----
+
+32. s01_maes_11_a.mp3 — Maestro Battuta
+-----
+I have my baton. And you have something special for making music with me.
+-----
+
+33. s01_maes_12_a.mp3 — Maestro Battuta
+-----
+You're holding something we'll use to make music together. It's called Tocco. It's small enough to fit in the palm of your hand. Take your time exploring it with your fingers. Run them over its surface and find the buttons.
+-----
+
+34. s01_maes_13_a.mp3 — Maestro Battuta
+-----
+There are four. One for your index finger. One for your middle finger. One for your ring finger. And one for your little finger. Four fingers. Four buttons. And once we've met all the instruments... four instruments to play!
+-----
+
+35. s01_maes_14_a.mp3 — Maestro Battuta
+-----
+There are also two buttons for your thumb: Yes and No. You can use them to answer my questions. When voice answers are switched on, you can also say yes or no. The four buttons under your other fingers are for playing music.
+-----
+
+36. s01_maes_15_a.mp3 — Maestro Battuta
+-----
+Well, now we've met... I expect you're wondering what's going on here. Quite right, too! Because, to be honest, I'm wondering the same thing.
+-----
+
+37. s01_maes_16_a.mp3 — Maestro Battuta
+-----
+Did you hear that? That's our problem. But perhaps I'd better start at the beginning. You see, I conduct an orchestra.
+-----
+
+38. s01_maes_17_a.mp3 — Maestro Battuta
+-----
+I listen to every instrument. I give a signal when it's time to start. Another when it's time to stop. I tell them when to play softly. And when to play with more energy! And I do it all with my trusty baton.
+-----
+
+39. s01_maes_18_a.mp3 — Maestro Battuta
+-----
+But remember! The baton doesn't make the music. The instruments do. I help them follow the same song. And, above all, the same rhythm. Oh! Perhaps I haven't explained what rhythm is yet!
+-----
+
+40. s01_maes_19_a.mp3 — Maestro Battuta
+-----
+Let's try a little experiment. We don't need a musical instrument. We don't even need my baton! Our hands will do. Listen.
+-----
+
+41. s01_maes_20_a.mp3 — Maestro Battuta
+-----
+I clapped my hands three times. And I waited the same amount of time between each clap.
+-----
+
+42. s01_maes_21_a.mp3 — Maestro Battuta
+-----
+I clapped three times again. But I changed when the sounds arrived. First, two close together. Then a short pause. And then one more clap. It's a bit like walking. If you take one slow step after another...
+-----
+
+43. s01_maes_22_a.mp3 — Maestro Battuta
+-----
+But if you start running...
+-----
+
+44. s01_maes_23_a.mp3 — Maestro Battuta
+-----
+The time between your steps changes. And so does what you hear. Music can do something like that too! Would you like to hear my favourite rhythm? It's very simple. Listen.
+-----
+
+45. s01_maes_24_a.mp3 — Maestro Battuta
+-----
+That's it! The sound of my baton! Two taps close together, then a third after a short pause. I use it so often that all the musicians recognise me.
+-----
+
+46. s01_maes_25_a.mp3 — Maestro Battuta
+-----
+The piano just copied my rhythm! Wonderful! After everything that's happened, it can still play a little joke on me.
+-----
+
+47. s01_maes_26_a.mp3 — Maestro Battuta
+-----
+[chuckles] All right, all right. Time to be serious again.
+-----
+
+48. s01_maes_27_a.mp3 — Maestro Battuta
+-----
+There... That's the noise I was hoping not to hear again.
+-----
+
+49. s01_maes_28_a.mp3 — Maestro Battuta
+-----
+Sbuffo. That mischievous wind. You know, I don't usually mind the wind. On a hot day, a gentle breeze can be lovely. And when it blows through the trees, it can make some very interesting sounds. But Sbuffo... Oh, Sbuffo is another story! He huffs when he's happy. He huffs when he's angry. He huffs when he's bored. And when somebody politely asks him to stop... he huffs even harder! Once he blew so hard that all my sheet music flew away. It took me three days to put it back in order. Three days! And you wouldn't believe how many times I had to start again!
+-----
+
+50. s01_maes_29_a.mp3 — Maestro Battuta
+-----
+Listen. I remember exactly how that little phrase sounded before the wind arrived. Three notes, one after another.
+-----
+
+51. s01_maes_30_a.mp3 — Maestro Battuta
+-----
+The piano is still here. Its keys work. It can still play lots of notes. But it can't finish that part of our song any more. It's like someone beginning a sentence... "Once upon a time, there was a little..."
+-----
+
+52. s01_maes_31_a.mp3 — Maestro Battuta
+-----
+A little what?! A cat? A dog? A sandwich?! We don't know! The sentence stopped! Something like that can happen in music too. When a piece is missing, part of what we wanted to hear is missing too.
+-----
+
+53. s01_maes_32_a.mp3 — Maestro Battuta
+-----
+Oh, poor piano. It's trying again. But that piece won't come back. And do you know the worst part? Sbuffo didn't just take a piece of the piano's part. He scattered lots of pieces of our song! One instrument has lost a phrase. Another has lost its rhythm. And another can't remember when to join in. If we don't do something, the concert won't be able to start again! It happened so quickly that I didn't even find out where those pieces went.
+-----
+
+54. s01_maes_33_a.mp3 — Maestro Battuta
+-----
+I could run after him...
+-----
+
+55. s01_maes_34_a.mp3 — Maestro Battuta
+-----
+Or perhaps I'd better not. And I can't listen to all the instruments at once. I could really use someone to help me get started. Someone who wants to listen. To discover new sounds. To try, even when something seems difficult.
+-----
+
+56. s01_maes_35_a.mp3 — Maestro Battuta
+-----
+We can discover it all together. I'll tell you how the instruments are made. I'll let you hear their sounds. I'll explain how they work. And once you can recognise them, you can try playing them too!
+-----
+
+57. s01_maes_36_a.mp3 — Maestro Battuta
+-----
+Here's how our journey will work. We'll meet one instrument at a time. We'll listen to it. We'll discover what makes it special. Then we'll help it find the part of the song that Sbuffo took away. Sometimes we'll need to recognise a sound. Sometimes we'll need to remember a rhythm. And sometimes we'll try playing together. Every time we help an instrument, we'll bring back another piece of our song. And little by little... one sound at a time... one rhythm at a time...
+-----
+
+58. s01_maes_37_a.mp3 — Maestro Battuta
+-----
+Our orchestra will be able to play its song again!
+-----
+
+59. s01_maes_38_a.mp3 — Maestro Battuta
+-----
+And who knows? Perhaps along the way we'll discover why Sbuffo decided to steal all that music. Now I think about it, I really don't understand why he did it. But we'll find out later. For now... we have a song to find!
+-----
+
+60. s01_maes_39_a.mp3 — Maestro Battuta
+-----
+I think someone has been listening to our conversation. The piano! It's calling us! But before we go, there's one more little thing I need to ask you.
+-----
+
+61. s01_maes_40_a.mp3 — Maestro Battuta
+-----
+Good idea! Sometimes, before trying to fix something, it helps to listen carefully to what's missing.
+-----
+
+62. s01_maes_41_a.mp3 — Maestro Battuta
+-----
+In the second version, the last note is missing. Now we know what we're looking for.
+-----
+
+63. s01_maes_42_a.mp3 — Maestro Battuta
+-----
+Oh, I like your enthusiasm! Let's go! The piano is waiting. And I think it has plenty of interesting things to tell us!
+-----
+
+64. s01_maes_43_a.mp3 — Maestro Battuta
+-----
+Here it is! Right beside us. The piano is a fascinating instrument. But I won't tell you everything just yet. Where would the fun be in discovering it together?
+-----
+
+65. s01_maes_44_a.mp3 — Maestro Battuta
+-----
+Oh! The piano is saying hello. I think it's glad to have someone listening. Well, young musician. Ready to meet our first instrument?
+-----
+
+66. s01_maes_45_a.mp3 — Maestro Battuta
+-----
+Then... let the music begin!
+-----
+
+67. s02_narr_01_a.mp3 — Narratore
+-----
+The piano's last note hangs in the air for a few seconds. Then everything is quiet again. Maestro Battuta stops beside the instrument. For once, he isn't rushing, muttering, or dropping his baton. He's listening.
+-----
+
+68. s02_maes_02_a.mp3 — Maestro Battuta
+-----
+Press a key, a string vibrates, and you hear a sound! And guess what? From now on, the button under your index finger is a piano key. Press it and make the string vibrate!
+-----
+
+69. s02_maes_03_a.mp3 — Maestro Battuta
+-----
+Now listen to these two sounds.
+-----
+
+70. s02_maes_04_a.mp3 — Maestro Battuta
+-----
+The first is low: deep, like a very low voice. The second is high: lighter, like a voice going up. Can you hear it changing, little by little?
+-----
+
+71. s02_maes_05_a.mp3 — Maestro Battuta
+-----
+When I try making a high voice, I sound like a whistling kettle! Peee! Ahem... Better leave that to the piano. Do you know why its full name is pianoforte? Those are Italian words: piano means soft, and forte means loud. It can play gently, or with more energy. Now listen carefully and tell me: do you think these are the same notes?
+-----
+
+72. s02_maes_06_a.mp3 — Maestro Battuta
+-----
+The notes were the same. Only the energy changed. Low and high tell us about pitch. Soft and loud tell us how much energy we put into playing. More than three hundred years ago, in Italy, a craftsman named Bartolomeo Cristofori built one of the first pianos so it could go from soft to loud. That's where the name comes from! Oh, I've been doing all the talking. Will you play something else for us?
+-----
+
+73. s02_maes_07_a.mp3 — Maestro Battuta
+-----
+Oh. There it is again: the missing piece. The piano isn't broken. Its keys work. You've heard them yourself. It's that phrase of the song that Sbuffo muddled up. To put it back together, we'll need to listen, remember the rhythm, and put the sounds in the right places. And this time we'll do it together!
+-----
+
+74. s02_maes_09_a.mp3 — Maestro Battuta
+-----
+You chose the low sound! It has a deep voice, doesn't it? From now on, the button under your index finger sounds like this.
+-----
+
+75. s02_maes_10_a.mp3 — Maestro Battuta
+-----
+You chose the high sound! It has a light voice, doesn't it? From now on, the button under your index finger sounds like this.
+-----
+
+76. s02_maes_11_a.mp3 — Maestro Battuta
+-----
+Let's have it play my rhythm. Listen to the piano, then play it back.
+-----
+
+77. s02_maes_12_a.mp3 — Maestro Battuta
+-----
+Hear that? The same rhythm can have different voices, low or high. Our piano is ready. And so are you. Soon we'll hear a little phrase and try playing it back. If it doesn't work straight away, we try again. That's what musicians do. Once, I started conducting after the orchestra had already finished!
+-----
+
+78. s02_maes_13_a.mp3 — Maestro Battuta
+-----
+All right, all right. Let's not tell everyone. Take a breath... and here we go.
+-----
+
+79. s02_narr_02_a.mp3 — Narratore
+-----
+The first instrument of the journey is ready to play with you. The orchestra's song is still unfinished. But now you know where to begin.
+-----
+
+80. s03_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffffff... Heeeey! Maestro Battutaaaa! What are you doing? Looking for the sounds I took?
+-----
+
+81. s03_maes_01_a.mp3 — Maestro Battuta
+-----
+Sbuffo! Give that music back at once! It isn't yours!
+-----
+
+82. s03_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+[laughs] Want the first piece of the song? Then challenge me! I'll play, and you play it back. If you can, I'll give it back. But you'll never manage it!
+-----
+
+83. s03_maes_02_a.mp3 — Maestro Battuta
+-----
+We'll see about that. And I'm not alone. I have a new musician helping me!
+-----
+
+84. s03_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+[laughs] We'll see! Listen to my theme tune!
+-----
+
+85. s03_maes_03_a.mp3 — Maestro Battuta
+-----
+That's his music: three mischievous notes. Here's how the challenge works. The piano plays a short phrase twice. Then you'll hear my TOCK. That means it's your turn. Play it back with Tocco. You don't need to be perfect. It's the rhythm that matters. Oh, I nearly forgot! You'll need the button under your middle finger too. That's another piano key. Try pressing it.
+-----
+
+86. s03_maes_04_a.mp3 — Maestro Battuta
+-----
+Here's the first phrase. Listen.
+-----
+
+87. s03_maes_05_a.mp3 — Maestro Battuta
+-----
+TA... TA-TA! First a sound, then a pause, then two sounds close together. Careful: it's the other way round from my TAP, TAP... TOCK! First one, then two. Ready? Here we go!
+-----
+
+88. s03_maes_06_a.mp3 — Maestro Battuta
+-----
+Listen: Sbuffo changed a note! Now your middle finger plays the note in the middle.
+-----
+
+89. s03_maes_07_a.mp3 — Maestro Battuta
+-----
+The piano is finding its song again! But Sbuffo has mixed up the notes once more. Now the phrase starts with your ring finger: ring finger, middle finger, index finger. Listen carefully, then play it back!
+-----
+
+90. s03_vent_04_a.mp3 — Vento (Sbuffo)
+-----
+What?! Impossible! [exhales] Fffff... All right, all right. Keep your note! But you'll never find the others!
+-----
+
+91. s03_maes_08_a.mp3 — Maestro Battuta
+-----
+Did you hear? The note! It's back! You put it in the right place! I've conducted so many concerts, but I've never found a piece of a song with Tocco's help before! I'd say this is a day to remember. If I forget it, Sbuffo will never let me hear the end of it.
+-----
+
+92. s04_narr_01_a.mp3 — Narratore
+-----
+The piano plays again. Its notes follow one another without stopping. The little phrase that the wind broke is finally complete. And as the piano plays, something new happens.
+-----
+
+93. s04_maes_01_a.mp3 — Maestro Battuta
+-----
+Oh! Did you hear? A little bell! When we find a piece of the song, the other instruments begin finding their places too. Come on, let's play with them! Press the buttons whenever you like. Whichever note you choose will fit the music.
+-----
+
+94. s04_maes_02_a.mp3 — Maestro Battuta
+-----
+Wonderful! Do you know what makes me happiest? Now you know the piano too. You know there are vibrating strings inside it. You've heard its low and high sounds. And you've learned to play it with Tocco. So, technically... you've just become a musician in our orchestra!
+-----
+
+95. s04_maes_03_a.mp3 — Maestro Battuta
+-----
+Normally, I'd give you a certificate. But Sbuffo took my papers too. So for now, you'll have to make do with a round of applause.
+-----
+
+96. s04_maes_04_a.mp3 — Maestro Battuta
+-----
+Oh. Sorry. I got a bit carried away.
+-----
+
+97. s04_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffffff... Hey! That's the note I took! I hid it really well!
+-----
+
+98. s04_maes_05_a.mp3 — Maestro Battuta
+-----
+Perhaps not quite well enough.
+-----
+
+99. s04_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+You'll never find them all! And I don't understand why you like playing together so much anyway. I can make plenty of noise all by myself! Listen! [exhales] FFFFFFFFF!
+-----
+
+100. s04_maes_06_a.mp3 — Maestro Battuta
+-----
+Yes, Sbuffo. We know you're very good at blowing.
+-----
+
+101. s04_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+Then why don't you listen to me?! Never mind! You're not getting the other sounds back! [exhales] Ffffff!
+-----
+
+102. s04_maes_07_a.mp3 — Maestro Battuta
+-----
+Did you hear what he said? "Why don't you listen to me?" Strange. I've never heard Sbuffo talk like that. Tell me: do you think Sbuffo only wants to cause trouble?
+-----
+
+103. s04_maes_08_a.mp3 — Maestro Battuta
+-----
+Perhaps. Usually he comes in, blows, makes a mess, and runs away. But today, there was something different in his voice.
+-----
+
+104. s04_maes_09_a.mp3 — Maestro Battuta
+-----
+I think so too. Perhaps he doesn't just want to steal music. Perhaps he wants someone to listen to him.
+-----
+
+105. s04_maes_10_a.mp3 — Maestro Battuta
+-----
+We'll find out along the way. For now, we need to keep finding our song.
+-----
+
+106. s04_maes_11_a.mp3 — Maestro Battuta
+-----
+Well, young musician! Ready for the next adventure? This time I won't choose which instrument we visit. You will.
+-----
+
+107. s05_maes_02_a.mp3 — Maestro Battuta
+-----
+They both need our help, but we can't visit them both at once. Which would you like to meet first? For the drum, press the button under your index finger. For the bell, press the button under your middle finger. There's no wrong choice. Our song needs them both.
+-----
+
+108. e00_narr_01_a.mp3 — Narratore
+-----
+Your first adventure has just ended. You've met Maestro Battuta and the piano. And you've helped the orchestra find the first piece of its song. But the journey has only just begun. The drum, the bell, and the flute are still waiting to find their parts. Sbuffo scattered many more sounds. And who knows why he wants everyone to listen only to him?
+-----
+
+109. e00_maes_01_a.mp3 — Maestro Battuta
+-----
+Hey! Before we go, let's play the first phrase of the challenge one more time: TA... TA-TA. I'll play it, and you play it back with your index finger!
+-----
+
+110. e00_maes_03_a.mp3 — Maestro Battuta
+-----
+Don't say a word. Please.
+-----
+
+111. e00_narr_02_a.mp3 — Narratore
+-----
+The first note is back. But the song still needs you. Your EchoQuest journey continues...
+-----
+
+112. t00_narr_01_a.mp3 — Narratore
+-----
+In the music room, the piano has found its piece of the song. But in one corner, someone is having trouble keeping the beat.
+-----
+
+113. t00_maes_01_a.mp3 — Maestro Battuta
+-----
+Can you hear it too? It's the percussion family! The drum you heard is one of them. Drums have a very long history. More than two thousand years ago, people in ancient Egypt played drums made of wood and skin. Some hung around the player's neck, leaving both hands free to strike them! Our percussion family usually keeps the whole orchestra in step. Today, its rhythm keeps stumbling. Sbuffo must have been here too. Let's meet them. They're on the left. Follow me... and mind the carrot on the floor. Don't ask why there's a carrot on the floor.
+-----
+
+114. t01_maes_01_a.mp3 — Maestro Battuta
+-----
+Here we are. A little family of percussion instruments is waiting for us. They make sounds when you strike them. The snare drum has a skin stretched across a round body. Underneath, little metal wires vibrate and rattle. The timpani drum has a skin stretched over a large, hollow metal bowl. The cymbal is a metal disc. Imagine your hands following its edge all the way round. The cowbell is hollow metal, with an opening. You strike it on the outside with a beater. Each body vibrates differently. Listen to them one at a time.
+-----
+
+115. t01_maes_02_a.mp3 — Maestro Battuta
+-----
+Do you know what percussion does in an orchestra? Keeps the beat. It's like a heartbeat: it beats steadily, and the other instruments can follow. Listen to the snare drum.
+-----
+
+116. t01_maes_03_a.mp3 — Maestro Battuta
+-----
+Now you have four percussion instruments! Your index finger plays the snare: a crisp hit with a rattle. Your middle finger plays the deep timpani. Your ring finger plays the ringing metal cymbal. And your little finger plays the cowbell. Try them however you like. There's no wrong hit!
+-----
+
+117. t01_maes_04_a.mp3 — Maestro Battuta
+-----
+What a wonderful racket! Every finger has a different sound. Let's try your little finger now. The cowbell is under it. Press!
+-----
+
+118. t01_maes_05_a.mp3 — Maestro Battuta
+-----
+Now listen to the snare drum: before Sbuffo came... and today. The sound is the same. It's the rhythm that Sbuffo muddled up!
+-----
+
+119. t01_maes_06_a.mp3 — Maestro Battuta
+-----
+Sbuffo blew away their steady beat. An orchestra without a beat is like a group trying to sing together, but everyone starts at a different time. I'd still be on my first "la" when everyone else had finished!
+-----
+
+120. t02_maes_01_a.mp3 — Maestro Battuta
+-----
+The percussion family needs someone to remind it how a steady beat goes. Let's try this: the orchestra plays, and you keep the beat with your index finger on the snare drum, along with the music. First, listen to my count.
+-----
+
+121. t02_maes_02_a.mp3 — Maestro Battuta
+-----
+Well done! Now something a little harder. Halfway through, the music will become very quiet. Only a soft rustling sound will remain. You'll need to keep the beat yourself, without stopping.
+-----
+
+122. t02_maes_03_a.mp3 — Maestro Battuta
+-----
+Hear that? The snare drum is keeping step with you again! Now a question for your ears. The same beat can be slow as a snail or fast as a rabbit. In music, that speed is called tempo. Listen to these two.
+-----
+
+123. t02_maes_04_a.mp3 — Maestro Battuta
+-----
+And now?
+-----
+
+124. t02_maes_05_a.mp3 — Maestro Battuta
+-----
+I'll tell you a secret. When I conduct, I sometimes go as fast as a rabbit when I should be a snail. Luckily, the percussion family always brings me back to the right pace. When it isn't stumbling, of course.
+-----
+
+125. t03_maes_01_a.mp3 — Maestro Battuta
+-----
+Percussion instruments don't talk like us. But we can give their rhythms words. First I'll say the syllables once, in time with the music. Then you'll hear the same rhythm on the snare drum. After my TOCK, it's your turn: play it back with your index finger. Let's start with apple: two evenly spaced hits.
+-----
+
+126. t03_maes_02_a.mp3 — Maestro Battuta
+-----
+Second word: butterfly. Two quick hits, then one with a longer pause after it. First the syllables, just once. Then listen to the snare drum, and try after the TOCK.
+-----
+
+127. t03_maes_03_a.mp3 — Maestro Battuta
+-----
+Third word: caterpillar. Two hits close together, then two more, further apart. Listen to the syllables once, then the rhythm on the snare drum. At the TOCK, you try.
+-----
+
+128. t03_maes_04_a.mp3 — Maestro Battuta
+-----
+You're a percussion player already! Now the same word gets a different sound. Play the two quick hits on the cymbal with your ring finger. Play the long one on the snare with your index finger. Listen, then try!
+-----
+
+129. t03_maes_05_a.mp3 — Maestro Battuta
+-----
+Did you hear? That rhythm sounds like a horse galloping! And that's exactly the piece of our song the percussion family lost: the gallop. Listen to how it sounded before Sbuffo came.
+-----
+
+130. t03_maes_06_a.mp3 — Maestro Battuta
+-----
+Poor percussion family. The gallop is only a memory now. Let's help them play it again!
+-----
+
+131. t04_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffffff... You again! Found the percussion family, have you? Too bad! I taught them a new gallop. Backwards! Listen. Mine is much better!
+-----
+
+132. t04_maes_01_a.mp3 — Maestro Battuta
+-----
+Backwards?! Wait, wait. Young musician, help me out. Let's have our percussion instruments play both rhythms. The first is the one from the memory. The second is the one Sbuffo turned round. Listen carefully!
+-----
+
+133. t04_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+Hmph! All right, all right. A challenge! If you play back all my rhythms, the percussion family gets the gallop back. But I warn you: I'm very fast!
+-----
+
+134. t04_maes_02_a.mp3 — Maestro Battuta
+-----
+Music doesn't race, Sbuffo. It walks. And we follow it. Young musician, this challenge works like the piano one. You hear a rhythm, then my TOCK, and it's your turn. In the first two rounds, you'll hear the phrase twice. Then, careful: just once! Ready? Here we go!
+-----
+
+135. t04_maes_03_a.mp3 — Maestro Battuta
+-----
+Now just once! Two sounds: cymbal and snare drum!
+-----
+
+136. t04_maes_04_a.mp3 — Maestro Battuta
+-----
+Hear that? The music has come home! Now the real gallop: ring finger, ring finger, little finger... then again, and your middle finger at the end!
+-----
+
+137. t04_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+Nooo... How did you do that?! That was my favourite gallop!
+-----
+
+138. t05_maes_01_a.mp3 — Maestro Battuta
+-----
+Nearly there! Now you start. Remember the piano rhythm you found? This time, play it on percussion: index finger, middle finger, index finger. Snare, timpani, snare. Nobody plays it first. You remember it yourself!
+-----
+
+139. t05_maes_02_a.mp3 — Maestro Battuta
+-----
+And now, the final hit! I'll count three beats. On the fourth, press a button. Let's make all the percussion instruments sound together!
+-----
+
+140. t05_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Fffff... My backwards gallop... It was nice too, you know. I'm leaving!
+-----
+
+141. t05_maes_03_a.mp3 — Maestro Battuta
+-----
+The gallop is back! You put it in its place. But... listen to Sbuffo over there. He blows in gusts without any steady beat. Just like the percussion family before. Perhaps nobody has ever played with him. Shall we try? Keep the beat on the snare drum, and let's hear what happens.
+-----
+
+142. t05_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+Hey... What was that? Was I blowing... along with someone? [exhales] Fff... I don't know! I'm really leaving now!
+-----
+
+143. t05_maes_04_a.mp3 — Maestro Battuta
+-----
+For a moment, Sbuffo blew in time. Did you hear it too? Perhaps the wind doesn't just want to steal. Perhaps he's never had anyone to keep step with.
+-----
+
+144. t05_maes_05_a.mp3 — Maestro Battuta
+-----
+Before we say goodbye, I have a surprise for our bravest percussion players. Remember the bass when the music came home? It played a secret rhythm, a little uneven. Would you like to try it? Press Yes to try, or No to say goodbye to the percussion family.
+-----
+
+145. t05_maes_06_a.mp3 — Maestro Battuta
+-----
+Listen carefully: three hits on the timpani, with a little space between them. Then the snare comes in, with your index finger. This last hit is closer to the one before it. That's the secret rhythm!
+-----
+
+146. t05_maes_07_a.mp3 — Maestro Battuta
+-----
+The percussion family's secret rhythm! Few musicians can play it on their first try. It took me three years. And a carrot.
+-----
+
+147. t05_maes_08_a.mp3 — Maestro Battuta
+-----
+All right! The secret rhythm will be waiting here. Percussion instruments are patient. They've learned to keep the beat, not to race.
+-----
+
+148. t99_narr_01_a.mp3 — Narratore
+-----
+The percussion family has found its beat, and the orchestra's song has its gallop again. But Sbuffo scattered many more sounds. And for one moment, just one, the wind blew in time with someone.
+-----
+
+149. t99_maes_01_a.mp3 — Maestro Battuta
+-----
+The gallop is in your songbook now. From the menu, you can listen to it and play it whenever you like. Other instruments are waiting for us. Would you like to visit the next one now? Press Yes to go, or No to return to the menu.
+-----
+
+150. c00_narr_01_a.mp3 — Narratore
+-----
+In the music room, on the right, a little bell keeps asking the same question. Once, then again. And it waits. But the answer never comes.
+-----
+
+151. c00_maes_01_a.mp3 — Maestro Battuta
+-----
+Ah, the bell! Did you hear? It's asking a question. In our song, its question was always followed by an answer. But today... nothing. Sbuffo stole its answer!
+-----
+
+152. c00_maes_02_a.mp3 — Maestro Battuta
+-----
+Poor bell. Bells have a long history too. In ancient Roman times, about two thousand years ago, people rang small metal bells. Some hung around animals' necks, tinkling as they walked. But ours belongs to the orchestra! Let's go and meet it, on the right. Walk softly. Bells can be a little shy.
+-----
+
+153. c01_maes_01_a.mp3 — Maestro Battuta
+-----
+Here it is. Our bell has a handle and a small, hollow metal body. From the handle, the body widens to a round rim, with its opening facing down. Imagine a finger following that rim all the way round. A little piece of metal hangs inside. It's called the clapper. When you shake the handle, the clapper hits the wall from inside. The metal vibrates, which means it trembles very quickly. It keeps moving after the hit. That's why the sound hangs in the air. Listen.
+-----
+
+154. c01_maes_02_a.mp3 — Maestro Battuta
+-----
+Its sound is high and clear, like a light voice that carries a long way. Now your buttons are bells! Play however you like. Every bell sounds good with all the others.
+-----
+
+155. c01_maes_03_a.mp3 — Maestro Battuta
+-----
+What a lovely bell concert! Did you notice how each sound keeps vibrating? Now listen: first I'll let it ring... then I'll stop it with my hand.
+-----
+
+156. c01_maes_04_a.mp3 — Maestro Battuta
+-----
+Let's play a game. I'll ring the bell just once. If the sound is long, press your index finger. If it's short, press your middle finger.
+-----
+
+157. c01_maes_05_a.mp3 — Maestro Battuta
+-----
+You have excellent ears. Last time, I confused a little bell with the doorbell. I opened the door, and nobody was there. Just a carrot.
+-----
+
+158. c02_maes_01_a.mp3 — Maestro Battuta
+-----
+The bell has a habit: it hides! To find it, you'll need your ears. When it rings on the left, press your index finger. When it rings on the right, press your middle finger. Ready?
+-----
+
+159. c02_maes_02_a.mp3 — Maestro Battuta
+-----
+Found it! Now a different game. How many times does it ring? Listen to the chimes, then press your index finger the same number of times.
+-----
+
+160. c03_maes_01_a.mp3 — Maestro Battuta
+-----
+The bell always says hello like this! Two notes: one high, then one a little lower. The first is under your little finger. Press the button under your little finger!
+-----
+
+161. c03_maes_02_a.mp3 — Maestro Battuta
+-----
+Now listen to the greeting. First the bell plays it twice, then you'll hear my TOCK, and you play it back. Little finger, then ring finger.
+-----
+
+162. c03_maes_03_a.mp3 — Maestro Battuta
+-----
+Hello to you too! And now the bell's favourite phrase: ding, dong, ding. Ring finger, little finger, ring finger.
+-----
+
+163. c03_maes_04_a.mp3 — Maestro Battuta
+-----
+Did you notice something? Those phrases hang in the air, like someone calling "Hello...?" and waiting. They're questions. Listen: first the bell's phrase, then another phrase.
+-----
+
+164. c03_maes_05_a.mp3 — Maestro Battuta
+-----
+This phrase that comes home is called the swing. It goes up and comes back down: middle finger, ring finger, middle finger. From now on, it's your phrase. Play it back!
+-----
+
+165. c04_maes_01_a.mp3 — Maestro Battuta
+-----
+Now let's play like two friends having a conversation. The bell asks a question, and you answer with your swing. The same one every time. Whatever the bell asks, your swing comes home.
+-----
+
+166. c04_maes_02_a.mp3 — Maestro Battuta
+-----
+Well done! Now a longer question. Listen: it goes up, and up... and stays high. The answer is almost the same. Only the last note changes. Instead of staying high, it comes down, home, to your middle finger.
+-----
+
+167. c04_maes_03_a.mp3 — Maestro Battuta
+-----
+Now I'll play the answer Sbuffo stole from the bell. Listen to the memory: first the question, then the answer.
+-----
+
+168. c04_maes_04_a.mp3 — Maestro Battuta
+-----
+You've got it! Now you know the bell's answer too. Let's hope Sbuffo can't hear us...
+-----
+
+169. c05_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffffff... Questions, answers, questions, answers... How boring! I've got the bell's answer, and I'm not giving it back! Unless... let's play a game. I ask the questions, and you answer. If you get it wrong, I keep the answer forever!
+-----
+
+170. c05_maes_01_a.mp3 — Maestro Battuta
+-----
+We accept! But no tricks, Sbuffo. Young musician, first you'll play the bell's phrases back, as usual. Then come the real questions. You won't copy those. You'll answer them. Ready? Here we go!
+-----
+
+171. c05_maes_02_a.mp3 — Maestro Battuta
+-----
+Now the real question! Don't copy it. Answer it, just like in the memory!
+-----
+
+172. c05_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+Grrr! All right, you knew that one. But not this one! This question is brand new!
+-----
+
+173. c05_maes_03_a.mp3 — Maestro Battuta
+-----
+A new question means a new answer. Make one up! Play any notes you like, as long as the last one comes home to your middle finger. Your swing will work beautifully too.
+-----
+
+174. c05_maes_04_a.mp3 — Maestro Battuta
+-----
+And now the final chime! I'll tap my baton three times. On the fourth beat, ring the bell: one single, clear chime.
+-----
+
+175. c05_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffff... You won. Keep your answer. Nobody ever answers me anyway.
+-----
+
+176. c05_maes_05_a.mp3 — Maestro Battuta
+-----
+Did you hear? Sbuffo asked a question too. Perhaps it's the first time anyone has listened. Would you like to answer him? Any answer will do. If the last note comes home to your middle finger, it'll sound even lovelier.
+-----
+
+177. c05_vent_04_a.mp3 — Vento (Sbuffo)
+-----
+You... you answered me? Nobody... nobody's ever done that before. [exhales] Fff... I have to go. But... thank you.
+-----
+
+178. c05_maes_06_a.mp3 — Maestro Battuta
+-----
+"Thank you." Sbuffo said thank you! In all these years, I've never heard him say that. Perhaps the wind doesn't just want to steal. Perhaps he wants someone to answer him.
+-----
+
+179. c05_maes_07_a.mp3 — Maestro Battuta
+-----
+Before we say goodbye, I have a surprise for our bravest musicians. The bell knows a lullaby that rocks in a different way: one, two, three... one, two, three. Would you like to try? Press Yes to try, or No to say goodbye to the bell.
+-----
+
+180. c05_maes_08_a.mp3 — Maestro Battuta
+-----
+Listen to how it rocks: a long note and a short one, a long note and a short one... and at the end, a very long note that falls asleep.
+-----
+
+181. c05_maes_09_a.mp3 — Maestro Battuta
+-----
+Shhh... I think Sbuffo has fallen asleep somewhere too. Or perhaps it's me who's falling asleep.
+-----
+
+182. c05_maes_10_a.mp3 — Maestro Battuta
+-----
+All right! The lullaby will wait here for you. Bells are very patient. They can keep ringing for a long time.
+-----
+
+183. c99_narr_01_a.mp3 — Narratore
+-----
+The bell has found its answer, and the orchestra's song has its ending again: the one that comes home. But Sbuffo scattered many more sounds. And today, for the first time, someone answered the wind.
+-----
+
+184. c99_maes_01_a.mp3 — Maestro Battuta
+-----
+The bell's question and answer are in your songbook now. From the menu, you can listen and play whenever you like. Other instruments are waiting for us. Would you like to visit the next one now? Press Yes to go, or No to return to the menu.
+-----
+
+185. f00_narr_01_a.mp3 — Narratore
+-----
+In the music room, the song is almost whole again. The piano has found its phrase, the percussion family its gallop, and the bell its answer. But there's a gap in the middle of the song. That's where the flute should sing. And this is how the flute sings today...
+-----
+
+186. f00_maes_01_a.mp3 — Maestro Battuta
+-----
+Poor flute! All the notes are there. I can hear them: C, A, F. But they come out very short, as though it's running out of air. Do you know what that means? Sbuffo didn't steal its notes. He stole its breath!
+-----
+
+187. f00_maes_02_a.mp3 — Maestro Battuta
+-----
+The flute is at the far end of the room, near the window. Let's go over. Gently, though. The flute has a delicate sound, and today it's a little tired.
+-----
+
+188. f01_maes_01_a.mp3 — Maestro Battuta
+-----
+Here it is. Our flute is a wooden tube, about as long as your arm from shoulder to hand. It's hollow inside, and its surface is smooth. At the top is a narrow tip, like a little beak. That's where you put your lips and blow. Along the tube is a row of round holes. Your fingers close and open them. When you blow, air enters the tube and vibrates: it moves backwards and forwards very quickly. It's the air that sings, not the wood! Covering a hole changes the vibrating column of air, and the note changes. Listen.
+-----
+
+189. f01_maes_02_a.mp3 — Maestro Battuta
+-----
+Perhaps you've heard someone at school play a flute like this. It's called a recorder. Flutes are among the oldest instruments in the world. In a cave in Germany, people found one made from a large bird's thin bone, with five holes. It's about thirty-five thousand years old. So old that nobody knows what song it played. And today, you get to play the flute! Your four buttons are like the flute's holes: each finger chooses a note. But the flute needs air to sing too. Tocco has a little ear that hears you blowing. Hold down a button and blow gently towards Tocco, as though you're carefully blowing out a little candle. As long as you blow, the note sings.
+-----
+
+190. f01_maes_03_a.mp3 — Maestro Battuta
+-----
+Hear that? The flute has a little breath again! Now a test for a real flute player. Hold your middle finger down and keep the note going while I count to four. Ready? Start whenever you like.
+-----
+
+191. f01_maes_04_a.mp3 — Maestro Battuta
+-----
+Four! What a lovely long note. Now try your little finger. That's the flute's highest note.
+-----
+
+192. f01_maes_05_a.mp3 — Maestro Battuta
+-----
+Well done. The first time I played a flute, I blew so hard that it squeaked. The neighbour's cat ran onto the roof. It didn't come down until evening.
+-----
+
+193. f02_maes_01_a.mp3 — Maestro Battuta
+-----
+Music has long notes and short notes, just like words. Listen to this: "blow... slooow". The first part is short. The second is very long. The flute plays it like this: your middle finger twice, first short, then long. Then you'll hear my TOCK, and it's your turn.
+-----
+
+194. f02_maes_02_a.mp3 — Maestro Battuta
+-----
+Blow... slooow! Now a phrase that goes down, like sliding down a slide: "up... dooown". Ring finger short, middle finger long.
+-----
+
+195. f02_maes_03_a.mp3 — Maestro Battuta
+-----
+Now listen carefully. I'll play the same phrase twice. First, how the flute plays it today, without its breath. Then, how it played before Sbuffo came.
+-----
+
+196. f03_maes_01_a.mp3 — Maestro Battuta
+-----
+Now I'll play the piece of the song Sbuffo stole from the flute. Listen to the memory, and tell me whether you recognise it.
+-----
+
+197. f03_maes_02_a.mp3 — Maestro Battuta
+-----
+Did you recognise it? It's the piano's phrase! The one you found on your first adventure. It comes twice in the song. The piano plays it the first time, and the flute the second time. But the flute sings it with long notes, because it has breath. Let's try the first piece: little finger, ring finger, then a very long middle-finger note.
+-----
+
+198. f03_maes_03_a.mp3 — Maestro Battuta
+-----
+And now the second piece. You know this one very well. It's our TA... TA-TA! Index finger long, then middle finger and index finger.
+-----
+
+199. f03_maes_04_a.mp3 — Maestro Battuta
+-----
+You've got it! The opening of the song, with all its breath. Now we just need to bring it back to the flute. And I think I know who will try to stop us...
+-----
+
+200. f04_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Fffff... There you are. The piano, the percussion, the bell... you've taken everything back! But not the flute's breath. Breath belongs to me. I'm the wind! Who knows more about blowing than I do? And I've got a flute too. Listen!
+-----
+
+201. f04_maes_01_a.mp3 — Maestro Battuta
+-----
+That's a pan flute. It isn't just one tube. It's a row of reed tubes, tied together from longest to shortest. Reeds are plants with hollow stems. There are no finger holes. You blow across the edge of a tube, and each tube has its own note. Long tubes make low notes; short tubes make high ones. People in ancient Greece played it thousands of years ago. Its name comes from Pan, a character in their stories: a god of the woods and shepherds who, according to the legend, was always playing it.
+-----
+
+202. f04_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+Well done, Maestro. But the lesson's over. Time to play!
+-----
+
+203. f04_maes_02_a.mp3 — Maestro Battuta
+-----
+Then let's have a challenge, Sbuffo. Your notes against ours. Young musician, Sbuffo will play the flute's phrases, and you'll play them back. Mind the long notes! If we manage it, the flute gets its breath back. Ready? Here we go!
+-----
+
+204. f04_maes_03_a.mp3 — Maestro Battuta
+-----
+Sbuffo put his notes where the flute's notes should be! Now we'll put them right. Listen: the backing music is coming home.
+-----
+
+205. f04_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+Grrr... All right, you knew that one. But I'm not playing the next piece! Guess it yourself, if you can!
+-----
+
+206. f04_maes_04_a.mp3 — Maestro Battuta
+-----
+Never mind, Sbuffo. Our musician already knows it. Play the second piece from memory. Our TA... TA-TA, with a long first note.
+-----
+
+207. f04_maes_05_a.mp3 — Maestro Battuta
+-----
+And now the longest note of all: the one that finishes the phrase. I'll tap my baton three times. On the fourth beat, press your middle finger and hold the note until the end of the bar, while the whole orchestra plays with you.
+-----
+
+208. f05_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Ffff... You won. As always. Keep your breath.
+-----
+
+209. f05_maes_01_a.mp3 — Maestro Battuta
+-----
+Wait, Sbuffo. Don't run away this time. I've spoken to the percussion family and the bell. The percussion family told me nobody has ever played with you. And the bell told me nobody has ever answered your questions. Is that true?
+-----
+
+210. f05_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+When I arrive, everyone shuts the windows.
+-----
+
+211. f05_maes_02_a.mp3 — Maestro Battuta
+-----
+Then today we'll try something new. Sbuffo, blow gently, as only you can. And you, young musician, play the flute with him. Long notes, whichever you like. There's no winning or losing here. We're just playing together.
+-----
+
+212. f05_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+Is... is this what it feels like? When someone plays with you?
+-----
+
+213. f05_maes_03_a.mp3 — Maestro Battuta
+-----
+Exactly. Sbuffo, tomorrow we're giving the concert again. The one that was interrupted. This time, from beginning to end. Would you like to come too?
+-----
+
+214. f05_vent_04_a.mp3 — Vento (Sbuffo)
+-----
+Me? But I can't play anything. I have no hands, and no instrument. All I can do is blow.
+-----
+
+215. f05_maes_04_a.mp3 — Maestro Battuta
+-----
+Leave that to us. We'll find a place for the wind.
+-----
+
+216. f05_maes_05_a.mp3 — Maestro Battuta
+-----
+Before we say goodbye, a challenge for our bravest flute players. Can you play the flute's whole piece in one breath? The opening and the TA... TA-TA, one after the other, without stopping. Would you like to try? Press Yes to try, or No to say goodbye to the flute.
+-----
+
+217. f05_maes_06_a.mp3 — Maestro Battuta
+-----
+Listen to the flute. Two pieces, joined together. Then it's your turn. If you're using breath control, try to keep blowing gently until the end.
+-----
+
+218. f05_maes_07_a.mp3 — Maestro Battuta
+-----
+All in one breath! To play it like that, I have to fill myself with air like a balloon. Afterwards, I feel a little dizzy.
+-----
+
+219. f05_maes_08_a.mp3 — Maestro Battuta
+-----
+All right! The challenge will wait here for you. The flute is patient. It knows how to wait for the right breath.
+-----
+
+220. f99_narr_01_a.mp3 — Narratore
+-----
+The flute has found its breath, and the orchestra's song is whole again. All its pieces are back in their places. But the concert was never finished. And somewhere, near a window, a wind is thinking about tomorrow.
+-----
+
+221. f99_maes_01_a.mp3 — Maestro Battuta
+-----
+The flute's opening phrase is in your songbook now. From the menu, you can listen and play whenever you like. And now... the concert is waiting for us! Would you like to go straight there? Press Yes to go, or No to return to the menu.
+-----
+
+222. o00_narr_01_a.mp3 — Narratore
+-----
+Today, there's a concert in the music room. A concert is when musicians play together for people who have come to listen. This is the very concert the wind once interrupted. The piano, percussion, bell, and flute are all in their places. And each has its piece of the song again.
+-----
+
+223. o00_maes_01_a.mp3 — Maestro Battuta
+-----
+Nearly ready! Piano, ready? Percussion? Bell? Flute? Good. There's just one thing missing... or rather, someone.
+-----
+
+224. o00_maes_02_a.mp3 — Maestro Battuta
+-----
+Did you hear? Someone is knocking at the window. That's never happened before! Usually, the wind just comes straight in.
+-----
+
+225. o00_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+[exhales] Fff... May I come in? I knocked. I was gentle. I didn't blow anything away. Almost anything.
+-----
+
+226. o00_maes_03_a.mp3 — Maestro Battuta
+-----
+Come in, Sbuffo. We've been waiting for you.
+-----
+
+227. o01_maes_01_a.mp3 — Maestro Battuta
+-----
+Before we begin, Sbuffo, there's something we'd like to know. Why did you steal our song?
+-----
+
+228. o01_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+I... I go everywhere. Over the sea, through the trees, along streets, inside houses. And everywhere I go, I hear music. Someone singing in a kitchen. A radio. A marching band: lots of musicians playing as they walk down the street. But when I come closer, the same thing always happens.
+-----
+
+229. o01_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+Everyone shuts the windows. "There's a draught!" they say. "What a nuisance, this wind!" Nobody has ever played with me. Nobody has ever answered when I asked a question. To everyone, I'm just noise. Then, that day, I heard your song. It was the most beautiful song I'd ever heard. And I thought: if I take it, everyone will finally have to listen to me. But I didn't know how to play it. I held it too tightly, and it broke into pieces. I scattered them everywhere and mixed them up. I'm sorry.
+-----
+
+230. o01_maes_02_a.mp3 — Maestro Battuta
+-----
+Thank you, Sbuffo. It takes courage to say all that. Young musician, last time Sbuffo asked a question, you answered him. I think he has another one now.
+-----
+
+231. o01_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+Can... can I stay? Even though I'm only a wind?
+-----
+
+232. o01_maes_03_a.mp3 — Maestro Battuta
+-----
+Answer him yourself, with any notes you like. Any answer will do.
+-----
+
+233. o01_vent_04_a.mp3 — Vento (Sbuffo)
+-----
+Was that a yes? It sounded like a yes to me! [exhales] Fffff!
+-----
+
+234. o02_maes_01_a.mp3 — Maestro Battuta
+-----
+I promised we'd find a place for the wind. And a place means an instrument. But which one? You play the piano with fingers. The drum with sticks. The flute with your mouth and fingers. And you, Sbuffo, have neither hands nor a mouth.
+-----
+
+235. o02_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+Exactly. All I can do is blow.
+-----
+
+236. o02_maes_02_a.mp3 — Maestro Battuta
+-----
+Then we need an instrument that plays when the wind passes. Here it is. I've hung it near the window. It's called wind chimes. At the top is a flat, round piece of wood, like a coaster, hanging from a cord. Below it hang several bamboo tubes. Bamboo is a plant that grows very tall. Its stem is a light, hollow, woody tube. Some tubes are long and others short. They hang in a circle, close together without touching. A little round piece of wood hangs in the middle. Further down, on another cord, there's a little sail: a thin, light piece of wood. The wind pushes it, just as it pushes your coat when it blows hard. When the wind comes, it pushes the sail. The sail moves the little wooden clapper, and the clapper knocks against the tubes. Listen.
+-----
+
+237. o02_maes_03_a.mp3 — Maestro Battuta
+-----
+Did you hear? Each tube has its own voice. Long tubes make low sounds, and short tubes make high sounds. Just like Sbuffo's pan flute.
+-----
+
+238. o02_maes_04_a.mp3 — Maestro Battuta
+-----
+In ancient Rome, people hung little bells near doorways that rang when the wind passed. Even today, people hang wind chimes at windows and in gardens. This instrument doesn't need hands. It only needs the wind. Before we give it to Sbuffo, let's try it ourselves. Young musician, for a moment, you're the wind! Blow towards Tocco, and the wind chimes will play. The longer you blow, the more tubes join in.
+-----
+
+239. o02_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+Is it my turn now? May I? [exhales] Fff...
+-----
+
+240. o02_vent_03_a.mp3 — Vento (Sbuffo)
+-----
+They're playing! They're playing with me! Nobody's shutting the window! Maestro... do I have an instrument now too?
+-----
+
+241. o02_maes_05_a.mp3 — Maestro Battuta
+-----
+Now you're in the orchestra too, Sbuffo.
+-----
+
+242. o03_maes_01_a.mp3 — Maestro Battuta
+-----
+Before a concert, we rehearse. Let's call the instruments one by one, and each will play its piece of the song. Remember which finger goes with which instrument. You'll need it soon. The piano goes with your index finger.
+-----
+
+243. o03_maes_02_a.mp3 — Maestro Battuta
+-----
+Percussion goes with your middle finger.
+-----
+
+244. o03_maes_03_a.mp3 — Maestro Battuta
+-----
+The bell goes with your ring finger.
+-----
+
+245. o03_maes_04_a.mp3 — Maestro Battuta
+-----
+And the flute goes with your little finger.
+-----
+
+246. o03_maes_05_a.mp3 — Maestro Battuta
+-----
+Now a game. One instrument plays alone, and you tell me which it is. Index finger for piano, middle finger for percussion, ring finger for bell, little finger for flute.
+-----
+
+247. o03_maes_06_a.mp3 — Maestro Battuta
+-----
+Perfect. Rehearsal is over. Everything all right, Sbuffo?
+-----
+
+248. o03_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+I'm a little nervous. I've never given a concert before. Usually, I interrupt them.
+-----
+
+249. o04_maes_01_a.mp3 — Maestro Battuta
+-----
+And now the most important question. You'll play in the concert too, with everyone else. Choose any instrument. Index finger for piano, middle finger for percussion, ring finger for bell, little finger for flute. Which would you like to play?
+-----
+
+250. o04_maes_02_a.mp3 — Maestro Battuta
+-----
+Good choice! Try your instrument for a moment to warm up your fingers. During the concert, play whatever you like, whenever you like. Every note fits this song.
+-----
+
+251. o05_maes_01_a.mp3 — Maestro Battuta
+-----
+Ladies and gentlemen, piano, percussion, bell, flute, wind chimes... and our young musician! The concert begins. On my signal!
+-----
+
+252. o05_maes_02_a.mp3 — Maestro Battuta
+-----
+Once more, all together! This time, everyone plays everything!
+-----
+
+253. o05_maes_03_a.mp3 — Maestro Battuta
+-----
+And now, the final note! I'll tap my baton three times, and on the fourth beat, we all play together. You too!
+-----
+
+254. o05_maes_04_a.mp3 — Maestro Battuta
+-----
+Well done, everyone! What a concert! Young musician, would you like to play the song again, perhaps with another instrument? Press Yes to play again, or No to say goodbye to the orchestra.
+-----
+
+255. o99_narr_01_a.mp3 — Narratore
+-----
+And so, in the music room, the song became whole again. In fact, it grew a little bigger than before. Now it has a part for the wind too. The piano, percussion, bell, and flute found their missing pieces. And Sbuffo found something he'd been looking for for a long time: someone to play with.
+-----
+
+256. o99_vent_01_a.mp3 — Vento (Sbuffo)
+-----
+Thank you, young musician. You were the first to answer me, and the first to play with me. Now I have to go. The wind never stays still. But whenever you hear a tinkling sound near a window, that's me saying hello. [exhales] Fff...
+-----
+
+257. o99_maes_01_a.mp3 — Maestro Battuta
+-----
+The whole song is in your songbook now. From the menu, you can return to the concert whenever you like, choose an instrument, and play with us all. And with Sbuffo, of course. Thank you, young musician. Without you, this song would still be in pieces.
+-----
+
+258. eq_t01_extra_01_mignolo.mp3 — Maestro Battuta
+-----
+[excited] There's your little finger! That's the cowbell.
+-----
+
+259. eq_t01_domanda_regolare.mp3 — Maestro Battuta
+-----
+[warm] Is the second rhythm as steady as the first?
+-----
+
+260. eq_t01_extra_02_inciampa.mp3 — Maestro Battuta
+-----
+[warm] That's right. The second one stumbles.
+-----
+
+261. eq_t02_extra_01_conta.mp3 — Maestro Battuta
+-----
+[rhythmic] One. Two. Three. Four.
+-----
+
+262. eq_t02_extra_02_passo_ok.mp3 — Maestro Battuta
+-----
+[excited] Such a steady beat! Just like a heartbeat.
+-----
+
+263. eq_t02_extra_03_passo_riprova.mp3 — Maestro Battuta
+-----
+[warm] Listen to the bass drum: boom, boom, boom, boom. This time, let's count together.
+-----
+
+264. eq_t02_domanda_veloce.mp3 — Maestro Battuta
+-----
+[warm] Is the second one faster?
+-----
+
+265. eq_t02_extra_04_coniglio.mp3 — Maestro Battuta
+-----
+[excited] That's right! The second one runs like a rabbit!
+-----
+
+266. eq_t02_extra_05_lumaca.mp3 — Maestro Battuta
+-----
+[warm] No. This time, the second one walks like a snail.
+-----
+
+267. eq_t03_extra_01_parola_ok.mp3 — Maestro Battuta
+-----
+[excited] The percussion family understood you!
+-----
+
+268. eq_t03_extra_02_parola_ok_alt.mp3 — Maestro Battuta
+-----
+[excited] What a lovely rhythm!
+-----
+
+269. eq_t03_extra_03_due_tamburi.mp3 — Maestro Battuta
+-----
+[excited] Two sounds, one word!
+-----
+
+270. eq_t04_extra_01_contrario.mp3 — Maestro Battuta
+-----
+[excited] Exactly! Sbuffo turned it all backwards!
+-----
+
+271. eq_t04_extra_03_insieme.mp3 — Maestro Battuta
+-----
+[warm] Shall we play it together, nice and gently?
+-----
+
+272. eq_t05_extra_01_suggerimento.mp3 — Maestro Battuta
+-----
+[warm] The percussion family will give you a hint. Listen, then try again.
+-----
+
+273. eq_t05_extra_02_bum.mp3 — Maestro Battuta
+-----
+[excited] BOOM! What a hit!
+-----
+
+274. eq_t05_extra_03_ancora_bum.mp3 — Maestro Battuta
+-----
+[warm] Nearly! Let's start again.
+-----
+
+275. eq_t05_extra_04_quasi_storto.mp3 — Maestro Battuta
+-----
+[warm] Nearly! The last hit comes a little sooner. Listen again.
+-----
+
+276. eq_c01_domanda_corto.mp3 — Maestro Battuta
+-----
+[warm] Is the second sound shorter?
+-----
+
+277. eq_c01_extra_01_mano.mp3 — Maestro Battuta
+-----
+[warm] Exactly! The hand stopped the vibration.
+-----
+
+278. eq_c01_domanda_lungo.mp3 — Maestro Battuta
+-----
+[warm] Long or short? Index finger for long. Middle finger for short.
+-----
+
+279. eq_c01_extra_02_lungo.mp3 — Maestro Battuta
+-----
+[excited] Long! It rang all the way to the end.
+-----
+
+280. eq_c01_extra_03_corto.mp3 — Maestro Battuta
+-----
+[excited] Short! The hand stopped it straight away.
+-----
+
+281. eq_c02_domanda_dove.mp3 — Maestro Battuta
+-----
+[warm] Where is it ringing? Index finger for left. Middle finger for right.
+-----
+
+282. eq_c02_domanda_fermata.mp3 — Maestro Battuta
+-----
+[warm] Where did it stop?
+-----
+
+283. eq_c02_extra_01_trovata.mp3 — Maestro Battuta
+-----
+[excited] Found it!
+-----
+
+284. eq_c02_extra_02_trovata_alt.mp3 — Maestro Battuta
+-----
+[excited] There it is! You have excellent ears.
+-----
+
+285. eq_c02_domanda_quante.mp3 — Maestro Battuta
+-----
+[warm] How many times did it ring? Press your index finger the same number of times.
+-----
+
+286. eq_c02_extra_03_due.mp3 — Maestro Battuta
+-----
+[excited] Two! That's right.
+-----
+
+287. eq_c02_extra_04_tre.mp3 — Maestro Battuta
+-----
+[excited] Three! You're very good at counting with your ears.
+-----
+
+288. eq_c03_extra_01_mignolo.mp3 — Maestro Battuta
+-----
+[excited] There's your little finger! That's the highest bell.
+-----
+
+289. eq_c03_extra_02_campanella_ok.mp3 — Maestro Battuta
+-----
+[excited] The bell heard you!
+-----
+
+290. eq_c03_domanda_finita.mp3 — Maestro Battuta
+-----
+[warm] Does the second phrase sound finished to you?
+-----
+
+291. eq_c03_extra_03_risposta.mp3 — Maestro Battuta
+-----
+[excited] That's right! The second one comes home. It's an answer!
+-----
+
+292. eq_c03_extra_04_altalena.mp3 — Maestro Battuta
+-----
+[warm] That's your swing. Remember it. We'll need it!
+-----
+
+293. eq_c04_extra_01_su_giu.mp3 — Maestro Battuta
+-----
+[warm] Up... and down!
+-----
+
+294. eq_c04_extra_02_ultima_casa.mp3 — Maestro Battuta
+-----
+[warm] The same... but the last note comes home!
+-----
+
+295. eq_c04_extra_03_risposta_ok.mp3 — Maestro Battuta
+-----
+[excited] What a lovely answer!
+-----
+
+296. eq_c05_extra_01_torna_casa.mp3 — Maestro Battuta
+-----
+[warm] Lovely! Now bring it home to your middle finger.
+-----
+
+297. eq_c05_extra_02_rintocco_ok.mp3 — Maestro Battuta
+-----
+[excited] What a clear, ringing chime!
+-----
+
+298. eq_c05_extra_03_rintocco_ancora.mp3 — Maestro Battuta
+-----
+[warm] Nearly! Let's start again.
+-----
+
+299. eq_f01_maes_02_ss.mp3 — Maestro Battuta
+-----
+[warm] Perhaps you've heard someone at school play a flute like this. It's called a recorder. Flutes are among the oldest instruments in the world. In a cave in Germany, people found one made from a large bird's thin bone, with five holes. It's about thirty-five thousand years old. So old that nobody knows what song it played. And today, you get to play the flute! Your four buttons are like the flute's holes: each finger chooses a note. As long as you hold the button down, the note keeps singing. When you let go, the note stops.
+-----
+
+300. eq_f05_maes_06_ss.mp3 — Maestro Battuta
+-----
+[warm] Listen to the flute. Two pieces, joined together. Then it's your turn, without stopping.
+-----
+
+301. eq_o02_maes_04_ss.mp3 — Maestro Battuta
+-----
+[warm] In ancient Rome, people hung little bells near doorways that rang when the wind passed. Even today, people hang wind chimes at windows and in gardens. This instrument doesn't need hands. It only needs the wind. Before we give it to Sbuffo, let's try it ourselves. Young musician, for a moment, you're the wind! Hold down any button, and the wind chimes will play. The longer you hold it, the more tubes join in.
+-----
+
+302. eq_f01_extra_01_ancora_fiato.mp3 — Maestro Battuta
+-----
+[warm] Nearly! A little more breath.
+-----
+
+303. eq_f01_extra_01_ancora_fiato_ss.mp3 — Maestro Battuta
+-----
+[warm] Nearly! Hold it down a little longer.
+-----
+
+304. eq_f01_extra_02_basta_cosi.mp3 — Maestro Battuta
+-----
+[warm] That's fine. The flute has a little breath already. Let's move on!
+-----
+
+305. eq_f02_extra_01_fiato_ok.mp3 — Maestro Battuta
+-----
+[excited] What a lovely long breath!
+-----
+
+306. eq_f02_extra_02_fiato_ok_alt.mp3 — Maestro Battuta
+-----
+[excited] That's it!
+-----
+
+307. eq_f02_extra_03_soffio.mp3 — Maestro Battuta
+-----
+[warm] The last one is very long: blow... slooow!
+-----
+
+308. eq_f02_extra_04_scivolo.mp3 — Maestro Battuta
+-----
+[warm] Up... dooown! The last one is long.
+-----
+
+309. eq_f02_extra_05_avanti.mp3 — Maestro Battuta
+-----
+[warm] All right, let's move on. We'll meet those long notes again soon.
+-----
+
+310. eq_f02_domanda_lunghe.mp3 — Maestro Battuta
+-----
+[curious] Are the notes longer in the second phrase?
+-----
+
+311. eq_f02_extra_06_fiato.mp3 — Maestro Battuta
+-----
+[excited] That's right! The second one has its breath!
+-----
+
+312. eq_f03_extra_01_testa.mp3 — Maestro Battuta
+-----
+[warm] Hold the middle-finger note nice and long at the end!
+-----
+
+313. eq_f03_extra_02_tata.mp3 — Maestro Battuta
+-----
+[warm] The first note is long: TAAA... TA-TA!
+-----
+
+314. eq_f04_extra_01_corta.mp3 — Vento (Sbuffo)
+-----
+[laughs] Short, short! Just how I like it!
+-----
+
+315. eq_f04_extra_03_insieme.mp3 — Maestro Battuta
+-----
+[warm] Shall we play it together?
+-----
+
+316. eq_f04_extra_04_nota_lunga.mp3 — Maestro Battuta
+-----
+[excited] Such a long note! The flute has found its breath!
+-----
+
+317. eq_f04_extra_05_ancora.mp3 — Maestro Battuta
+-----
+[warm] Nearly! Let's start again.
+-----
+
+318. eq_o03_domanda_chi.mp3 — Maestro Battuta
+-----
+[curious] Who's playing? Index finger for piano. Middle finger for percussion. Ring finger for bell. Little finger for flute.
+-----
+
+319. eq_o03_extra_01_flauto.mp3 — Maestro Battuta
+-----
+[excited] The flute! Well done.
+-----
+
+320. eq_o03_extra_02_percussioni.mp3 — Maestro Battuta
+-----
+[excited] Percussion! That's right.
+-----
+
+321. eq_o03_extra_03_campanella.mp3 — Maestro Battuta
+-----
+[excited] The bell! What good ears!
+-----
+
+322. eq_o03_extra_04_era_flauto.mp3 — Maestro Battuta
+-----
+[warm] It was the flute. Hear how it sings those long notes?
+-----
+
+323. eq_o03_extra_05_era_percussioni.mp3 — Maestro Battuta
+-----
+[warm] It was percussion. Hear those beats?
+-----
+
+324. eq_o03_extra_06_era_campanella.mp3 — Maestro Battuta
+-----
+[warm] It was the bell. Hear how it rings?
+-----
+
+325. eq_s02_extra_05_nota_tenuta.mp3 — Maestro Battuta
+-----
+[warm] There it is! You made that note! If you hold the button down, the note keeps singing. When you let go, it stops.
+-----
+
+326. eq_ripeti_maestro.mp3 — Maestro Battuta
+-----
+[warm] I didn't quite catch that. Could you say it again?
+-----
+
+327. eq_ripeti_narratore.mp3 — Narratore
+-----
+[warm] I didn't quite catch that. Could you say it again?
+-----
+
+328. eq_ripeti_vento.mp3 — Vento (Sbuffo)
+-----
+[warm] I didn't quite catch that. Could you say it again?
+-----
+
+329. s02_maes_01_p1_a.mp3 — Maestro Battuta
+-----
+Here we are. This is the piano. Did you hear? It just said hello! Don't mind me talking to instruments sometimes. It's my way of listening carefully. Let me help you imagine how it's made. It has a large wooden body resting on legs. Inside are strings. In front of the player is a long row of keys: little smooth levers, side by side. Some stand a little higher than the others. When the pianist presses a key...
+-----
+
+330. s02_maes_01_p2_a.mp3 — Maestro Battuta
+-----
+A little hammer inside the piano strikes a string. The string begins to vibrate: it moves backwards and forwards very, very quickly. And that movement makes the sound. Listen.
+-----
+
+331. s02_maes_08_p1_a.mp3 — Maestro Battuta
+-----
+But first, I'd like you to make a choice. The piano will lend us its voice. Which do you prefer? The low, deep voice...
+-----
+
+332. s02_maes_08_p2_a.mp3 — Maestro Battuta
+-----
+Or the high, light voice?
+-----
+
+333. s02_maes_08_p3_a.mp3 — Maestro Battuta
+-----
+For the low voice, press the button under your index finger. For the high voice, press the button under your middle finger. There's no wrong choice. Take all the time you need.
+-----
+
+334. eq_s02_extra_01_nota_tua.mp3 — Maestro Battuta
+-----
+[warm] There it is! You made that note!
+-----
+
+335. eq_s02_extra_02_stesse_note.mp3 — Maestro Battuta
+-----
+[warm] That's right! They're the same notes.
+-----
+
+336. eq_s02_extra_03_ritmo_pianoforte.mp3 — Maestro Battuta
+-----
+[excited] The piano played my rhythm with the voice you chose!
+-----
+
+337. eq_s03_extra_01_medio.mp3 — Maestro Battuta
+-----
+[curious] A different note! Your middle finger plays a little higher than your index finger.
+-----
+
+338. eq_s03_extra_02_conteggio.mp3 — Maestro Battuta
+-----
+[energetic] One, two, three... go!
+-----
+
+339. eq_s03_extra_03_turno_riuscito.mp3 — Maestro Battuta
+-----
+[excited] Perfect!
+-----
+
+340. eq_s03_extra_04_turno_riuscito_alt.mp3 — Maestro Battuta
+-----
+[excited] That's the way!
+-----
+
+341. eq_s03_extra_05_insieme.mp3 — Maestro Battuta
+-----
+[warm] Let's do it together. I'll count, you press.
+-----
+
+342. eq_s03_extra_06_sbuffo_ride.mp3 — Vento (Sbuffo)
+-----
+[laughs] Nearly! But not quite!
+-----
+
+343. eq_s03_extra_07_sbuffo_ride_alt.mp3 — Vento (Sbuffo)
+-----
+[playful] Fffff! Try again, if you can!
+-----
+
+344. s05_maes_01_p1_a.mp3 — Maestro Battuta
+-----
+Wait... I can hear two different things. Listen with me. On one side...
+-----
+
+345. s05_maes_01_p2_a.mp3 — Maestro Battuta
+-----
+There's a drum. It makes a sound when someone strikes its tightly stretched skin. Boom... Boom... It almost seems to be calling us. And on the other side...
+-----
+
+346. s05_maes_01_p3_a.mp3 — Maestro Battuta
+-----
+There's a little bell. Its sound is clear, and it keeps ringing for a moment.
+-----
+
+347. s05_maes_03_p1_a.mp3 — Maestro Battuta
+-----
+The drum! Good idea! That deep sound really seems to have something to tell us.
+-----
+
+348. s05_maes_03_p2_a.mp3 — Maestro Battuta
+-----
+Let's find out what happened to its rhythm!
+-----
+
+349. s05_maes_04_p1_a.mp3 — Maestro Battuta
+-----
+The bell! Did you hear how it keeps ringing after each strike? I wonder which part of the song it lost.
+-----
+
+350. s05_maes_04_p2_a.mp3 — Maestro Battuta
+-----
+Let's hear what it has to tell us!
+-----
+
+351. e00_maes_02_p1_a.mp3 — Maestro Battuta
+-----
+Today you did something important. You listened. You made choices. You tried. And you helped an instrument find its place in the music again. Remember: in an orchestra, we don't all have to be the same. Everyone has a different sound. That's what makes the music interesting. And if, along the way, you hear...
+-----
+
+352. e00_maes_02_p2_a.mp3 — Maestro Battuta
+-----
+That's me! Maestro Battuta! Always ready to help. And, if possible, to stop losing my baton.
+-----
+
+353. eq_e00_extra_01_risata.mp3 — Maestro Battuta
+-----
+[chuckles softly] Heh, heh, heh...
+-----
+
+354. eq_s01_extra_01_tocco.mp3 — Maestro Battuta
+-----
+[warm] I have my baton. And you have something special for making music with me.
+-----
+
+355. eq_s01_extra_02_ritmo_regolare.mp3 — Maestro Battuta
+-----
+[warm] Now you try! Press the button under your index finger three times, keeping the same rhythm. Listen first, then try.
+-----
+
+356. eq_s01_extra_03_primo_ritmo.mp3 — Maestro Battuta
+-----
+[excited] Well done! You just played your first rhythm!
+-----
+
+357. eq_s01_extra_04_riprova.mp3 — Maestro Battuta
+-----
+[warm] Let's listen again, nice and calmly. Then you can try again.
+-----
+
+358. eq_s01_domanda_ritmi.mp3 — Maestro Battuta
+-----
+[curious] Do they sound the same to you?
+-----
+
+359. eq_s01_extra_06_ritmi_diversi.mp3 — Maestro Battuta
+-----
+[excited] Exactly! They're two different rhythms!
+-----
+
+360. eq_s01_extra_07_ritmo_maestro.mp3 — Maestro Battuta
+-----
+[warm] Now try my rhythm. Press the button under your index finger twice close together. Wait a little, then press once more. Listen first, then try.
+-----
+
+361. eq_s01_extra_08_nota_mancante.mp3 — Maestro Battuta
+-----
+[warm] This time, you try too. Press the button under your index finger when the third note should arrive.
+-----
+
+362. eq_s01_extra_09_nota_trovata.mp3 — Maestro Battuta
+-----
+[excited] Right there! That's where the missing sound belongs.
+-----
+
+363. eq_s01_domanda_aiuto.mp3 — Maestro Battuta
+-----
+[curious] Hey... Wait a moment. Perhaps I've just found the right person! You! Yes, you! What do you say? Would you like to help me find our music?
+-----
+
+364. eq_s01_extra_11_grazie.mp3 — Maestro Battuta
+-----
+[excited] Hooray! Thank you for helping!
+-----
+
+365. eq_s01_extra_12_pollice.mp3 — Maestro Battuta
+-----
+[warm] There are also two buttons for your thumb: Yes and No. You can use them to answer my questions. When voice answers are switched on, you can also say yes or no. The four buttons under your other fingers are for playing music.
+-----
+
+366. eq_s01_extra_13_scelta_finale.mp3 — Maestro Battuta
+-----
+[curious] Would you like to go and meet the piano now?
+-----
+
+367. eq_s01_extra_14_attesa.mp3 — Maestro Battuta
+-----
+[warm] All right. Take all the time you need. I'll stay here.
+-----
+
+368. eq_s01_extra_15_ancora.mp3 — Maestro Battuta
+-----
+[curious] Would you like to try again?
+-----
+
+369. eq_s01_extra_16_migliorare.mp3 — Maestro Battuta
+-----
+[chuckles] No hurry! There's plenty of time to improve. Let's carry on with our adventure.
+-----
+
+370. eq_s01_extra_17_migliorare_alt.mp3 — Maestro Battuta
+-----
+[chuckles] Don't worry! We can always get better!
+-----
+
+371. eq_s01_extra_18_squadra.mp3 — Maestro Battuta
+-----
+[playful] I have my baton, and you have Tocco. We could make a great team! Will you join me?
+-----
+
+372. eq_s01_extra_19_pianoforte.mp3 — Maestro Battuta
+-----
+[curious] Would you like to find out what the piano is trying to tell us?
+-----
+
+373. eq_s01_extra_20_compagno.mp3 — Maestro Battuta
+-----
+[chuckles] I'm bound to lose my baton again! I could use an adventure companion. Are you in?
+-----
+
+374. eq_s01_extra_21_insieme.mp3 — Maestro Battuta
+-----
+[warm] We can start with just one note. Would you like to try together?
+-----
+
+375. eq_s01_extra_22_manca_nota.mp3 — Maestro Battuta
+-----
+[excited] Exactly! The last note is missing from the second version.
+-----
+
+376. eq_s01_tocco_prova.mp3 — Maestro Battuta
+-----
+Press the button under your index finger. Let's hear the sound you make!
+-----
+
+377. eq_s01_tocco_riuscito.mp3 — Maestro Battuta
+-----
+There it is! You made that sound!
+-----
+
+378. eq_t03_word_mela.mp3 — Maestro Battuta
+-----
+Ap-ple.
+-----
+
+379. eq_t03_word_colibri.mp3 — Maestro Battuta
+-----
+But-ter-fly.
+-----
+
+380. eq_t03_word_tartaruga.mp3 — Maestro Battuta
+-----
+Cat-er-pil-lar.
+-----
+
+381. eq_lang_select_en.mp3 — Narratore
+-----
+Choose your language. Index finger for Italian. Middle finger for English.
+-----
+
+382. eq_lang_selected_en.mp3 — Narratore
+-----
+English. Press Yes to begin, or No to choose again.
+-----
+
+383. eq_lang_choose_again_en.mp3 — Narratore
+-----
+Index finger for Italian. Middle finger for English.
+-----
+
+384. eq_voice_answers_on.mp3 — Maestro Battuta
+-----
+You can press Yes or No, or say yes or no into the microphone.
+-----
+
+385. eq_voice_answers_buttons.mp3 — Maestro Battuta
+-----
+Use the Yes and No buttons to answer.
+-----
+
+386. eq_count_one.mp3 — Maestro Battuta
+-----
+One.
+-----
+
+387. eq_count_two.mp3 — Maestro Battuta
+-----
+Two.
+-----
+
+388. eq_count_three.mp3 — Maestro Battuta
+-----
+Three.
+-----
+
+389. eq_count_four.mp3 — Maestro Battuta
+-----
+Four.
+-----
+
+390. eq_count_go.mp3 — Maestro Battuta
+-----
+Go!
+-----

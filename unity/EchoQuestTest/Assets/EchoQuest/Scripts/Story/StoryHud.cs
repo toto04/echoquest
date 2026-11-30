@@ -13,7 +13,8 @@ namespace EchoQuest.Story
 
         private void OnGUI()
         {
-            if (player == null) return;
+            // The caregiver menu covers the scene; IMGUI would draw these tags on top of it.
+            if (player == null || EchoQuest.Caregiver.CaregiverApp.CoversScene) return;
             m_Tag ??= new GUIStyle(GUI.skin.label) { fontSize = 13, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
 
             var cam = Camera.main;

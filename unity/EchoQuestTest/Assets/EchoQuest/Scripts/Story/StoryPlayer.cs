@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using EchoQuest.Input;
+using EchoQuest.Caregiver;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -117,6 +118,8 @@ namespace EchoQuest.Story
 
         private IEnumerator Start()
         {
+            StorySession.Attach(this);
+            if (CaregiverApp.IsOpen) yield break;
             // "C2_03_Scena3" -> "C2": this chapter counts as played (until the game saves progress).
             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if (scene.IndexOf('_') > 0) PlayedChapters.Add(scene.Substring(0, scene.IndexOf('_')));
@@ -204,7 +207,11 @@ namespace EchoQuest.Story
         };
 
 
-        public void Restart() => Begin(null, "A");
+        public void Restart()
+        {
+            if (m_Run != null && StorySession.Owns(this)) StorySession.GoToSection(section);
+            else Begin(null, "A");
+        }
 
         private void Begin(string fromId, string branch)
         {
@@ -227,22 +234,31 @@ namespace EchoQuest.Story
             m_Run = StartCoroutine(RunSection());
         }
 
+        internal void PlayManagedSection(string target)
+        {
+            section = target;
+            startFrom = "";
+            Begin(null, "A");
+        }
+
         public void TogglePause()
         {
+            if (StorySession.Owns(this)) StorySession.Transition.Cancel();
             Paused = !Paused;
             AudioListener.pause = Paused;
             RebaseInteractionClock();
         }
 
-        public void Skip() => m_Skip = true;
+        public void Skip() { StorySession.EnterDevelopment(); m_Skip = true; }
         public void Repeat() => m_Repeat = true;
 
         private void Update()
         {
+            if (CaregiverApp.IsOpen) return;
             var kb = Keyboard.current;
             if (kb != null)
             {
-                if (kb.spaceKey.wasPressedThisFrame)
+                if (kb.spaceKey.wasPressedThisFrame && !CaregiverApp.PlayingControlFocused)
                 {
                     if (WaitingChoice) m_Choice = 0;
                     else TogglePause();
@@ -255,7 +271,7 @@ namespace EchoQuest.Story
                 if (kb.digit3Key.wasPressedThisFrame) m_Choice = 2;
                 if (kb.digit4Key.wasPressedThisFrame) m_Choice = 3;
 
-                if (listener != null)
+                if (listener != null && !CaregiverApp.PlayingControlFocused)
                 {
                     float turn = (kb.rightArrowKey.isPressed ? 1f : 0f) - (kb.leftArrowKey.isPressed ? 1f : 0f);
                     listener.Rotate(0f, turn * headTurnDegreesPerSecond * Time.unscaledDeltaTime, 0f);
@@ -298,6 +314,7 @@ namespace EchoQuest.Story
             if (!string.IsNullOrEmpty(from))
                 index = Mathf.Max(0, list.FindIndex(i => i.Id == from));
 
+            StorySession.Checkpoint(this);
             StoryItem previous = null;
             float pendingPause = 0f;
             while (true)
@@ -306,9 +323,24 @@ namespace EchoQuest.Story
                 {
                     // The chapter goes on in the same scene: the next section starts after a normal
                     // pause, while the last sound of this one may still be ringing.
+                    if (StorySession.Owns(this))
+                    {
+                        // Finish narration and interaction feedback before enabling navigation.
+                        while (Paused || VoicePlaying) yield return null;
+                        EndBedsUntil(null);
+                        StopBattle();
+                        Current = null;
+                        CurrentClip = "";
+                        Status = "Scena completata";
+                        StorySession.EndSection(this);
+                        while (StorySession.Owns(this) && !StorySession.Transition.Requested) yield return null;
+                        if (!StorySession.Owns(this)) yield break;
+                        StorySession.Transition.Clear();
+                    }
                     string next = continueToNextSection ? NextSection(section) : null;
                     if (next == null) break;
                     section = next;
+                    StorySession.Checkpoint(this);
                     BranchChoice = "A";
                     LogEvent("section " + next);
                     list = m_Items.FindAll(i => i.Section == section);
@@ -393,7 +425,8 @@ namespace EchoQuest.Story
             CurrentClip = "";
             Status = continueToNextSection ? "Fine del capitolo. Backspace per ricominciare."
                                            : "Fine della scena. Backspace per ricominciare.";
-            // The chapter the child chose goes on straight away (until the menu exists).
+            if (StorySession.Finish(this)) yield break;
+            // Direct scene playback keeps the development handoff.
             if (continueToNextSection && NextChapterFrom == ChapterName && !string.IsNullOrEmpty(NextChapterScene))
             {
                 string scene = NextChapterScene;
@@ -427,7 +460,8 @@ namespace EchoQuest.Story
                 string scene = option.Trim();
                 int cut = scene.IndexOf('_');
                 if (scene.Length == 0) continue;
-                if (cut > 0 && PlayedChapters.Contains(scene.Substring(0, cut)))
+                if (StorySession.Active ? StorySession.SkipCompletedScene(scene) :
+                    cut > 0 && PlayedChapters.Contains(scene.Substring(0, cut)))
                 {
                     LogEvent("after this chapter: " + scene + " was already played");
                     continue;

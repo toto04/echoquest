@@ -12,7 +12,7 @@ In tutto il capitolo i quattro pulsanti suonano come **campanelle accordate sull
 
 **NARRATORE:**
 
-Nella sala della musica, a destra, una campanella continua a fare la stessa domanda. La fa una volta, poi un'altra. E aspetta. Ma la risposta non arriva mai.
+Ci spostiamo verso il lato destro della sala. Da lì arriva il suono della campanella.
 
 **MAESTRO BATTUTA:**
 
@@ -208,13 +208,13 @@ Hai sentito? Anche Sbuffo ha fatto una domanda. Forse è la prima volta che qual
 
 **VENTO:**
 
-Mi... mi hai risposto? Nessuno... nessuno l'aveva mai fatto. Fff... Devo andare. Ma... grazie.
+Mi... mi avete risposto proprio con una canzone. Fff... Non so cosa dire. Devo andare. Ma... grazie.
 
 *[AUDIO: Il vento si allontana piano, con un fischio breve che questa volta sembra quasi una nota.]*
 
 **MAESTRO BATTUTA:**
 
-«Grazie». Sbuffo ha detto grazie! In tanti anni non l'avevo mai sentito. Forse il vento non vuole soltanto rubare. Forse vuole solo che qualcuno gli risponda.
+Sbuffo ha detto grazie. La tua risposta è arrivata fino a lui. Continuiamo ad ascoltare il vento, anche fra uno sbuffo e l’altro.
 
 ### Livello extra — La ninna nanna della campanella
 
@@ -252,13 +252,13 @@ Va bene! La ninna nanna ti aspetterà qui. Le campanelle hanno molta pazienza: p
 
 **NARRATORE:**
 
-La campanella ha ritrovato la sua risposta, e la canzone dell'orchestra ha di nuovo la sua fine, quella che torna a casa. Ma Sbuffo ha sparpagliato ancora tanti suoni. E oggi, per la prima volta, qualcuno ha risposto al vento.
+Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.
 
 **MAESTRO BATTUTA:**
 
-La domanda e la risposta della campanella adesso sono nel tuo quaderno delle canzoni: dal menu puoi riascoltarle e suonarle quando vuoi. Altri strumenti ci stanno aspettando. Vuoi andare subito dal prossimo? Premi Sì per partire, oppure No per tornare al menu.
+Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.
 
-*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.]*
+*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.]*
 
 ---
 

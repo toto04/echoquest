@@ -21,4 +21,4 @@ t05_int_03,t05,,interazione,"Suono libero sul passo: il bambino batte il tempo c
 t05_int_04,t05,,interazione,MODALITÀ SCELTA: Sì del pollice → ramo A (il livello extra); No del pollice → ramo B. Nessuna risposta sbagliata.,243
 t05_int_05,t05,A,interazione,"Eco di allenamento (t_habanera, livello 4): Fa... Fa... Fa, Re, il ritmo 3+3+2 sopra loop_sfida_tamburo_casa. Se il bambino lo raddrizza (tre colpi alla stessa distanza), il Maestro non lo conta come errore: «Quasi! L'ultimo colpo arriva un po' prima. Riascolta.» Si riprova; dopo due tentativi si prosegue comunque, con un applauso.",251
 t05_int_06,t05,,convergenza,I due rami proseguono qui.,263
-t99_int_01,t99,,interazione,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.",279
+t99_int_01,t99,,interazione,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",279

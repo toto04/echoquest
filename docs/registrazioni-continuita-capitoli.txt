@@ -1,0 +1,161 @@
+EchoQuest — continuità fra capitoli, 30 novembre 2026
+
+31 battute aggiornate. ID e GUID conservati. Stesse voci della storia:
+Antonio Farina (Maestro), Corrado Noventa (Narratore), Luca Brasi (Sbuffo).
+Modello eleven_v4, stabilità 0,5 e similarità 0,75; tono caldo, sereno e partecipe.
+Dopo la generazione conservare i nuovi originali e applicare stretch_pauses solo al Narratore.
+
+1. s01_maes_43_a.mp3 — Maestro Battuta — Capitolo 1
+-----
+[warm] Siamo arrivati. Il pianoforte prova ancora a completare la sua frase. Restiamo qui accanto a lui.
+-----
+
+2. s01_maes_44_a.mp3 — Maestro Battuta — Capitolo 1
+-----
+[warm] Questa nota risuona a lungo. Ascoltiamola fino in fondo.
+-----
+
+3. s01_maes_45_a.mp3 — Maestro Battuta — Capitolo 1
+-----
+[warm] Adesso scopriamo come nascono i suoi suoni.
+-----
+
+4. e00_narr_01_a.mp3 — Narratore — Capitolo 1
+-----
+[warm] Il pianoforte continua a suonare la frase ritrovata. Il Maestro raccoglie la bacchetta: c’è un altro strumento da raggiungere.
+-----
+
+5. e00_narr_02_a.mp3 — Narratore — Capitolo 1
+-----
+[warm] Il Maestro si schiarisce la voce e riparte. Questa volta la bacchetta la tiene ben stretta.
+-----
+
+6. t00_narr_01_a.mp3 — Narratore — Capitolo 2
+-----
+[warm] Mentre il pianoforte accompagna il nostro cammino, da sinistra arrivano colpi irregolari.
+-----
+
+7. t00_maes_01_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Sono le percussioni! Il tamburo ci ha chiamati fin qui. I tamburi hanno una storia molto lunga: già più di duemila anni fa, nell’antico Egitto, se ne suonavano di legno e pelle. Alcuni si portavano appesi al collo, per avere le mani libere di battere! Oggi il loro ritmo inciampa. Avviciniamoci e ascoltiamo dove perde il passo.
+-----
+
+8. t05_maes_03_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Il galoppo è tornato! Ma ascolta Sbuffo, là in fondo: soffia a raffiche, senza nessun passo. Proviamo a offrirgli il nostro ritmo. Tu batti il tempo sul rullante, e sentiamo se il vento si unisce a noi.
+-----
+
+9. t05_maes_04_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Per un attimo Sbuffo ha soffiato a tempo con noi. Forse sta trovando un modo di stare nell’orchestra senza scompigliare la musica.
+-----
+
+10. t99_narr_01_a.mp3 — Narratore — Capitolo 2
+-----
+[warm] Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
+-----
+
+11. t99_maes_01_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.
+-----
+
+12. c00_narr_01_a.mp3 — Narratore — Capitolo 3
+-----
+[warm] Ci spostiamo verso il lato destro della sala. Da lì arriva il suono della campanella.
+-----
+
+13. c05_vent_04_a.mp3 — Vento (Sbuffo) — Capitolo 3
+-----
+[softly] Mi... mi avete risposto proprio con una canzone. Fff... Non so cosa dire. Devo andare. Ma... grazie.
+-----
+
+14. c05_maes_06_a.mp3 — Maestro Battuta — Capitolo 3
+-----
+[warm] Sbuffo ha detto grazie. La tua risposta è arrivata fino a lui. Continuiamo ad ascoltare il vento, anche fra uno sbuffo e l’altro.
+-----
+
+15. c99_narr_01_a.mp3 — Narratore — Capitolo 3
+-----
+[warm] Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.
+-----
+
+16. c99_maes_01_a.mp3 — Maestro Battuta — Capitolo 3
+-----
+[warm] Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.
+-----
+
+17. f05_maes_01_a.mp3 — Maestro Battuta — Capitolo 4
+-----
+[warm] Aspetta, Sbuffo. Abbiamo già tenuto il tempo con te e risposto alle tue note. Stavolta non serve una sfida per restare.
+-----
+
+18. f05_vent_02_a.mp3 — Vento (Sbuffo) — Capitolo 4
+-----
+[softly] Di solito, quando arrivo, chiudono le finestre.
+-----
+
+19. f05_maes_02_a.mp3 — Maestro Battuta — Capitolo 4
+-----
+[warm] Qui puoi restare. Soffia piano, Sbuffo. Giovane musicista, accompagna il vento con l’ocarina: note lunghe, quelle che vuoi. Ascoltatevi. Qui non si vince e non si perde.
+-----
+
+20. f05_vent_03_a.mp3 — Vento (Sbuffo) — Capitolo 4
+-----
+[softly] Questa volta non devo farvi sbagliare. Posso ascoltare... e rispondere.
+-----
+
+21. f05_maes_03_a.mp3 — Maestro Battuta — Capitolo 4
+-----
+[warm] Proprio così. Sbuffo, il concerto sta per ricominciare. Questa volta dall’inizio alla fine, e con una parte anche per te.
+-----
+
+22. f05_vent_04_a.mp3 — Vento (Sbuffo) — Capitolo 4
+-----
+[softly] Io? So suonare il flauto di Pan, ma davanti a tutta l’orchestra... e se mi viene da soffiare troppo forte?
+-----
+
+23. f99_narr_01_a.mp3 — Narratore — Capitolo 4
+-----
+[warm] Con l’ocarina, anche l’ultima parte della canzone è tornata. Sbuffo si è fermato vicino alla finestra, ad ascoltare i musicisti che si preparano. Questa volta il concerto può arrivare fino in fondo.
+-----
+
+24. f99_maes_01_a.mp3 — Maestro Battuta — Capitolo 4
+-----
+[warm] E adesso il concerto! Vuoi raggiungere gli altri musicisti? Premi Sì per continuare, oppure No per fermarti qui.
+-----
+
+25. o00_narr_01_a.mp3 — Narratore — Capitolo 5
+-----
+[warm] Nella sala della musica si accordano gli ultimi strumenti. Il concerto interrotto sta per ricominciare. Vicino alla finestra c’è un posto libero: è per Sbuffo.
+-----
+
+26. o01_vent_01_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[softly] Io... io giro dappertutto. Passo sopra il mare, tra gli alberi, nelle strade, dentro le case. E dappertutto sento musica. Qualcuno che canta in cucina. Una radio. Una banda, cioè tanti musicisti che suonano camminando per la strada. Per tanto tempo ho creduto di non poter farne parte.
+-----
+
+27. o01_vent_02_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[softly] Quando mi avvicinavo, tutti chiudevano le finestre. «C’è uno spiffero!», dicevano. «Che fastidio, questo vento!» Mi sembrava di essere soltanto rumore. Quel giorno ho sentito la vostra canzone. Era bellissima. Ho pensato: se la prendo io, finalmente dovranno ascoltarmi. Ma non sapevo suonarla. L’ho stretta troppo forte, si è rotta e ho sparpagliato i pezzi. Poi siete rimasti ad ascoltarmi. Abbiamo suonato insieme. Avrei potuto chiedervelo prima, invece di portarvi via la musica. Scusate.
+-----
+
+28. o01_maes_02_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Grazie per avercelo raccontato, Sbuffo. La musica possiamo condividerla. Non c’è bisogno di portarla via.
+-----
+
+29. o02_maes_01_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Hai già il tuo flauto di Pan, Sbuffo. Per questo concerto ho pensato a un altro strumento: uno che segua il tuo soffio, anche quando passa leggero.
+-----
+
+30. o02_vent_01_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[softly] Basta anche un soffio leggero leggero?
+-----
+
+31. o99_maes_01_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] La canzone adesso la conosci anche tu. Quando vorrai tornare a suonarla, noi saremo qui. Grazie, giovane musicista. Senza di te, questa canzone sarebbe rimasta in pezzi.
+-----

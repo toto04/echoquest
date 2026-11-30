@@ -244,3 +244,11 @@ interpolation and stereo output. The narrator stays centered. An isolated wind
 probe compares four fixed directions and a full orbit against ordinary stereo;
 headphone perception and Windows/macOS execution still need human verification.
 See [configuration and listening procedure](audio-binaurale.md).
+
+### Chapter continuity revision (2026-11-30; headphone listening pending)
+
+Revised 31 Italian lines across all five chapters and re-recorded them with the
+existing ElevenLabs cast. Shorter handoffs preserve instrument discoveries;
+Sbuffo remembers earlier exchanges and his Pan flute. Epilogue No options stop
+the chapter without promising an unavailable menu. Both 2→3 and 3→2 routes
+reach chapter 4 and the concert; see [changes and checks](continuita-capitoli.md).

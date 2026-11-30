@@ -10,12 +10,13 @@ La localizzazione inglese non fa parte di questo incremento.
 - Due battute italiane alternative nel prologo delle percussioni ricordano la
   risposta alla domanda su Sbuffo del capitolo 1. Il percorso poi riconverge.
 - Guidata/Standard/Sfida, selezionabili nel debug; snapshot all'inizio del
-  tentativo, con consegne audio. Varianti solo per gli echi compatibili:
-  cambiano numero di ascolti e disponibilità dell'aiuto, senza cambiare note
-  o tempo. L'incremento successivo comprende turni a memoria e frasi a pezzi;
-  risposte libere e altre modalità mantengono la regia originale.
-- Orbita del vento nel concerto e predisposizione per uno spatializer esterno.
-  Senza plugin si tratta ancora di resa stereo, non binaurale verificata.
+  tentativo, con consegne audio. Le varianti comprendono echi, turni a memoria
+  e frasi a pezzi: cambiano numero di ascolti e disponibilità dell'aiuto, senza
+  cambiare note o tempo. Risposte libere e altre modalità mantengono la regia
+  originale.
+- Orbita del vento nel concerto e Steam Audio HRTF integrato; segnale e build
+  Linux verificati. Percezione posteriore e Windows/macOS ancora da provare:
+  [binaurale](audio-binaurale.md).
 - Isolamento dello stato associato a un profilo quando si usano i salti debug.
 - Revisione audio e copioni descritta in [ascolto-2026-11-30.md](ascolto-2026-11-30.md).
 
@@ -34,11 +35,12 @@ La localizzazione inglese non fa parte di questo incremento.
    non l'intera progressione narrativa prevista. Un duetto facoltativo nel concerto
    è ora sbloccabile dai completamenti musicali: [dettagli](difficolta-e-bonus.md).
    Finale principale comune.
-4. Scegliere e integrare lo spatializer HRTF, verificarne licenza e compatibilità
-   Linux/macOS/Windows, poi provare davanti/dietro in cuffia. Il movimento
-   circolare da solo non dimostra la localizzazione posteriore.
-5. Rivedere ripetizioni e continuità fra capitoli con ulteriori note di ascolto;
-   verificare gli audio modificati in cuffia. Restano due controlli runtime
+4. Completare le prove del binaurale in cuffia e sui player Windows/macOS.
+   Plugin, licenze e build Linux sono integrati e verificati; il controllo
+   del segnale non sostituisce la localizzazione percepita da chi ascolta.
+5. Ascoltare in cuffia la [revisione di continuità](continuita-capitoli.md):
+   31 battute riscritte e registrate; entrambi gli ordini dei capitoli 2/3 e
+   gli arresti con No verificati in Play mode. Restano due controlli runtime
    precedentemente scaduti (Scena 1 e attacco del tamburo), senza attribuire il
    timeout all'Editor come causa accertata prima di una nuova prova.
 6. Verificare build desktop e percorso completo con controller e cuffie.

@@ -26,4 +26,4 @@ c05_int_06,c05,,interazione,"Risposta libera a Sbuffo: Sbuffo ripete la sua doma
 c05_int_07,c05,,interazione,MODALITÀ SCELTA: Sì del pollice → ramo A (il livello extra); No del pollice → ramo B. Nessuna risposta sbagliata.,225
 c05_int_08,c05,A,interazione,"Eco di allenamento (c_ninna_nanna, livello 4, tempo in tre): La-Fa, La-Do, La-Fa, Re, sopra un accompagnamento leggero in tre. Si valutano l'ordine e il ritmo relativo; la frase si ascolta due volte e si può ripetere a pezzi di due battute. Dopo due tentativi si prosegue comunque, con un applauso molto piano, per non svegliare nessuno.",233
 c05_int_09,c05,,convergenza,I due rami proseguono qui.,245
-c99_int_01,c99,,interazione,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.",261
+c99_int_01,c99,,interazione,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",261

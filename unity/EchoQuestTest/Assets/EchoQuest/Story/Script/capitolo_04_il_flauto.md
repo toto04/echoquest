@@ -199,17 +199,17 @@ Ffff... Avete vinto. Come sempre. Tenetevi il vostro fiato.
 
 **MAESTRO BATTUTA:**
 
-Aspetta, Sbuffo. Non scappare, questa volta. Sai, ho parlato con le percussioni e con la campanella. Le percussioni mi hanno detto che nessuno ha mai suonato con te. La campanella, che nessuno ha mai risposto alle tue domande. È vero?
+Aspetta, Sbuffo. Abbiamo già tenuto il tempo con te e risposto alle tue note. Stavolta non serve una sfida per restare.
 
 *[AUDIO: Silenzio. Solo un soffio leggerissimo, che non se ne va.]*
 
 **VENTO:**
 
-...Quando arrivo io, tutti chiudono le finestre.
+Di solito, quando arrivo, chiudono le finestre.
 
 **MAESTRO BATTUTA:**
 
-Allora oggi facciamo una cosa nuova. Sbuffo, soffia piano, come sai fare tu. E tu, giovane musicista, suona il flauto insieme a lui. Note lunghe, quelle che vuoi. Qui non si vince e non si perde: si suona insieme, e basta.
+Qui puoi restare. Soffia piano, Sbuffo. Giovane musicista, accompagna il vento con l’ocarina: note lunghe, quelle che vuoi. Ascoltatevi. Qui non si vince e non si perde.
 
 *[SENZA SOFFIO: identica; «Note lunghe, quelle che vuoi» resta valido.]*
 
@@ -217,15 +217,15 @@ Allora oggi facciamo una cosa nuova. Sbuffo, soffia piano, come sai fare tu. E t
 
 **VENTO:**
 
-È... è così che si sente? Quando qualcuno suona con te?
+Questa volta non devo farvi sbagliare. Posso ascoltare... e rispondere.
 
 **MAESTRO BATTUTA:**
 
-Proprio così. Sbuffo, domani rifacciamo il concerto, quello che è stato interrotto. Questa volta dall'inizio alla fine. Vuoi venire anche tu?
+Proprio così. Sbuffo, il concerto sta per ricominciare. Questa volta dall’inizio alla fine, e con una parte anche per te.
 
 **VENTO:**
 
-Io? Ma io non so suonare niente. Non ho le mani, non ho uno strumento. Io so solo soffiare.
+Io? So suonare il flauto di Pan, ma davanti a tutta l’orchestra... e se mi viene da soffiare troppo forte?
 
 **MAESTRO BATTUTA:**
 
@@ -271,13 +271,13 @@ Va bene! La sfida ti aspetterà qui. Il flauto è paziente: sa aspettare il fiat
 
 **NARRATORE:**
 
-Il flauto ha ritrovato il suo fiato, e la canzone dell'orchestra è di nuovo intera: tutti i suoi pezzi sono tornati al loro posto. Ma il concerto non è mai finito. E da qualche parte, vicino a una finestra, un vento sta pensando a domani.
+Con l’ocarina, anche l’ultima parte della canzone è tornata. Sbuffo si è fermato vicino alla finestra, ad ascoltare i musicisti che si preparano. Questa volta il concerto può arrivare fino in fondo.
 
 **MAESTRO BATTUTA:**
 
-La testa del flauto adesso è nel tuo quaderno delle canzoni: dal menu puoi riascoltarla e suonarla quando vuoi. E adesso... il concerto ci aspetta! Vuoi andarci subito? Premi Sì per partire, oppure No per tornare al menu.
+E adesso il concerto! Vuoi raggiungere gli altri musicisti? Premi Sì per continuare, oppure No per fermarti qui.
 
-*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → capitolo 5, il concerto; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.]*
+*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → capitolo 5, il concerto; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.]*
 
 ---
 

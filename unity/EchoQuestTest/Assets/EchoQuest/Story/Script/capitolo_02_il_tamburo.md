@@ -12,11 +12,11 @@ In questo capitolo i pulsanti hanno quattro timbri distinti: **indice rullante, 
 
 **NARRATORE:**
 
-Nella sala della musica il pianoforte ha ritrovato il suo pezzo di canzone. Ma in un angolo c'è qualcuno che non riesce a stare al passo.
+Mentre il pianoforte accompagna il nostro cammino, da sinistra arrivano colpi irregolari.
 
 **MAESTRO BATTUTA:**
 
-Lo senti anche tu? Sono le percussioni! Il tamburo che hai sentito fa parte della loro famiglia. I tamburi hanno una storia molto lunga: già più di duemila anni fa, nell'antico Egitto, se ne suonavano di legno e pelle. Alcuni si portavano appesi al collo, per avere le mani libere di battere! La nostra famiglia di percussioni di solito tiene il passo di tutta l'orchestra. Oggi invece il ritmo inciampa. Sbuffo deve essere passato anche di qui. Andiamo a conoscerle. Sono a sinistra. Seguimi... e attento alla carota sul pavimento. Non chiedermi perché c'è una carota sul pavimento.
+Sono le percussioni! Il tamburo ci ha chiamati fin qui. I tamburi hanno una storia molto lunga: già più di duemila anni fa, nell’antico Egitto, se ne suonavano di legno e pelle. Alcuni si portavano appesi al collo, per avere le mani libere di battere! Oggi il loro ritmo inciampa. Avviciniamoci e ascoltiamo dove perde il passo.
 
 **MAESTRO BATTUTA:**
 
@@ -222,7 +222,7 @@ Fffff... il mio galoppo al contrario... era bello anche lui, però. Me ne vado!
 
 **MAESTRO BATTUTA:**
 
-Il galoppo è tornato! L'hai rimesso tu al suo posto. Però... ascolta Sbuffo, là in fondo. Soffia a raffiche, senza nessun passo. Proprio come le percussioni prima. Chissà... forse nessuno ha mai suonato insieme a lui. Proviamo? Tu batti il tempo, sul rullante, e sentiamo che cosa succede.
+Il galoppo è tornato! Ma ascolta Sbuffo, là in fondo: soffia a raffiche, senza nessun passo. Proviamo a offrirgli il nostro ritmo. Tu batti il tempo sul rullante, e sentiamo se il vento si unisce a noi.
 
 *[INTERAZIONE: Suono libero sul passo: il bambino batte il tempo come vuole sui suoi quattro strumenti. Ogni soffio di Sbuffo, a distanza, viene spostato sul colpo del bambino più vicino, così poco a poco il vento soffia a tempo con lui. Nessuna risposta sbagliata; dopo circa quindici secondi la musica si chiude da sola.]*
 
@@ -232,7 +232,7 @@ Ehi... che cos'era? Ho soffiato... insieme a qualcuno? Fff... Non lo so! Me ne v
 
 **MAESTRO BATTUTA:**
 
-Per un attimo Sbuffo ha soffiato a tempo. L'hai sentito anche tu? Forse il vento non vuole soltanto rubare. Forse non ha mai avuto nessuno con cui tenere il passo.
+Per un attimo Sbuffo ha soffiato a tempo con noi. Forse sta trovando un modo di stare nell’orchestra senza scompigliare la musica.
 
 ### Livello extra — Il ritmo segreto
 
@@ -270,13 +270,13 @@ Va bene! Il ritmo segreto ti aspetterà qui. Le percussioni sono pazienti: hanno
 
 **NARRATORE:**
 
-Le percussioni hanno ritrovato il loro passo, e la canzone dell'orchestra ha di nuovo il suo galoppo. Ma Sbuffo ha sparpagliato ancora tanti suoni. E per un attimo, uno soltanto, il vento ha soffiato a tempo con qualcuno.
+Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
 
 **MAESTRO BATTUTA:**
 
-Il galoppo adesso è nel tuo quaderno delle canzoni: dal menu puoi riascoltarlo e suonarlo quando vuoi. Altri strumenti ci stanno aspettando. Vuoi andare subito dal prossimo? Premi Sì per partire, oppure No per tornare al menu.
+Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.
 
-*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.]*
+*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.]*
 
 ---
 

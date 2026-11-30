@@ -344,11 +344,11 @@ namespace EchoQuest.Caregiver
             }
             var controls = Element(navigation, "scene-controls");
             var automaticCopy = MenuDecor.Decorative(controls, "automatic-copy");
-            automaticCopy.Add(Decor("Passaggio automatico", "automatic-title"));
+            automaticCopy.Add(Decor("Passaggio al blocco successivo", "automatic-title"));
             m_AutomaticState = Decor("", "automatic-state");
             automaticCopy.Add(m_AutomaticState);
             m_Automatic = Button(controls, "", ToggleAutomaticAdvance, "automatic-toggle", "auto-advance",
-                "Passaggio automatico dopo cinque secondi");
+                "Passaggio automatico al blocco successivo dopo cinque secondi");
             m_AutomaticIcon = new MenuDecor.ClockIcon();
             m_Automatic.Add(m_AutomaticIcon);
             RefreshAutomaticAdvance();
@@ -372,8 +372,8 @@ namespace EchoQuest.Caregiver
         {
             bool active = m_Profile.autoAdvance;
             m_Automatic.EnableInClassList("on", active);
-            m_Automatic.tooltip = "Passaggio automatico: " + (active ? "attivo" : "disattivato");
-            m_AutomaticState.text = active ? "Attivo · dopo 5 secondi" : "Spento · scegli tu";
+            m_Automatic.tooltip = "Passaggio automatico al blocco successivo: " + (active ? "attivo" : "disattivato");
+            m_AutomaticState.text = active ? "Automatico · dopo 5 secondi" : "Manuale · scegli tu";
             m_AutomaticIcon.MarkDirtyRepaint();
             m_Accessibility.Toggle(m_Automatic, active, active ? "Attivo" : "Disattivato");
         }
@@ -623,7 +623,7 @@ namespace EchoQuest.Caregiver
                 m_Profile.autoAdvance = !m_Profile.autoAdvance;
                 StorySession.Transition.Cancel();
                 SavePreferences(); Render("auto-advance-setting");
-            }, "switch" + (m_Profile.autoAdvance ? " on" : ""), "auto-advance-setting", "Passaggio automatico dopo cinque secondi");
+            }, "switch" + (m_Profile.autoAdvance ? " on" : ""), "auto-advance-setting", "Passaggio automatico al blocco successivo dopo cinque secondi");
             m_Accessibility.Toggle(advanceToggle, m_Profile.autoAdvance, m_Profile.autoAdvance ? "Attivo" : "Disattivato");
             DeviceInfo(parent);
             var actions = Element(parent, "settings-actions");

@@ -168,6 +168,9 @@ chapter each (first: maracas, played by shaking the controller). Audio-only menu
 shared songbook, longer ID prefixes. Plan: [storie-e-capitoli.md](storie-e-capitoli.md).
 
 - [ ] Story packages, saved progress, two-level audio menu; move chapters 1-5 into story 1.
+- [x] Implement the [caregiver and progress core](caregiver-e-progressi.md): separate local child profiles, preferences, section checkpoints, instrument prerequisites and replays, purple caregiver UI and playing screen. Unity game and audio remain on PC; ESP32-C6 remains the Bluetooth controller; direct development playback is preserved.
+- [ ] Verify the caregiver flow in fresh desktop builds, with native screen readers and the physical controller. Complete the full story with restarts and both drum/bell orders; improve recovery of damaged saves. See the plan's remaining-work section.
+- [x] Add compact numbered scene cards and a cancellable five-second transition with an accessible icon toggle to the purple playing screen. Normal navigation preserves progress; unfinished scenes block the next step; version-one saves migrate with an original-file backup. See [scene navigation](caregiver-e-progressi.md#scene-selezionabili-durante-lascolto).
 - [ ] Shake level (and breath level) on the spare report axes; maracas chapter.
 
 ### Shareable web demo (planned 2026-11-16; debug overlay started 2026-11-17)

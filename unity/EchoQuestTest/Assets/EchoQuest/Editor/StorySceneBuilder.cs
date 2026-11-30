@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using EchoQuest.Caregiver;
 using EchoQuest.Story;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -22,95 +24,13 @@ namespace EchoQuest.Editor
             public (string section, string file, string title)[] Scenes;
         }
 
-        private static readonly Chapter[] Chapters =
+        private static Chapter[] Chapters => StoryCatalog.Chapters.Select(c => new Chapter
         {
-            new Chapter
-            {
-                Folder = "Capitolo1_Pianoforte",
-                Sequence = Root + "/Script/capitolo_01_sequenza.csv",
-                Staging = Root + "/Script/capitolo_01_regia.csv",
-                Scenes = new[]
-                {
-                    ("p00", "C1_00_Intro", "Capitolo 1 · dall'Intro"),
-                    ("s01", "C1_01_Scena1", "Capitolo 1 · Scena 1"),
-                    ("s02", "C1_02_Scena2", "Capitolo 1 · Scena 2"),
-                    ("s03", "C1_03_Scena3", "Capitolo 1 · Scena 3"),
-                    ("s04", "C1_04_Scena4", "Capitolo 1 · Scena 4"),
-                    ("s05", "C1_05_Scena5", "Capitolo 1 · Scena 5"),
-                    ("e00", "C1_99_Epilogo", "Capitolo 1 · Epilogo"),
-                },
-            },
-            // Chapter 2, the tamburo (docs/capitoli-2-3.md): its own script and staging.
-            new Chapter
-            {
-                Folder = "Capitolo2_Tamburo",
-                Sequence = Root + "/Script/capitolo_02_sequenza.csv",
-                Staging = Root + "/Script/capitolo_02_regia.csv",
-                Scenes = new[]
-                {
-                    ("t00", "C2_00_Prologo", "Capitolo 2, le percussioni · dal Prologo"),
-                    ("t01", "C2_01_Scena1", "Capitolo 2, le percussioni · Scena 1"),
-                    ("t02", "C2_02_Scena2", "Capitolo 2, le percussioni · Scena 2"),
-                    ("t03", "C2_03_Scena3", "Capitolo 2, le percussioni · Scena 3"),
-                    ("t04", "C2_04_Scena4", "Capitolo 2, le percussioni · Scena 4"),
-                    ("t05", "C2_05_Scena5", "Capitolo 2, le percussioni · Scena 5"),
-                    ("t06", "C2_06_Scena6", "Capitolo 2, le percussioni · Chi comincia"),
-                    ("t99", "C2_99_Epilogo", "Capitolo 2, le percussioni · Epilogo"),
-                },
-            },
-            // Chapter 3, the campanella (docs/capitoli-2-3.md): its own script and staging.
-            new Chapter
-            {
-                Folder = "Capitolo3_Campanella",
-                Sequence = Root + "/Script/capitolo_03_sequenza.csv",
-                Staging = Root + "/Script/capitolo_03_regia.csv",
-                Scenes = new[]
-                {
-                    ("c00", "C3_00_Prologo", "Capitolo 3, la campanella · dal Prologo"),
-                    ("c01", "C3_01_Scena1", "Capitolo 3, la campanella · Scena 1"),
-                    ("c02", "C3_02_Scena2", "Capitolo 3, la campanella · Scena 2"),
-                    ("c03", "C3_03_Scena3", "Capitolo 3, la campanella · Scena 3"),
-                    ("c04", "C3_04_Scena4", "Capitolo 3, la campanella · Scena 4"),
-                    ("c05", "C3_05_Scena5", "Capitolo 3, la campanella · Scena 5"),
-                    ("c06", "C3_06_Scena6", "Capitolo 3, la campanella · Saluto o nascondino"),
-                    ("c99", "C3_99_Epilogo", "Capitolo 3, la campanella · Epilogo"),
-                },
-            },
-            // Chapter 4, the flauto (docs/capitoli-4-5.md): opens after the drum and the bell.
-            new Chapter
-            {
-                Folder = "Capitolo4_Flauto",
-                Sequence = Root + "/Script/capitolo_04_sequenza.csv",
-                Staging = Root + "/Script/capitolo_04_regia.csv",
-                Scenes = new[]
-                {
-                    ("f00", "C4_00_Prologo", "Capitolo 4, il flauto · dal Prologo"),
-                    ("f01", "C4_01_Scena1", "Capitolo 4, il flauto · Scena 1"),
-                    ("f02", "C4_02_Scena2", "Capitolo 4, il flauto · Scena 2"),
-                    ("f03", "C4_03_Scena3", "Capitolo 4, il flauto · Scena 3"),
-                    ("f04", "C4_04_Scena4", "Capitolo 4, il flauto · Scena 4"),
-                    ("f05", "C4_05_Scena5", "Capitolo 4, il flauto · Scena 5"),
-                    ("f99", "C4_99_Epilogo", "Capitolo 4, il flauto · Epilogo"),
-                },
-            },
-            // Chapter 5, the concert: the finale (docs/capitoli-4-5.md).
-            new Chapter
-            {
-                Folder = "Capitolo5_Concerto",
-                Sequence = Root + "/Script/capitolo_05_sequenza.csv",
-                Staging = Root + "/Script/capitolo_05_regia.csv",
-                Scenes = new[]
-                {
-                    ("o00", "C5_00_Prologo", "Capitolo 5, il concerto · dal Prologo"),
-                    ("o01", "C5_01_Scena1", "Capitolo 5, il concerto · Scena 1"),
-                    ("o02", "C5_02_Scena2", "Capitolo 5, il concerto · Scena 2"),
-                    ("o03", "C5_03_Scena3", "Capitolo 5, il concerto · Scena 3"),
-                    ("o04", "C5_04_Scena4", "Capitolo 5, il concerto · Scena 4"),
-                    ("o05", "C5_05_Scena5", "Capitolo 5, il concerto · Scena 5"),
-                    ("o99", "C5_99_Epilogo", "Capitolo 5, il concerto · Epilogo"),
-                },
-            },
-        };
+            Folder = c.folder,
+            Sequence = Root + "/Script/" + c.sequence + ".csv",
+            Staging = Root + "/Script/" + c.staging + ".csv",
+            Scenes = c.sections.Select(s => (s.id, s.scene, c.title + " · " + s.title)).ToArray(),
+        }).ToArray();
 
         private static string ScenePath(Chapter chapter, string file) => $"{ScenesPath}/{chapter.Folder}/{file}.unity";
 

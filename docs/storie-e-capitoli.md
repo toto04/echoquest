@@ -3,6 +3,11 @@
 Versione del 30 novembre 2026. Stato: **idea approvata, non ancora costruita**. I capitoli 4 e 5 si fanno
 prima, con il sistema di oggi; questo piano si costruisce subito dopo.
 
+La bozza [Area caregiver, progressi e scelta dei capitoli](caregiver-e-progressi.md)
+approfondisce impostazioni, ripresa, sblocchi e repliche. Confermati: gioco Unity e
+area caregiver sul PC, cuffie collegate al PC, controller fisico ESP32-C6 via Bluetooth
+e più profili locali separati. Modalità dev e build desktop esistenti vanno preservate.
+
 ## L'idea
 
 Il gioco diventa una raccolta di **storie**. Ogni storia contiene i suoi **capitoli**. Aggiungere uno

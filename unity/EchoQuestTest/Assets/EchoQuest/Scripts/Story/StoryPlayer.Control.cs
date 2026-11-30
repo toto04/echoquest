@@ -2,6 +2,7 @@
 // buttons, an event log. The keyboard and the controller keep their own paths.
 using System.Collections.Generic;
 using EchoQuest.Input;
+using EchoQuest.Caregiver;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -83,6 +84,7 @@ namespace EchoQuest.Story
             StoryDynamicsSession.EnterDevelopment();
             var item = m_Items.Find(i => i.Id == id);
             if (item == null) return;
+            StorySession.EnterDevelopment();
             section = item.Section;
             LogEvent("jump to " + id);
             Begin(id, string.IsNullOrEmpty(item.Branch) ? BranchChoice : item.Branch);
@@ -92,6 +94,7 @@ namespace EchoQuest.Story
         {
             StoryDynamicsSession.EnterDevelopment();
             if (newSection == section) return;
+            StorySession.EnterDevelopment();
             section = newSection;
             LogEvent("section " + newSection);
             Begin(null, "A");
@@ -99,6 +102,7 @@ namespace EchoQuest.Story
 
         public void ForceBranch(string branch)
         {
+            StorySession.EnterDevelopment();
             StoryDynamicsSession.EnterDevelopment();
             BranchChoice = branch;
             LogEvent("branch forced to " + branch);
@@ -161,6 +165,7 @@ namespace EchoQuest.Story
         /// <summary>Makes the interaction that is waiting for input succeed.</summary>
         public void ForcePass()
         {
+            StorySession.EnterDevelopment();
             StoryDynamicsSession.EnterDevelopment();
             if (m_CapturingInteraction) m_ForcePass = true;
         }

@@ -13,8 +13,11 @@ Start here if you are new to the project, human or AI.
 | [diramazioni-storia.md](diramazioni-storia.md) | Scene alternative, ricordi delle scelte e bonus personalizzati con le nuove voci italiane |
 | [continuita-capitoli.md](continuita-capitoli.md) | Raccordi narrativi, progressione di Sbuffo, registrazioni e verifiche dei due ordini di viaggio |
 | [audio-binaurale.md](audio-binaurale.md) | Steam Audio HRTF, configurazione, licenze e prova del vento in cuffia |
+| [scelte-difficolta-audio-spaziale.md](scelte-difficolta-audio-spaziale.md) | Scelte con conseguenze, dialoghi e bonus nascosti, difficoltà caregiver e vento attorno al giocatore |
+| [english/](english/README.md) | Copione inglese dei cinque capitoli, manifest delle battute e prompt bilingui |
 | [risposte-a-voce.md](risposte-a-voce.md) | Risposte Sì/No offline con il microfono del computer, preparazione e limiti |
 | [storie-e-capitoli.md](storie-e-capitoli.md) | Plan for an expandable game: several stories, each with its chapters, an audio menu, saved progress, new instruments (maracas) |
+| [caregiver-e-progressi.md](caregiver-e-progressi.md) | Piano: Unity e area caregiver sul PC, controller ESP32-C6, profili locali, ripresa, sblocchi e repliche; conservazione modalità dev e build desktop |
 | [demo/](demo/README.md) | Plan for the shareable demo: current state of the Unity project, automated web build, debug UI and demo shell, with task lists |
 | [development-workflow.md](development-workflow.md) | How we work: AI-assisted development with Claude Code, PlatformIO and the Unity CLI, and the rules for changes |
 | [music/](music/README.md) | Music composition guidelines for battles: the fixed four-note palette, writing calls and backing loops, the battle cue sheet, the snippet format and checks for AI agents, a worked example, and open questions |

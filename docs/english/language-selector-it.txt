@@ -1,0 +1,17 @@
+Italian prompts for the bilingual language selector — new recordings
+Destination must be the shared language-selection audio, not existing story files.
+
+1. eq_lang_select_it.mp3 — Narratore
+-----
+Scegli la lingua. Indice per italiano. Medio per inglese.
+-----
+
+2. eq_lang_selected_it.mp3 — Narratore
+-----
+Italiano. Premi Sì per cominciare, oppure No per scegliere di nuovo.
+-----
+
+3. eq_lang_choose_again_it.mp3 — Narratore
+-----
+Indice per italiano. Medio per inglese.
+-----

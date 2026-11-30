@@ -13,7 +13,7 @@ namespace EchoQuest.Story
 
         /// <summary>True while a Yes or No is being waited for and nobody in the story is speaking, so the microphone
         /// does not hear the Maestro's own "sì" from the loudspeakers.</summary>
-        public bool ListensForYesNo => VoiceAnswers && m_CapturingInteraction && m_ListenYesNo && !Paused && !VoicePlaying;
+        public bool ListensForYesNo => !EchoQuest.Caregiver.CaregiverApp.IsOpen && VoiceAnswers && m_CapturingInteraction && m_ListenYesNo && !Paused && !VoicePlaying;
 
         private bool VoicePlaying
         {

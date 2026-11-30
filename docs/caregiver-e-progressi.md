@@ -196,7 +196,7 @@ computer), F3 rilegge sempre la schermata; all'apertura un solo avviso dice di p
 
 Con "Inizia", "Riprendi" o "Continua" resta la schermata viola «In ascolto», con capitolo,
 sezione attuale e navigazione delle scene. La frase esplicativa sulle cuffie è stata rimossa.
-Il pulsante «← Torna alla storia» nell’header riapre la scelta degli strumenti mettendo
+Il pulsante «Torna indietro» nell’header riapre la scelta degli strumenti mettendo
 in pausa il gioco; «Riprendi dalla pausa» continua dal punto esatto solo finché la
 sessione resta invariata. Il controller continua a servire il gioco; Tab e Invio raggiungono card e controlli, Esc apre il menu in pausa.
 Spazio e frecce della tastiera non rispondono anche al gioco quando il focus è su un controllo della navigazione. I salti di debug restano separati dai progressi.

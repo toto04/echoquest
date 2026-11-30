@@ -276,8 +276,8 @@ namespace EchoQuest.Caregiver
             m_Accessibility.Add(brand, "EchoQuest", AccessibilityRole.Header);
             if (Page == "playing")
             {
-                var back = Button(header, "← Torna alla storia", ShowHome, "secondary", "back-to-story",
-                    "Torna alla scelta degli strumenti e metti in pausa il gioco");
+                var back = Button(header, "Torna indietro", ShowHome, "secondary", "back-to-story",
+                    "Torna indietro alla scelta degli strumenti e metti in pausa il gioco");
                 back.tooltip = "Metti in pausa e torna alla scelta degli strumenti.";
             }
             // Without a chosen profile there is only one page, so no navigation.
@@ -779,7 +779,7 @@ namespace EchoQuest.Caregiver
             return pad + "\n" + mic;
         }
         private string ScreenDescription() => Page == "playing" ?
-            (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Torna alla storia riapre la scelta degli strumenti e mette in pausa il gioco. Tab per scegliere le scene disponibili e il passaggio automatico. Esc per il menu in pausa." :
+            (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Torna indietro riapre la scelta degli strumenti e mette in pausa il gioco. Tab per scegliere le scene disponibili e il passaggio automatico. Esc per il menu in pausa." :
             Page == "setup" ?
             "Nuovo profilo " + m_Profile.name + ". Due domande: risposte sì no a voce, e testo più grande. Si possono cambiare dopo nelle Impostazioni. Tab per spostarti, Invio per scegliere." :
             Page == "profiles" ?

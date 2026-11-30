@@ -69,6 +69,15 @@ namespace EchoQuest.DebugUi
             var speech = p.GetComponent<VoiceAnswers>();
             if (speech != null) Ui.Text(speech.Problem.Length > 0 ? speech.Problem : speech.Listening ? "Microfono in ascolto" : "Microfono in attesa");
 
+            GUILayout.BeginHorizontal();
+            foreach (ChallengeDifficulty level in System.Enum.GetValues(typeof(ChallengeDifficulty)))
+                if (Ui.Button(level == ChallengeDifficulty.Guided ? "Guidata" : level == ChallengeDifficulty.Standard ? "Standard" : "Sfida", p.Dynamics.difficulty == level)) p.SetDifficulty(level);
+            GUILayout.EndHorizontal();
+            Ui.Text("Difficoltà effettiva: " + p.EffectiveDifficulty + (p.DifficultySupported ? "" : " (esercizio originale)"));
+            bool wind = Ui.Toggle("Movimento del vento", p.Dynamics.windMotion);
+            if (wind != p.Dynamics.windMotion) p.SetWindMotion(wind);
+            if (!p.HasSpatializer) Ui.Text("Ascolto stereo: resa binaurale non configurata.");
+
             // Development only: audio pitch and every wait scale together (StoryPlayer.Clock.cs).
             GUILayout.BeginHorizontal();
             GUILayout.Label("Speed", Ui.Small, GUILayout.Width(70f));

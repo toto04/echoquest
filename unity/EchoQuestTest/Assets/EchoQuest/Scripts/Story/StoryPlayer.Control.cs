@@ -80,6 +80,7 @@ namespace EchoQuest.Story
         /// <summary>Restarts playback from this item. Jumping into a branch selects that branch.</summary>
         public void JumpTo(string id)
         {
+            StoryDynamicsSession.EnterDevelopment();
             var item = m_Items.Find(i => i.Id == id);
             if (item == null) return;
             section = item.Section;
@@ -89,6 +90,7 @@ namespace EchoQuest.Story
 
         public void SetSection(string newSection)
         {
+            StoryDynamicsSession.EnterDevelopment();
             if (newSection == section) return;
             section = newSection;
             LogEvent("section " + newSection);
@@ -97,6 +99,7 @@ namespace EchoQuest.Story
 
         public void ForceBranch(string branch)
         {
+            StoryDynamicsSession.EnterDevelopment();
             BranchChoice = branch;
             LogEvent("branch forced to " + branch);
         }
@@ -116,7 +119,7 @@ namespace EchoQuest.Story
 
         private bool Plays(StoryItem item) =>
             item.Kind != StoryItemKind.Convergence && string.IsNullOrEmpty(item.Inside) &&
-            !m_CoveredByPrevious.Contains(item.Id) &&
+            !m_CoveredByPrevious.Contains(item.Id) && Dynamics.Allows(StagingFor(item)) &&
             (string.IsNullOrEmpty(item.Branch) || item.Branch == BranchChoice);
 
         public bool HasAudio(StoryItem item) => item.Kind switch
@@ -158,6 +161,7 @@ namespace EchoQuest.Story
         /// <summary>Makes the interaction that is waiting for input succeed.</summary>
         public void ForcePass()
         {
+            StoryDynamicsSession.EnterDevelopment();
             if (m_CapturingInteraction) m_ForcePass = true;
         }
 

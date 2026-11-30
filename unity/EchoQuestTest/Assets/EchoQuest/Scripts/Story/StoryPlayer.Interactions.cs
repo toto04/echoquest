@@ -332,6 +332,7 @@ namespace EchoQuest.Story
                             StagingFor(item).Choices.TryGetValue(m_InteractionSelectedButton, out var branch))
                         {
                             BranchChoice = branch;
+                            RememberDynamicChoice(item, branch);
                             LogEvent("branch " + branch);
                             RememberNextChapter(item, branch);
                             ApplyChoice(item, branch, m_InteractionSelectedButton);

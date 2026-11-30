@@ -18,6 +18,14 @@ Nella sala della musica il pianoforte ha ritrovato il suo pezzo di canzone. Ma i
 
 Lo senti anche tu? Sono le percussioni! Il tamburo che hai sentito fa parte della loro famiglia. I tamburi hanno una storia molto lunga: già più di duemila anni fa, nell'antico Egitto, se ne suonavano di legno e pelle. Alcuni si portavano appesi al collo, per avere le mani libere di battere! La nostra famiglia di percussioni di solito tiene il passo di tutta l'orchestra. Oggi invece il ritmo inciampa. Sbuffo deve essere passato anche di qui. Andiamo a conoscerle. Sono a sinistra. Seguimi... e attento alla carota sul pavimento. Non chiedermi perché c'è una carota sul pavimento.
 
+**MAESTRO BATTUTA:**
+
+Prima mi hai detto che forse Sbuffo vuole solo fare i dispetti. Andiamo a sentire che cosa è successo alle percussioni. Magari scopriremo qualcosa di nuovo anche su di lui.
+
+**MAESTRO BATTUTA:**
+
+Prima mi hai detto che forse Sbuffo non vuole soltanto fare i dispetti. Me lo ricordo. Ascoltiamo le percussioni, e teniamo le orecchie aperte anche per lui.
+
 *[AUDIO: Passi verso sinistra. Le percussioni si avvicinano.]*
 
 ---
@@ -164,7 +172,7 @@ Uffa! Va bene, va bene. Sfidiamoci! Se ripeti tutti i miei ritmi, il galoppo tor
 
 La musica non corre, Sbuffo. Cammina. E noi la seguiamo. Giovane musicista, la sfida funziona come quella del pianoforte: ascolti un ritmo, senti il mio TOC, e tocca a te. Nei primi due turni la frase la senti due volte. Poi, attenzione: una volta sola! Pronto? Si comincia!
 
-*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_tamburo_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
+*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_tamburo_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
 
 *[INTERAZIONE: Sfida, turno 1 (t_colibri) in uno scambio lungo: la frase due volte, il TOC, l'eco del bambino, la risposta delle percussioni. Si valutano l'ordine e il ritmo relativo. Riuscita: entra uno strato della base. Non riuscita: Sbuffo ride (taunt_sbuffo), si toglie solo lo strato più alto e la frase torna uguale, mai più lenta.]*
 

@@ -179,6 +179,7 @@ namespace EchoQuest.Story
                 while (!Interrupted) yield return null;
                 yield break;
             }
+            var authoredSettings = settings;
             CurrentInteraction = settings;
             LastAttempt = "";
             int failed = 0, missesInARow = 0, failedTries = 0, piece = 0;
@@ -186,6 +187,12 @@ namespace EchoQuest.Story
             {
                 while (!Interrupted)
                 {
+                    // Snapshot at the start of each complete exchange, before its model and answer.
+                    var selectedDifficulty = Dynamics.difficulty;
+                    yield return AnnounceDifficulty(authoredSettings, selectedDifficulty);
+                    if (Interrupted) yield break;
+                    settings = ResolveDifficulty(authoredSettings, selectedDifficulty);
+                    CurrentInteraction = settings;
                     m_Foreground.RemoveAll(source => source == null);
                     if (m_Battle == null) yield break;
                     // Short exchanges from stage 3 (07, D3); the boundary is counted on the current loop.
@@ -194,7 +201,7 @@ namespace EchoQuest.Story
                     ExchangeStart = exchange;
                     // After two misses in a row: the help (04, Failure): a barer loop and the Maestro saying the
                     // syllables before an instrumental model.
-                    bool help = settings.Help.Length > 0 && missesInARow >= 2;
+                    bool help = settings.Help.Length > 0 && (missesInARow >= 2 || DifficultySupported && EffectiveDifficulty == ChallengeDifficulty.Guided);
                     if (help && m_Battle.Layers > 0) m_Battle.Layers = 0;
                     // The attack round: the first try has no call at all; after a miss the call comes once.
                     bool withCall = !(settings.Attack && failedTries == 0);

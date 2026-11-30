@@ -1,18 +1,18 @@
 id,sezione,ramo,descrizione,dentro_battuta,file_audio,stato,riga_copione
-t00_sfx_01,t00,,"La sala della musica. Il pianoforte suona piano il pezzo ritrovato nel capitolo 1 (le prime due battute della canzone, centro Fa). Poi, da sinistra, il rullante prova a battere il tempo: tum... tum-tum... una pausa troppo lunga... tum. I colpi non stanno mai alla stessa distanza.",,,da trovare,11
-t00_sfx_02,t00,,Passi verso sinistra. Le percussioni si avvicinano.,,,da trovare,21
-t01_sfx_01,t01,,"Quattro colpi ben separati: rullante, timpano, piatto, campanaccio, nello stesso ordine della spiegazione e dei pulsanti.",,,da trovare,31
-t01_sfx_02,t01,,"Quattro colpi regolari del rullante, come un cuore che batte.",,,da trovare,37
-t01_sfx_03,t01,,"Due esempi dello stesso rullante, con lo stesso volume, separati da una pausa. Prima quattro colpi regolari; poi quattro colpi, uno troppo presto e uno troppo tardi. Cambiano solo le distanze fra i colpi.",,,da trovare,55
-t02_sfx_01,t02,,Il rullante dell'orchestra ricomincia a battere insieme all'ultimo battito del bambino: quattro colpi regolari.,,,da trovare,79
-t02_sfx_02,t02,,"Quattro colpi di rullante a 100 battiti al minuto, una pausa, poi gli stessi quattro colpi a 130 battiti al minuto.",,,da trovare,85
-t02_sfx_03,t02,,"Quattro colpi a 100 battiti al minuto, una pausa, poi gli stessi colpi a 80 battiti al minuto.",,,da trovare,93
-t03_sfx_01,t03,,"Il ricordo della canzone, con l'effetto di memoria del capitolo 1: le battute 3 e 4, il galoppo (La La Do, La La Fa; poi Do... La), suonate dalle percussioni con il pianoforte. Una pausa. Poi le percussioni provano il galoppo da sole e si fermano dopo i primi due colpi.",,,da trovare,133
-t04_sfx_01,t04,,"Il vento torna, da lontano, poi la sigla di Sbuffo (intro_sbuffo).",,,da trovare,143
-t04_sfx_02,t04,,"Sbuffo suona il galoppo al contrario sul suo flauto di Pan (t_galoppo_sbuffo): Fa La La, Do La La.",,,da trovare,149
-t04_sfx_03,t04,,"Le stesse percussioni suonano il galoppo del ricordo e, dopo una pausa, quello rovesciato da Sbuffo; entrambi senza base.",,,da trovare,155
-t04_sfx_04,t04,,"Il conteggio di tutto il gioco: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_tamburo_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.",,,da trovare,167
-t04_sfx_05,t04,,Sul confine dello scambio il basso scende da Re a Fa sotto la stessa batteria (loop_sfida_tamburo_casa): la musica «torna a casa». Nel basso entra il ritmo segreto 3+3+2.,,,da trovare,179
-t05_sfx_01,t05,,"La fanfara di vittoria, poi la ripresa: la canzone fino al pezzo ritrovato (battute 1-4, il pianoforte e il galoppo delle percussioni), centro Fa, festosa. Nell'ultima battuta le tre note di Sbuffo tornano piano, quasi gentili.",,,da trovare,207
-t05_sfx_02,t05,,"Il vento si allontana a raffiche: un soffio, una pausa, due soffi, una pausa lunga. Nessun passo regolare.",,,da trovare,213
-t99_sfx_01,t99,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,,da trovare,261
+t00_sfx_01,t00,,"La sala della musica. Il pianoforte suona piano il pezzo ritrovato nel capitolo 1 (le prime due battute della canzone, centro Fa). Poi, da sinistra, il rullante prova a battere il tempo: tum... tum-tum... una pausa troppo lunga... tum. I colpi non stanno mai alla stessa distanza.",,t00_sfx_01_acuto.wav t00_sfx_01_grave.wav,presente,11
+t00_sfx_02,t00,,Passi verso sinistra. Le percussioni si avvicinano.,,t00_sfx_02.wav,presente,29
+t01_sfx_01,t01,,"Quattro colpi ben separati: rullante, timpano, piatto, campanaccio, nello stesso ordine della spiegazione e dei pulsanti.",,t01_sfx_01.wav,presente,39
+t01_sfx_02,t01,,"Quattro colpi regolari del rullante, come un cuore che batte.",,t01_sfx_02.wav,presente,45
+t01_sfx_03,t01,,"Due esempi dello stesso rullante, con lo stesso volume, separati da una pausa. Prima quattro colpi regolari; poi quattro colpi, uno troppo presto e uno troppo tardi. Cambiano solo le distanze fra i colpi.",,t01_sfx_03.wav,presente,63
+t02_sfx_01,t02,,Il rullante dell'orchestra ricomincia a battere insieme all'ultimo battito del bambino: quattro colpi regolari.,,t02_sfx_01.wav,presente,87
+t02_sfx_02,t02,,"Quattro colpi di rullante a 100 battiti al minuto, una pausa, poi gli stessi quattro colpi a 130 battiti al minuto.",,t02_sfx_02.wav,presente,93
+t02_sfx_03,t02,,"Quattro colpi a 100 battiti al minuto, una pausa, poi gli stessi colpi a 80 battiti al minuto.",,t02_sfx_03.wav,presente,101
+t03_sfx_01,t03,,"Il ricordo della canzone, con l'effetto di memoria del capitolo 1: le battute 3 e 4, il galoppo (La La Do, La La Fa; poi Do... La), suonate dalle percussioni con il pianoforte. Una pausa. Poi le percussioni provano il galoppo da sole e si fermano dopo i primi due colpi.",,t03_sfx_01.wav,presente,141
+t04_sfx_01,t04,,"Il vento torna, da lontano, poi la sigla di Sbuffo (intro_sbuffo).",,t04_sfx_01.wav,presente,151
+t04_sfx_02,t04,,"Sbuffo suona il galoppo al contrario sul suo flauto di Pan (t_galoppo_sbuffo): Fa La La, Do La La.",,t04_sfx_02.wav,presente,157
+t04_sfx_03,t04,,"Le stesse percussioni suonano il galoppo del ricordo e, dopo una pausa, quello rovesciato da Sbuffo; entrambi senza base.",,t04_sfx_03.wav,presente,163
+t04_sfx_04,t04,,"Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_tamburo_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.",,t04_sfx_04.wav,presente,175
+t04_sfx_05,t04,,Sul confine dello scambio il basso scende da Re a Fa sotto la stessa batteria (loop_sfida_tamburo_casa): la musica «torna a casa». Nel basso entra il ritmo segreto 3+3+2.,,t04_sfx_05.wav,presente,187
+t05_sfx_01,t05,,"La fanfara di vittoria, poi la ripresa: la canzone fino al pezzo ritrovato (battute 1-4, il pianoforte e il galoppo delle percussioni), centro Fa, festosa. Nell'ultima battuta le tre note di Sbuffo tornano piano, quasi gentili.",,t05_sfx_01_acuto.wav t05_sfx_01_grave.wav,presente,215
+t05_sfx_02,t05,,"Il vento si allontana a raffiche: un soffio, una pausa, due soffi, una pausa lunga. Nessun passo regolare.",,t05_sfx_02.wav,presente,221
+t99_sfx_01,t99,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,t99_sfx_01_acuto.wav t99_sfx_01_grave.wav,presente,269

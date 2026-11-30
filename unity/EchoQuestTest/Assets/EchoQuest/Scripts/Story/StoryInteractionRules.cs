@@ -16,6 +16,7 @@ namespace EchoQuest.Story
 
     public class InteractionSettings
     {
+        public InteractionSettings Snapshot() => (InteractionSettings)MemberwiseClone();
         public InteractionMode Mode;
         /// <summary>Empty Prompt: the story lines before the interaction already asked, so the first
         /// attempt skips the prompt and the examples the story just played.</summary>

@@ -12,8 +12,10 @@ namespace EchoQuest.Caregiver
         private readonly Dictionary<VisualElement, AccessibilityNode> m_Nodes = new Dictionary<VisualElement, AccessibilityNode>();
         private readonly MenuSpeech m_Speech;
         private string m_FocusFeedback;
-        public bool NativeReader => Application.platform != RuntimePlatform.LinuxPlayer &&
-            Application.platform != RuntimePlatform.LinuxEditor && AssistiveSupport.isScreenReaderEnabled;
+        // Unity has no screen reader support on Linux: setting activeHierarchy there only logs an error.
+        private static bool PlatformReader => Application.platform != RuntimePlatform.LinuxPlayer &&
+            Application.platform != RuntimePlatform.LinuxEditor;
+        public bool NativeReader => PlatformReader && AssistiveSupport.isScreenReaderEnabled;
         public MenuAccessibility(MenuSpeech speech)
         {
             m_Speech = speech;
@@ -21,7 +23,7 @@ namespace EchoQuest.Caregiver
         }
         private void ReaderChanged(bool enabled)
         {
-            if (enabled) { m_Speech.Stop(); AssistiveSupport.activeHierarchy = Hierarchy; }
+            if (enabled && PlatformReader) { m_Speech.Stop(); AssistiveSupport.activeHierarchy = Hierarchy; }
         }
         public AccessibilityNode Add(VisualElement element, string label, AccessibilityRole role, Action invoke = null)
         {
@@ -96,6 +98,7 @@ namespace EchoQuest.Caregiver
         }
         public void Activate()
         {
+            if (!PlatformReader) return;
             AssistiveSupport.activeHierarchy = Hierarchy;
             if (NativeReader) AssistiveSupport.notificationDispatcher.SendScreenChanged(null);
         }
@@ -107,7 +110,7 @@ namespace EchoQuest.Caregiver
         public void Dispose()
         {
             AssistiveSupport.screenReaderStatusChanged -= ReaderChanged;
-            if (AssistiveSupport.activeHierarchy == Hierarchy) AssistiveSupport.activeHierarchy = null;
+            if (PlatformReader && AssistiveSupport.activeHierarchy == Hierarchy) AssistiveSupport.activeHierarchy = null;
             Hierarchy.Clear();
             m_Nodes.Clear();
         }

@@ -143,7 +143,7 @@ ordine,sezione,ramo,tipo,id,personaggio,testo,dentro_battuta,file_audio,riga_cop
 142,s02,,suono,s02_sfx_03,,"Il piccolo rumore meccanico di un tasto premuto, molto discreto.",s02_maes_01,s02_sfx_03.wav,624
 143,s02,,suono,s02_sfx_04,,Una nota di pianoforte (Re4) viene suonata e lasciata risuonare senza sovrapporle altri suoni.,,s02_sfx_04.wav,628
 144,s02,,voce,s02_maes_02,MAESTRO BATTUTA,"Premi un tasto, una corda vibra, senti un suono! E sai una cosa? Da adesso il pulsante sotto il tuo indice è un tasto del pianoforte. Premilo, e fai vibrare la corda!",,s02_maes_02_a.wav,630
-145,s02,,interazione,s02_int_01,,Prova musicale: attendere una pressione dell'indice. Il pulsante suona la nota del pianoforte Re4. Risposta: «Eccola! Questa nota l'hai fatta nascere tu!»,,,634
+145,s02,,interazione,s02_int_01,,"Prova musicale: attendere una pressione dell'indice. Il pulsante suona la nota del pianoforte Re4. Risposta: «Eccola! Questa nota l'hai fatta nascere tu! E se tieni premuto il pulsante, la nota continua a cantare. Quando lo lasci, si ferma.» Da qui in poi, in tutto il gioco, il pianoforte tiene la nota finché il pulsante resta premuto.",,,634
 146,s02,,voce,s02_maes_03,MAESTRO BATTUTA,Adesso ascolta questi due suoni.,,s02_maes_03_a.wav,636
 147,s02,,suono,s02_sfx_05,,Il pianoforte suona una nota grave (Re3). Silenzio breve. Poi una nota acuta (Re5). Uguale volume e uguale durata. Nessuna voce parla sopra le note.,,s02_sfx_05.wav,640
 148,s02,,voce,s02_maes_04,MAESTRO BATTUTA,"Il primo è grave: profondo, come una voce molto bassa. Il secondo è acuto: più sottile, come una voce che sale. Senti come cambia, poco alla volta?",,s02_maes_04_a.wav,642

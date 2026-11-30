@@ -631,7 +631,7 @@ Eccoci qui. Questo è il pianoforte. Hai sentito? Ci ha appena salutato! Non far
 
 Premi un tasto, una corda vibra, senti un suono! E sai una cosa? Da adesso il pulsante sotto il tuo indice è un tasto del pianoforte. Premilo, e fai vibrare la corda!
 
-*[INTERAZIONE: Prova musicale: attendere una pressione dell'indice. Il pulsante suona la nota del pianoforte Re4. Risposta: «Eccola! Questa nota l'hai fatta nascere tu!»]*
+*[INTERAZIONE: Prova musicale: attendere una pressione dell'indice. Il pulsante suona la nota del pianoforte Re4. Risposta: «Eccola! Questa nota l'hai fatta nascere tu! E se tieni premuto il pulsante, la nota continua a cantare. Quando lo lasci, si ferma.» Da qui in poi, in tutto il gioco, il pianoforte tiene la nota finché il pulsante resta premuto.]*
 
 **MAESTRO BATTUTA:**
 

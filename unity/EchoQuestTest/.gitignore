@@ -45,3 +45,12 @@ crashlytics-build.properties
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Spoken Sì/No answers: the Vosk library and the Italian model are downloaded by tools/get_vosk.sh
+/Assets/Plugins/Vosk/
+/Assets/Plugins/Vosk.meta
+/Assets/StreamingAssets/Vosk/
+/Assets/StreamingAssets/Vosk.meta
+# (the Plugins and StreamingAssets folders hold only Vosk for now: drop these two lines when something else goes there)
+/Assets/Plugins.meta
+/Assets/StreamingAssets.meta

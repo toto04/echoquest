@@ -220,6 +220,7 @@ namespace EchoQuest.Editor
             player.distantMarker = GetMaterial("StoryMarkerDistant", new Color(0.65f, 0.45f, 0.25f));
             player.windMarker = GetMaterial("StoryMarkerWind", new Color(0.45f, 0.80f, 1.00f));
             player.soundMarker = GetMaterial("StoryMarkerSound", new Color(1.00f, 0.88f, 0.30f));
+            storyGo.AddComponent<VoiceAnswers>();   // spoken Sì/No answers, when tools/get_vosk.sh has installed the model
             var hud = storyGo.AddComponent<StoryHud>();
             hud.player = player;
             hud.recorder = recorder;

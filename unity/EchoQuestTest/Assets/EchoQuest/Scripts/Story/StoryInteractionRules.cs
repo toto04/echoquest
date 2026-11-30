@@ -441,6 +441,26 @@ namespace EchoQuest.Story
         }
 
 
+        /// <summary>A spoken answer (docs/risposte-a-voce.md): the same utterance heard twice, once by a recognizer that
+        /// only knows "sì" and "no" and once by a free one. It counts only when they agree, so anything else ("boh",
+        /// "forse", the Maestro's own voice) is ignored: the grammar alone would force every sound into sì or no.
+        /// The free recognizer often hears a short "sì" as "s" or "se". Returns Yes, No, or 0 (no answer).</summary>
+        public static int YesNoFromSpeech(string grammarText, string freeText)
+        {
+            var heard = (grammarText ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            var free = (freeText ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (heard.Length == 0 || free.Length == 0 || free.Length > 3) return 0;
+            bool AllOf(string[] words, params string[] allowed)
+            {
+                foreach (var w in words) if (Array.IndexOf(allowed, w) < 0) return false;
+                return true;
+            }
+            var head = free;
+            if (AllOf(heard, "sì", "si") && AllOf(head, "sì", "si", "s", "se")) return Yes;
+            if (AllOf(heard, "no") && AllOf(head, "no")) return No;
+            return 0;
+        }
+
         /// <summary>A long note counts when it lasts at least this share of its written length (docs/capitoli-4-5.md:
         /// "una nota lunga vale se è tenuta per almeno circa due terzi della sua durata").</summary>
         public const double HoldShare = 2.0 / 3.0;

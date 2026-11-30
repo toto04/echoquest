@@ -101,6 +101,7 @@ namespace EchoQuest.Story
         private void BeginInteractionCapture(bool choice, int confirmButton = StoryInteractionRules.Yes)
         {
             m_InteractionInput.Clear();
+            VoiceWindow++;
             m_CapturingInteraction = true;
             RebaseInteractionClock();
             WaitingChoice = choice;
@@ -112,7 +113,10 @@ namespace EchoQuest.Story
 
         private void EndInteractionCapture()
         {
+            VoiceWindow++;
+            StopVoiceRepeat();
             m_CapturingInteraction = false;
+            m_ListenYesNo = false;
             WaitingRetryChoice = false;
             WaitingChoice = false;
             m_InteractionInput.Clear();
@@ -182,6 +186,8 @@ namespace EchoQuest.Story
             };
             var staging = m_Staging.TryGetValue(id, out var explicitStaging) ? explicitStaging :
                 m_Staging.TryGetValue("maes", out var maestroStaging) ? maestroStaging : StagingEntry.Default;
+            m_QuestionSpeaker = item.Character;
+            m_QuestionStaging = staging;
             foreach (var clip in InteractionVoiceClips(id))
             {
                 if (Interrupted) yield break;
@@ -460,6 +466,7 @@ namespace EchoQuest.Story
             if (Interrupted) yield break;
             BeginInteractionCapture(true);
             WaitingRetryChoice = true;
+            m_ListenYesNo = true;
             Status = "Ti va di riprovare? S/Y: sì · N: continuiamo la storia";
             try
             {
@@ -488,6 +495,9 @@ namespace EchoQuest.Story
             bool recognize = settings.Mode == InteractionMode.Recognize;
             BeginInteractionCapture(settings.Mode is InteractionMode.Confirm or InteractionMode.Compare or InteractionMode.Decision or InteractionMode.Recognize,
                 noteChoice ? firstChoice : recognize ? settings.ExpectedAnswer : settings.ConfirmButton);
+            // Spoken answers count where the thumbs' Yes and No do (docs/risposte-a-voce.md).
+            m_ListenYesNo = settings.Mode == InteractionMode.Compare || (settings.Mode == InteractionMode.Decision && !noteChoice) ||
+                            (settings.Mode == InteractionMode.Confirm && settings.ConfirmButton == StoryInteractionRules.Yes);
             var taps = new List<double>();
             bool declined = false;
             int declineIndex = 0;
@@ -547,6 +557,7 @@ namespace EchoQuest.Story
                             declineIndex = (declineIndex + 1) % settings.DeclineVoices.Length;
                             if (Interrupted) yield break;
                             BeginInteractionCapture(true, settings.ConfirmButton);
+                            m_ListenYesNo = true;
                             Status = "Aspetto la tua risposta: S/Y sì · N no";
                         }
                         continue;

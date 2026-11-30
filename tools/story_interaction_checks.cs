@@ -352,6 +352,15 @@ public static class StoryInteractionChecks
         var breath = StoryData.ParseStaging("id,senza_soffio,tenuta\nf01_maes_02,eq_f01_maes_02_ss,\nx_f01_flauto_re,,si\n");
         Check(breath["f01_maes_02"].WithoutBreath == "eq_f01_maes_02_ss" && breath["x_f01_flauto_re"].Sustain && !breath["f01_maes_02"].Sustain,
             "senza_soffio and tenuta");
+        Check(StoryInteractionRules.YesNoFromSpeech("sì", "sì") == StoryInteractionRules.Yes, "spoken yes");
+        Check(StoryInteractionRules.YesNoFromSpeech("no no", "no no") == StoryInteractionRules.No, "spoken repeated no");
+        foreach (var other in new[] { "", "forse", "no no forse", "sì sì forse", "no sì" })
+            Check(StoryInteractionRules.YesNoFromSpeech("no", other) == 0, "reject speech " + other);
+        Check(StoryInteractionRules.YesNoFromSpeech("sì", "no") == 0, "recognizers disagree");
+        Check(StoryPlayer.SpeechRepeatSpeaker("MAESTRO BATTUTA") == "maestro", "repeat as Maestro");
+        Check(StoryPlayer.SpeechRepeatSpeaker("NARRATORE") == "narratore", "repeat as narrator");
+        Check(StoryPlayer.SpeechRepeatSpeaker("VENTO (SBUFFO)") == "vento", "repeat as Sbuffo");
+        Check(StoryPlayer.SpeechRepeatSpeaker("unknown") == null, "no incorrect speaker fallback");
         return checks;
     }
 }

@@ -65,6 +65,10 @@ namespace EchoQuest.DebugUi
             GUILayout.EndHorizontal();
             p.continueToNextSection = Ui.Toggle("Play on into the next scene (off = this scene only)", p.continueToNextSection);
 
+            StoryPlayer.VoiceAnswers = Ui.Toggle("Risposte a voce (Sì/No)", StoryPlayer.VoiceAnswers);
+            var speech = p.GetComponent<VoiceAnswers>();
+            if (speech != null) Ui.Text(speech.Problem.Length > 0 ? speech.Problem : speech.Listening ? "Microfono in ascolto" : "Microfono in attesa");
+
             // Development only: audio pitch and every wait scale together (StoryPlayer.Clock.cs).
             GUILayout.BeginHorizontal();
             GUILayout.Label("Speed", Ui.Small, GUILayout.Width(70f));

@@ -112,6 +112,7 @@ namespace EchoQuest.Story
             if (sequence != null) m_Items = StoryData.ParseSequence(sequence.text);
             if (staging != null) m_Staging = StoryData.ParseStaging(staging.text);
             IndexClips();
+            if (GetComponent<VoiceAnswers>() == null) gameObject.AddComponent<VoiceAnswers>();
         }
 
         private IEnumerator Start()
@@ -474,6 +475,8 @@ namespace EchoQuest.Story
 
         private IEnumerator PlayVoice(StoryItem item, List<StoryItem> inlineSounds)
         {
+            m_QuestionSpeaker = item.Character;
+            m_QuestionStaging = StagingFor(item);
             var parts = VoiceParts(item.Id, out var usedTake);
             string variant = StagingFor(item).WithoutBreath;
             if (!BreathInput && variant.Length > 0 && m_ClipsByName.TryGetValue(variant, out var withoutBreath))

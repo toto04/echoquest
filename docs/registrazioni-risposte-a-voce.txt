@@ -1,0 +1,14 @@
+1. eq_ripeti_maestro.mp3 — Maestro Battuta
+-----
+[warm] Non ho sentito bene, potresti ripetere?
+-----
+
+2. eq_ripeti_narratore.mp3 — Narratore
+-----
+[warm] Non ho sentito bene, potresti ripetere?
+-----
+
+3. eq_ripeti_vento.mp3 — Vento (Sbuffo)
+-----
+[warm] Non ho sentito bene, potresti ripetere?
+-----

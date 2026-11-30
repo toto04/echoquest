@@ -11,6 +11,7 @@ namespace EchoQuest.Caregiver
         public readonly AccessibilityHierarchy Hierarchy = new AccessibilityHierarchy();
         private readonly Dictionary<VisualElement, AccessibilityNode> m_Nodes = new Dictionary<VisualElement, AccessibilityNode>();
         private readonly MenuSpeech m_Speech;
+        private string m_FocusFeedback;
         public bool NativeReader => Application.platform != RuntimePlatform.LinuxPlayer &&
             Application.platform != RuntimePlatform.LinuxEditor && AssistiveSupport.isScreenReaderEnabled;
         public MenuAccessibility(MenuSpeech speech)
@@ -37,8 +38,15 @@ namespace EchoQuest.Caregiver
             element.RegisterCallback<FocusInEvent>(_ =>
             {
                 element.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(element);
-                if (!NativeReader) m_Speech.Speak(node.label + (string.IsNullOrEmpty(node.value) ? "" : ". " + node.value));
-                else AssistiveSupport.notificationDispatcher.SendLayoutChanged(node);
+                string feedback = m_FocusFeedback;
+                m_FocusFeedback = null;
+                if (!NativeReader) m_Speech.Speak(node.label + (string.IsNullOrEmpty(node.value) ? "" : ". " + node.value) +
+                    (string.IsNullOrEmpty(feedback) ? "" : ". " + feedback));
+                else
+                {
+                    AssistiveSupport.notificationDispatcher.SendLayoutChanged(node);
+                    if (!string.IsNullOrEmpty(feedback)) Announce(feedback);
+                }
             });
             if (element is TextField field)
             {
@@ -51,6 +59,16 @@ namespace EchoQuest.Caregiver
                 });
             }
             return node;
+        }
+        public void Focus(VisualElement element, string feedback = null)
+        {
+            if (element == null || !element.enabledInHierarchy || !element.focusable || element.focusController?.focusedElement == element)
+            {
+                if (!string.IsNullOrEmpty(feedback)) Announce(feedback);
+                return;
+            }
+            m_FocusFeedback = feedback;
+            element.Focus();
         }
         public void SetEnabled(VisualElement element, bool enabled)
         {

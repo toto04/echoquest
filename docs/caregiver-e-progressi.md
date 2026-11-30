@@ -295,6 +295,13 @@ operative si usano titoli e istruzioni: "Chi gioca oggi?", "Nuovo profilo", "Imp
 Sono rimosse frasi generiche come "Ogni bambino ha il suo percorso", "Il primo viaggio
 comincia da un nome" e "Al suo ritmo".
 
+Il salvataggio delle preferenze viene confermato da un toast compatto, senza modificare
+le dimensioni della pagina. Scompare dopo quattro secondi; un nuovo salvataggio rinnova
+la durata. Non riceve il focus e non intercetta i clic. La guida vocale aggiunge la conferma
+all’annuncio del controllo modificato; con un lettore nativo usa una notifica accessibile.
+Gli errori di salvataggio restano avvisi persistenti e non usano il timer del toast.
+`tools/toast_checks.cs` verifica ingombro, focus, scadenza, ripetizione e gestione degli errori.
+
 ### Impaginazione e scorrimento
 
 Header, contenuto e footer appartengono allo stesso documento: quando la pagina è

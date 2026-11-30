@@ -34,7 +34,9 @@ namespace EchoQuest.Caregiver
         private PlayerProfile m_Profile;
         private bool m_Open, m_ResumeFromPause;
         private bool LargeText => m_Profile?.largeText == true;
-        private Label m_Error, m_DeviceLabel, m_KeyboardHelp, m_SectionLabel;
+        private Label m_Error, m_DeviceLabel, m_KeyboardHelp, m_SectionLabel, m_SavedToast;
+        private double m_SavedToastUntil;
+        private bool m_AnnounceSavedToast;
         private ChapterDefinition m_PlayingChapter;
         private readonly List<Button> m_SceneCards = new List<Button>();
         private Button m_Conclude, m_StayHere, m_Automatic;
@@ -95,6 +97,7 @@ namespace EchoQuest.Caregiver
         private void Update()
         {
             m_Motion.Refresh(Time.realtimeSinceStartupAsDouble);
+            if (m_SavedToastUntil > 0 && Time.realtimeSinceStartupAsDouble >= m_SavedToastUntil) HideSavedToast();
             Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
             bool moving = Application.isFocused && CoversScene &&
                 (Page != "playing" || StorySession.Player == null || !StorySession.Player.Paused);
@@ -213,6 +216,7 @@ namespace EchoQuest.Caregiver
         }
         public void Notify(string message)
         {
+            HideSavedToast();
             m_Notice = message;
             if (m_Error != null)
             {
@@ -300,6 +304,12 @@ namespace EchoQuest.Caregiver
             m_Accessibility.UpdateText(m_Error, m_Notice, !string.IsNullOrEmpty(m_Notice));
             var footer = Element(document, "footer");
             m_KeyboardHelp = Text(footer, KeyboardHelp(), "keyboard-help");
+            m_SavedToast = Text(Root, "Preferenze salvate.", "saved-toast");
+            m_SavedToast.name = "preferences-toast";
+            m_SavedToast.pickingMode = PickingMode.Ignore;
+            bool toastVisible = Time.realtimeSinceStartupAsDouble < m_SavedToastUntil;
+            m_SavedToast.style.display = toastVisible ? DisplayStyle.Flex : DisplayStyle.None;
+            m_Accessibility.UpdateText(m_SavedToast, m_SavedToast.text, toastVisible);
             m_NoteMotion = new NoteMotion(Root);
             if (Page == "playing")
             {
@@ -313,8 +323,12 @@ namespace EchoQuest.Caregiver
             Root.schedule.Execute(() =>
             {
                 if (!m_Open) return;
-                if (focusName != null) Root.Q<VisualElement>(focusName)?.Focus();
-                else if (m_Speech.Enabled || m_Accessibility.NativeReader) m_Accessibility.Announce(ScreenDescription());
+                string feedback = m_AnnounceSavedToast && Time.realtimeSinceStartupAsDouble < m_SavedToastUntil ? "Preferenze salvate."
+                    : string.IsNullOrEmpty(m_Notice) ? null : m_Notice;
+                m_AnnounceSavedToast = false;
+                if (focusName != null) m_Accessibility.Focus(Root.Q<VisualElement>(focusName), feedback);
+                else if (m_Speech.Enabled || m_Accessibility.NativeReader)
+                    m_Accessibility.Announce((feedback == null ? "" : feedback + " ") + ScreenDescription());
                 else if (!m_HintGiven)
                 {
                     // One short spoken hint per session, so a caregiver who cannot see the screen finds the guide.
@@ -735,14 +749,31 @@ namespace EchoQuest.Caregiver
         {
             try { Store.Save(m_Profile); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
-            { m_Notice = "Scelta applicata, ma non salvata. Controlla l'accesso alla cartella dei salvataggi."; }
+            { HideSavedToast(); m_Notice = "Scelta applicata, ma non salvata. Controlla l'accesso alla cartella dei salvataggi."; }
         }
         private void SavePreferences()
         {
             m_ResumeFromPause = false;
-            try { Store.Save(m_Profile); m_Notice = "Preferenze salvate."; }
+            try
+            {
+                Store.Save(m_Profile);
+                m_Notice = "";
+                m_SavedToastUntil = Time.realtimeSinceStartupAsDouble + 4;
+                m_AnnounceSavedToast = true;
+            }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
-            { m_Notice = "Preferenza applicata in memoria, ma non salvata. Controlla l'accesso alla cartella dei salvataggi e riprova."; }
+            {
+                HideSavedToast();
+                m_Notice = "Preferenza applicata in memoria, ma non salvata. Controlla l'accesso alla cartella dei salvataggi e riprova.";
+            }
+        }
+        private void HideSavedToast()
+        {
+            m_SavedToastUntil = 0;
+            m_AnnounceSavedToast = false;
+            if (m_SavedToast == null) return;
+            m_SavedToast.style.display = DisplayStyle.None;
+            m_Accessibility?.UpdateText(m_SavedToast, m_SavedToast.text, false);
         }
         private void DeviceInfo(VisualElement parent)
         {

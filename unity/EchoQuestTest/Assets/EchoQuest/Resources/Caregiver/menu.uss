@@ -233,7 +233,6 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .choosing-profile .intro-title { font-size: 54px; }
 .choosing-profile .profile-panel { margin-top: 0; padding: 18px 28px; }
 .choosing-profile .profile-panel .page-title { font-size: 36px; margin-bottom: 8px; }
-.choosing-profile .profile-panel .lead { font-size: 18px; margin-bottom: 12px; }
 .profile-limit { color: var(--lilac); font-size: 16px; white-space: normal; margin-top: 16px; padding-top: 16px; border-top-width: 1px; border-top-color: var(--plum-line); }
 .profile-list { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
 .profile-list > .profile-row { width: 49%; margin-bottom: 8px; }
@@ -248,7 +247,6 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .profile-create .name-input { flex-grow: 1; flex-basis: 0; min-width: 0; width: auto; max-width: none; margin-bottom: 0; }
 .profile-create > Button { margin-left: 12px; min-height: 54px; }
 .choosing-profile .profile-create .name-input { margin-top: 2px; }
-.large-text.choosing-profile .profile-panel .lead { font-size: 22px; }
 .large-text.choosing-profile .profile-panel { padding-top: 12px; padding-bottom: 12px; }
 
 /* Now playing */

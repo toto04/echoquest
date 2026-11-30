@@ -288,6 +288,13 @@ Font in `Resources/Caregiver/Fonts/`, licenza SIL OFL 1.1 (file `OFL-*.txt` acca
 Bricolage Grotesque ExtraBold per i titoli, Atkinson Hyperlegible Next per il testo,
 scelto per la leggibilità anche di chi assiste con ipovisione.
 
+I testi riprendono la presentazione "EchoQuest · Demo Madness": "La storia è nelle tue
+mani" e "Ascolta. Scegli. Suona." corrispondono alla prima slide; "Una nota. Poi
+un’orchestra." traduce "One note. Then an orchestra." della slide 9. Nelle schermate
+operative si usano titoli e istruzioni: "Chi gioca oggi?", "Nuovo profilo", "Impostazioni".
+Sono rimosse frasi generiche come "Ogni bambino ha il suo percorso", "Il primo viaggio
+comincia da un nome" e "Al suo ritmo".
+
 ### Impaginazione e scorrimento
 
 Header, contenuto e footer appartengono allo stesso documento: quando la pagina è

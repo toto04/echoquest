@@ -494,10 +494,7 @@ namespace EchoQuest.Caregiver
             MenuDecor.Note(notes, "Do", "note-do");
             MenuDecor.Note(notes, "La", "note-la cream");
             var panel = Element(layout, "profile-panel");
-            Text(panel, "BENVENUTI IN ECHOQUEST", "eyebrow");
             Text(panel, "Chi gioca oggi?", "page-title", AccessibilityRole.Header);
-            Text(panel, "Ogni bambino ha il suo percorso.", "lead");
-            if (Store.Profiles.Count == 0) Text(panel, "Il primo viaggio comincia da un nome.", "empty");
             var profiles = Store.Profiles.ToArray();
             var list = Element(panel, "profile-list" + (profiles.Length == 1 ? " single-profile" : ""));
             foreach (var profile in profiles)
@@ -514,8 +511,8 @@ namespace EchoQuest.Caregiver
             foreach (var problem in Store.Problems) Text(panel, problem, "notice");
             if (Store.Profiles.Count >= ProfileStore.MaxProfiles)
             {
-                Text(panel, Store.Profiles.Count == ProfileStore.MaxProfiles ? "Hai già quattro profili."
-                    : "Hai raggiunto il limite di quattro profili.", "profile-limit");
+                Text(panel, Store.Profiles.Count == ProfileStore.MaxProfiles ? "4 profili su 4"
+                    : "Limite di 4 profili raggiunto.", "profile-limit");
                 return;
             }
             var form = Element(panel, "profile-form");
@@ -541,8 +538,8 @@ namespace EchoQuest.Caregiver
         }
         private void RenderHome(VisualElement parent)
         {
-            Text(parent, "IL PERCORSO DI " + m_Profile.name.ToUpperInvariant(), "eyebrow");
-            Text(parent, "La musica ti aspetta.", "page-title", AccessibilityRole.Header);
+            Text(parent, "LA STORIA DI " + m_Profile.name.ToUpperInvariant(), "eyebrow");
+            Text(parent, "Una nota. Poi un’orchestra.", "page-title", AccessibilityRole.Header);
             var hero = Element(parent, "story-hero");
             var info = Element(hero, "hero-copy");
             var story = StoryCatalog.Stories[0];
@@ -583,7 +580,7 @@ namespace EchoQuest.Caregiver
                 var container = parent;
                 if (group.Count() > 1)
                 {
-                    Text(parent, "Strade parallele: il bambino sceglie da quale cominciare.", "branch-caption");
+                    Text(parent, "Quale suoni per primo?", "branch-caption");
                     container = Element(parent, "chapter-group");
                 }
                 foreach (var chapter in group) ChapterCard(container, chapter, group.Key);
@@ -627,8 +624,7 @@ namespace EchoQuest.Caregiver
         private void RenderSettings(VisualElement parent)
         {
             Text(parent, "IL PROFILO DI " + m_Profile.name.ToUpperInvariant(), "eyebrow");
-            Text(parent, "Al suo ritmo.", "page-title", AccessibilityRole.Header);
-            Text(parent, "Le preferenze seguono questo profilo. I progressi e gli strumenti sbloccati rimangono al loro posto.", "lead");
+            Text(parent, "Impostazioni", "page-title", AccessibilityRole.Header);
             var row = Element(parent, "setting-row");
             var copy = Element(row, "setting-copy");
             Text(copy, VoiceQuestion, "chapter-title", AccessibilityRole.Header);

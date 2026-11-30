@@ -361,3 +361,10 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .compact .settings-actions { flex-direction: column; align-items: flex-start; }
 .compact .settings-actions Button { margin-bottom: 10px; }
 .compact .footer { padding: 10px 20px; }
+
+/* Reduced motion retains color feedback without movement or press scaling. */
+.reduce-motion Button {
+    transition-property: background-color, border-color;
+    transition-duration: 0.1s, 0.1s;
+}
+.reduce-motion Button:active { scale: 1 1; }

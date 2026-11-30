@@ -27,6 +27,8 @@ namespace EchoQuest.Caregiver
         private PanelSettings m_Panel;
         private MenuAccessibility m_Accessibility;
         private readonly MenuSpeech m_Speech = new MenuSpeech();
+        private readonly MenuMotion m_Motion = new MenuMotion();
+        private NoteMotion m_NoteMotion;
         private PlayerProfile m_Profile;
         private bool m_Open, m_WasPaused;
         private bool LargeText => m_Profile?.largeText == true;
@@ -74,11 +76,26 @@ namespace EchoQuest.Caregiver
             if (Instance == this) Instance = null;
         }
 
+        private void OnApplicationFocus(bool focused)
+        {
+            if (focused) m_Motion.Refresh(Time.realtimeSinceStartupAsDouble, true);
+        }
+
         private void Update()
         {
+            m_Motion.Refresh(Time.realtimeSinceStartupAsDouble);
+            Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
+            bool moving = Application.isFocused && CoversScene &&
+                (Page != "playing" || StorySession.Player == null || !StorySession.Player.Paused);
+            m_NoteMotion?.Update(m_Motion.Reduced, moving && Screen.width >= 900, Time.unscaledDeltaTime);
             var kb = Keyboard.current;
             if (kb != null)
             {
+                if (kb.f4Key.wasPressedThisFrame)
+                {
+                    ToggleReducedMotion();
+                    m_Accessibility?.Announce(m_Motion.Reduced ? "Movimenti decorativi ridotti." : "Animazioni delicate attive.", true);
+                }
                 if (kb.f2Key.wasPressedThisFrame)
                 {
                     m_Speech.Enabled = !m_Speech.Enabled;
@@ -213,6 +230,7 @@ namespace EchoQuest.Caregiver
             if (sheet != null) Root.styleSheets.Add(sheet);
             Root.AddToClassList("echoquest");
             Root.EnableInClassList("large-text", LargeText);
+            Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
             m_Accessibility = new MenuAccessibility(m_Speech);
             Root.Add(new MenuDecor.Waves());
             var header = Element(Root, "header");
@@ -241,6 +259,7 @@ namespace EchoQuest.Caregiver
             m_Accessibility.UpdateText(m_Error, m_Notice, !string.IsNullOrEmpty(m_Notice));
             var footer = Element(Root, "footer");
             m_KeyboardHelp = Text(footer, KeyboardHelp(), "keyboard-help");
+            m_NoteMotion = new NoteMotion(Root);
             if (Page == "playing")
             {
                 // Nothing to navigate while the child plays; keep screen readers quiet.
@@ -309,9 +328,9 @@ namespace EchoQuest.Caregiver
             Button(nav, text, () => { if (Page != page) show(); }, "nav-button" + (Page == page ? " current" : ""), page + "-tab",
                 text + (Page == page ? ", pagina attuale" : ""));
         }
-        private string KeyboardHelp() => Page == "playing" ? "Esc: pausa e menu del caregiver" :
+        private string KeyboardHelp() => Page == "playing" ? "Esc: pausa e menu del caregiver · F4: riduci movimento" :
             "Tab: sposta il focus   ·   Invio: scegli   ·   Esc: pausa / riprendi   ·   F2: guida vocale " +
-            (m_Speech.Enabled ? "attiva" : "spenta") + "   ·   F3: rileggi";
+            (m_Speech.Enabled ? "attiva" : "spenta") + "   ·   F3: rileggi   ·   F4: riduci movimento";
         private void RenderProfiles(VisualElement parent)
         {
             var layout = Element(parent, "profile-layout");
@@ -456,10 +475,35 @@ namespace EchoQuest.Caregiver
                 SavePreferences(); Render("text-size");
             }, "switch" + (LargeText ? " on" : ""), "text-size", TextQuestion);
             m_Accessibility.Toggle(textToggle, LargeText, LargeText ? "Più grande" : "Normale");
+            var motionRow = Element(parent, "setting-row");
+            var motionCopy = Element(motionRow, "setting-copy");
+            Text(motionCopy, "Riduci movimento", "chapter-title", AccessibilityRole.Header);
+            Text(motionCopy, "Ferma l'oscillazione delle note e gli effetti di movimento dei pulsanti. La preferenza del sistema viene sempre rispettata. Questa scelta vale per il computer.", "body-copy");
+            var motionToggle = Button(motionRow, m_Motion.UserReduced ? "Attivo" : "Segui il sistema", () =>
+            {
+                ToggleReducedMotion(); Render("motion-toggle");
+            }, "switch" + (m_Motion.UserReduced ? " on" : ""), "motion-toggle", "Riduci movimento su questo computer");
+            m_Accessibility.Toggle(motionToggle, m_Motion.UserReduced, m_Motion.UserReduced ? "Attivo" : "Segui il sistema");
             DeviceInfo(parent);
             var actions = Element(parent, "settings-actions");
             Button(actions, "Torna alla storia", ShowHome, "primary", "back-home");
             Text(parent, "Durante la gestione il gioco e il microfono sono in pausa. Premi Esc per tornare alla sessione in corso.", "body-copy");
+        }
+        private void ToggleReducedMotion()
+        {
+            m_Motion.UserReduced = !m_Motion.UserReduced;
+            Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
+            m_NoteMotion?.Update(m_Motion.Reduced, false, 0);
+            if (Page == "settings")
+            {
+                var button = Root.Q<Button>("motion-toggle");
+                if (button != null)
+                {
+                    button.text = m_Motion.UserReduced ? "Attivo" : "Segui il sistema";
+                    button.EnableInClassList("on", m_Motion.UserReduced);
+                    m_Accessibility.Toggle(button, m_Motion.UserReduced, button.text);
+                }
+            }
         }
         private const string VoiceQuestion = "Risposte Sì/No a voce";
         private const string VoiceExplanation = "Il bambino può dire sì o no nelle domande. I pulsanti restano sempre disponibili; la narrazione continua anche con questa opzione spenta.";

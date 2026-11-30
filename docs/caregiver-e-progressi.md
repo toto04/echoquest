@@ -263,6 +263,34 @@ Font in `Resources/Caregiver/Fonts/`, licenza SIL OFL 1.1 (file `OFL-*.txt` acca
 Bricolage Grotesque ExtraBold per i titoli, Atkinson Hyperlegible Next per il testo,
 scelto per la leggibilità anche di chi assiste con ipovisione.
 
+### Animazioni e riduzione del movimento
+
+Le note decorative oscillano lentamente con fasi diverse, mantenendo le lettere dritte:
+spostamento orizzontale massimo 2 px, verticale massimo 5 px, periodi da 6,2 a 7,85 secondi.
+Si animano soltanto le trasformazioni, senza modificare l'impaginazione. In background,
+quando nascoste o durante la pausa del gioco, il movimento si ferma senza recuperare
+il tempo trascorso al rientro.
+
+La riduzione del movimento del sistema prevale sempre sull'impostazione dell'app.
+Windows usa `SPI_GETCLIENTAREAANIMATION`; macOS legge
+`NSWorkspace.accessibilityDisplayShouldReduceMotion`; Linux legge la preferenza GTK/GNOME
+`org.gnome.desktop.interface enable-animations`, senza modificarla. Su desktop Linux che
+non la espongono, o se la lettura non riesce, le decorazioni restano ferme.
+La preferenza viene riletta ogni due secondi e al ritorno nell'app; la lettura Linux
+avviene fuori dal thread di gioco ed è limitata a un secondo.
+
+«Riduci movimento» nelle Impostazioni, oppure F4 già dal primo avvio, permette di
+fermare le decorazioni indipendentemente dal sistema. La scelta è ricordata sul computer.
+In modalità ridotta non c'è oscillazione né ridimensionamento dei pulsanti alla pressione;
+restano il focus visibile e i cambi di colore. La preferenza viene verificata prima
+di avviare qualsiasi movimento, quindi il primo fotogramma è statico.
+
+Fonti: [Windows](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfow),
+[macOS](https://developer.apple.com/documentation/appkit/nsworkspace/accessibilitydisplayshouldreducemotion).
+La chiave Linux è documentata nello schema installato `org.gnome.desktop.interface.gschema.xml`.
+Controlli isolati in `tools/menu_motion_checks.cs`; le letture native Windows e macOS
+richiedono ancora una prova sui rispettivi sistemi.
+
 ## Tappe di implementazione proposte
 
 Le tappe dipendono in ordine dalla precedente. Prima della prima tappa: risolvere le

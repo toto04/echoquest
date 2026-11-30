@@ -34,16 +34,29 @@ namespace EchoQuest.Story
             Dynamics.Grant("choice:" + item.Id + ":" + branch);
             if (StoryDynamicsSession.ProfileBound) DynamicsChanged?.Invoke();
         }
+        private void RememberMusicalSuccess(StoryItem item)
+        {
+            if (m_ForcePass) return;
+            bool changed = Dynamics.Grant("completed:" + item.Id);
+            string unlock = StagingFor(item).UnlockEvent;
+            if (unlock.Length > 0) changed |= Dynamics.Grant(unlock);
+            if (changed && StoryDynamicsSession.ProfileBound) DynamicsChanged?.Invoke();
+        }
         private ChallengeDifficulty? m_AnnouncedDifficulty;
-        private IEnumerator AnnounceDifficulty(InteractionSettings authored, ChallengeDifficulty selected)
+        private bool m_AnnouncedMemory;
+
+        private IEnumerator AnnounceDifficulty(InteractionSettings authored, ChallengeDifficulty selected, bool firstTry)
         {
             if (!ChallengeSettings.Supports(authored)) yield break;
-            if (m_AnnouncedDifficulty == selected || (m_AnnouncedDifficulty == null && selected == ChallengeDifficulty.Standard)) yield break;
-            var clip = Resources.Load<AudioClip>("StoryDynamics/difficulty_" + selected);
+            bool memory = authored.Attack && selected == ChallengeDifficulty.Challenge && firstTry;
+            if (m_AnnouncedDifficulty == selected && m_AnnouncedMemory == memory ||
+                m_AnnouncedDifficulty == null && selected == ChallengeDifficulty.Standard) yield break;
+            var clip = Resources.Load<AudioClip>("StoryDynamics/difficulty_" + (memory ? "MemoryChallenge" : selected.ToString()));
             if (clip == null) { Debug.LogError("Missing difficulty instruction: " + selected); yield break; }
             var source = Spawn(clip, StagingEntry.Default, "MAESTRO BATTUTA", characterMarker, isVoice: true);
             yield return WaitForPlayback(source);
             m_AnnouncedDifficulty = selected;
+            m_AnnouncedMemory = memory;
         }
         private InteractionSettings ResolveDifficulty(InteractionSettings authored, ChallengeDifficulty selected)
         {

@@ -1,0 +1,28 @@
+EchoQuest — difficoltà e duetto facoltativo — italiano
+Destinazione Resources/StoryDynamics; non usare il tool con la destinazione predefinita.
+
+1. difficulty_MemoryChallenge.mp3 — Maestro Battuta
+-----
+[warm] Adesso proviamo a memoria. Ricorda la frase che hai già imparato. Dopo il mio TOC, comincia tu. Se non viene subito, la riascoltiamo insieme.
+-----
+
+2. o03_maes_07_a.mp3 — Maestro Battuta
+-----
+[warm] Prima del concerto, c'è una musica in più. Hai ritrovato una frase della nostra canzone: adesso puoi usarla per un piccolo duetto con Sbuffo. Vuoi provarlo? Premi Sì per suonare, oppure No per passare alla scelta dello strumento.
+-----
+
+3. o03_maes_08_a.mp3 — Maestro Battuta
+-----
+[warm] Questa volta a te l'ocarina e a Sbuffo il flauto di Pan. Puoi scegliere qualunque nota, lunga o corta. Ascoltatevi e lasciate un po' di spazio anche all'altro. Non c'è una prova da superare.
+-----
+
+4. o03_vent_02_a.mp3 — Vento (Sbuffo)
+-----
+[warm] Che bello, c'è spazio anche per me! Posso risponderti! Prima pensavo che per farmi ascoltare dovessi soffiare più forte di tutti. Adesso basta una nota.
+-----
+
+5. o03_maes_09_a.mp3 — Maestro Battuta
+-----
+[warm] Va bene! Il nostro duetto ti aspetterà per un'altra volta. Adesso scegliamo lo strumento che suonerai nel concerto.
+-----
+

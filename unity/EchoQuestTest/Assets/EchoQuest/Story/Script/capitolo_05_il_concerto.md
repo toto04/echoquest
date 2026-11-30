@@ -190,6 +190,38 @@ Sono un po' emozionato. Non ho mai fatto un concerto. Di solito i concerti li in
 
 ---
 
+
+Questa scena è un bonus condizionato nella regia: compare soltanto quando è
+presente l'evento `bonus:duet`. Tutte le sue righe richiedono lo stesso evento.
+
+**MAESTRO BATTUTA:**
+
+Prima del concerto, c'è una musica in più. Hai ritrovato una frase della nostra canzone: adesso puoi usarla per un piccolo duetto con Sbuffo. Vuoi provarlo? Premi Sì per suonare, oppure No per passare alla scelta dello strumento.
+
+*[INTERAZIONE — MODALITÀ SCELTA: Sì apre il ramo A del duetto; No apre il ramo B. Nessuna risposta sbagliata. Nel silenzio il Maestro aspetta.]*
+
+### Ramo A — Suoniamo ancora
+
+**MAESTRO BATTUTA:**
+
+Questa volta a te l'ocarina e a Sbuffo il flauto di Pan. Puoi scegliere qualunque nota, lunga o corta. Ascoltatevi e lasciate un po' di spazio anche all'altro. Non c'è una prova da superare.
+
+*[INTERAZIONE: Suono libero con l'ocarina sopra l'accompagnamento del duetto con Sbuffo, per la durata dell'accompagnamento. Nessun giudizio.]*
+
+**SBUFFO:**
+
+Che bello, c'è spazio anche per me! Posso risponderti! Prima pensavo che per farmi ascoltare dovessi soffiare più forte di tutti. Adesso basta una nota.
+
+### Ramo B — Teniamolo per un'altra volta
+
+**MAESTRO BATTUTA:**
+
+Va bene! Il nostro duetto ti aspetterà per un'altra volta. Adesso scegliamo lo strumento che suonerai nel concerto.
+
+*[CONVERGENZA: Dopo il duetto o il rinvio, tutti raggiungono la scelta dello strumento e il concerto originale.]*
+
+---
+
 ## Scena 4 — Il tuo strumento
 
 **MAESTRO BATTUTA:**

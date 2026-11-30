@@ -46,10 +46,23 @@ public static class StoryDynamicsChecks
         Check(StoryDynamicsSession.Current.difficulty == ChallengeDifficulty.Standard && StoryDynamicsSession.Current.events.Count == 0, "development session reset");
         Check(challenge.Times == original.Times && challenge.Buttons == original.Buttons, "timing and notes unchanged");
         original.Attack = true;
-        Check(!ChallengeSettings.Supports(original) && ChallengeSettings.Resolve(original, ChallengeDifficulty.Guided).Attack, "memory rounds preserve authored instructions");
+        Check(ChallengeSettings.Supports(original), "memory rounds support difficulty");
+        var memoryGuided = ChallengeSettings.Resolve(original, ChallengeDifficulty.Guided);
+        Check(!memoryGuided.Attack && !memoryGuided.ShortExchange && original.Attack, "guided memory gets examples without mutating source");
+        Check(ChallengeSettings.Resolve(original, ChallengeDifficulty.Challenge).Attack, "challenge memory keeps recall");
+        original.Pieces.Add(("piece", new[] { 1, 2 }, new[] { 0f, .6f }));
+        Check(ChallengeSettings.Supports(original), "piecewise rounds support difficulty");
+        Check(ChallengeSettings.Resolve(original, ChallengeDifficulty.Challenge).Pieces.Count == 1, "pieces and their notes preserved");
         original.Attack = false; original.FreeAnswer = true;
         Check(!ChallengeSettings.Supports(original), "free answers preserve authored form");
         Check(ChallengeSettings.Resolve(original, ChallengeDifficulty.Standard).ShortExchange == original.ShortExchange, "standard unchanged");
+        var unlockRule = StoryData.ParseStaging("id,sblocca_evento\nx,bonus:duet\n")["x"];
+        Check(unlockRule.UnlockEvent == "bonus:duet", "unlock event read from staging");
+        var earned = new StoryDynamics();
+        earned.Grant("completed:x"); earned.Grant(unlockRule.UnlockEvent);
+        earned.Grant("completed:x"); earned.Grant(unlockRule.UnlockEvent);
+        Check(earned.events.Count == 2, "completion replay does not farm unlocks");
+        Check(earned.Copy().Has("bonus:duet"), "bonus survives serialized snapshot");
         return checks;
     }
 }

@@ -189,7 +189,7 @@ namespace EchoQuest.Story
                 {
                     // Snapshot at the start of each complete exchange, before its model and answer.
                     var selectedDifficulty = Dynamics.difficulty;
-                    yield return AnnounceDifficulty(authoredSettings, selectedDifficulty);
+                    yield return AnnounceDifficulty(authoredSettings, selectedDifficulty, failedTries == 0);
                     if (Interrupted) yield break;
                     settings = ResolveDifficulty(authoredSettings, selectedDifficulty);
                     CurrentInteraction = settings;
@@ -222,6 +222,7 @@ namespace EchoQuest.Story
                     }
                     if (m_InteractionPassed)
                     {
+                        if (!settings.FreeAnswer || m_InteractionAttempted) RememberMusicalSuccess(item);
                         if (settings.SuccessVoices.Length > 0)
                         {
                             string voice = settings.SuccessVoices[m_BattleSuccessIndex++ % settings.SuccessVoices.Length];
@@ -259,6 +260,7 @@ namespace EchoQuest.Story
                                 ExchangeStart = together;
                                 yield return TogetherExchange(settings, together);
                                 if (Interrupted) yield break;
+                                RememberMusicalSuccess(item);
                                 LogEvent(item.Id + " passed together");
                                 string voice = settings.SuccessVoices[m_BattleSuccessIndex++ % settings.SuccessVoices.Length];
                                 yield return InteractionVoice(voice);

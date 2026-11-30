@@ -31,7 +31,7 @@ namespace EchoQuest.Story
         public Vector3? MoveTo;        // null = does not move
         public float MoveSeconds;      // 0 = over the whole clip
         public float OrbitRadius, OrbitStart, OrbitSweep;
-        public string RequiresEvent = "", ExcludesEvent = "";
+        public string RequiresEvent = "", ExcludesEvent = "", UnlockEvent = "";
         public float Volume = 1f;
         public bool InFocus;          // the instrument being taught: directional, without distance attenuation
         public float LowpassHz;        // 0 = automatic, from the distance
@@ -140,6 +140,7 @@ namespace EchoQuest.Story
                     OrbitSweep = OrbitNumber("arco_orbita", 360),
                     RequiresEvent = Get("richiede_evento"),
                     ExcludesEvent = Get("esclude_evento"),
+                    UnlockEvent = Get("sblocca_evento"),
                     Volume = Num("volume") ?? 1,
                     InFocus = Get("primo_piano").ToLowerInvariant() is "sì" or "si" or "x" or "1" or "yes",
                     LowpassHz = Num("filtro_hz") ?? 0,

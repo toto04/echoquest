@@ -11,8 +11,8 @@ o03_sfx_01,o03,,Il pianoforte suona le battute 1 e 2 della canzone: la testa e i
 o03_sfx_02,o03,,"Le percussioni suonano il galoppo, battute 3 e 4.",,o03_sfx_02.wav,presente,159
 o03_sfx_03,o03,,"La campanella suona la domanda e la risposta, battute 7 e 8.",,o03_sfx_03.wav,presente,165
 o03_sfx_04,o03,,"Il flauto suona la testa a pieno fiato, battute 5 e 6.",,o03_sfx_04.wav,presente,171
-o05_sfx_01,o05,,"TAC, TAC... TOC!, una battuta sola.",,o05_sfx_01.wav,presente,215
-o05_sfx_02,o05,,"Un applauso grande e caldo. Dentro l'applauso, le campane a vento di Sbuffo tintinnano felici.",,o05_sfx_02.wav,presente,231
-o99_sfx_01,o99,,"Le campane a vento suonano piano, mosse da un soffio leggero. Sotto, il flauto e il pianoforte ricordano la testa della canzone, molto piano.",,o99_sfx_01.wav,presente,243
-o99_sfx_02,o99,,"Il vento esce piano dalla finestra. Le campane a vento suonano un'ultima volta, da sole.",,o99_sfx_02.wav,presente,253
-o99_sfx_03,o99,,"Il Maestro batte la bacchetta: TAC, TAC... TOC. L'orchestra suona l'ultimo accordo della canzone, lungo, e le campane a vento lo accompagnano mentre si spegne.",,o99_sfx_03.wav,presente,259
+o05_sfx_01,o05,,"TAC, TAC... TOC!, una battuta sola.",,o05_sfx_01.wav,presente,247
+o05_sfx_02,o05,,"Un applauso grande e caldo. Dentro l'applauso, le campane a vento di Sbuffo tintinnano felici.",,o05_sfx_02.wav,presente,263
+o99_sfx_01,o99,,"Le campane a vento suonano piano, mosse da un soffio leggero. Sotto, il flauto e il pianoforte ricordano la testa della canzone, molto piano.",,o99_sfx_01.wav,presente,275
+o99_sfx_02,o99,,"Il vento esce piano dalla finestra. Le campane a vento suonano un'ultima volta, da sole.",,o99_sfx_02.wav,presente,285
+o99_sfx_03,o99,,"Il Maestro batte la bacchetta: TAC, TAC... TOC. L'orchestra suona l'ultimo accordo della canzone, lungo, e le campane a vento lo accompagnano mentre si spegne.",,o99_sfx_03.wav,presente,291

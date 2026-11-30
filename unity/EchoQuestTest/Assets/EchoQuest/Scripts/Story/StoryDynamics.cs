@@ -82,15 +82,16 @@ namespace EchoQuest.Story
         {
             if (!Enum.IsDefined(typeof(ChallengeDifficulty), difficulty)) throw new ArgumentOutOfRangeException(nameof(difficulty));
             var copy = original.Snapshot();
-            // Only call-and-echo rounds have authored examples suitable for this first difficulty variant.
-            // Free answers, pieces and attack rounds keep their authored form and their instructions.
-            if (original.Mode != InteractionMode.Battle || original.FreeAnswer || original.Attack || original.Pieces.Count > 0) return copy;
-            if (difficulty == ChallengeDifficulty.Guided) copy.ShortExchange = false;
+            if (!Supports(original)) return copy;
+            if (difficulty == ChallengeDifficulty.Guided)
+            {
+                copy.ShortExchange = false;
+                copy.Attack = false;
+            }
             if (difficulty == ChallengeDifficulty.Challenge) copy.ShortExchange = true;
             return copy;
         }
-        public static bool Supports(InteractionSettings original) => original.Mode == InteractionMode.Battle &&
-            !original.FreeAnswer && !original.Attack && original.Pieces.Count == 0;
+        public static bool Supports(InteractionSettings original) => original.Mode == InteractionMode.Battle && !original.FreeAnswer;
     }
 
     public static class WindTrajectory

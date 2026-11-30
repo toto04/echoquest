@@ -12,7 +12,8 @@ La localizzazione inglese non fa parte di questo incremento.
 - Guidata/Standard/Sfida, selezionabili nel debug; snapshot all'inizio del
   tentativo, con consegne audio. Varianti solo per gli echi compatibili:
   cambiano numero di ascolti e disponibilità dell'aiuto, senza cambiare note
-  o tempo. Risposte libere, turni di memoria e frasi a pezzi mantengono la regia.
+  o tempo. L'incremento successivo comprende turni a memoria e frasi a pezzi;
+  risposte libere e altre modalità mantengono la regia originale.
 - Orbita del vento nel concerto e predisposizione per uno spatializer esterno.
   Senza plugin si tratta ancora di resa stereo, non binaurale verificata.
 - Isolamento dello stato associato a un profilo quando si usano i salti debug.
@@ -30,7 +31,9 @@ La localizzazione inglese non fa parte di questo incremento.
    esempi audio e consegne coerenti.
 3. Scrivere altre scene divergenti, conseguenze ritardate e bonus opzionali.
    Oggi ci sono uno stato comune e una prima coppia di battute condizionate,
-   non l'intera progressione narrativa prevista. Finale principale comune.
+   non l'intera progressione narrativa prevista. Un duetto facoltativo nel concerto
+   è ora sbloccabile dai completamenti musicali: [dettagli](difficolta-e-bonus.md).
+   Finale principale comune.
 4. Scegliere e integrare lo spatializer HRTF, verificarne licenza e compatibilità
    Linux/macOS/Windows, poi provare davanti/dietro in cuffia. Il movimento
    circolare da solo non dimostra la localizzazione posteriore.

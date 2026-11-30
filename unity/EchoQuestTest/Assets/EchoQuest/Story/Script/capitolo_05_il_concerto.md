@@ -121,7 +121,7 @@ Hai sentito? Ogni tubo ha la sua voce. I tubi lunghi fanno suoni gravi, quelli c
 
 Già nell'antica Roma la gente appendeva vicino alle porte delle campanelle che suonavano quando passava il vento. E ancora oggi, in tante case, si appendono campane a vento alle finestre e nei giardini. Questo strumento non ha bisogno di mani: ha bisogno solo del vento.
 
-Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Soffia verso Tocco, e le campane a vento suoneranno. Più soffi a lungo, più tubi suonano.
+Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Soffia verso Lithos, e le campane a vento suoneranno. Più soffi a lungo, più tubi suonano.
 
 *[SENZA SOFFIO: «Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Tieni premuto un pulsante qualsiasi, e le campane a vento suoneranno. Più lo tieni premuto, più tubi suonano.»]*
 

@@ -33,7 +33,7 @@ CAPITOLI 4 E 5 — LE BATTUTE DEL COPIONE
 
 5. f01_maes_02_a.mp3 — Maestro Battuta
 -----
-[warm] Forse a scuola hai già sentito qualcuno suonare un flauto come questo: si chiama flauto dolce. Il flauto è uno degli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse. E oggi il flauto lo suoni tu! I tuoi quattro pulsanti sono come i buchi del flauto: ogni dito sceglie una nota. Ma per far cantare il flauto ci vuole anche l'aria. Tocco ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Tocco, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
+[warm] Forse a scuola hai già sentito qualcuno suonare un flauto come questo: si chiama flauto dolce. Il flauto è uno degli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse. E oggi il flauto lo suoni tu! I tuoi quattro pulsanti sono come i buchi del flauto: ogni dito sceglie una nota. Ma per far cantare il flauto ci vuole anche l'aria. Lithos ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Lithos, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
 -----
 
 6. f01_maes_03_a.mp3 — Maestro Battuta
@@ -278,7 +278,7 @@ CAPITOLI 4 E 5 — LE BATTUTE DEL COPIONE
 
 54. o02_maes_04_a.mp3 — Maestro Battuta
 -----
-[warm] Già nell'antica Roma la gente appendeva vicino alle porte delle campanelle che suonavano quando passava il vento. E ancora oggi, in tante case, si appendono campane a vento alle finestre e nei giardini. Questo strumento non ha bisogno di mani: ha bisogno solo del vento. Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Soffia verso Tocco, e le campane a vento suoneranno. Più soffi a lungo, più tubi suonano.
+[warm] Già nell'antica Roma la gente appendeva vicino alle porte delle campanelle che suonavano quando passava il vento. E ancora oggi, in tante case, si appendono campane a vento alle finestre e nei giardini. Questo strumento non ha bisogno di mani: ha bisogno solo del vento. Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Soffia verso Lithos, e le campane a vento suoneranno. Più soffi a lungo, più tubi suonano.
 -----
 
 55. o02_vent_02_a.mp3 — Vento (Sbuffo)

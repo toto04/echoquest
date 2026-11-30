@@ -233,7 +233,7 @@ python3 tools/story_placeholder_sfx.py ~/.cache/echoquest-sfx/mono unity/EchoQue
 Versione interattiva: **93 elementi, 45 battute, 40 suoni e otto interazioni**,
 compresa quella nel ramo facoltativo di riascolto.
 
-- Tocco viene presentato subito dopo il Maestro. Si prova l’indice, poi si
+- Lithos viene presentato subito dopo il Maestro. Si prova l’indice, poi si
   distinguono una volta sola i quattro pulsanti musicali dai due del pollice.
 - Le risposte usano Sì/No: sulla tastiera **S o Y** per Sì, **N** per No. Le domande successive non
   ripetono quale pulsante premere. **1** serve per i tre esercizi musicali.
@@ -246,7 +246,7 @@ compresa quella nel ramo facoltativo di riascolto.
 - Le risposte sbagliate negli esercizi fanno riascoltare l’esempio senza
   rileggere la consegna. R la ripete se richiesta.
 - La descrizione di Sbuffo resta, senza ripetere il furto. Restano «Un panino?!»
-  e il mistero sul vento; è tolta la gag che ritardava la presentazione di Tocco.
+  e il mistero sul vento; è tolta la gag che ritardava la presentazione di Lithos.
 - Registrazioni complete: non sono richiesti nuovi audio. Gli MP3 originali
   restano in `Audio/Interazioni/_ricevuti/`, esclusi dalle scene.
 - I GUID dei file riutilizzati sono conservati. La regia e il generatore dei

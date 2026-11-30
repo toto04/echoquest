@@ -8,7 +8,7 @@ quando sarà disponibile, la verifica del controller fisico.
 
 ## Le cinque modifiche approvate
 
-1. Tocco viene presentato subito dopo «Quello sono io!».
+1. Lithos viene presentato subito dopo «Quello sono io!».
 2. Il bambino ripete tre battiti regolari e poi TAC TAC… TOC.
 3. «Ti sembrano uguali?» diventa una domanda con risposta Sì/No.
 4. Si riconosce la nota mancante ascoltando: il ricordo della frase e il pianoforte di oggi, «Ti sembrano uguali?»
@@ -21,7 +21,7 @@ riascoltare è conservata. L’Intro non ha nuove interazioni.
 
 ## Dialogo e registrazioni
 
-Sì e No vengono spiegati **una volta sola**, nel tutorial di Tocco. Sono i due
+Sì e No vengono spiegati **una volta sola**, nel tutorial di Lithos. Sono i due
 pulsanti del pollice, separati dai quattro pulsanti delle note. In seguito
 si fanno domande naturali, senza ripetere «premi Sì… premi No…»:
 
@@ -90,7 +90,7 @@ regia significano Sì e No e non sono numeri di cablaggio.
 | 84/93, solo riascolto | `s01_int_08` | Domanda breve dopo il ricordo: Y prosegue, N aspetta |
 
 La descrizione di Sbuffo resta; il racconto del furto già tolto non ritorna.
-«Un panino?!» rimane. La gag del pianoforte scomodo non precede più Tocco.
+«Un panino?!» rimane. La gag del pianoforte scomodo non precede più Lithos.
 Le indicazioni ripetute sui pulsanti e le domande retoriche nei punti tagliati
 non sono lette nuovamente.
 

@@ -1,5 +1,5 @@
 EchoQuest — English recording script — chapters 1–5 and shared prompts
-DRAFT FOR REVIEW. Character names retained: Maestro Battuta, Sbuffo, Tocco.
+DRAFT FOR REVIEW. Character names retained: Maestro Battuta, Sbuffo, Lithos.
 Only the text between ----- separators is spoken. Do not read headings or filenames.
 Destination: Audio/en; retain Italian recordings. The current recording tool is not language-aware:
 do not run it on this file until a separate English output destination is implemented.
@@ -168,7 +168,7 @@ I have my baton. And you have something special for making music with me.
 
 33. s01_maes_12_a.mp3 — Maestro Battuta
 -----
-You're holding something we'll use to make music together. It's called Tocco. It's small enough to fit in the palm of your hand. Take your time exploring it with your fingers. Run them over its surface and find the buttons.
+You're holding something we'll use to make music together. It's called Lithos. It's small enough to fit in the palm of your hand. Take your time exploring it with your fingers. Run them over its surface and find the buttons.
 -----
 
 34. s01_maes_13_a.mp3 — Maestro Battuta
@@ -428,7 +428,7 @@ We'll see about that. And I'm not alone. I have a new musician helping me!
 
 85. s03_maes_03_a.mp3 — Maestro Battuta
 -----
-That's his music: three mischievous notes. Here's how the challenge works. The piano plays a short phrase twice. Then you'll hear my TOCK. That means it's your turn. Play it back with Tocco. You don't need to be perfect. It's the rhythm that matters. Oh, I nearly forgot! You'll need the button under your middle finger too. That's another piano key. Try pressing it.
+That's his music: three mischievous notes. Here's how the challenge works. The piano plays a short phrase twice. Then you'll hear my TOCK. That means it's your turn. Play it back with Lithos. You don't need to be perfect. It's the rhythm that matters. Oh, I nearly forgot! You'll need the button under your middle finger too. That's another piano key. Try pressing it.
 -----
 
 86. s03_maes_04_a.mp3 — Maestro Battuta
@@ -458,7 +458,7 @@ What?! Impossible! [exhales] Fffff... All right, all right. Keep your note! But 
 
 91. s03_maes_08_a.mp3 — Maestro Battuta
 -----
-Did you hear? The note! It's back! You put it in the right place! I've conducted so many concerts, but I've never found a piece of a song with Tocco's help before! I'd say this is a day to remember. If I forget it, Sbuffo will never let me hear the end of it.
+Did you hear? The note! It's back! You put it in the right place! I've conducted so many concerts, but I've never found a piece of a song with Lithos's help before! I'd say this is a day to remember. If I forget it, Sbuffo will never let me hear the end of it.
 -----
 
 92. s04_narr_01_a.mp3 — Narratore
@@ -473,7 +473,7 @@ Oh! Did you hear? A little bell! When we find a piece of the song, the other ins
 
 94. s04_maes_02_a.mp3 — Maestro Battuta
 -----
-Wonderful! Do you know what makes me happiest? Now you know the piano too. You know there are vibrating strings inside it. You've heard its low and high sounds. And you've learned to play it with Tocco. So, technically... you've just become a musician in our orchestra!
+Wonderful! Do you know what makes me happiest? Now you know the piano too. You know there are vibrating strings inside it. You've heard its low and high sounds. And you've learned to play it with Lithos. So, technically... you've just become a musician in our orchestra!
 -----
 
 95. s04_maes_03_a.mp3 — Maestro Battuta
@@ -948,7 +948,7 @@ Here it is. Our flute is a wooden tube, about as long as your arm from shoulder 
 
 189. f01_maes_02_a.mp3 — Maestro Battuta
 -----
-Perhaps you've heard someone at school play a flute like this. It's called a recorder. Flutes are among the oldest instruments in the world. In a cave in Germany, people found one made from a large bird's thin bone, with five holes. It's about thirty-five thousand years old. So old that nobody knows what song it played. And today, you get to play the flute! Your four buttons are like the flute's holes: each finger chooses a note. But the flute needs air to sing too. Tocco has a little ear that hears you blowing. Hold down a button and blow gently towards Tocco, as though you're carefully blowing out a little candle. As long as you blow, the note sings.
+Perhaps you've heard someone at school play a flute like this. It's called a recorder. Flutes are among the oldest instruments in the world. In a cave in Germany, people found one made from a large bird's thin bone, with five holes. It's about thirty-five thousand years old. So old that nobody knows what song it played. And today, you get to play the flute! Your four buttons are like the flute's holes: each finger chooses a note. But the flute needs air to sing too. Lithos has a little ear that hears you blowing. Hold down a button and blow gently towards Lithos, as though you're carefully blowing out a little candle. As long as you blow, the note sings.
 -----
 
 190. f01_maes_03_a.mp3 — Maestro Battuta
@@ -1193,7 +1193,7 @@ Did you hear? Each tube has its own voice. Long tubes make low sounds, and short
 
 238. o02_maes_04_a.mp3 — Maestro Battuta
 -----
-In ancient Rome, people hung little bells near doorways that rang when the wind passed. Even today, people hang wind chimes at windows and in gardens. This instrument doesn't need hands. It only needs the wind. Before we give it to Sbuffo, let's try it ourselves. Young musician, for a moment, you're the wind! Blow towards Tocco, and the wind chimes will play. The longer you blow, the more tubes join in.
+In ancient Rome, people hung little bells near doorways that rang when the wind passed. Even today, people hang wind chimes at windows and in gardens. This instrument doesn't need hands. It only needs the wind. Before we give it to Sbuffo, let's try it ourselves. Young musician, for a moment, you're the wind! Blow towards Lithos, and the wind chimes will play. The longer you blow, the more tubes join in.
 -----
 
 239. o02_vent_02_a.mp3 — Vento (Sbuffo)
@@ -1858,7 +1858,7 @@ That's me! Maestro Battuta! Always ready to help. And, if possible, to stop losi
 
 371. eq_s01_extra_18_squadra.mp3 — Maestro Battuta
 -----
-[playful] I have my baton, and you have Tocco. We could make a great team! Will you join me?
+[playful] I have my baton, and you have Lithos. We could make a great team! Will you join me?
 -----
 
 372. eq_s01_extra_19_pianoforte.mp3 — Maestro Battuta

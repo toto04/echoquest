@@ -72,7 +72,7 @@ answered: a first playable audio-only prototype.
 
 ### Scene 1 participation (implemented 2026-11-11; listening check pending)
 
-The user approved the five Scene 1 changes: teach Tocco earlier, repeat two
+The user approved the five Scene 1 changes: teach Lithos earlier, repeat two
 rhythms, answer the rhythm comparison, press at the missing note, and answer
 the Maestro's request for help. The optional Intro interaction is outside this scope.
 The player now supports confirmation, rhythm comparison, rhythm reproduction

@@ -146,7 +146,7 @@ SCENA 3 — LA PRIMA SFIDA MUSICALE
 
 27. s03_maes_03_a.mp3 — Maestro Battuta
 -----
-[warm] Quella è la sua musica: tre note dispettose. Ecco come funziona la sfida. Il pianoforte suona una piccola frase, due volte. Poi senti il mio TOC: vuol dire «tocca a te». E tu la ripeti con Tocco. Non serve essere perfetti: conta il ritmo. Ah, quasi dimenticavo! Ti servirà anche il pulsante sotto il medio. Anche lui è un tasto del pianoforte. Prova a premerlo.
+[warm] Quella è la sua musica: tre note dispettose. Ecco come funziona la sfida. Il pianoforte suona una piccola frase, due volte. Poi senti il mio TOC: vuol dire «tocca a te». E tu la ripeti con Lithos. Non serve essere perfetti: conta il ritmo. Ah, quasi dimenticavo! Ti servirà anche il pulsante sotto il medio. Anche lui è un tasto del pianoforte. Prova a premerlo.
 -----
 
 28. s03_maes_04_a.mp3 — Maestro Battuta
@@ -176,7 +176,7 @@ SCENA 3 — LA PRIMA SFIDA MUSICALE
 
 33. s03_maes_08_a.mp3 — Maestro Battuta
 -----
-[excited] L'hai sentito? La nota! È tornata! L'hai rimessa tu al suo posto! Sai, ho diretto tantissimi concerti, ma non avevo mai recuperato una parte di canzone con l'aiuto di Tocco! Direi che è un giorno da ricordare. Anche perché, se non lo ricordo io, Sbuffo me lo rinfaccerà per il resto della vita.
+[excited] L'hai sentito? La nota! È tornata! L'hai rimessa tu al suo posto! Sai, ho diretto tantissimi concerti, ma non avevo mai recuperato una parte di canzone con l'aiuto di Lithos! Direi che è un giorno da ricordare. Anche perché, se non lo ricordo io, Sbuffo me lo rinfaccerà per il resto della vita.
 -----
 
 34. eq_s03_extra_01_medio.mp3 — Maestro Battuta — Dopo la prima pressione del medio
@@ -230,7 +230,7 @@ SCENA 4 — LA PRIMA NOTA È TORNATA
 
 43. s04_maes_02_a.mp3 — Maestro Battuta
 -----
-[warm] Che meraviglia! Sai qual è la cosa che mi rende più felice? Adesso anche tu conosci il pianoforte. Sai che dentro ci sono corde che vibrano. Hai ascoltato i suoi suoni gravi e acuti. E hai imparato a farlo suonare con il tuo Tocco. Quindi, tecnicamente... Sei appena diventato un musicista della nostra orchestra!
+[warm] Che meraviglia! Sai qual è la cosa che mi rende più felice? Adesso anche tu conosci il pianoforte. Sai che dentro ci sono corde che vibrano. Hai ascoltato i suoi suoni gravi e acuti. E hai imparato a farlo suonare con il tuo Lithos. Quindi, tecnicamente... Sei appena diventato un musicista della nostra orchestra!
 -----
 
 44. s04_maes_03_a.mp3 — Maestro Battuta

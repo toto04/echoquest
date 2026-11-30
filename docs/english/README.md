@@ -17,7 +17,7 @@ Narratore e 41 di Sbuffo. Circa 52 mila caratteri di testo TTS, tag inclusi:
 ## Scelte della bozza
 
 Inglese semplice per bambini, con grafia britannica. I nomi Maestro Battuta,
-Sbuffo e Tocco rimangono quelli italiani, in attesa di una scelta definitiva.
+Sbuffo e Lithos rimangono quelli italiani, in attesa di una scelta definitiva.
 Le tre voci restano quelle dei campioni già generati: Antonio Farina, Corrado
 Noventa e Luca Brasi. «Voce lontana» è il Maestro, non un quarto attore.
 Per le domande Sì/No si parla di Yes/No. La presentazione spiega la risposta
@@ -63,9 +63,9 @@ ID `eq_` di consegna, successo, riprova, domanda o variante senza soffio assenti
 dal manifest. Sono incluse tutte le 263 righe dei CSV narrativi.
 
 A queste si aggiungono 15 righe: due nuovi equivalenti inglesi per gli inviti
-Tocco già presenti solo come audio, tre parole ritmiche montate, tre prompt
+Lithos già presenti solo come audio, tre parole ritmiche montate, tre prompt
 inglesi del selettore, due messaggi sulla disponibilità della risposta vocale,
-e cinque parole isolate per il conteggio. Per i due equivalenti Tocco non è
+e cinque parole isolate per il conteggio. Per i due equivalenti Lithos non è
 stata ricostruita una trascrizione italiana: le righe sono indicate come nuove
 formulazioni, non come traduzioni verificate dell'audio esistente.
 

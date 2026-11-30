@@ -6,7 +6,7 @@ Non aggiungere istruzioni sui pulsanti.
 
 1. eq_s01_extra_18_squadra
 
-[playful] Io ho la bacchetta, tu hai Tocco. Insieme potremmo fare una bella squadra! Ti unisci a me?
+[playful] Io ho la bacchetta, tu hai Lithos. Insieme potremmo fare una bella squadra! Ti unisci a me?
 
 
 2. eq_s01_extra_19_pianoforte

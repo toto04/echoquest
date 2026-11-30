@@ -353,7 +353,7 @@ Io ho la mia bacchetta. Tu, invece, hai qualcosa di speciale per fare musica ins
 
 **MAESTRO BATTUTA:**
 
-Hai tra le mani un oggetto che useremo per fare musica insieme. Si chiama Tocco. È piccolo abbastanza da stare nel palmo della tua mano. Prova a esplorarlo con calma, usando le dita. Scorri sulla sua superficie e cerca i pulsanti.
+Hai tra le mani un oggetto che useremo per fare musica insieme. Si chiama Lithos. È piccolo abbastanza da stare nel palmo della tua mano. Prova a esplorarlo con calma, usando le dita. Scorri sulla sua superficie e cerca i pulsanti.
 
 **MAESTRO BATTUTA:**
 
@@ -749,7 +749,7 @@ Ahahah! Vedremo! Ascoltate la mia sigla!
 
 **MAESTRO BATTUTA:**
 
-Quella è la sua musica: tre note dispettose. Ecco come funziona la sfida. Il pianoforte suona una piccola frase, due volte. Poi senti il mio TOC: vuol dire «tocca a te». E tu la ripeti con Tocco. Non serve essere perfetti: conta il ritmo. Ah, quasi dimenticavo! Ti servirà anche il pulsante sotto il medio. Anche lui è un tasto del pianoforte. Prova a premerlo.
+Quella è la sua musica: tre note dispettose. Ecco come funziona la sfida. Il pianoforte suona una piccola frase, due volte. Poi senti il mio TOC: vuol dire «tocca a te». E tu la ripeti con Lithos. Non serve essere perfetti: conta il ritmo. Ah, quasi dimenticavo! Ti servirà anche il pulsante sotto il medio. Anche lui è un tasto del pianoforte. Prova a premerlo.
 
 *[INTERAZIONE: Prova musicale: attendere una pressione del medio. Il pulsante suona Fa nel registro scelto (Fa3 o Fa5). Risposta: «Una nota diversa! Il medio suona un po' più in alto dell'indice.»]*
 
@@ -789,7 +789,7 @@ Cosa?! Non è possibile! Fffff... Va bene, va bene, tenetevi la vostra nota! Ma 
 
 **MAESTRO BATTUTA:**
 
-L'hai sentito? La nota! È tornata! L'hai rimessa tu al suo posto! Sai, ho diretto tantissimi concerti, ma non avevo mai recuperato una parte di canzone con l'aiuto di Tocco! Direi che è un giorno da ricordare. Anche perché, se non lo ricordo io, Sbuffo me lo rinfaccerà per il resto della vita.
+L'hai sentito? La nota! È tornata! L'hai rimessa tu al suo posto! Sai, ho diretto tantissimi concerti, ma non avevo mai recuperato una parte di canzone con l'aiuto di Lithos! Direi che è un giorno da ricordare. Anche perché, se non lo ricordo io, Sbuffo me lo rinfaccerà per il resto della vita.
 
 ---
 
@@ -811,7 +811,7 @@ Oh! Hai sentito? Una campanella! Quando recuperiamo un pezzo della canzone, anch
 
 **MAESTRO BATTUTA:**
 
-Che meraviglia! Sai qual è la cosa che mi rende più felice? Adesso anche tu conosci il pianoforte. Sai che dentro ci sono corde che vibrano. Hai ascoltato i suoi suoni gravi e acuti. E hai imparato a farlo suonare con il tuo Tocco. Quindi, tecnicamente...
+Che meraviglia! Sai qual è la cosa che mi rende più felice? Adesso anche tu conosci il pianoforte. Sai che dentro ci sono corde che vibrano. Hai ascoltato i suoi suoni gravi e acuti. E hai imparato a farlo suonare con il tuo Lithos. Quindi, tecnicamente...
 
 *[PAUSA DRAMMATICA]*
 
@@ -985,11 +985,11 @@ Questa apertura stabilisce un mondo musicale fondato sull'ascolto. Il **Maestro 
 
 **Sbuffo**, il vento dispettoso, interrompe l'orchestra e ruba *parti della musica*, non ogni suono presente nel mondo. In questo modo il bambino può ascoltare tanto il problema quanto i suoi progressivi miglioramenti.
 
-L'orchestra del prologo ha quattro strumenti, uno per ogni pulsante di Tocco: **pianoforte**, **tamburo**, **campanella** e **flauto**. Ognuno recupera un pezzo di due battute della canzone (`docs/music/06-worked-example.md`). Il **pianoforte** è il primo strumento comune a tutti i percorsi: il bambino lo ascolta, scopre come funziona, sceglie tra registro grave e acuto, poi prova una prima sequenza su Tocco. Il **tamburo** e la **campanella** sono le due tappe successive, nell'ordine scelto nella Scena 5; il **flauto** è l'ultima, annunciata nell'epilogo.
+L'orchestra del prologo ha quattro strumenti, uno per ogni pulsante di Lithos: **pianoforte**, **tamburo**, **campanella** e **flauto**. Ognuno recupera un pezzo di due battute della canzone (`docs/music/06-worked-example.md`). Il **pianoforte** è il primo strumento comune a tutti i percorsi: il bambino lo ascolta, scopre come funziona, sceglie tra registro grave e acuto, poi prova una prima sequenza su Lithos. Il **tamburo** e la **campanella** sono le due tappe successive, nell'ordine scelto nella Scena 5; il **flauto** è l'ultima, annunciata nell'epilogo.
 
-### Nota sulla scelta e su Tocco
+### Nota sulla scelta e su Lithos
 
-Tocco (il Sasso del primo concept) ha **quattro pulsanti delle note, uno per dito**, e due pulsanti del pollice, **Sì** e **No**, introdotti nella Scena 1. Secondo le linee guida musicali (`docs/music/`), ogni pulsante delle note ha un'altezza fissa per tutto il gioco: indice Re4, medio Fa4, anulare La4, mignolo Do5. Lo strumento di turno cambia il timbro, non la nota; l'unica variazione ammessa è spostare tutti e quattro i pulsanti di un'ottava, come nella scelta del registro della Scena 2. L'alternativa «un pulsante per strumento» del concept resta una decisione del gruppo (D1 in `docs/music/07-open-questions.md`). Nelle sfide il segnale «tocca a te» è il TOC del Maestro, e una sequenza da ripetere non viene mai rallentata: per aiutare si ripete, si conta o si tolgono note. Nelle scene di scelta il sistema deve spiegare chiaramente i comandi, senza richiedere riferimenti visivi. Nella prima sfida il pianoforte usa tre pulsanti, indice (Re), medio (Fa) e anulare (La), e i relativi campioni sonori, **non** una tastiera completa. Ogni scena alterna poco parlato e un'interazione: ascolta e ripeti, domande Sì/No, scelte con indice e medio, suono libero. Non si chiede mai di premere a tempo nel silenzio di una nota mancante: è troppo difficile; la nota mancante si riconosce ascoltando e la si ritrova ripetendo le frasi.
+Lithos (il Sasso del primo concept) ha **quattro pulsanti delle note, uno per dito**, e due pulsanti del pollice, **Sì** e **No**, introdotti nella Scena 1. Secondo le linee guida musicali (`docs/music/`), ogni pulsante delle note ha un'altezza fissa per tutto il gioco: indice Re4, medio Fa4, anulare La4, mignolo Do5. Lo strumento di turno cambia il timbro, non la nota; l'unica variazione ammessa è spostare tutti e quattro i pulsanti di un'ottava, come nella scelta del registro della Scena 2. L'alternativa «un pulsante per strumento» del concept resta una decisione del gruppo (D1 in `docs/music/07-open-questions.md`). Nelle sfide il segnale «tocca a te» è il TOC del Maestro, e una sequenza da ripetere non viene mai rallentata: per aiutare si ripete, si conta o si tolgono note. Nelle scene di scelta il sistema deve spiegare chiaramente i comandi, senza richiedere riferimenti visivi. Nella prima sfida il pianoforte usa tre pulsanti, indice (Re), medio (Fa) e anulare (La), e i relativi campioni sonori, **non** una tastiera completa. Ogni scena alterna poco parlato e un'interazione: ascolta e ripeti, domande Sì/No, scelte con indice e medio, suono libero. Non si chiede mai di premere a tempo nel silenzio di una nota mancante: è troppo difficile; la nota mancante si riconosce ascoltando e la si ritrova ripetendo le frasi.
 
 ### Nota sulla didattica e sull'accessibilità
 

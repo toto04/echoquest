@@ -5,7 +5,7 @@
 
 Capitolo dedicato al **flauto**: il capitolo delle **note lunghe**. È l'ultimo dei capitoli di recupero. Si apre solo dopo i capitoli del tamburo e della campanella, quindi le battute possono nominare tutti e tre gli strumenti già ritrovati. Il flauto recupera le battute 5 e 6 della canzone, dove ritorna la testa (`docs/music/06-worked-example.md`). Sbuffo ha lasciato le note, ma ha rubato il loro **fiato**: escono tutte corte e tronche.
 
-**Come si suona il flauto con Tocco.** Ci sono due modi, e li sceglie un adulto nelle impostazioni.
+**Come si suona il flauto con Lithos.** Ci sono due modi, e li sceglie un adulto nelle impostazioni.
 
 - **Con il soffio** (controller con microfono): il pulsante sceglie la nota, il soffio la fa suonare. Mentre il bambino soffia e tiene premuto, la nota continua. Smette quando finisce il soffio o quando lascia il pulsante.
   - Se preme senza soffiare, non suona niente.
@@ -57,7 +57,7 @@ Quando soffi, l'aria entra, gira dentro la pancia vuota e trema, cioè si muove 
 
 I flauti sono tra gli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse. L'ocarina come la nostra, invece, è nata in Italia, a Budrio, vicino a Bologna, più di centosettant'anni fa. Il suo nome, nel dialetto di Bologna, vuol dire «piccola oca».
 
-E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Ma per farla cantare ci vuole anche l'aria. Tocco ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Tocco, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
+E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Ma per farla cantare ci vuole anche l'aria. Lithos ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Lithos, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
 
 *[SENZA SOFFIO: «E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Finché tieni premuto il pulsante, la nota continua a cantare. Quando lo lasci, la nota si ferma.»]*
 

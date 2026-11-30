@@ -28,7 +28,7 @@ Dove va il tempo nella Scena 1:
 | 6:50 | Sbuffo: aneddoto dei fogli, poi racconta di nuovo l'arrivo del vento | `sfx_20` – `maes_25` | 1,7 min |
 | 8:35 | Il pianoforte a cui manca la nota, i pezzi sparpagliati | `sfx_24` – `maes_30` | 1,8 min |
 | 10:25 | «Ti va di aiutarmi?», «non devi essere un musicista», come funzionerà il viaggio | `sfx_28` – `maes_37` | 2,3 min |
-| 12:40 | Il Tocco, poi finalmente si preme (13:35) | `sfx_36` – `int_01` | 1 min |
+| 12:40 | Il Lithos, poi finalmente si preme (13:35) | `sfx_36` – `int_01` | 1 min |
 
 Due problemi oltre alla lunghezza:
 - **Il problema della canzone rubata si spiega tre volte**: nell'Intro (il vento ruba la canzone), all'inizio della Scena 1 (`maes_04` «Manca proprio quella nota!», `maes_11` «Questo è il nostro problema») e di nuovo nel blocco del pianoforte (`sfx_24` – `maes_30`).
@@ -42,16 +42,16 @@ Due problemi oltre alla lunghezza:
 
 ---
 
-## Proposta 1: insegnare il Tocco subito (la più importante)
+## Proposta 1: insegnare il Lithos subito (la più importante)
 
-Il Tocco oggi arriva al minuto 12:40. Spostiamolo **subito dopo che il Maestro si presenta** (dopo `maes_10` «Quello sono io!»). Ha anche senso nella storia: lui ha il suo segnale (TAC TAC TOC) e anche il bambino riceve il suo modo di "farsi sentire".
+Il Lithos oggi arriva al minuto 12:40. Spostiamolo **subito dopo che il Maestro si presenta** (dopo `maes_10` «Quello sono io!»). Ha anche senso nella storia: lui ha il suo segnale (TAC TAC TOC) e anche il bambino riceve il suo modo di "farsi sentire".
 
 Nuovo ordine:
-1. `maes_10` «Quello sono io! …me lo sto chiedendo anch'io.» Va accorciato e chiuso dopo «Quello sono io!», perché la spiegazione del problema arriva dopo il Tocco.
+1. `maes_10` «Quello sono io! …me lo sto chiedendo anch'io.» Va accorciato e chiuso dopo «Quello sono io!», perché la spiegazione del problema arriva dopo il Lithos.
 2. **Nuova battuta (bozza)**: «Io ho la mia bacchetta per farmi sentire. Ma anche tu ti meriti un modo per farti sentire! E per fortuna… ce l'hai già.»
 3. `maes_39` solo da «Hai tra le mani un oggetto…» in poi. Si toglie la gag del pianoforte scomodo (`maes_38`, `sfx_37` e l'inizio di `maes_39`), che senza il contesto attuale non serve più.
 4. `maes_40` (quattro pulsanti), `sfx_38` (quattro segnali).
-5. `maes_41` senza «Tocco ci permetterà di partecipare… quale pulsante usare.», poi `s01_int_01` (premere l'indice), `sfx_39` (conferma).
+5. `maes_41` senza «Lithos ci permetterà di partecipare… quale pulsante usare.», poi `s01_int_01` (premere l'indice), `sfx_39` (conferma).
 6. `maes_42`, accorciata a «Oh! Quel suono ci dice che hai premuto il pulsante! Magnifico!» più la frase su pianoforte e strumenti.
 7. **Nuova battuta di raccordo (bozza)**: «Bene! Adesso che possiamo parlarci… ti racconto che cosa è successo qui.» Poi si riprende con `sfx_11` e `maes_11`.
 
@@ -108,7 +108,7 @@ Il blocco del pianoforte mostra la nota mancante **tre volte in meno di un minut
 ## Proposta 4: «Ti andrebbe di aiutarmi?» ha una risposta
 
 `maes_33` finisce con una domanda vera, ma il bambino non può rispondere. Proposta:
-- **Interazione**: «Se vuoi aiutarmi, premi l'indice!». È la stessa meccanica del Tocco, quindi funziona solo con la Proposta 1.
+- **Interazione**: «Se vuoi aiutarmi, premi l'indice!». È la stessa meccanica del Lithos, quindi funziona solo con la Proposta 1.
 - **Risposta**: `maes_34` comincia già con «Aspetta, aspetta! Prima che tu risponda…». Va cambiata in qualcosa come (bozza) «Evviva! Lo sapevo!», oppure si toglie l'inizio.
 
 ---
@@ -122,7 +122,7 @@ Il blocco del pianoforte mostra la nota mancante **tre volte in meno di un minut
 | `maes_30` | «È successo così in fretta…» (l'ultima frase rimasta) | si capisce già |
 | `maes_34` | «Non devi essere un musicista… in vita tua.» (resta «Potremo scoprire tutto insieme…») | lista lunga, e il messaggio si capisce in una frase |
 | `maes_35` | «A volte dovremo riconoscere un suono… suonare insieme. Ogni volta che aiuteremo uno strumento, recupereremo un nuovo pezzo della nostra canzone.» | lo scoprirà giocando; resta il bel finale musicale «E piano piano… un suono alla volta…» |
-| `maes_38`, `sfx_37`, inizio di `maes_39` | la gag del pianoforte scomodo | con la Proposta 1 il Tocco arriva prima e la gag non regge più |
+| `maes_38`, `sfx_37`, inizio di `maes_39` | la gag del pianoforte scomodo | con la Proposta 1 il Lithos arriva prima e la gag non regge più |
 
 `maes_37` (perché Sbuffo ha rubato la musica?) la terrei: è il "mistero" che tiene viva la storia per le scene dopo, e dura poco.
 
@@ -131,7 +131,7 @@ Il blocco del pianoforte mostra la nota mancante **tre volte in meno di un minut
 ## Proposta 6: Intro (facoltativa)
 
 L'Intro è un racconto di 5 minuti con musica e suoni: come "film d'apertura" può reggere. Due piccole idee:
-- **Un primo gesto semplicissimo** all'inizio. Il Narratore, prima di `p00_narr_01` (bozza): «Prima di cominciare… tieni in mano il Tocco. Quando sei pronto ad ascoltare, premi un pulsante qualsiasi.» Senza spiegare le dita: quello lo fa poi il Maestro. Il bambino sa da subito che il gioco "lo aspetta".
+- **Un primo gesto semplicissimo** all'inizio. Il Narratore, prima di `p00_narr_01` (bozza): «Prima di cominciare… tieni in mano il Lithos. Quando sei pronto ad ascoltare, premi un pulsante qualsiasi.» Senza spiegare le dita: quello lo fa poi il Maestro. Il bambino sa da subito che il gioco "lo aspetta".
 - **`p00_narr_01` un po' più corta**: la parte «Alcune ti fanno venire voglia di correre. Altre… E altre ancora…» si può accorciare, perché arriva prima che succeda qualcosa.
 
 ---
@@ -141,7 +141,7 @@ L'Intro è un racconto di 5 minuti con musica e suoni: come "film d'apertura" pu
 | Circa al minuto | Cosa succede | Il bambino |
 |---|---|---|
 | 0:00 | Arriva il Maestro, bacchetta, si presenta, TAC TAC TOC | ascolta |
-| 2:30 | **Il Tocco** | **preme l'indice** |
+| 2:30 | **Il Lithos** | **preme l'indice** |
 | 3:30 | Il problema, gli strumenti insieme | ascolta |
 | 4:30 | **Il ritmo con le mani** | **ripete TA TA TA**, **risponde «sono uguali?»** |
 | 6:00 | Passi, poi il ritmo del Maestro | **fa TAC TAC TOC** |

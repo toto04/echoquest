@@ -218,14 +218,12 @@
   },
   {
     "file": "eq_s01_extra_18_squadra.wav",
-    "source": "ElevenLabs_2026-11-12T10_19_47_Antonio Farina - Expressive and Warm_pvc_s50_sim75_v4.mp3",
-    "sha256": "6225e5a2a4c095ea1481c47731ef18753962371b1ae8e8830cb9314a2b1a1041",
-    "duration_seconds": 6.0,
-    "status": "ricevuto e montato: invito dopo No alla richiesta d’aiuto",
-    "text": "Io ho la bacchetta, tu hai Tocco. Insieme potremmo fare una bella squadra! Ti unisci a me?",
-    "identical_downloads": [
-      "ElevenLabs_2026-11-12T10_19_47_Antonio Farina - Expressive and Warm_pvc_s50_sim75_v4.mp3"
-    ]
+    "source": "tools/elevenlabs_voices.py, 2026-11-30 (nome Tocco cambiato in Lithos)",
+    "sha256": "113d5a2acdffddd9ba154073caee108184392c61c29b7e494302ef6bff3cec3c",
+    "duration_seconds": 6.16,
+    "status": "registrato di nuovo e montato: invito dopo No alla richiesta d’aiuto",
+    "text": "Io ho la bacchetta, tu hai Lithos. Insieme potremmo fare una bella squadra! Ti unisci a me?",
+    "identical_downloads": []
   },
   {
     "file": "eq_s01_extra_19_pianoforte.wav",

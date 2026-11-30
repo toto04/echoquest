@@ -8,7 +8,7 @@ la struttura narrativa.
 
 Sono presenti profili locali, preferenze voce e testo grande, checkpoint di inizio scena,
 prerequisiti dei cinque strumenti, riprese e repliche, menu viola/albicocca e schermata
-«In ascolto». I controlli automatici registrati coprono 60 casi su modello, salvataggi
+«In ascolto». I controlli automatici registrati coprono 65 casi su modello, salvataggi
 e catalogo e 20 in Play mode, inclusi pausa/ripresa ed esclusione dei comandi dev dai progressi.
 
 Prima di considerare pronta la versione per l'uso:
@@ -295,16 +295,18 @@ lunga scorrono insieme. Il footer resta in fondo quando il contenuto entra nella
 senza coprire campi o pulsanti.
 
 La schermata profili desktop ha spazi ridotti e il campo del nome accanto a «Crea profilo».
-Mostra due profili per pagina, con comandi «Profili precedenti» e «Altri profili» quando
-servono. Il nome in preparazione viene conservato durante il cambio pagina.
-Cambiare pagina porta il focus al primo profilo visibile; i comandi disabilitati
-vengono saltati nella navigazione con controller. La creazione resta sempre disponibile.
+Mostra fino a quattro profili in una griglia 2×2, senza paginazione. Con quattro profili
+il form lascia posto all’indicazione del limite; `ProfileStore.Create` rifiuta il quinto
+profilo prima di scrivere file. Eventuali profili già esistenti oltre il limite vengono
+conservati e restano selezionabili; non è possibile crearne altri.
 
-`tools/profile_layout_checks.cs` verifica che il form e i profili entrino senza scorrere
-in tre dimensioni logiche del pannello (1460×680, 1280×720, 1440×900), con testo normale
-e grande e con 0, 1, 2 e 5 profili. Controlla anche tutte le pagine, la selezione dell'ultimo
-profilo, il bordo inferiore del footer e lo scorrimento effettivo di header e footer. Le finestre strette mantengono la
-disposizione verticale e lo scorrimento quando necessario alla leggibilità.
+`tools/profile_layout_checks.cs` verifica che il form e tutti i profili entrino senza
+scorrere in tre dimensioni logiche del pannello (1460×680, 1280×720, 1440×900), con testo
+normale e grande e da zero a quattro profili. Controlla anche il form al raggiungimento
+del limite, la selezione dei profili, il bordo inferiore del footer e lo scorrimento di
+header e footer. I controlli del modello coprono il blocco della quinta creazione e il
+caricamento senza cancellazione di profili precedenti oltre il limite. Le finestre strette
+mantengono la disposizione verticale e lo scorrimento quando necessario alla leggibilità.
 
 ### Animazioni e riduzione del movimento
 

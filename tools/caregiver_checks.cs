@@ -80,6 +80,18 @@ public static class CaregiverChecks
             Check(File.ReadAllText(Path.Combine(directory, b.id + ".json")) == future, "future file untouched");
             string blocked = Path.Combine(directory, "not-a-directory"); File.WriteAllText(blocked, "x");
             Throws(() => new ProfileStore(blocked).Create("Test"), "write failure is observable");
+            var capacity = new ProfileStore(Path.Combine(directory, "capacity")); capacity.Load();
+            for (int i = 0; i < 4; i++) capacity.Create("Child " + i);
+            Check(capacity.Profiles.Count == 4, "four local profiles can be created");
+            var beforeLimit = Directory.GetFiles(capacity.DirectoryPath).OrderBy(p => p).ToArray();
+            Throws(() => capacity.Create("Fifth child"), "fifth profile is rejected");
+            Check(Directory.GetFiles(capacity.DirectoryPath).OrderBy(p => p).SequenceEqual(beforeLimit) && capacity.Profiles.Count == 4,
+                "capacity rejection leaves existing files and profiles untouched");
+            var legacy = new PlayerProfile { id = Guid.NewGuid().ToString("N"), name = "Existing extra profile" };
+            capacity.Save(legacy);
+            var legacyLoad = new ProfileStore(capacity.DirectoryPath); legacyLoad.Load();
+            Check(legacyLoad.Profiles.Count == 5 && legacyLoad.Profiles.Any(p => p.id == legacy.id), "older extra profiles are loaded without deletion");
+            Throws(() => legacyLoad.Create("Another child"), "legacy overflow still prevents new profiles");
             StoryCatalog.Validate(StoryCatalog.Stories.ToArray());
             Check(StoryCatalog.Chapters.Count() == 5, "five chapters from shared catalog");
             foreach (var c in StoryCatalog.Chapters)

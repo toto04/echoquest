@@ -9,6 +9,7 @@ namespace EchoQuest.Caregiver
 {
     public sealed class ProfileStore
     {
+        public const int MaxProfiles = 4;
         public readonly string DirectoryPath;
         public readonly List<PlayerProfile> Profiles = new List<PlayerProfile>();
         public readonly List<string> Problems = new List<string>();
@@ -82,6 +83,8 @@ namespace EchoQuest.Caregiver
             name = (name ?? "").Trim();
             if (name.Length == 0 || name.Length > 40 || name.Any(char.IsControl))
                 throw new ArgumentException("Scrivi un nome da 1 a 40 caratteri.");
+            if (Profiles.Count >= MaxProfiles)
+                throw new InvalidOperationException("Puoi avere al massimo quattro profili su questo dispositivo.");
             var profile = new PlayerProfile { id = Guid.NewGuid().ToString("N"), name = name };
             Save(profile);
             Profiles.Add(profile);

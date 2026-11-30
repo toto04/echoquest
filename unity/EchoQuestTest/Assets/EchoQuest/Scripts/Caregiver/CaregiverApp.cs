@@ -46,7 +46,7 @@ namespace EchoQuest.Caregiver
         private string m_Notice = "", m_LastDevices = "", m_ProfileNameDraft = "";
         private float m_NextDevices;
         private readonly List<Button> m_MenuButtons = new List<Button>();
-        private int m_ControllerIndex, m_ProfilePage;
+        private int m_ControllerIndex;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatic() => Instance = null;
@@ -495,22 +495,10 @@ namespace EchoQuest.Caregiver
             MenuDecor.Note(notes, "La", "note-la cream");
             var panel = Element(layout, "profile-panel");
             Text(panel, "BENVENUTI IN ECHOQUEST", "eyebrow");
-            var heading = Element(panel, "profile-heading");
-            Text(heading, "Chi gioca oggi?", "page-title", AccessibilityRole.Header);
-            int pages = Math.Max(1, (Store.Profiles.Count + 1) / 2);
-            m_ProfilePage = Mathf.Clamp(m_ProfilePage, 0, pages - 1);
-            if (pages > 1)
-            {
-                var paging = Element(heading, "profile-pagination");
-                var previous = Button(paging, "←", () => ChangeProfilePage(-1), "profile-page-button", "profiles-previous", "Profili precedenti");
-                Text(paging, (m_ProfilePage + 1) + "/" + pages, "profile-page-count", spoken: "Pagina " + (m_ProfilePage + 1) + " di " + pages);
-                var next = Button(paging, "→", () => ChangeProfilePage(1), "profile-page-button", "profiles-next", "Altri profili");
-                m_Accessibility.SetEnabled(previous, m_ProfilePage > 0);
-                m_Accessibility.SetEnabled(next, m_ProfilePage + 1 < pages);
-            }
+            Text(panel, "Chi gioca oggi?", "page-title", AccessibilityRole.Header);
             Text(panel, "Ogni bambino ha il suo percorso.", "lead");
             if (Store.Profiles.Count == 0) Text(panel, "Il primo viaggio comincia da un nome.", "empty");
-            var profiles = Store.Profiles.Skip(m_ProfilePage * 2).Take(2).ToArray();
+            var profiles = Store.Profiles.ToArray();
             var list = Element(panel, "profile-list" + (profiles.Length == 1 ? " single-profile" : ""));
             foreach (var profile in profiles)
             {
@@ -524,6 +512,12 @@ namespace EchoQuest.Caregiver
                 names.Add(Decor(completed, "profile-progress"));
             }
             foreach (var problem in Store.Problems) Text(panel, problem, "notice");
+            if (Store.Profiles.Count >= ProfileStore.MaxProfiles)
+            {
+                Text(panel, Store.Profiles.Count == ProfileStore.MaxProfiles ? "Hai già quattro profili."
+                    : "Hai raggiunto il limite di quattro profili.", "profile-limit");
+                return;
+            }
             var form = Element(panel, "profile-form");
             Text(form, "Nuovo profilo", "section-title", AccessibilityRole.Header);
             var createRow = Element(form, "profile-create");
@@ -539,17 +533,11 @@ namespace EchoQuest.Caregiver
                     m_ProfileNameDraft = "";
                     ShowSetup(profile);
                 }
-                catch (Exception e) when (e is ArgumentException || e is IOException || e is UnauthorizedAccessException)
-                { Notify(e is ArgumentException ? e.Message : "Non riesco a creare il profilo. Controlla l'accesso alla cartella dei salvataggi."); field.Focus(); }
+                catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is IOException || e is UnauthorizedAccessException)
+                { Notify(e is ArgumentException || e is InvalidOperationException ? e.Message : "Non riesco a creare il profilo. Controlla l'accesso alla cartella dei salvataggi."); field.Focus(); }
             }
             field.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { Create(); e.StopPropagation(); } });
             Button(createRow, "Crea profilo", Create, "primary", "create-profile");
-        }
-        private void ChangeProfilePage(int direction)
-        {
-            int pages = Math.Max(1, (Store.Profiles.Count + 1) / 2);
-            m_ProfilePage = Mathf.Clamp(m_ProfilePage + direction, 0, pages - 1);
-            Render("profile-" + Store.Profiles[m_ProfilePage * 2].id);
         }
         private void RenderHome(VisualElement parent)
         {
@@ -783,7 +771,9 @@ namespace EchoQuest.Caregiver
             Page == "setup" ?
             "Nuovo profilo " + m_Profile.name + ". Due domande: risposte sì no a voce, e testo più grande. Si possono cambiare dopo nelle Impostazioni. Tab per spostarti, Invio per scegliere." :
             Page == "profiles" ?
-            "EchoQuest. Chi gioca oggi? Scegli un profilo o scrivi un nome per crearne uno. Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
+            "EchoQuest. Chi gioca oggi? " + (Store.Profiles.Count < ProfileStore.MaxProfiles
+                ? "Scegli un profilo o scrivi un nome per crearne uno. " : "Scegli un profilo. Il limite di quattro profili è raggiunto. ") +
+            "Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
             Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") :
             "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.";
         private static VisualElement Element(VisualElement parent, string classes)

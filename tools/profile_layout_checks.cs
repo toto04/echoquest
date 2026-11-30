@@ -40,7 +40,7 @@ public static class ProfileLayoutChecks
             int checks = 0;
             foreach (var size in new[] { new Vector2(1460, 680), new Vector2(1280, 720), new Vector2(1440, 900) })
             foreach (bool large in new[] { false, true })
-            foreach (int count in new[] { 0, 1, 2, 5 })
+            foreach (int count in new[] { 0, 1, 2, 3, 4 })
             {
                 root.style.width = size.x; root.style.height = size.y;
                 store.Profiles.Clear();
@@ -53,35 +53,32 @@ public static class ProfileLayoutChecks
                 scroll.scrollOffset = Vector2.zero; await Layout();
                 string scenario = size + ", large=" + large + ", profiles=" + count;
                 Fits(root, scenario); checks++;
-                if (count <= 2) continue;
-                while (root.Q<Button>("profiles-previous").enabledSelf)
-                {
-                    Click(root.Q<Button>("profiles-previous")); await Layout();
-                }
-                root.Q<Button>("profiles-next").Focus();
-                typeof(CaregiverApp).GetMethod("FocusMenu", flags).Invoke(app, new object[] { -1 });
-                if ((root.focusController.focusedElement as VisualElement)?.name != "settings-tab")
-                    throw new Exception("Controller navigation did not skip disabled profile pagination: " + scenario);
+                if (root.Query<Button>(className: "profile-button").ToList().Count != count ||
+                    root.Q<Button>("profiles-next") != null || root.Q<Button>("profiles-previous") != null)
+                    throw new Exception("Profiles are not all visible on one page: " + scenario);
                 checks++;
-                root.Q<TextField>("profile-name").value = "Nome in preparazione";
-                var seen = root.Query<Button>(className: "profile-button").ToList().Select(b => b.name).ToList();
-                while (root.Q<Button>("profiles-next").enabledSelf)
+                bool full = count == ProfileStore.MaxProfiles;
+                if ((root.Q<TextField>("profile-name") == null) != full ||
+                    (root.Q<Button>("create-profile") == null) != full ||
+                    (root.Q<Label>(className: "profile-limit") != null) != full)
+                    throw new Exception("Profile capacity is not reflected in the creation form: " + scenario);
+                checks++;
+                if (count == 4)
                 {
-                    Click(root.Q<Button>("profiles-next")); await Layout();
-                    Fits(root, scenario);
-                    seen.AddRange(root.Query<Button>(className: "profile-button").ToList().Select(b => b.name));
+                    var cards = root.Query<Button>(className: "profile-button").ToList();
+                    if (Math.Abs(cards[0].worldBound.y - cards[1].worldBound.y) > 1 ||
+                        Math.Abs(cards[2].worldBound.y - cards[3].worldBound.y) > 1 ||
+                        cards[2].worldBound.y <= cards[0].worldBound.y ||
+                        Math.Abs(cards[0].worldBound.x - cards[2].worldBound.x) > 1 ||
+                        Math.Abs(cards[1].worldBound.x - cards[3].worldBound.x) > 1)
+                        throw new Exception("Four profiles do not form a two-by-two grid: " + scenario);
                     checks++;
                 }
-                if (root.Q<TextField>("profile-name").value != "Nome in preparazione")
-                    throw new Exception("Pagination erased the profile name being entered: " + scenario);
-                checks++;
-                if (seen.Count != count || seen.Distinct().Count() != count)
-                    throw new Exception("Pagination hides or duplicates profiles: " + scenario);
-                checks++;
-                var last = root.Query<Button>(className: "profile-button").ToList()[0];
+                if (count == 0) continue;
+                var last = root.Query<Button>(className: "profile-button").ToList().Last();
                 Click(last); await Layout();
                 if (app.Page != "home" || app.SelectedProfile.id != store.Profiles[count - 1].id)
-                    throw new Exception("Last page profile cannot be selected: " + scenario);
+                    throw new Exception("Profile cannot be selected: " + scenario);
                 checks++;
             }
             app.ShowProfiles(); await Layout();
@@ -107,7 +104,6 @@ public static class ProfileLayoutChecks
             typeof(CaregiverApp).GetProperty("Store").SetValue(app, originalStore);
             profileField.SetValue(app, originalProfile);
             draftField.SetValue(app, originalDraft);
-            typeof(CaregiverApp).GetField("m_ProfilePage", flags).SetValue(app, 0);
             app.ShowProfiles();
         }
     }
@@ -120,7 +116,8 @@ public static class ProfileLayoutChecks
         var scroll = root.Q<ScrollView>("page-scroll");
         var viewport = scroll.contentViewport.worldBound;
         var elements = root.Query<Button>(className: "profile-button").ToList().Cast<VisualElement>()
-            .Concat(new[] { root.Q<Button>("create-profile"), root.Q<TextField>("profile-name"), root.Q<VisualElement>(className: "profile-panel") });
+            .Concat(new[] { root.Q<Button>("create-profile"), root.Q<TextField>("profile-name"), root.Q<VisualElement>(className: "profile-panel") })
+            .Where(element => element != null);
         foreach (var element in elements)
         {
             var bounds = element.worldBound;
@@ -129,7 +126,7 @@ public static class ProfileLayoutChecks
                 throw new Exception("Profile control is clipped: " + scenario + ", control=" + element.name + ", bounds=" + bounds + ", viewport=" + viewport);
         }
         if (Math.Abs(root.Q<VisualElement>(className: "footer").worldBound.yMax - root.worldBound.yMax) > 1)
-            throw new Exception("Footer does not reach the bottom of the window: " + scenario);
+            throw new Exception("Footer does not reach the bottom of the window: " + scenario + ", footer=" + root.Q<VisualElement>(className: "footer").worldBound + ", window=" + root.worldBound);
         if (scroll.verticalScroller.highValue > .5f || scroll.scrollOffset.magnitude > .5f)
             throw new Exception("Profile page needs scrolling: " + scenario + ", overflow=" + scroll.verticalScroller.highValue);
     }

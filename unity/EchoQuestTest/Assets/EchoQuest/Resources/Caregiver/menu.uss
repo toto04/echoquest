@@ -228,18 +228,13 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .name-input .unity-text-element--inner-input-field-component { margin: 0; padding: 0; }
 
 /* Keep profile selection and creation inside the desktop viewport. */
-.choosing-profile .page { padding-top: 12px; padding-bottom: 16px; }
+.choosing-profile .page { padding-top: 8px; padding-bottom: 12px; }
 .choosing-profile .intro { padding-top: 24px; min-height: 0; }
 .choosing-profile .intro-title { font-size: 54px; }
-.choosing-profile .profile-panel { margin-top: 0; padding: 24px 28px; }
+.choosing-profile .profile-panel { margin-top: 0; padding: 18px 28px; }
 .choosing-profile .profile-panel .page-title { font-size: 36px; margin-bottom: 8px; }
-.choosing-profile .profile-panel .lead { font-size: 18px; margin-bottom: 16px; }
-.profile-heading { flex-direction: row; align-items: center; }
-.profile-heading > .page-title { flex-grow: 1; flex-basis: 0; min-width: 0; }
-.profile-pagination { flex-direction: row; align-items: center; margin-left: 12px; }
-.profile-page-button { width: 44px; min-height: 44px; padding: 6px; }
-.profile-page-button:disabled { opacity: 1; color: var(--lilac-dim); border-color: var(--plum-700); }
-.profile-page-count { font-size: 14px; color: var(--lilac); margin: 0 8px; }
+.choosing-profile .profile-panel .lead { font-size: 18px; margin-bottom: 12px; }
+.profile-limit { color: var(--lilac); font-size: 16px; white-space: normal; margin-top: 16px; padding-top: 16px; border-top-width: 1px; border-top-color: var(--plum-line); }
 .profile-list { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
 .profile-list > .profile-row { width: 49%; margin-bottom: 8px; }
 .profile-list.single-profile > .profile-row { width: 100%; }
@@ -247,11 +242,14 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .choosing-profile .avatar { width: 44px; height: 44px; margin-right: 12px; }
 .choosing-profile .profile-copy { min-width: 0; flex-basis: 0; }
 .choosing-profile .profile-name-text, .choosing-profile .profile-progress { white-space: normal; }
-.choosing-profile .profile-form .section-title { margin-top: 16px; }
+.choosing-profile .profile-form { margin-top: 4px; }
+.choosing-profile .profile-form .section-title { margin-top: 8px; margin-bottom: 4px; }
 .profile-create { flex-direction: row; align-items: flex-end; width: 100%; }
 .profile-create .name-input { flex-grow: 1; flex-basis: 0; min-width: 0; width: auto; max-width: none; margin-bottom: 0; }
 .profile-create > Button { margin-left: 12px; min-height: 54px; }
+.choosing-profile .profile-create .name-input { margin-top: 2px; }
 .large-text.choosing-profile .profile-panel .lead { font-size: 22px; }
+.large-text.choosing-profile .profile-panel { padding-top: 12px; padding-bottom: 12px; }
 
 /* Now playing */
 .playing { padding-top: 24px; flex-direction: row; justify-content: space-between; }

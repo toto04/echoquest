@@ -31,6 +31,31 @@ per il Narratore e Luca Brasi per Sbuffo; file mono e pause elaborate dagli orig
 con `tools/stretch_pauses.py`. Il capitolo 2 segue ora la famiglia delle percussioni
 dal prologo all’epilogo, con lo stesso kit nei confronti, nei ricordi e nella ripresa.
 
+## Aggiornamento del 30 novembre 2026: capitoli 4 e 5
+
+- **Flauto dolce (capitolo 4, Scena 1):** tubo di legno lungo quanto il braccio del bambino, vuoto dentro e
+  liscio; in cima una punta stretta dove si soffia; lungo il tubo una fila di buchi che le dita chiudono. È l'aria
+  che trema dentro il tubo a cantare. Breve racconto del flauto d'osso di Hohle Fels («circa trentacinquemila
+  anni»), senza chiamarlo il più antico. Aggancio alla scuola: «forse a scuola hai già sentito...».
+- **Flauto di Pan (capitolo 4, Scena 4):** tanti tubi di canna, una pianta con il fusto vuoto dentro, legati in fila
+  dal più lungo al più corto; niente buchi, si soffia sopra il bordo; i tubi lunghi fanno le note gravi, i corti le
+  acute. Gli antichi Greci e il dio Pan; il mito della ninfa Siringa non si racconta.
+- **Campane a vento di bambù (capitolo 5, Scena 2):** un pezzo di legno rotondo e piatto «come un sottobicchiere»,
+  tubi di bambù appesi in cerchio, un pezzetto di legno nel mezzo e una piccola vela che il vento spinge «come
+  spinge la tua giacca». Tubi lunghi gravi, corti acuti. Nell'antica Roma si appendevano vicino alle porte
+  campanelle mosse dal vento; non se ne racconta lo scopo né la forma.
+- Ogni parola nuova viene spiegata la prima volta: concerto, banda, bambù, canna.
+
+### Fonti
+
+- [National Geographic, «Bone Flute Is Oldest Instrument, Study Says»](https://www.nationalgeographic.com/culture/article/bone-flute-is-oldest-instrument--study-says):
+  flauto di osso di grifone da Hohle Fels, cinque buchi, circa 35.000 anni (Conard e colleghi, *Nature*, 2009).
+- [World History Encyclopedia, «Panpipes»](https://www.worldhistory.org/Panpipes/): tubi di canna senza buchi,
+  legati; l'altezza dipende dalla lunghezza; il nome legato a Pan.
+- [The Met, ornamento in bronzo appeso a un tintinnabulum](https://www.metmuseum.org/art/collection/search/255086) e
+  [Archaeology Magazine, Viminacium, 2023](https://archaeology.org/news/2023/11/16/231116-serbia-roman-windchime):
+  campanelle romane appese e mosse dal vento.
+
 ## Verifica delle registrazioni
 
 Le nuove battute usano le voci originali con `eleven_v4`, stabilità 0,5 e similarità

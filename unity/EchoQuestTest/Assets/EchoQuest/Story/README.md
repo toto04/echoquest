@@ -12,6 +12,19 @@ La regia è `Script/capitolo_03_regia.csv`; musica in `music/library/capitolo_03
 I pulsanti suonano campanelle Re5, Fa5, La5, Do6, indipendentemente dal registro del pianoforte.
 Dettagli, controlli e limiti in [`docs/capitoli-2-3.md`](../../../../../docs/capitoli-2-3.md).
 
+## Capitoli 4 e 5: il flauto e il concerto
+
+Il capitolo 4 si apre dall'epilogo del tamburo o della campanella, quando l'altro strumento è già stato giocato;
+il capitolo 5 dall'epilogo del flauto. Si possono anche aprire `Scenes/Capitolo4_Flauto/C4_00_Prologo.unity` e
+`Scenes/Capitolo5_Concerto/C5_00_Prologo.unity`. Le scene si rigenerano con *EchoQuest → Rebuild Flauto Scenes
+(Chapter 4)* e *Rebuild Concerto Scenes (Chapter 5)*. Regie in `Script/capitolo_04_regia.csv` e
+`capitolo_05_regia.csv`, musica in `music/library/capitolo_04_flauto.yaml` e `capitolo_05_concerto.yaml`.
+Il flauto suona Re4-Do5 e tiene la nota finché il pulsante resta premuto (colonna `tenuta` della regia), come ora il
+pianoforte in tutto il gioco. Il soffio nel microfono non c'è ancora: il gioco usa le battute «senza soffio».
+Le voci nuove si registrano con `tools/elevenlabs_voices.py` (la chiave va in `ELEVENLABS_API_KEY`), i testi sono
+in `docs/registrazioni-capitoli-4-5.txt`. Dettagli, colonne nuove e controlli in
+[`docs/capitoli-4-5.md`](../../../../../docs/capitoli-4-5.md).
+
 ## Struttura
 
 ```
@@ -155,7 +168,7 @@ restano fuori dal repo.
 |---|---|---|
 | Narratore | Corrado Noventa – Mature, Deep and Rough | stability 50, similarity 75, modello v4 |
 | Maestro Battuta | Antonio Farina – Expressive and Warm (provvisoria) | stability 50, similarity 75, modello v4 |
-| Vento (Sbuffo) | da scegliere | |
+| Vento (Sbuffo) | Luca Brasi – Deep, Profound and Low | stability 50, similarity 75, modello v4 |
 
 La voce lontana è il Maestro Battuta fuori scena: stessa voce, resa "lontana" in Unity
 (volume, riverbero, posizione).

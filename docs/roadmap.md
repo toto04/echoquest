@@ -1,6 +1,6 @@
 # Roadmap and status
 
-Last updated: 2026-11-25.
+Last updated: 2026-11-30.
 
 ## Where we are
 
@@ -141,7 +141,34 @@ than all of chapter 1. Plan, interaction ladder, menu and what to build: [capito
   `Story/Scenes/Capitolo2_Tamburo`, new interaction modes (`battito`, `eco`, `colpo`, attack round, short exchanges,
   loop changes), Play-mode checks in `tools/story_tamburo_runtime_checks.cs`; chapter 1 goes on into it
   when the child picks the drum.
-- [ ] Regia, Unity scenes and Play-mode checks for chapter 3 (campanella).
+- [x] Regia, Unity scenes and Play-mode checks for chapter 3 (campanella) (2026-11-23, see below).
+
+### Chapters 4 and 5: the flute and the finale (playable in Unity 2026-11-30; listening check pending)
+
+Chapter 4 (flauto) recovers the last piece of the song and opens after both chapter 2 and chapter 3.
+Chapter 5 is the finale: Sbuffo becomes a friend, explains himself, joins the orchestra on bamboo wind chimes,
+and the child picks an instrument and plays freely in the song with everyone. New mechanics: held notes
+(also on chapter 1's piano) and blowing into a microphone while pressing the buttons (a "no blowing" setting
+holds notes with the button; the simulation uses it). Details: [capitoli-4-5.md](capitoli-4-5.md).
+
+- [x] Decisions and draft scripts: `capitolo_04_il_flauto.md`, `capitolo_05_il_concerto.md`.
+- [x] Music specs (`music/library/capitolo_04_flauto.yaml`, `capitolo_05_concerto.yaml`, 0 checker errors).
+- [x] Voices (99 lines with ElevenLabs, `tools/elevenlabs_voices.py`), sounds (real CC0 recorder and balafon from
+  VCSL), regia, Unity scenes, new interaction modes (`tenuta`, `durate`, `durata` on colpo, `senza_soffio`,
+  `strumento`, `vai_a`) and Play-mode checks (`tools/story_flauto_runtime_checks.cs`).
+- [x] Held notes in chapter 1 (piano keys last while held; the Maestro explains it in Scene 2).
+- [ ] Team review of the scripts; full headphone listening with the controller; playtests.
+- [ ] Breath level on the controller (microphone, firmware, report axis), then the breath setting.
+
+### Stories and chapters: an expandable game (agreed 2026-11-30; after chapters 4-5)
+
+The game becomes a set of stories, each with its own chapters: story 1 is today's story with Sbuffo
+(piano, drum, bell, flute, the concert), story 2 "Alla scoperta della musica" visits new instruments, one
+chapter each (first: maracas, played by shaking the controller). Audio-only menu, saved progress, a
+shared songbook, longer ID prefixes. Plan: [storie-e-capitoli.md](storie-e-capitoli.md).
+
+- [ ] Story packages, saved progress, two-level audio menu; move chapters 1-5 into story 1.
+- [ ] Shake level (and breath level) on the spare report axes; maracas chapter.
 
 ### Shareable web demo (planned 2026-11-16; debug overlay started 2026-11-17)
 

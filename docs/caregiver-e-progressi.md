@@ -237,8 +237,8 @@ versione 1 dal checkpoint e dai capitoli completati. Al primo salvataggio viene 
 anche il file originale con suffisso `.json.v1`, indipendente dalla copia `.bak` rotante.
 L'opzione del passaggio automatico è per profilo e si trova sia nella schermata di ascolto
 sia nelle Impostazioni. Durante l’ascolto è una riga raggruppata sotto le card, con
-etichetta «Passaggio al blocco successivo», stato visibile («Automatico · dopo 5 secondi» /
-«Manuale · scegli tu») e pulsante con icona a orologio, tooltip ed etichetta accessibile. Il cambio
+etichetta «Continua la storia», stato visibile («Alla prossima scena dopo 5 secondi» /
+«Scegli tu quando continuare») e pulsante con icona a orologio, tooltip ed etichetta accessibile. Il cambio
 non ricrea la pagina e non mostra un avviso di salvataggio riuscito. La fine dell'epilogo assegna il completamento del capitolo prima
 di attendere la scelta o il timer di conclusione.
 

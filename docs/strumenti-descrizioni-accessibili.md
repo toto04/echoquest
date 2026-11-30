@@ -33,10 +33,11 @@ dal prologo all’epilogo, con lo stesso kit nei confronti, nei ricordi e nella 
 
 ## Aggiornamento del 30 novembre 2026: capitoli 4 e 5
 
-- **Flauto dolce (capitolo 4, Scena 1):** tubo di legno lungo quanto il braccio del bambino, vuoto dentro e
-  liscio; in cima una punta stretta dove si soffia; lungo il tubo una fila di buchi che le dita chiudono. È l'aria
-  che trema dentro il tubo a cantare. Breve racconto del flauto d'osso di Hohle Fels («circa trentacinquemila
-  anni»), senza chiamarlo il più antico. Aggancio alla scuola: «forse a scuola hai già sentito...».
+- **Ocarina, il flauto del capitolo 4 (Scena 1):** un flauto piccolo e rotondo di terracotta, cioè argilla cotta nel
+  forno; sta nelle due mani tenute a coppa, liscio e un po' fresco, vuoto dentro; un beccuccio corto dove si soffia e
+  alcuni buchi sulla pancia per le punte delle dita. L'aria gira nella pancia vuota e trema. Il flauto d'osso di
+  Hohle Fels («circa trentacinquemila anni») resta come storia dei flauti; l'ocarina moderna è nata a Budrio, vicino
+  a Bologna, «più di centosettant'anni fa», e il suo nome in bolognese vuol dire «piccola oca».
 - **Flauto di Pan (capitolo 4, Scena 4):** tanti tubi di canna, una pianta con il fusto vuoto dentro, legati in fila
   dal più lungo al più corto; niente buchi, si soffia sopra il bordo; i tubi lunghi fanno le note gravi, i corti le
   acute. Gli antichi Greci e il dio Pan; il mito della ninfa Siringa non si racconta.
@@ -48,6 +49,9 @@ dal prologo all’epilogo, con lo stesso kit nei confronti, nei ricordi e nella 
 
 ### Fonti
 
+- [Wikipedia, Giuseppe Donati](https://en.wikipedia.org/wiki/Giuseppe_Donati) e
+  [Il Post, «Da Budrio ai videogiochi Nintendo»](https://www.ilpost.it/2026/04/17/ocarina-budrio-musica-festival/):
+  l'ocarina inventata a Budrio da Giuseppe Donati nel 1853 (una fonte dice circa 1860); il nome dal bolognese «piccola oca».
 - [National Geographic, «Bone Flute Is Oldest Instrument, Study Says»](https://www.nationalgeographic.com/culture/article/bone-flute-is-oldest-instrument--study-says):
   flauto di osso di grifone da Hohle Fels, cinque buchi, circa 35.000 anni (Conard e colleghi, *Nature*, 2009).
 - [World History Encyclopedia, «Panpipes»](https://www.worldhistory.org/Panpipes/): tubi di canna senza buchi,

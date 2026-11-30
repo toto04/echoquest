@@ -51,7 +51,7 @@ f03_sfx_02,-6,1,4,6,1,4,,0.8,,,,,,,,"La tenda si muove, un soffio passa da sinis
 # --- Scena 4: la sfida del fiato. Turni 1-2 lunghi; turno 3 corto; la base torna a casa (Fa); turno 4 e turno d'attacco; la nota lunga finale ---,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 f04_sfx_01,8,1.5,4,-3,1.5,-5,,0.8,,,,,,,,"Il vento gira intorno a chi ascolta, poi la sigla di Sbuffo",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 f04_sfx_02,3,1.5,6,,,,,0.9,,,,,,,,Sbuffo suona la sua sigla sul flauto di Pan,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,si,,,,,,
-f04_sfx_03,-1.5,0,3,,,,,1,,4.8,,f04_sfx_05,,,,"TAC TAC... TOC + «uno, due, tre... via!»: alla fine parte la base della sfida",,,,,,,,,,,,,,,,x_f04_base,8,,,,,,,,,,,,,,,,,,,,,
+f04_sfx_03,-1.5,0,3,,,,,1,,1.2,,f04_sfx_05,,,,"TAC TAC... TOC (una battuta, senza «uno, due, tre... via!»): alla fine parte la base della sfida",,,,,,,,,,,,,,,,x_f04_base,8,,,,,,,,,,,,,,,,,,,,,
 x_f04_base_l0,,,,,,,,0.4,,,,,,,,"Base della sfida (non spaziale): L0 basso e batteria, L1 archi, L3 timpani",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 x_f04_base_l1,,,,,,,,0.4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 x_f04_base_l3,,,,,,,,0.4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

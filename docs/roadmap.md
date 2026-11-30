@@ -153,7 +153,7 @@ holds notes with the button; the simulation uses it). Details: [capitoli-4-5.md]
 
 - [x] Decisions and draft scripts: `capitolo_04_il_flauto.md`, `capitolo_05_il_concerto.md`.
 - [x] Music specs (`music/library/capitolo_04_flauto.yaml`, `capitolo_05_concerto.yaml`, 0 checker errors).
-- [x] Voices (99 lines with ElevenLabs, `tools/elevenlabs_voices.py`), sounds (real CC0 recorder and balafon from
+- [x] Voices (99 lines with ElevenLabs, `tools/elevenlabs_voices.py`), sounds (real CC0 ocarina and balafon from
   VCSL), regia, Unity scenes, new interaction modes (`tenuta`, `durate`, `durata` on colpo, `senza_soffio`,
   `strumento`, `vai_a`) and Play-mode checks (`tools/story_flauto_runtime_checks.cs`).
 - [x] Held notes in chapter 1 (piano keys last while held; the Maestro explains it in Scene 2).

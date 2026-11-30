@@ -8,7 +8,7 @@ id,x,y,z,a_x,a_y,a_z,secondi_movimento,volume,filtro_hz,attesa,ripeti,fino_a,sot
 # --- Scena 1 ---,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 narr,,,,,,,,1,,,,,,,,Narratore: dentro la testa e senza eco della sala,,,,,,,,,,,,,,,,,,,,
 maes,2,0,3,,,,,1,,,,,,,,Maestro Battuta: davanti a destra sul suo podio,,,,,,,,,,,,,,,,,,,,
-lont,-5,0,8,,,,,1,3500,,,,,,,Il Maestro fuori scena: lontano davanti a sinistra,,,,,,,,,,,,,,,,,,,,
+lont,-4,0,5.5,,,,,1,5000,,,,,,,"Il Maestro fuori scena: lontano davanti a sinistra, ma abbastanza vicino da capirlo (ascolto 2026-11-30)",,,,,,,,,,,,,,,,,,,,,
 vent,-6,1.5,3,6,1.5,3,,1,,,,,,,,Sbuffo: passa da sinistra a destra mentre parla,,,,,,,,,,,,,,,,,,,,
 sfx,0,0,5,,,,,1,,,,,,,,Posizione dei suoni che non hanno una riga,,,,,,,,,,,,,,,,,,,,
 p00_narr_06,,,,,,,,1,,,,,p00_sfx_21,,,"«La canzone continua, ma non è più la stessa»: sotto, il pianoforte che non riesce a finire",,,,,,,,,,,,,,,,,,,,
@@ -87,10 +87,10 @@ s01_int_01,,,,,,,,,,,,,,,,Prova musicale: attendere una nuova pressione dell’i
 s01_int_02,,,,,,,,,,,,,,,,Ripeti tre battiti regolari con il pulsante della nota sotto l’indice.,ritmo,eq_s01_extra_02_ritmo_regolare,eq_s01_extra_03_primo_ritmo,eq_s01_extra_04_riprova,x_s01_regolare,0;1;2,x_s01_pulsante,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,,,,,,,,
 s01_int_03,,,,,,,,,,,,,,,,Ascolta i due esempi. Alla domanda «Ti sembrano uguali?» rispondi con Sì o No del pollice.,confronto,eq_s01_domanda_ritmi,eq_s01_extra_06_ritmi_diversi,eq_s01_extra_04_riprova,x_s01_regolare;x_s01_confronto,,,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,,,,,,,,
 s01_int_04,,,,,,,,,,,,,,,,Ripeti il ritmo del Maestro: due colpi vicini e uno dopo la pausa.,ritmo,eq_s01_extra_07_ritmo_maestro,,eq_s01_extra_04_riprova,x_s01_maestro,0;0.32;0.95,x_s01_pulsante,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,,,,,,,,
-s01_int_05,,,,,,,,,,,,,,,,Il ricordo e il pianoforte di oggi: «Ti sembrano uguali?» La risposta giusta è No. Nessuna pressione a tempo.,confronto,eq_s01_domanda_ritmi,eq_s01_extra_22_manca_nota,eq_s01_extra_04_riprova,x_s01_ricordo;x_s01_nota_mancante,,,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,,,,,,storia,,
+s01_int_05,,,,,,,,,,,,,,,,Il ricordo e il pianoforte di oggi: «Ti sembrano uguali?» La risposta giusta è No. Nessuna pressione a tempo.,confronto,eq_s01_domanda_musiche,eq_s01_extra_22_manca_nota,eq_s01_extra_04_riprova,x_s01_ricordo;x_s01_nota_mancante,,,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,,,,,,storia,,,
 s01_int_06,,,,,,,,,,,,,,,,Ogni No propone il prossimo invito; Sì conferma l’aiuto. Nel silenzio il Maestro aspetta.,conferma,eq_s01_domanda_aiuto,eq_s01_extra_11_grazie,,,,,,eq_s01_extra_18_squadra;eq_s01_extra_19_pianoforte;eq_s01_extra_20_compagno;eq_s01_extra_21_insieme,,,,,,,,,,,
-s01_int_07,,,,,,,,,,,,,,,5=B;6=A,"Alla domanda se andare al pianoforte: Sì porta al ramo B, No al riascolto A.",scelta,eq_s01_extra_13_scelta_finale,,,,,,,,,,,,,,,,,,
-s01_int_08,,,,,,,,,,,,,,,5=B,"Dopo il riascolto, Sì va al pianoforte. No aspetta senza ripetere istruzioni.",conferma,eq_s01_extra_13_scelta_finale,,,,,,,eq_s01_extra_14_attesa,,,,,,,,,,,
+s01_int_07,,,,,,,,,,,,,,,5=B;6=A,"Alla domanda se andare al pianoforte: Sì porta al ramo B, No al riascolto A.",scelta,eq_s01_extra_13_scelta_finale,,,,,,,,,,,,,,,,,,,
+s01_int_08,,,,,,,,,,,,,,,5=B,"Dopo il riascolto, Sì va al pianoforte. No aspetta senza ripetere istruzioni.",conferma,eq_s01_extra_26_pronto_pianoforte,,,,,,,eq_s01_extra_14_attesa,,,,,,,,,,,,
 x_s01_regolare,2,0,3,,,,,1,,,,,,,,Il Maestro batte le mani,,,,,,,,,,,,,,,,,,,,si
 x_s01_confronto,2,0,3,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
 x_s01_maestro,2,0,3,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
@@ -115,7 +115,7 @@ s02_sfx_14,3,0,5,,,,,0.9,,,,,,,,TAC TAC TOC sulla nota scelta (varianti _grave/_
 s02_sfx_15,3,0,5,,,,,0.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
 s02_sfx_16,3,0,5,,,,,0.9,,,,,,,,"La nota scelta, poi un rullo di timpano: arriva la sfida",,,,,,,,,,,,,,,,,,,,si
 s02_int_01,,,,,,,,,,,,,,,,Prova: l'indice suona Re4 del pianoforte. La consegna è già nella battuta s02_maes_02.,conferma,,eq_s02_extra_05_nota_tenuta,,,,x_piano_re,indice,,,,,,,,,,,,,
-s02_int_02,,,,,,,,,,,,,,,,Piano e forte: «Sono le stesse note?» La risposta giusta è Sì.,confronto,,eq_s02_extra_02_stesse_note,eq_s01_extra_04_riprova,x_s02_piano;x_s02_forte,,,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,si,,,,,,,
+s02_int_02,,,,,,,,,,,,,,,,Piano e forte: «Sono le stesse note?» La risposta giusta è Sì. Il successo è solo «Perfetto!»: la battuta dopo spiega già che erano le stesse note.,confronto,,eq_s03_extra_03_turno_riuscito,eq_s01_extra_04_riprova,x_s02_piano;x_s02_forte,,,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,si,,,,,,,,
 s02_int_03,,,,,,,,,,,,,,,1=A;2=B,"Indice = grave (ramo A), medio = acuto (ramo B); imposta il registro del pianoforte",scelta,,,,,,,,,,,,,1=grave;2=acuto,,,,,,
 s02_int_05,,,,,,,,,,,,,,,,"TAC TAC... TOC sulla nota scelta, gli stessi tempi di s01_int_04",ritmo,,eq_s02_extra_03_ritmo_pianoforte,eq_s01_extra_04_riprova,x_s02_ritmo,0;0.32;0.95,x_piano_re;x_piano_fa;x_piano_la;x_piano_do,,,2,eq_s01_extra_15_ancora,eq_s01_extra_16_migliorare;eq_s01_extra_17_migliorare_alt,,,,,,,,
 x_piano_re,,,,,,,,1,,,,,,,,"I pulsanti suonano il pianoforte, al centro (come la voce): Re/Fa/La/Do nel registro scelto Tengono la nota finché il pulsante resta premuto (tenuta).",,,,,,,,,,,,,,,,,,,,si,si
@@ -129,7 +129,7 @@ x_s02_ritmo,3,0,5,,,,,0.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
 s03_sfx_01,-8,1.5,8,,,,,0.8,,,,,,,,"Il vento torna, lontano",,,,,,,,,,,,,,,,,,,,
 s03_sfx_02,0,1,6,,,,,1,,,,,,,,La sigla di Sbuffo,,,,,,,,,,,,,,,,,,,,
 s03_sfx_03,,,,,,,,0.9,,,,,,,,"La prima frase da sola, al centro come nella sfida",,,,,,,,,,,,,,,,,,,,si
-s03_sfx_04,2,0,3,,,,,1,,4.3,,s03_sfx_05,,,,"Conteggio TAC TAC... TOC + «uno, due, tre... via!»: alla fine parte la base della sfida",,,,,,,,,,,,,,,,x_s03_base,8,,,
+s03_sfx_04,2,0,3,,,,,1,,1.2,,s03_sfx_05,,,,"Conteggio TAC TAC... TOC (una battuta, senza «uno, due, tre... via!»): alla fine parte la base della sfida",,,,,,,,,,,,,,,,x_s03_base,8,,,,
 s03_int_01,,,,,,,,,,,,,,,,Prova del medio (Fa). La consegna è nella battuta s03_maes_03.,conferma,,eq_s03_extra_01_medio,,,,x_piano_re;x_piano_fa;x_piano_la;x_piano_do,medio,,,,,,,,,,,,
 s03_int_02,,,,,,,,,,,,,,,,Turno 1: Re... Re-Re con l'indice,sfida,,eq_s03_extra_03_turno_riuscito;eq_s03_extra_04_turno_riuscito_alt,eq_s03_extra_06_sbuffo_ride;eq_s03_extra_07_sbuffo_ride_alt,x_s03_r1,0;1.2;1.5,x_piano_re;x_piano_fa;x_piano_la;x_piano_do,,,2,eq_s01_extra_15_ancora,eq_s03_extra_05_insieme,,,1;1;1,,,,,
 s03_int_03,,,,,,,,,,,,,,,,"Turno 2: Re... Fa-Re (indice, medio, indice)",sfida,,eq_s03_extra_03_turno_riuscito;eq_s03_extra_04_turno_riuscito_alt,eq_s03_extra_06_sbuffo_ride;eq_s03_extra_07_sbuffo_ride_alt,x_s03_r2,0;1.2;1.5,x_piano_re;x_piano_fa;x_piano_la;x_piano_do,,,2,eq_s01_extra_15_ancora,eq_s03_extra_05_insieme,,,1;2;1,,,,,

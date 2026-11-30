@@ -212,7 +212,7 @@ Ottima scelta! Prova un momento il tuo strumento, per scaldare le dita. Al conce
 
 Signore e signori, pianoforte, percussioni, campanella, flauto, campane a vento... e il nostro giovane musicista! Il concerto comincia. Al mio segnale!
 
-*[AUDIO: TAC, TAC... TOC! e «Uno, due, tre... via!».]*
+*[AUDIO: TAC, TAC... TOC!, una battuta sola.]*
 
 *[INTERAZIONE: Suono libero nel concerto (`libero` lungo una canzone): l'orchestra suona tutta la canzone, otto battute, centro Fa, 100 battiti al minuto. Ogni strumento suona il suo pezzo nell'ordine della canzone, sopra la base di tutti. Le campane a vento di Sbuffo tintinnano piano alla fine di ogni frase, quando il pezzo di uno strumento finisce. Il bambino suona liberamente con lo strumento scelto per tutta la canzone: ogni nota suona e niente si valuta. La base non usa mai le note vietate (`docs/music/01-palette.md`), quindi qualunque nota del bambino sta bene.]*
 

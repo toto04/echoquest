@@ -20,7 +20,7 @@ controlli in Play mode. I copioni sono ancora bozze da rivedere con il gruppo, e
   Le pause interne sono allungate con `tools/stretch_pauses.py`; gli originali sono in `Audio/Voice/_originali/`.
   Una trascrizione automatica (whisper) ritrova le parole del copione in tutte le battute; le parole inventate
   («sof-fiooo», «giùùù», «Fff») vanno controllate a orecchio.
-- **Suoni veri.** Il flauto è un flauto dolce tenore registrato e le campane a vento sono un balafon di legno,
+- **Suoni veri.** Il flauto è un'ocarina registrata (dal 30 novembre 2026: il flauto dolce era troppo acuto e forte) e le campane a vento sono un balafon di legno,
   tutti e due dalla [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (CC0). I campioni sono
   in `~/.cache/echoquest-sfx/vcsl` e, convertiti, in `mono/` con il prefisso `v_`. Si rigenerano con:
 

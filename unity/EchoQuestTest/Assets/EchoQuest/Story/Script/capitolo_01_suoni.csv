@@ -81,7 +81,7 @@ s02_sfx_16,s02,,"Il pianoforte ripete una volta il suono scelto. Breve pausa, qu
 s03_sfx_01,s03,,"Il vento torna a farsi sentire, inizialmente lontano.",,s03_sfx_01.wav,presente,730
 s03_sfx_02,s03,,"La sigla di Sbuffo: flauto di Pan soffiato con un piccolo colpo di legno, tre note corta-corta-lunga (Do5, La4, Re4), poi un colpo basso di timpano. Comica e dispettosa, mai spaventosa.",,s03_sfx_02.wav,presente,752
 s03_sfx_03,s03,,"sfida_piano_r1 da sola, senza base: Re... Re-Re (TA... TA-TA) sulla nota dell'indice nel registro scelto, a 100 battiti al minuto.",,s03_sfx_03_acuto.wav s03_sfx_03_grave.wav,presente,764
-s03_sfx_04,s03,,"Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC! e la voce del Maestro «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.",,s03_sfx_04.wav,presente,770
+s03_sfx_04,s03,,"Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.",,s03_sfx_04.wav,presente,770
 s03_sfx_05,s03,,"Fanfara di vittoria (fanfare_win_piano), poi la ripresa: il pianoforte suona le prime due battute della canzone complete, Do, La, Fa... e il Fa è tornato. Centro Fa, festoso.",,s03_sfx_05_acuto.wav s03_sfx_05_grave.wav,presente,786
 s03_sfx_06,s03,,"Sbuffo si allontana. Le sue tre note tornano piano, quasi gentili, dentro l'ultima battuta della ripresa.",,s03_sfx_06.wav,presente,792
 s04_sfx_01,s04,,"Il pianoforte suona la melodia appena recuperata, questa volta completa. La frase sonora è quella riconoscibile dall'inizio del gioco.",,s04_sfx_01_acuto.wav s04_sfx_01_grave.wav,presente,802

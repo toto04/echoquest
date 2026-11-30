@@ -275,6 +275,7 @@ namespace EchoQuest.Story
                             yield break;
                         }
                         failed = 0;
+                        if (InteractionVoiceExists(RetryYesVoice)) yield return InteractionVoice(RetryYesVoice);
                     }
                 }
             }

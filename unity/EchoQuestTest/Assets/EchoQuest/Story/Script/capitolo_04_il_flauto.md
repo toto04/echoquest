@@ -8,14 +8,14 @@ Capitolo dedicato al **flauto**: il capitolo delle **note lunghe**. È l'ultimo 
 **Come si suona il flauto con Tocco.** Ci sono due modi, e li sceglie un adulto nelle impostazioni.
 
 - **Con il soffio** (controller con microfono): il pulsante sceglie la nota, il soffio la fa suonare. Mentre il bambino soffia e tiene premuto, la nota continua. Smette quando finisce il soffio o quando lascia il pulsante.
-  - Se preme senza soffiare, si sente solo il piccolo *tic* della chiave.
+  - Se preme senza soffiare, non suona niente.
   - Se soffia senza premere, si sente un soffio d'aria nel flauto, senza nota. Così il bambino capisce che il microfono lo sente.
   - Nelle interazioni una nota vale quando ci sono sia il pulsante sia il soffio. Il suo inizio è il momento in cui arriva il secondo dei due.
 - **Senza soffio** (simulazione, demo, o bambini che non riescono a soffiare): la nota suona finché il pulsante resta premuto, come tutte le note tenute del gioco.
 
 Le battute che parlano del soffio hanno una variante *[SENZA SOFFIO]*. Il resto del copione vale per tutti e due i modi.
 
-I quattro pulsanti suonano il **flauto dolce** sulle note di sempre, nel registro normale (Re4, Fa4, La4, Do5).
+I quattro pulsanti suonano il flauto, un'**ocarina** di terracotta, sulle note di sempre, nel registro normale (Re4, Fa4, La4, Do5).
 
 ---
 
@@ -43,23 +43,23 @@ Il flauto sta in fondo alla sala, vicino alla finestra. Andiamo da lui. Piano pi
 
 ---
 
-## Scena 1 — Un tubo che canta
+## Scena 1 — Una pancia che canta
 
 **MAESTRO BATTUTA:**
 
-Eccolo. Il nostro flauto è un tubo di legno, lungo più o meno quanto il tuo braccio, dalla spalla alla mano. Dentro è vuoto, e il tubo è tutto liscio. In cima ha una punta stretta, come un piccolo becco: lì si appoggiano le labbra e si soffia. Lungo il tubo c'è una fila di buchi rotondi. Le dita li chiudono e li aprono.
+Eccolo. Il nostro flauto è un'ocarina: un flauto piccolo e rotondo, fatto di terracotta, cioè di argilla cotta nel forno. Sta tutto nelle tue due mani tenute a coppa: è liscio, un po' fresco, e dentro è vuoto. Da una parte esce un beccuccio corto: lì si appoggiano le labbra e si soffia. Sulla pancia dell'ocarina ci sono alcuni buchi rotondi, dove si appoggiano le punte delle dita.
 
-Quando soffi, l'aria entra nel tubo e trema, cioè si muove avanti e indietro molto in fretta. È l'aria che canta, non il legno! Se chiudi un buco, l'aria fa una strada diversa, e la nota cambia. Ascolta.
+Quando soffi, l'aria entra, gira dentro la pancia vuota e trema, cioè si muove avanti e indietro molto in fretta. È l'aria che canta, non la terracotta! Se chiudi o apri un buco, la nota cambia. Ascolta.
 
-*[AUDIO: Una nota lunga di flauto dolce (Fa4), morbida, che dura finché dura il fiato e si spegne piano.]*
+*[AUDIO: Una nota lunga di ocarina (Fa4), morbida, che dura finché dura il fiato e si spegne piano.]*
 
 **MAESTRO BATTUTA:**
 
-Forse a scuola hai già sentito qualcuno suonare un flauto come questo: si chiama flauto dolce. Il flauto è uno degli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse.
+I flauti sono tra gli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse. L'ocarina come la nostra, invece, è nata in Italia, a Budrio, vicino a Bologna, più di centosettant'anni fa. Il suo nome, nel dialetto di Bologna, vuol dire «piccola oca».
 
-E oggi il flauto lo suoni tu! I tuoi quattro pulsanti sono come i buchi del flauto: ogni dito sceglie una nota. Ma per far cantare il flauto ci vuole anche l'aria. Tocco ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Tocco, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
+E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Ma per farla cantare ci vuole anche l'aria. Tocco ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Tocco, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
 
-*[SENZA SOFFIO: «E oggi il flauto lo suoni tu! I tuoi quattro pulsanti sono come i buchi del flauto: ogni dito sceglie una nota. Finché tieni premuto il pulsante, la nota continua a cantare. Quando lo lasci, la nota si ferma.»]*
+*[SENZA SOFFIO: «E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Finché tieni premuto il pulsante, la nota continua a cantare. Quando lo lasci, la nota si ferma.»]*
 
 *[INTERAZIONE: Suono libero con il flauto: ogni pulsante suona la sua nota finché c'è il soffio (o, senza soffio, finché il pulsante resta premuto), sopra un accordo morbido di Fa, per circa venti secondi. Nessuna risposta sbagliata.]*
 
@@ -155,7 +155,7 @@ Bravo, Maestro. Ma la lezione è finita. Adesso si gioca!
 
 Allora sfidiamoci, Sbuffo. Le tue note contro le nostre. Giovane musicista, Sbuffo suonerà le frasi del flauto, e tu le ripeterai: attento alle note lunghe! Alla fine, se ce la facciamo, il fiato torna al flauto. Pronto? Si comincia!
 
-*[AUDIO: Il conteggio della sfida: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_flauto, centro Re, 100 battiti al minuto): non si ferma fino alla fine.]*
+*[AUDIO: Il conteggio della sfida: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_flauto, centro Re, 100 battiti al minuto): non si ferma fino alla fine.]*
 
 *[INTERAZIONE: Sfida, turno 1 (f_r1): Reee, Re, sull'indice: il «sof-fiooo» rovesciato da Sbuffo, prima la nota lunga e poi la corta, in uno scambio lungo: la frase due volte, il TOC, l'eco del bambino, la risposta del flauto. Si valutano l'ordine, il ritmo relativo e la durata della nota lunga. Riuscita: entra uno strato della base. Non riuscita: Sbuffo ride («Corta corta! Come piace a me!»), si toglie solo lo strato più alto e la frase torna uguale, mai più lenta.]*
 
@@ -324,7 +324,7 @@ Interazioni in ordine, senza errori: suono libero, tenuta ×2, eco ×2, confront
 
   Una prima versione delle chiamate di Sbuffo era la copia trasposta degli allenamenti, e il checker la rifiutava (H7): per un bambino una copia trasposta è la stessa canzone. Per questo Sbuffo rovescia il ritmo (`rerhythm`), come chiede `02-calls.md` per le versioni scombinate.
 - **La battuta 6 nel turno d'attacco** finisce su Re: quello scambio va suonato su `Dm7`, come nella canzone, non sull'accordo di Fa, altrimenti la fine suona sospesa (`03-backing.md`, i borduni).
-- **Il suono del flauto** ha un attacco lento: va aggiunto un piccolo attacco percussivo all'inizio della nota (il *tic* della chiave), e va misurato un ritardo di valutazione apposta per il flauto, altrimenti il bambino che copia ciò che sente risulta in ritardo (report, `reports/Audio rhythm game music design.md`).
+- **Il suono del flauto** è un'ocarina vera (VCSL, CC0), più piano del pianoforte e un po' ovattata: dopo l'ascolto del 30 novembre 2026 il flauto dolce era troppo acuto, tagliente e forte. L'attacco resta morbido: va misurato un ritardo di valutazione apposta per il flauto, altrimenti il bambino che copia ciò che sente risulta in ritardo (report, `reports/Audio rhythm game music design.md`).
 - **Registro:** il flauto suona nel registro normale dei pulsanti, Re4-Do5, per distinguersi dalla campanella, che suona un'ottava sopra.
 
 ### Sbuffo
@@ -333,6 +333,7 @@ Il capitolo **unisce i due indizi** dei capitoli 2 e 3: nessuno ha mai suonato c
 
 ### Fonti storiche
 
+- L'ocarina moderna: inventata a Budrio (Bologna) da Giuseppe Donati nel 1853; il nome viene dal bolognese «ucarèina», piccola oca. Fonti: [Wikipedia, Giuseppe Donati](https://en.wikipedia.org/wiki/Giuseppe_Donati), [Il Post, «Da Budrio ai videogiochi Nintendo»](https://www.ilpost.it/2026/04/17/ocarina-budrio-musica-festival/), [Città metropolitana di Bologna, Museo dell'ocarina](https://turismoinpianura.cittametropolitana.bo.it/Scopri_il_territorio/Budrio/Museo_dellocarina_e_degli_Strumenti_musicali_in_terracotta_Franco_Ferri/L/1). Il testo dice «più di centosettant'anni fa», senza l'anno esatto (una fonte dice circa 1860).
 - Flauto di Pan nell'antica Grecia: tubi di canna senza buchi laterali, legati insieme; l'altezza dipende dalla lunghezza del tubo; il nome si lega al dio Pan, che secondo il mito lo inventò. Fonte: [World History Encyclopedia, «Panpipes»](https://www.worldhistory.org/Panpipes/). Il testo non racconta il mito della ninfa Siringa, poco adatto ai bambini più piccoli.
 - Flauto d'osso di Hohle Fels, Germania: ricostruito da frammenti di un osso d'ala di grifone, con cinque buchi, datato a circa 35.000 anni fa (Conard e colleghi, *Nature*, 2009). Fonte: [National Geographic, «Bone Flute Is Oldest Instrument, Study Says»](https://www.nationalgeographic.com/culture/article/bone-flute-is-oldest-instrument--study-says). Alcuni studiosi propongono datazioni un po' diverse, per questo il testo dice «circa». Il testo non lo chiama «il più antico»: esistono altre proposte, discusse.
 

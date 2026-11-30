@@ -597,7 +597,7 @@ Oh! È il pianoforte che ci saluta. Mi sa che è contento di avere qualcuno che 
 
 *[PAUSA]*
 
-Bene, giovane musicista. Pronto a conoscere il nostro primo strumento?
+Bene, giovane musicista. Andiamo a conoscere il nostro primo strumento!
 
 *[AUDIO: TAC, TAC... TOC!]*
 
@@ -767,7 +767,7 @@ Ecco la prima frase. Ascolta.
 
 TA... TA-TA! Prima un suono, poi una pausa, poi due suoni vicini. Attento: è il contrario del mio TAC, TAC... TOC! Prima uno, poi due. Pronto? Si comincia!
 
-*[AUDIO: Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC! e la voce del Maestro «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
+*[AUDIO: Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
 
 *[INTERAZIONE: Sfida, turno 1 (sfida_piano_r1). Il pianoforte suona la frase due volte, il TOC dice «tocca a te», il bambino la ripete con l'indice: Re... Re-Re. Si valuta la struttura (ordine e ritmo relativo) con una tolleranza ampia. Riuscita: un suono di successo e uno strumento in più nella base. Non riuscita: Sbuffo ride, in modo buffo e mai cattivo, e la frase torna alla stessa velocità. Dopo due tentativi, «Ti va di riprovare?»; con No il Maestro suona insieme al bambino e la sfida continua. Non si rallenta mai.]*
 

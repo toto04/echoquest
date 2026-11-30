@@ -132,7 +132,7 @@ ordine,sezione,ramo,tipo,id,personaggio,testo,dentro_battuta,file_audio,riga_cop
 131,s01,B,suono,s01_sfx_37,,"Il pianoforte prova ancora una volta a suonare la propria parte della canzone: due note, poi silenzio.",,s01_sfx_37.wav,582
 132,s01,B,voce,s01_maes_43,MAESTRO BATTUTA,"Eccolo! È proprio qui, vicino a noi. [PAUSA] Sai, il pianoforte è uno strumento davvero interessante. Ma non voglio raccontarti tutto subito. Altrimenti che gusto ci sarebbe a scoprirlo insieme?",,s01_maes_43_a.wav,584
 133,s01,B,suono,s01_sfx_38,,Il pianoforte suona una singola nota grave che risuona lentamente.,,s01_sfx_38.wav,592
-134,s01,B,voce,s01_maes_44,MAESTRO BATTUTA,"Oh! È il pianoforte che ci saluta. Mi sa che è contento di avere qualcuno che lo ascolti. [PAUSA] Bene, giovane musicista. Pronto a conoscere il nostro primo strumento?",,s01_maes_44_a.wav,594
+134,s01,B,voce,s01_maes_44,MAESTRO BATTUTA,"Oh! È il pianoforte che ci saluta. Mi sa che è contento di avere qualcuno che lo ascolti. [PAUSA] Bene, giovane musicista. Andiamo a conoscere il nostro primo strumento!",,s01_maes_44_a.wav,594
 135,s01,B,suono,s01_sfx_39,,"TAC, TAC... TOC!",,s01_sfx_39.wav,602
 136,s01,B,voce,s01_maes_45,MAESTRO BATTUTA,Allora... Che la musica abbia inizio!,,s01_maes_45_a.wav,604
 137,s01,B,suono,s01_sfx_40,,Alcune note morbide di pianoforte introducono la scena successiva. La frase rimane diversa da quella incompleta rubata da Sbuffo.,,s01_sfx_40.wav,608
@@ -184,7 +184,7 @@ ordine,sezione,ramo,tipo,id,personaggio,testo,dentro_battuta,file_audio,riga_cop
 183,s03,,voce,s03_maes_04,MAESTRO BATTUTA,Ecco la prima frase. Ascolta.,,s03_maes_04_a.wav,760
 184,s03,,suono,s03_sfx_03,,"sfida_piano_r1 da sola, senza base: Re... Re-Re (TA... TA-TA) sulla nota dell'indice nel registro scelto, a 100 battiti al minuto.",,s03_sfx_03_acuto.wav s03_sfx_03_grave.wav,764
 185,s03,,voce,s03_maes_05,MAESTRO BATTUTA,"TA... TA-TA! Prima un suono, poi una pausa, poi due suoni vicini. Attento: è il contrario del mio TAC, TAC... TOC! Prima uno, poi due. Pronto? Si comincia!",,s03_maes_05_a.wav,766
-186,s03,,suono,s03_sfx_04,,"Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC! e la voce del Maestro «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.",,s03_sfx_04.wav,770
+186,s03,,suono,s03_sfx_04,,"Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.",,s03_sfx_04.wav,770
 187,s03,,interazione,s03_int_02,,"Sfida, turno 1 (sfida_piano_r1). Il pianoforte suona la frase due volte, il TOC dice «tocca a te», il bambino la ripete con l'indice: Re... Re-Re. Si valuta la struttura (ordine e ritmo relativo) con una tolleranza ampia. Riuscita: un suono di successo e uno strumento in più nella base. Non riuscita: Sbuffo ride, in modo buffo e mai cattivo, e la frase torna alla stessa velocità. Dopo due tentativi, «Ti va di riprovare?»; con No il Maestro suona insieme al bambino e la sfida continua. Non si rallenta mai.",,,772
 188,s03,,voce,s03_maes_06,MAESTRO BATTUTA,"Ascolta: Sbuffo ha cambiato una nota! Adesso, nel mezzo, c'è il medio.",,s03_maes_06_a.wav,774
 189,s03,,interazione,s03_int_03,,"Sfida, turno 2 (sfida_piano_r2): Re... Fa-Re, cioè indice, medio, indice, con lo stesso ritmo. Stesse regole del turno 1. Riuscita: un altro strumento si aggiunge alla base.",,,778

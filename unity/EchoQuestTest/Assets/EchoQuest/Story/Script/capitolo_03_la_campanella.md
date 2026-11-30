@@ -164,7 +164,7 @@ Fffffff... Domande, risposte, domande, risposte... che noia! La risposta della c
 
 Accettiamo! Ma niente trucchi, Sbuffo. Giovane musicista, prima ripeterai le frasi della campanella, come sempre. Poi arriveranno le domande vere: lì non dovrai ripetere, dovrai rispondere. Pronto? Si comincia!
 
-*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base del gioco (loop_domande_campanella, centro Fa, 100 battiti al minuto): non si ferma fino alla fine.]*
+*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base del gioco (loop_domande_campanella, centro Fa, 100 battiti al minuto): non si ferma fino alla fine.]*
 
 *[INTERAZIONE: Sfida, turno 1 (c_r1): La Do La... Fa, in uno scambio lungo: la frase due volte, il TOC, l'eco del bambino, la risposta della campanella. Si valutano l'ordine e il ritmo relativo. Riuscita: entra uno strato della base. Non riuscita: Sbuffo ride, si toglie solo lo strato più alto e la frase torna uguale, mai più lenta.]*
 

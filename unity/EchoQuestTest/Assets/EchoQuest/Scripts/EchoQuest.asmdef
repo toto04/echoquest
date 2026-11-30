@@ -2,7 +2,8 @@
     "name": "EchoQuest",
     "rootNamespace": "EchoQuest",
     "references": [
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "SteamAudioUnity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

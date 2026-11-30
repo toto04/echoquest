@@ -11,7 +11,7 @@ namespace EchoQuest.Story
         public event Action DynamicsChanged;
         public ChallengeDifficulty EffectiveDifficulty { get; private set; } = ChallengeDifficulty.Standard;
         public bool DifficultySupported { get; private set; }
-        public bool HasSpatializer => !string.IsNullOrEmpty(AudioSettings.GetSpatializerPluginName());
+        public bool HasSpatializer => EchoQuest.Audio.BinauralAudio.Available;
 
         public void BindDynamics(StoryDynamics state)
         {

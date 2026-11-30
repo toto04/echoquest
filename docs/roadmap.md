@@ -236,3 +236,11 @@ Across all three chapters, button sounds and foreground instrument examples lead
 the quieter backing, retaining the bell’s directional listening games. See
 [foreground instrument mix](music/strumenti-in-primo-piano.md).
 See [percussion kit and checks](music/percussion-kit.md).
+
+### Binaural wind (2026-11-30; headphone listening pending)
+
+Steam Audio Unity 4.8.1 is integrated into story 3D sources with bilinear HRTF
+interpolation and stereo output. The narrator stays centered. An isolated wind
+probe compares four fixed directions and a full orbit against ordinary stereo;
+headphone perception and Windows/macOS execution still need human verification.
+See [configuration and listening procedure](audio-binaurale.md).

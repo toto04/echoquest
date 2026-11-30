@@ -3,7 +3,8 @@
     "rootNamespace": "EchoQuest.Editor",
     "references": [
         "EchoQuest",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "SteamAudioUnity"
     ],
     "includePlatforms": [
         "Editor"

@@ -77,7 +77,8 @@ namespace EchoQuest.Story
                     transform.position = WindTrajectory.Position(m_OrbitCentre, m_OrbitRadius, m_OrbitStart, m_OrbitSweep, 0);
                 }
                 Source.spatialBlend = 1f;
-                Source.spatialize = owner.HasSpatializer;
+                EchoQuest.Audio.BinauralAudio.SetListener(listener);
+                EchoQuest.Audio.BinauralAudio.Configure(Source);
                 Source.rolloffMode = AudioRolloffMode.Logarithmic;
                 // Full volume within 2.5 m, then -6 dB per doubling of distance.
                 Source.minDistance = 2.5f;

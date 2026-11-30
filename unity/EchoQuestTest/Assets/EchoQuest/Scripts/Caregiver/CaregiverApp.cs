@@ -38,7 +38,8 @@ namespace EchoQuest.Caregiver
         private ChapterDefinition m_PlayingChapter;
         private readonly List<Button> m_SceneCards = new List<Button>();
         private Button m_Conclude, m_StayHere, m_Automatic;
-        private MenuDecor.AutomaticIcon m_AutomaticIcon;
+        private MenuDecor.ClockIcon m_AutomaticIcon;
+        private Label m_AutomaticState;
         private Label m_TransitionLabel;
         private string m_LastBoundary = "";
         private bool m_HintGiven;
@@ -338,9 +339,13 @@ namespace EchoQuest.Caregiver
                 m_SceneCards.Add(button);
             }
             var controls = Element(navigation, "scene-controls");
+            var automaticCopy = MenuDecor.Decorative(controls, "automatic-copy");
+            automaticCopy.Add(Decor("Passaggio automatico", "automatic-title"));
+            m_AutomaticState = Decor("", "automatic-state");
+            automaticCopy.Add(m_AutomaticState);
             m_Automatic = Button(controls, "", ToggleAutomaticAdvance, "automatic-toggle", "auto-advance",
                 "Passaggio automatico dopo cinque secondi");
-            m_AutomaticIcon = new MenuDecor.AutomaticIcon();
+            m_AutomaticIcon = new MenuDecor.ClockIcon();
             m_Automatic.Add(m_AutomaticIcon);
             RefreshAutomaticAdvance();
             var boundary = Element(navigation, "scene-boundary");
@@ -364,7 +369,8 @@ namespace EchoQuest.Caregiver
             bool active = m_Profile.autoAdvance;
             m_Automatic.EnableInClassList("on", active);
             m_Automatic.tooltip = "Passaggio automatico: " + (active ? "attivo" : "disattivato");
-            m_AutomaticIcon.SetActive(active);
+            m_AutomaticState.text = active ? "Attivo · dopo 5 secondi" : "Spento · scegli tu";
+            m_AutomaticIcon.MarkDirtyRepaint();
             m_Accessibility.Toggle(m_Automatic, active, active ? "Attivo" : "Disattivato");
         }
 

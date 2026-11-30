@@ -49,48 +49,33 @@ namespace EchoQuest.Caregiver
             return element;
         }
 
-        public sealed class AutomaticIcon : VisualElement
+        public sealed class ClockIcon : VisualElement
         {
-            private bool m_Active;
-            public AutomaticIcon()
+            public ClockIcon()
             {
                 pickingMode = PickingMode.Ignore;
                 AddToClassList("automatic-icon");
                 generateVisualContent += Draw;
             }
-            public void SetActive(bool active) { m_Active = active; MarkDirtyRepaint(); }
             private void Draw(MeshGenerationContext context)
             {
                 var p = context.painter2D;
                 p.strokeColor = resolvedStyle.color;
-                p.fillColor = resolvedStyle.color;
                 p.lineWidth = 1.8f;
                 p.lineCap = LineCap.Round;
                 p.BeginPath();
-                p.MoveTo(new Vector2(5, 9));
-                p.BezierCurveTo(new Vector2(7, 2), new Vector2(20, 2), new Vector2(22, 9));
-                p.LineTo(new Vector2(22, 5));
-                p.MoveTo(new Vector2(22, 9));
-                p.LineTo(new Vector2(18, 9));
-                p.MoveTo(new Vector2(23, 19));
-                p.BezierCurveTo(new Vector2(21, 26), new Vector2(8, 26), new Vector2(6, 19));
-                p.LineTo(new Vector2(6, 23));
-                p.MoveTo(new Vector2(6, 19));
-                p.LineTo(new Vector2(10, 19));
+                p.MoveTo(new Vector2(14, 4));
+                p.BezierCurveTo(new Vector2(19.5f, 4), new Vector2(24, 8.5f), new Vector2(24, 14));
+                p.BezierCurveTo(new Vector2(24, 19.5f), new Vector2(19.5f, 24), new Vector2(14, 24));
+                p.BezierCurveTo(new Vector2(8.5f, 24), new Vector2(4, 19.5f), new Vector2(4, 14));
+                p.BezierCurveTo(new Vector2(4, 8.5f), new Vector2(8.5f, 4), new Vector2(14, 4));
+                p.ClosePath();
                 p.Stroke();
                 p.BeginPath();
-                p.MoveTo(new Vector2(12, 10));
-                p.LineTo(new Vector2(18, 14));
-                p.LineTo(new Vector2(12, 18));
-                p.ClosePath();
-                p.Fill();
-                if (!m_Active)
-                {
-                    p.BeginPath();
-                    p.MoveTo(new Vector2(3, 25));
-                    p.LineTo(new Vector2(25, 3));
-                    p.Stroke();
-                }
+                p.MoveTo(new Vector2(14, 8));
+                p.LineTo(new Vector2(14, 14));
+                p.LineTo(new Vector2(18, 17));
+                p.Stroke();
             }
         }
 

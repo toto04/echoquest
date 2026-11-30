@@ -382,7 +382,12 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .scene-card-bookend { font-size: 17px; }
 .scene-card-state { white-space: normal; -unity-text-align: middle-center; font-size: 12px; color: var(--lilac); margin: 4px 0 0; padding: 0; }
 .scene-card:disabled .scene-card-number { color: var(--lilac-dim); }
-.scene-controls { flex-direction: row; justify-content: flex-end; margin-top: 16px; }
+.scene-controls { flex-direction: row; align-items: center; margin-top: 16px; padding: 12px 14px; border-radius: 16px; background-color: var(--plum-800); border-width: 1px; border-color: var(--plum-700); }
+.automatic-copy { flex-grow: 1; flex-basis: 0; }
+.automatic-title { font-size: 17px; color: var(--cream); margin: 0; padding: 0; white-space: normal; -unity-font-definition: resource("Caregiver/Fonts/AtkinsonHyperlegibleNext-Bold"); }
+.automatic-state { font-size: 14px; color: var(--lilac); margin: 4px 0 0; padding: 0; white-space: normal; }
+.large-text .automatic-title { font-size: 21px; }
+.large-text .automatic-state { font-size: 18px; }
 .listening .page { padding-top: 24px; padding-bottom: 24px; }
 .scene-boundary { flex-direction: row; align-items: center; min-height: 68px; }
 .scene-transition { flex-grow: 1; flex-basis: 0; font-size: 16px; color: var(--apricot); white-space: normal; margin: 10px 12px 10px 0; padding: 0; }

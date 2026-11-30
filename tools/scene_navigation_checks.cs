@@ -160,11 +160,13 @@ public static class SceneNavigationChecks
             var scroll = app.Root.Q<ScrollView>("page-scroll");
             var offset = scroll.scrollOffset;
             Click(automatic);
-            Check(profile.autoAdvance && automatic.text == "" && automatic.ClassListContains("on") && automatic.tooltip.Contains("attivo"),
+            Check(profile.autoAdvance && automatic.text == "" && automatic.ClassListContains("on") && automatic.tooltip.Contains("attivo") &&
+                app.Root.Q<Label>(className: "automatic-state").text == "Attivo · dopo 5 secondi",
                 "automatic icon exposes enabled state and tooltip");
             Click(automatic);
             var reload = new ProfileStore(directory); reload.Load();
-            Check(!profile.autoAdvance && !automatic.ClassListContains("on") && !reload.Profiles[0].autoAdvance && scroll.scrollOffset == offset,
+            Check(!profile.autoAdvance && !automatic.ClassListContains("on") && !reload.Profiles[0].autoAdvance && scroll.scrollOffset == offset &&
+                app.Root.Q<Label>(className: "automatic-state").text == "Spento · scegli tu",
                 "icon toggle saves preference without rebuilding or scrolling the page");
             profile.largeText = true;
             typeof(CaregiverApp).GetMethod("Render", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(app, new object[] { null });

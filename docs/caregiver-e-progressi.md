@@ -198,6 +198,50 @@ viola "In ascolto" con capitolo e sezione attuale. Non ha controlli e non parla;
 e controller vanno al gioco, Esc apre il menu in pausa. I comandi di debug (salti) escono
 dalla sessione gestita e mostrano di nuovo la scena.
 
+### Proposta successiva: scene selezionabili durante l'ascolto
+
+Richiesta del 30 novembre: aggiungere nella schermata viola una sequenza compatta di
+card in alto a destra, frecce precedente/successiva e passaggio automatico dopo cinque
+secondi dalla fine della scena. **Proposta da discutere; non ancora implementata.**
+Questa estende la schermata «In ascolto», oggi priva di controlli.
+
+Comportamento consigliato:
+
+- Ogni card contiene numero, titolo e stato testuale. Intro ed epilogo hanno i propri
+  nomi; le scene interne sono numerate. La selezione attuale è evidente anche senza colore.
+- Nel primo percorso sono selezionabili la scena attuale e quelle già raggiunte;
+  le future indicano il prerequisito. Un capitolo completato permette di rigiocare
+  qualsiasi sua scena. Indietro riparte dall'inizio della scena precedente.
+- La freccia successiva si abilita quando la scena termina naturalmente, comprese le
+  interazioni. Per una scena rigiocata è possibile andare anche a una scena successiva
+  già raggiunta. Selezionare una card non assegna completamenti.
+- Alla fine della scena appare «Scena completata · Prossima scena tra 5 secondi», con
+  «Vai alla prossima» e «Resta qui». Il conto alla rovescia riguarda il passaggio alla
+  scena successiva, non il tempo a disposizione per rispondere agli esercizi.
+- «Resta qui» cancella l'automatismo; avanti resta disponibile. Pausa, apertura del menu,
+  cambio scena, perdita del focus dell'app o interazione con i controlli fermano il
+  conto alla rovescia. Le impostazioni del profilo permettono di disattivare l'automatismo.
+- Tastiera e screen reader accedono a titoli, stati e azioni. Un solo annuncio di fine
+  scena, senza leggere ogni secondo né sovrapporsi alla narrazione. I tasti musicali e
+  i pulsanti del controller continuano ad appartenere al gioco durante le interazioni.
+- Nell'ultima scena del capitolo non si inventa una destinazione: si conserva la
+  progressione narrativa e il ritorno al menu già previsti.
+
+Prima dell'implementazione: confermare la proposta di accesso alle scene già raggiunte
+e il comportamento dell'automatismo quando si usano i controlli.
+
+Integrazione prevista: registrare separatamente scene raggiunte/completate e stato al
+loro ingresso; il checkpoint corrente da solo non rappresenta tutti i progressi.
+Le nuove azioni appartengono alla sessione del profilo e non devono chiamare i salti
+di debug (`SetSection`/`JumpTo`), che oggi la scollegano dai salvataggi. Per i profili
+esistenti usare il checkpoint per ricostruire le scene precedenti e il completamento
+del capitolo per quelle di un capitolo concluso, conservando i file originali nella migrazione.
+
+Verifiche previste: blocco delle scene future; fine naturale e sblocco; avanti manuale
+senza doppio passaggio al termine del timer; cancellazione del timer; pausa e focus;
+riavvio e ripresa; replica senza perdita di sblocchi; navigazione accessibile senza
+interferenze con gli input degli esercizi; percorso dev invariato.
+
 ### Elenco dei capitoli
 
 Il numero nel cerchio è la tappa (1 + la tappa del prerequisito più profondo), non

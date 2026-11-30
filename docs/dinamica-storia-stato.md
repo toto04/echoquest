@@ -25,14 +25,11 @@ La localizzazione inglese non fa parte di questo incremento.
 
 ## Da completare
 
-1. Collegare `BindDynamics`, `DynamicsChanged` e lo stato serializzabile ai profili,
-   checkpoint e salvataggi del ramo caregiver. Non esiste ancora persistenza su
-   disco in questo ramo. Verificare ripresa, repliche e cambio profilo senza
-   contaminazioni, compreso l'uso dei comandi di sviluppo.
-2. Esporre difficoltà e movimento nell'area caregiver, con pausa del gioco e
-   applicazione al tentativo successivo. La selezione nel debug non sostituisce
-   l'interfaccia caregiver. Estendere le varianti ad altri esercizi solo con
-   esempi audio e consegne coerenti.
+1. Fatto con l'unione del ramo caregiver: lo stato è nel profilo (versione 3),
+   salvato a ogni scelta e isolato nei comandi di sviluppo; difficoltà e vento
+   sono nelle Impostazioni. Dettagli in [caregiver e progressi](caregiver-e-progressi.md).
+2. Estendere le varianti di difficoltà ad altri esercizi solo con esempi audio e
+   consegne coerenti.
 3. Ascoltare e valutare le nuove scene divergenti, i ricordi tardivi e i due
    bonus alternativi del concerto. La prima espansione è implementata con stato
    nascosto e finale comune; eventuali ulteriori varianti si aggiungeranno dopo

@@ -252,6 +252,16 @@ Le azioni usano la sessione del profilo, senza chiamare `SetSection`/`JumpTo` de
 Il formato è ora alla versione 2: il caricamento ricostruisce i progressi dei profili
 versione 1 dal checkpoint e dai capitoli completati. Al primo salvataggio viene conservato
 anche il file originale con suffisso `.json.v1`, indipendente dalla copia `.bak` rotante.
+La versione 3 aggiunge `dynamics`: scelte della storia, eventi nascosti (bonus
+sbloccati, round completati), difficoltà delle sfide musicali e movimento del vento.
+Un file versione 2 riceve uno stato vuoto con il comportamento originale (Standard,
+vento in movimento) e viene conservato come `.json.v2`, leggibile dalle build precedenti.
+All'avvio di un capitolo lo stato del profilo è collegato alla storia; ogni scelta o
+bonus sbloccato viene salvato subito. Un salto di sviluppo, il cambio profilo o la fine
+della sessione scollegano lo stato: il gioco continua su una copia che non tocca il file.
+Difficoltà («Guidata», «Standard», «Sfida») e «Vento che gira attorno» sono nelle
+Impostazioni del profilo; cambiarle durante una pausa non impedisce la ripresa esatta e
+vale dal tentativo successivo. Controlli: `tools/caregiver_dynamics_checks.cs`.
 L'opzione del passaggio automatico è per profilo e si trova sia nella schermata di ascolto
 sia nelle Impostazioni. Durante l’ascolto è una riga raggruppata sotto le card, con
 etichetta «Continua la storia», stato visibile («Alla prossima scena dopo 5 secondi» /

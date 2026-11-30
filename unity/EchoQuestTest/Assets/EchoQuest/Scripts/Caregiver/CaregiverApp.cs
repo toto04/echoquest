@@ -695,6 +695,34 @@ namespace EchoQuest.Caregiver
                 }, "choice" + (chosen ? " selected" : ""), name, "Aspetto: " + label);
                 m_Accessibility.Toggle(button, chosen, chosen ? "Scelto" : "");
             }
+            var levelRow = Element(parent, "setting-row");
+            var levelCopy = Element(levelRow, "setting-copy");
+            Text(levelCopy, "Difficoltà delle sfide musicali", "chapter-title", AccessibilityRole.Header);
+            Text(levelCopy, DifficultyExplanation(m_Profile.dynamics.difficulty), "body-copy");
+            var levelChoices = Element(levelRow, "choices");
+            foreach (var level in new[] { ChallengeDifficulty.Guided, ChallengeDifficulty.Standard, ChallengeDifficulty.Challenge })
+            {
+                bool chosen = m_Profile.dynamics.difficulty == level;
+                string label = DifficultyLabel(level);
+                string name = "difficulty-" + level.ToString().ToLowerInvariant();
+                var button = Button(levelChoices, label, () =>
+                {
+                    m_Profile.dynamics.difficulty = level;
+                    SaveStoryPreference(); Render(name);
+                }, "choice" + (chosen ? " selected" : ""), name, "Difficoltà: " + label);
+                m_Accessibility.Toggle(button, chosen, chosen ? "Scelto" : "");
+            }
+            var windRow = Element(parent, "setting-row");
+            var windCopy = Element(windRow, "setting-copy");
+            Text(windCopy, "Vento che gira attorno", "chapter-title", AccessibilityRole.Header);
+            Text(windCopy, "In cuffia il vento si sposta attorno al bambino, anche dietro. Spegnilo se il movimento confonde o dà fastidio: il vento resta fermo e udibile.", "body-copy");
+            bool wind = m_Profile.dynamics.windMotion;
+            var windToggle = Button(windRow, wind ? "Attivo" : "Fermo", () =>
+            {
+                m_Profile.dynamics.windMotion = !m_Profile.dynamics.windMotion;
+                SaveStoryPreference(); Render("wind-motion");
+            }, "switch" + (wind ? " on" : ""), "wind-motion", "Vento che gira attorno in cuffia");
+            m_Accessibility.Toggle(windToggle, wind, wind ? "Attivo" : "Fermo");
             var advanceRow = Element(parent, "setting-row");
             var advanceCopy = Element(advanceRow, "setting-copy");
             Text(advanceCopy, "Passaggio automatico", "chapter-title", AccessibilityRole.Header);
@@ -717,6 +745,21 @@ namespace EchoQuest.Caregiver
             Text(returnCopy, CanResume ? "Dal menu puoi riprendere dal punto in cui eri."
                 : savedScene ? "La scena salvata ricomincia dall’inizio." : "Scegli un capitolo da iniziare o rigiocare.", "body-copy");
             Button(actions, "Torna indietro", ShowHome, "primary", "back-home", "Torna indietro alla scelta degli strumenti");
+        }
+
+        private static string DifficultyLabel(ChallengeDifficulty level) =>
+            level == ChallengeDifficulty.Guided ? "Guidata" : level == ChallengeDifficulty.Challenge ? "Sfida" : "Standard";
+        private static string DifficultyExplanation(ChallengeDifficulty level) =>
+            (level == ChallengeDifficulty.Guided ? "Guidata: il Maestro fa sentire la frase due volte prima della risposta, anche nei turni a memoria."
+            : level == ChallengeDifficulty.Challenge ? "Sfida: la frase si sente una volta; nei turni a memoria il primo tentativo è senza esempio."
+            : "Standard: gli esercizi come sono stati scritti.") +
+            " Vale per i giochi a eco; la prova in corso finisce con le regole con cui è iniziata.";
+        // Difficulty and wind do not invalidate an exact resume: the current attempt keeps its rules.
+        private void SaveStoryPreference()
+        {
+            bool resume = m_ResumeFromPause;
+            SavePreferences();
+            m_ResumeFromPause = resume;
         }
 
         private void ToggleReducedMotion()
@@ -869,7 +912,7 @@ namespace EchoQuest.Caregiver
             "EchoQuest. Chi gioca oggi? " + (Store.Profiles.Count < ProfileStore.MaxProfiles
                 ? "Scegli un profilo o scrivi un nome per crearne uno. " : "Scegli un profilo. Il limite di quattro profili è raggiunto. ") +
             "Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
-            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") + " Aspetto " + MenuTheme.Label(m_Theme.Choice).ToLowerInvariant() + "." +
+            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") + " Aspetto " + MenuTheme.Label(m_Theme.Choice).ToLowerInvariant() + "." + " Difficoltà " + DifficultyLabel(m_Profile.dynamics.difficulty).ToLowerInvariant() + ". Vento " + (m_Profile.dynamics.windMotion ? "che gira." : "fermo.") +
             " Controller " + m_ControllerStatus.text + ". " + m_ControllerHint.text + " Microfono " + m_MicrophoneStatus.text + ". " +
             m_MicrophoneHint.text + " Collega le cuffie al PC con cavo o Bluetooth. Torna indietro riapre la scelta degli strumenti." :
             "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.";

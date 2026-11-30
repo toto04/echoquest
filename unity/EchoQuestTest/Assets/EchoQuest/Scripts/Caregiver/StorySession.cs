@@ -22,6 +22,9 @@ namespace EchoQuest.Caregiver
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Reset()
         {
+            // Whatever plays next without a profile must not write into the last one.
+            if (StoryDynamicsSession.ProfileBound) StoryDynamicsSession.EnterDevelopment();
+            if (Player != null) Player.DynamicsChanged -= SaveDynamics;
             Store = null; Profile = null; Chapter = null; Player = null;
             s_ExpectedScene = null; SaveProblem = ""; Transition.Clear();
         }
@@ -33,6 +36,7 @@ namespace EchoQuest.Caregiver
             Store = store; Profile = profile; Chapter = chapter; Player = null;
             Transition.Clear();
             Apply(progress.checkpoint);
+            StoryDynamicsSession.Bind(profile.dynamics);
             StoryPlayer.PlayedChapters.Clear();
             foreach (var c in StoryCatalog.Chapters.Where(c => profile.Completed(c.id)))
                 StoryPlayer.PlayedChapters.Add(c.sections[0].scene.Split('_')[0]);
@@ -50,7 +54,10 @@ namespace EchoQuest.Caregiver
                 player.sequence == null || player.sequence.name != Chapter.sequence)
             { EnterDevelopment(); return; }
             s_ExpectedScene = null;
+            if (Player != null) Player.DynamicsChanged -= SaveDynamics;
             Player = player;
+            player.DynamicsChanged -= SaveDynamics;
+            player.DynamicsChanged += SaveDynamics;
             var progress = Profile.Progress(Chapter.id);
             player.section = progress.section;
             player.startFrom = "";
@@ -105,6 +112,8 @@ namespace EchoQuest.Caregiver
             int current = Array.FindIndex(Chapter.sections, s => s.id == Player.section);
             return current >= 0 && current + 1 < Chapter.sections.Length && GoToSection(Chapter.sections[current + 1].id);
         }
+        // A choice or an unlocked bonus is saved at once, not only at the next checkpoint.
+        private static void SaveDynamics() { if (Active) Save(); }
         public static bool Save()
         {
             if (Store == null || Profile == null) return true;

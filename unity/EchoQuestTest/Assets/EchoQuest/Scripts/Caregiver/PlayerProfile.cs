@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using EchoQuest.Story;
 
 namespace EchoQuest.Caregiver
 {
@@ -29,11 +30,14 @@ namespace EchoQuest.Caregiver
 
     [Serializable] public sealed class PlayerProfile
     {
-        public int version = 2;
+        public const int CurrentVersion = 3;
+        public int version = CurrentVersion;
         public string id, name, lastChapter = "";
         public bool voiceAnswers, largeText;
         public bool autoAdvance = true;
         public NarrativeState storyState = new NarrativeState();
+        /// <summary>Choices, hidden events, difficulty and wind motion: bound to the story while this profile plays.</summary>
+        public StoryDynamics dynamics = new StoryDynamics();
         public List<ChapterProgress> chapters = new List<ChapterProgress>();
 
         public ChapterProgress Progress(string chapterId) => chapters.FirstOrDefault(c => c.chapterId == chapterId);
@@ -98,7 +102,15 @@ namespace EchoQuest.Caregiver
         }
         public void Upgrade()
         {
-            if (version != 1) return;
+            if (version == 1) UpgradeFromVersion1();
+            if (version == 2)
+            {
+                dynamics ??= new StoryDynamics();
+                version = 3;
+            }
+        }
+        private void UpgradeFromVersion1()
+        {
             autoAdvance = true;
             foreach (var progress in chapters)
             {

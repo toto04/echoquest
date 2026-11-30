@@ -264,3 +264,11 @@ choice replaces the generic optional duet with either a bamboo greeting or a
 directional bell game; both can be skipped and reach the common concert.
 Includes 27 Italian recordings with the existing cast.
 See [scope, audio and checks](diramazioni-storia.md).
+
+### Caregiver profiles and dynamic story integrated (2026-11-30)
+
+The caregiver profiles now own the story state (profile format 3): choices,
+unlocked bonuses, challenge difficulty and wind motion survive restarts and stay
+separate per child. Development jumps work on a copy. Difficulty and wind motion
+are profile settings. The checkpoint catalog includes the two new branch scenes.
+See [caregiver and progress](caregiver-e-progressi.md).

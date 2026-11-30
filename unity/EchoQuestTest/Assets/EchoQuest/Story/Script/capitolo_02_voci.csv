@@ -45,5 +45,5 @@ t06_maes_03,t06,B,MAESTRO BATTUTA,Questa volta inizi tu: dai alle percussioni il
 t06_vent_03,t06,B,VENTO,Ti ascolto. Cerco un posto fra un colpo e l’altro.,50,t06_vent_03_a.wav,registrata,299
 t06_vent_04,t06,B,VENTO,Seguire qualcuno è diverso da correre da solo. Posso provarci ancora.,69,t06_vent_04_a.wav,registrata,305
 t06_maes_04,t06,,MAESTRO BATTUTA,"Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.",131,t06_maes_04_a.wav,registrata,311
-t99_narr_01,t99,,NARRATORE,Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,113,t99_narr_01_a.wav,registrata,321
+t99_narr_01,t99,,NARRATORE,Il galoppo delle percussioni si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,131,t99_narr_01_a.wav,registrata,321
 t99_maes_01,t99,,MAESTRO BATTUTA,"Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.",139,t99_maes_01_a.wav,registrata,325

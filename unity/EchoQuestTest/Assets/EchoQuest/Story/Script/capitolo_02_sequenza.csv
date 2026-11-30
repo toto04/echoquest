@@ -89,6 +89,6 @@ ordine,sezione,ramo,tipo,id,personaggio,testo,dentro_battuta,file_audio,riga_cop
 88,t06,,convergenza,t06_int_04,,Entrambi i capigioco tornano al viaggio; nessun ramo modifica il recupero della canzone.,,,309
 89,t06,,voce,t06_maes_04,MAESTRO BATTUTA,"Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.",,t06_maes_04_a.wav,311
 90,t99,,suono,t99_sfx_01,,"Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.",,t99_sfx_01_acuto.wav t99_sfx_01_grave.wav,319
-91,t99,,voce,t99_narr_01,NARRATORE,Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,,t99_narr_01_a.wav,321
+91,t99,,voce,t99_narr_01,NARRATORE,Il galoppo delle percussioni si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.,,t99_narr_01_a.wav,321
 92,t99,,voce,t99_maes_01,MAESTRO BATTUTA,"Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.",,t99_maes_01_a.wav,325
 93,t99,,interazione,t99_int_01,,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",,,329

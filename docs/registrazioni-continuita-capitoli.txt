@@ -52,7 +52,7 @@ Dopo la generazione conservare i nuovi originali e applicare stretch_pauses solo
 
 10. t99_narr_01_a.mp3 — Narratore — Capitolo 2
 -----
-[warm] Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
+[warm] Il galoppo delle percussioni si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
 -----
 
 11. t99_maes_01_a.mp3 — Maestro Battuta — Capitolo 2

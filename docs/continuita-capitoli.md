@@ -57,6 +57,13 @@ ricreare le scene né spostare riferimenti ai clip. La regia non cambia.
 Per rigenerare le voci, usare questo elenco aggiornato per i 31 ID; gli elenchi
 di registrazione precedenti documentano le versioni anteriori delle battute.
 
+L'epilogo del capitolo 2 (`t99_narr_01`) è stato registrato di nuovo il
+30 novembre 2026: «Il galoppo **delle percussioni** si unisce…». La versione
+precedente non nominava più il gruppo strumentale, che il capitolo presenta
+nel prologo e richiama in chiusura (`tools/test_story_drum_audio.py`). Stessa
+voce del Narratore; pause ricalcolate dal nuovo originale; trascrizione
+corrispondente al copione.
+
 ## Verifiche
 
 - `python3 tools/check_story_continuity.py`: corrispondenza Markdown/CSV dei

@@ -320,7 +320,7 @@ Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Po
 
 **NARRATORE:**
 
-Il galoppo si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
+Il galoppo delle percussioni si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
 
 **MAESTRO BATTUTA:**
 

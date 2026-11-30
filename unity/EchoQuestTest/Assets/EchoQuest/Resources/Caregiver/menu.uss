@@ -118,9 +118,11 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 
 /* Page */
 .page-scroll { flex-grow: 1; overflow: hidden; }
-/* The panel has no Unity theme sheet, so the viewport must clip by itself:
-   otherwise scrolled content draws over the header and the footer. */
-.page-scroll > .unity-scroll-view__content-viewport { overflow: hidden; }
+/* Clip the whole document, including its scrolling header and footer. */
+.page-scroll .unity-scroll-view__content-and-vertical-scroll-container { flex-grow: 1; flex-shrink: 1; min-height: 0; }
+.page-scroll .unity-scroll-view__content-viewport { flex-grow: 1; flex-shrink: 1; min-height: 0; overflow: hidden; }
+.menu-document { flex-shrink: 0; }
+.menu-document > .page { flex-grow: 1; }
 /* Inside the scroll view nothing may shrink, or wrapped text overlaps the next block. */
 .page, .page * { flex-shrink: 0; }
 .page { max-width: 1180px; width: 100%; align-self: center; padding: 28px 56px 140px 56px; }
@@ -225,6 +227,32 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .name-input:focus > .unity-base-text-field__input { border-color: var(--apricot); border-width: 3px; padding: 0 17px; }
 .name-input .unity-text-element--inner-input-field-component { margin: 0; padding: 0; }
 
+/* Keep profile selection and creation inside the desktop viewport. */
+.choosing-profile .page { padding-top: 12px; padding-bottom: 16px; }
+.choosing-profile .intro { padding-top: 24px; min-height: 0; }
+.choosing-profile .intro-title { font-size: 54px; }
+.choosing-profile .profile-panel { margin-top: 0; padding: 24px 28px; }
+.choosing-profile .profile-panel .page-title { font-size: 36px; margin-bottom: 8px; }
+.choosing-profile .profile-panel .lead { font-size: 18px; margin-bottom: 16px; }
+.profile-heading { flex-direction: row; align-items: center; }
+.profile-heading > .page-title { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.profile-pagination { flex-direction: row; align-items: center; margin-left: 12px; }
+.profile-page-button { width: 44px; min-height: 44px; padding: 6px; }
+.profile-page-button:disabled { opacity: 1; color: var(--lilac-dim); border-color: var(--plum-700); }
+.profile-page-count { font-size: 14px; color: var(--lilac); margin: 0 8px; }
+.profile-list { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.profile-list > .profile-row { width: 49%; margin-bottom: 8px; }
+.profile-list.single-profile > .profile-row { width: 100%; }
+.choosing-profile .profile-button { min-height: 68px; padding: 8px 12px; }
+.choosing-profile .avatar { width: 44px; height: 44px; margin-right: 12px; }
+.choosing-profile .profile-copy { min-width: 0; flex-basis: 0; }
+.choosing-profile .profile-name-text, .choosing-profile .profile-progress { white-space: normal; }
+.choosing-profile .profile-form .section-title { margin-top: 16px; }
+.profile-create { flex-direction: row; align-items: flex-end; width: 100%; }
+.profile-create .name-input { flex-grow: 1; flex-basis: 0; min-width: 0; width: auto; max-width: none; margin-bottom: 0; }
+.profile-create > Button { margin-left: 12px; min-height: 54px; }
+.large-text.choosing-profile .profile-panel .lead { font-size: 22px; }
+
 /* Now playing */
 .playing { padding-top: 24px; flex-direction: row; justify-content: space-between; }
 .playing-copy { flex-grow: 1; flex-basis: 0; min-width: 0; padding-right: 40px; }
@@ -328,7 +356,7 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .settings-actions Button { margin-right: 12px; }
 
 /* Footer */
-/* Same colour as the lowest ribbon, so scrolled content slides under it. */
+/* The footer follows the document; it scrolls with the page. */
 .footer { padding: 12px 56px 14px 56px; flex-shrink: 0; background-color: #3a173c; }
 .keyboard-help { font-size: 14px; color: var(--lilac); white-space: normal; margin: 0; padding: 0; }
 
@@ -405,3 +433,13 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .compact .scene-navigation { width: 100%; margin-top: 24px; }
 .compact .scene-card { width: 22%; min-width: 72px; }
 .compact .scene-controls { margin-top: 16px; }
+
+.compact.choosing-profile .intro { padding-top: 0; }
+.compact.choosing-profile .intro-title { font-size: 36px; margin-bottom: 8px; }
+.compact.choosing-profile .intro-copy { display: none; }
+.compact.choosing-profile .profile-panel { padding: 20px; margin-top: 16px; }
+.compact.choosing-profile .profile-panel .page-title { font-size: 28px; }
+.compact .profile-list > .profile-row { width: 100%; }
+.compact .profile-create { flex-direction: column; align-items: stretch; }
+.compact .profile-create .name-input { flex-basis: auto; }
+.compact .profile-create > Button { margin-top: 12px; margin-left: 0; align-self: flex-start; }

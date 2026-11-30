@@ -43,10 +43,10 @@ namespace EchoQuest.Caregiver
         private Label m_TransitionLabel;
         private string m_LastBoundary = "";
         private bool m_HintGiven;
-        private string m_Notice = "", m_LastDevices = "";
+        private string m_Notice = "", m_LastDevices = "", m_ProfileNameDraft = "";
         private float m_NextDevices;
         private readonly List<Button> m_MenuButtons = new List<Button>();
-        private int m_ControllerIndex;
+        private int m_ControllerIndex, m_ProfilePage;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatic() => Instance = null;
@@ -159,8 +159,13 @@ namespace EchoQuest.Caregiver
         }
         private void FocusMenu(int direction)
         {
-            m_ControllerIndex = (m_ControllerIndex + direction + m_MenuButtons.Count) % m_MenuButtons.Count;
-            m_MenuButtons[m_ControllerIndex].Focus();
+            for (int i = 0; i < m_MenuButtons.Count; i++)
+            {
+                m_ControllerIndex = (m_ControllerIndex + direction + m_MenuButtons.Count) % m_MenuButtons.Count;
+                if (!m_MenuButtons[m_ControllerIndex].enabledInHierarchy) continue;
+                m_MenuButtons[m_ControllerIndex].Focus();
+                break;
+            }
         }
         private bool CanResume => StorySession.Active && StorySession.Player != null &&
             (StorySession.Player.Current != null || StorySession.Transition.AtEnd);
@@ -252,10 +257,15 @@ namespace EchoQuest.Caregiver
             Root.AddToClassList("echoquest");
             Root.EnableInClassList("large-text", LargeText);
             Root.EnableInClassList("listening", Page == "playing");
+            Root.EnableInClassList("choosing-profile", Page == "profiles");
             Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
             m_Accessibility = new MenuAccessibility(m_Speech);
             Root.Add(new MenuDecor.Waves());
-            var header = Element(Root, "header");
+            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "page-scroll" };
+            scroll.AddToClassList("page-scroll"); Root.Add(scroll);
+            var document = Element(scroll, "menu-document");
+            scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(e => document.style.minHeight = e.newRect.height);
+            var header = Element(document, "header");
             var brand = Element(header, "brand-block");
             MenuDecor.Wordmark(brand);
             m_Accessibility.Add(brand, "EchoQuest", AccessibilityRole.Header);
@@ -267,9 +277,7 @@ namespace EchoQuest.Caregiver
                 Tab(nav, "La storia", "home", ShowHome);
                 Tab(nav, "Impostazioni", "settings", ShowSettings);
             }
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "page-scroll" };
-            scroll.AddToClassList("page-scroll"); Root.Add(scroll);
-            var content = Element(scroll, "page");
+            var content = Element(document, "page");
             if (Page == "profiles") RenderProfiles(content);
             else if (Page == "setup") RenderSetup(content);
             else if (Page == "playing") RenderPlaying(content);
@@ -279,7 +287,7 @@ namespace EchoQuest.Caregiver
             m_Error.name = "status-message";
             m_Error.style.display = string.IsNullOrEmpty(m_Notice) ? DisplayStyle.None : DisplayStyle.Flex;
             m_Accessibility.UpdateText(m_Error, m_Notice, !string.IsNullOrEmpty(m_Notice));
-            var footer = Element(Root, "footer");
+            var footer = Element(document, "footer");
             m_KeyboardHelp = Text(footer, KeyboardHelp(), "keyboard-help");
             m_NoteMotion = new NoteMotion(Root);
             if (Page == "playing")
@@ -475,12 +483,26 @@ namespace EchoQuest.Caregiver
             MenuDecor.Note(notes, "La", "note-la cream");
             var panel = Element(layout, "profile-panel");
             Text(panel, "BENVENUTI IN ECHOQUEST", "eyebrow");
-            Text(panel, "Chi gioca oggi?", "page-title", AccessibilityRole.Header);
-            Text(panel, "Ogni bambino ha il suo percorso. Scegli un profilo o creane uno per iniziare.", "lead");
-            if (Store.Profiles.Count == 0) Text(panel, "Il primo viaggio comincia da un nome.", "empty");
-            foreach (var profile in Store.Profiles)
+            var heading = Element(panel, "profile-heading");
+            Text(heading, "Chi gioca oggi?", "page-title", AccessibilityRole.Header);
+            int pages = Math.Max(1, (Store.Profiles.Count + 1) / 2);
+            m_ProfilePage = Mathf.Clamp(m_ProfilePage, 0, pages - 1);
+            if (pages > 1)
             {
-                var row = Element(panel, "profile-row");
+                var paging = Element(heading, "profile-pagination");
+                var previous = Button(paging, "←", () => ChangeProfilePage(-1), "profile-page-button", "profiles-previous", "Profili precedenti");
+                Text(paging, (m_ProfilePage + 1) + "/" + pages, "profile-page-count", spoken: "Pagina " + (m_ProfilePage + 1) + " di " + pages);
+                var next = Button(paging, "→", () => ChangeProfilePage(1), "profile-page-button", "profiles-next", "Altri profili");
+                m_Accessibility.SetEnabled(previous, m_ProfilePage > 0);
+                m_Accessibility.SetEnabled(next, m_ProfilePage + 1 < pages);
+            }
+            Text(panel, "Ogni bambino ha il suo percorso.", "lead");
+            if (Store.Profiles.Count == 0) Text(panel, "Il primo viaggio comincia da un nome.", "empty");
+            var profiles = Store.Profiles.Skip(m_ProfilePage * 2).Take(2).ToArray();
+            var list = Element(panel, "profile-list" + (profiles.Length == 1 ? " single-profile" : ""));
+            foreach (var profile in profiles)
+            {
+                var row = Element(list, "profile-row");
                 string completed = $"{profile.chapters.Count(c => c.completed)} di {StoryCatalog.Chapters.Count()} capitoli completati";
                 var button = Button(row, "", () => SelectProfile(profile), "profile-button", "profile-" + profile.id, profile.name + ", " + completed);
                 var initial = MenuDecor.Decorative(button, "avatar");
@@ -492,17 +514,30 @@ namespace EchoQuest.Caregiver
             foreach (var problem in Store.Problems) Text(panel, problem, "notice");
             var form = Element(panel, "profile-form");
             Text(form, "Nuovo profilo", "section-title", AccessibilityRole.Header);
-            var field = new TextField("Nome o soprannome") { name = "profile-name", maxLength = 40 };
-            field.AddToClassList("name-input"); form.Add(field);
+            var createRow = Element(form, "profile-create");
+            var field = new TextField("Nome o soprannome") { name = "profile-name", maxLength = 40, value = m_ProfileNameDraft };
+            field.AddToClassList("name-input"); createRow.Add(field);
             m_Accessibility.Add(field, "Nome o soprannome del nuovo profilo", AccessibilityRole.TextField);
+            field.RegisterValueChangedCallback(e => m_ProfileNameDraft = e.newValue);
             void Create()
             {
-                try { ShowSetup(Store.Create(field.value)); }
+                try
+                {
+                    var profile = Store.Create(field.value);
+                    m_ProfileNameDraft = "";
+                    ShowSetup(profile);
+                }
                 catch (Exception e) when (e is ArgumentException || e is IOException || e is UnauthorizedAccessException)
                 { Notify(e is ArgumentException ? e.Message : "Non riesco a creare il profilo. Controlla l'accesso alla cartella dei salvataggi."); field.Focus(); }
             }
             field.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { Create(); e.StopPropagation(); } });
-            Button(form, "Crea profilo", Create, "primary", "create-profile");
+            Button(createRow, "Crea profilo", Create, "primary", "create-profile");
+        }
+        private void ChangeProfilePage(int direction)
+        {
+            int pages = Math.Max(1, (Store.Profiles.Count + 1) / 2);
+            m_ProfilePage = Mathf.Clamp(m_ProfilePage + direction, 0, pages - 1);
+            Render("profile-" + Store.Profiles[m_ProfilePage * 2].id);
         }
         private void RenderHome(VisualElement parent)
         {
@@ -754,6 +789,7 @@ namespace EchoQuest.Caregiver
             var button = new Button(action) { text = text, name = name };
             foreach (string c in classes.Split(' ')) button.AddToClassList(c);
             parent.Add(button); m_MenuButtons.Add(button);
+            button.RegisterCallback<FocusInEvent>(_ => m_ControllerIndex = m_MenuButtons.IndexOf(button));
             m_Accessibility.Add(button, spokenLabel ?? text, AccessibilityRole.Button, action);
             return button;
         }

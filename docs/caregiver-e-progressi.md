@@ -271,6 +271,24 @@ Font in `Resources/Caregiver/Fonts/`, licenza SIL OFL 1.1 (file `OFL-*.txt` acca
 Bricolage Grotesque ExtraBold per i titoli, Atkinson Hyperlegible Next per il testo,
 scelto per la leggibilità anche di chi assiste con ipovisione.
 
+### Impaginazione e scorrimento
+
+Header, contenuto e footer appartengono allo stesso documento: quando la pagina è
+lunga scorrono insieme. Il footer resta in fondo quando il contenuto entra nella finestra,
+senza coprire campi o pulsanti.
+
+La schermata profili desktop ha spazi ridotti e il campo del nome accanto a «Crea profilo».
+Mostra due profili per pagina, con comandi «Profili precedenti» e «Altri profili» quando
+servono. Il nome in preparazione viene conservato durante il cambio pagina.
+Cambiare pagina porta il focus al primo profilo visibile; i comandi disabilitati
+vengono saltati nella navigazione con controller. La creazione resta sempre disponibile.
+
+`tools/profile_layout_checks.cs` verifica che il form e i profili entrino senza scorrere
+in tre dimensioni logiche del pannello (1460×680, 1280×720, 1440×900), con testo normale
+e grande e con 0, 1, 2 e 5 profili. Controlla anche tutte le pagine, la selezione dell'ultimo
+profilo, il bordo inferiore del footer e lo scorrimento effettivo di header e footer. Le finestre strette mantengono la
+disposizione verticale e lo scorrimento quando necessario alla leggibilità.
+
 ### Animazioni e riduzione del movimento
 
 Le note decorative oscillano lentamente con fasi diverse, mantenendo le lettere dritte:

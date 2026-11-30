@@ -34,6 +34,8 @@ namespace EchoQuest.Story
         private Vector3 m_From, m_To;
         private float m_MoveSeconds, m_MoveTime;
         private bool m_Moves;
+        private float m_OrbitRadius, m_OrbitStart, m_OrbitSweep;
+        private Vector3 m_OrbitCentre;
         // Story-clock times (StoryPlayer.Now); converted to the audio clock whenever the speed changes.
         private double m_ScheduledStart;
         private double? m_ScheduledEnd;
@@ -65,7 +67,18 @@ namespace EchoQuest.Story
                 m_MoveSeconds = staging.MoveSeconds > 0 ? staging.MoveSeconds : Mathf.Max(0.1f, clip.length);
                 transform.position = m_From;
 
+                m_OrbitRadius = staging.OrbitRadius;
+                m_OrbitStart = staging.OrbitStart;
+                m_OrbitSweep = staging.OrbitSweep;
+                m_OrbitCentre = listener.position + Vector3.up * (m_From.y - listener.position.y);
+                if (m_OrbitRadius > 0)
+                {
+                    m_Moves = true;
+                    transform.position = WindTrajectory.Position(m_OrbitCentre, m_OrbitRadius, m_OrbitStart, m_OrbitSweep, 0);
+                }
                 Source.spatialBlend = 1f;
+                EchoQuest.Audio.BinauralAudio.SetListener(listener);
+                EchoQuest.Audio.BinauralAudio.Configure(Source);
                 Source.rolloffMode = AudioRolloffMode.Logarithmic;
                 // Full volume within 2.5 m, then -6 dB per doubling of distance.
                 Source.minDistance = 2.5f;
@@ -113,8 +126,11 @@ namespace EchoQuest.Story
             if (Source == null || AudioListener.pause) return;
             if (m_Moves)
             {
-                m_MoveTime += Time.deltaTime * m_Owner.Speed;
-                transform.position = Vector3.Lerp(m_From, m_To, Mathf.Clamp01(m_MoveTime / m_MoveSeconds));
+                if (m_OrbitRadius == 0 || m_Owner.Dynamics.windMotion) m_MoveTime += Time.deltaTime * m_Owner.Speed;
+                float progress = Mathf.Clamp01(m_MoveTime / m_MoveSeconds);
+                transform.position = m_OrbitRadius > 0
+                    ? WindTrajectory.Position(m_OrbitCentre, m_OrbitRadius, m_OrbitStart, m_OrbitSweep, progress)
+                    : Vector3.Lerp(m_From, m_To, progress);
             }
             if (m_Lowpass != null) UpdateLowpass();
 

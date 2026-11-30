@@ -153,7 +153,7 @@ holds notes with the button; the simulation uses it). Details: [capitoli-4-5.md]
 
 - [x] Decisions and draft scripts: `capitolo_04_il_flauto.md`, `capitolo_05_il_concerto.md`.
 - [x] Music specs (`music/library/capitolo_04_flauto.yaml`, `capitolo_05_concerto.yaml`, 0 checker errors).
-- [x] Voices (99 lines with ElevenLabs, `tools/elevenlabs_voices.py`), sounds (real CC0 recorder and balafon from
+- [x] Voices (99 lines with ElevenLabs, `tools/elevenlabs_voices.py`), sounds (real CC0 ocarina and balafon from
   VCSL), regia, Unity scenes, new interaction modes (`tenuta`, `durate`, `durata` on colpo, `senza_soffio`,
   `strumento`, `vai_a`) and Play-mode checks (`tools/story_flauto_runtime_checks.cs`).
 - [x] Held notes in chapter 1 (piano keys last while held; the Maestro explains it in Scene 2).
@@ -239,3 +239,36 @@ Across all three chapters, button sounds and foreground instrument examples lead
 the quieter backing, retaining the bell’s directional listening games. See
 [foreground instrument mix](music/strumenti-in-primo-piano.md).
 See [percussion kit and checks](music/percussion-kit.md).
+
+### Binaural wind (2026-11-30; headphone listening pending)
+
+Steam Audio Unity 4.8.1 is integrated into story 3D sources with bilinear HRTF
+interpolation and stereo output. The narrator stays centered. An isolated wind
+probe compares four fixed directions and a full orbit against ordinary stereo;
+headphone perception and Windows/macOS execution still need human verification.
+See [configuration and listening procedure](audio-binaurale.md).
+
+### Chapter continuity revision (2026-11-30; headphone listening pending)
+
+Revised 31 Italian lines across all five chapters and re-recorded them with the
+existing ElevenLabs cast. Shorter handoffs preserve instrument discoveries;
+Sbuffo remembers earlier exchanges and his Pan flute. Epilogue No options stop
+the chapter without promising an unavailable menu. Both 2→3 and 3→2 routes
+reach chapter 4 and the concert; see [changes and checks](continuita-capitoli.md).
+
+### Branching scenes and delayed memories (2026-11-30)
+
+Percussion and bell each have a new scene with two distinct activities. Choices
+use hidden session events, which Sbuffo remembers before the concert. The bell
+choice replaces the generic optional duet with either a bamboo greeting or a
+directional bell game; both can be skipped and reach the common concert.
+Includes 27 Italian recordings with the existing cast.
+See [scope, audio and checks](diramazioni-storia.md).
+
+### Caregiver profiles and dynamic story integrated (2026-11-30)
+
+The caregiver profiles now own the story state (profile format 3): choices,
+unlocked bonuses, challenge difficulty and wind motion survive restarts and stay
+separate per child. Development jumps work on a copy. Difficulty and wind motion
+are profile settings. The checkpoint catalog includes the two new branch scenes.
+See [caregiver and progress](caregiver-e-progressi.md).

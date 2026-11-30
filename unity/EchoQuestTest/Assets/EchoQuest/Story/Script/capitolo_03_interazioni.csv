@@ -26,4 +26,9 @@ c05_int_06,c05,,interazione,"Risposta libera a Sbuffo: Sbuffo ripete la sua doma
 c05_int_07,c05,,interazione,MODALITÀ SCELTA: Sì del pollice → ramo A (il livello extra); No del pollice → ramo B. Nessuna risposta sbagliata.,225
 c05_int_08,c05,A,interazione,"Eco di allenamento (c_ninna_nanna, livello 4, tempo in tre): La-Fa, La-Do, La-Fa, Re, sopra un accompagnamento leggero in tre. Si valutano l'ordine e il ritmo relativo; la frase si ascolta due volte e si può ripetere a pezzi di due battute. Dopo due tentativi si prosegue comunque, con un applauso molto piano, per non svegliare nessuno.",233
 c05_int_09,c05,,convergenza,I due rami proseguono qui.,245
-c99_int_01,c99,,interazione,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.",261
+c06_int_01,c06,,interazione,"Sì apre A, inventare un saluto con le campanelle; No apre B, cercare due rintocchi nello spazio. Entrambe le scelte saranno ricordate nel concerto.",255
+c06_int_02,c06,A,interazione,Suono libero delle quattro campanelle sull’accordo morbido di Fa. Nessun punteggio e nessuna frase da copiare.,267
+c06_int_03,c06,B,interazione,"Un rintocco a sinistra; domanda esplicita dopo l’ascolto. Due tentativi, poi il Maestro indica il lato e si continua.",279
+c06_int_04,c06,B,interazione,Un rintocco a destra; stessa regola. Le risposte sbagliate non cambiano lo storico della scelta. Dopo due tentativi si prosegue; nel silenzio si aspetta una risposta.,281
+c06_int_05,c06,,convergenza,Saluto e nascondino terminano nello stesso epilogo.,287
+c99_int_01,c99,,interazione,"MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",307

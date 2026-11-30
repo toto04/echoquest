@@ -1,0 +1,139 @@
+EchoQuest — nuove diramazioni italiane
+
+Attori e impostazioni della storia: eleven_v4, stabilità 0,5, similarità 0,75.
+Le voci eq_ vanno in Audio/Interazioni, le altre in Audio/Voice.
+
+1. t06_maes_01_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Sbuffo si è fermato sulla porta. Proviamo un gioco diverso: scegliamo chi comincia. Vuoi lasciare a lui il primo soffio? Premi Sì. Se preferisci dare tu il via con le percussioni, premi No.
+-----
+
+2. t06_maes_02_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Prima Sbuffo, poi i tuoi colpi. Ascolta questo breve soffio fino in fondo. Dopo, puoi rispondergli con le percussioni che vuoi.
+-----
+
+3. t06_vent_01_a.mp3 — Vento (Sbuffo) — Capitolo 2
+-----
+[warm] Comincio io. Poi mi fermo e ascolto.
+-----
+
+4. t06_vent_02_a.mp3 — Vento (Sbuffo) — Capitolo 2
+-----
+[warm] C’è posto per i miei soffi e per i tuoi colpi. Non devo riempire tutto io!
+-----
+
+5. t06_maes_03_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Questa volta inizi tu: dai alle percussioni il passo che preferisci. Sbuffo proverà a seguirti. Puoi anche cambiare ritmo.
+-----
+
+6. t06_vent_03_a.mp3 — Vento (Sbuffo) — Capitolo 2
+-----
+[warm] Ti ascolto. Cerco un posto fra un colpo e l’altro.
+-----
+
+7. t06_vent_04_a.mp3 — Vento (Sbuffo) — Capitolo 2
+-----
+[warm] Seguire qualcuno è diverso da correre da solo. Posso provarci ancora.
+-----
+
+8. t06_maes_04_a.mp3 — Maestro Battuta — Capitolo 2
+-----
+[warm] Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.
+-----
+
+9. c06_maes_01_a.mp3 — Maestro Battuta — Capitolo 3
+-----
+[warm] Ehi, Sbuffo, resta ancora un momento. La campanella ha voglia di giocare. Vuoi inventare un saluto per Sbuffo? Premi Sì. Se preferisci cercare da dove arrivano i rintocchi, premi No: facciamo un piccolo nascondino sonoro.
+-----
+
+10. c06_maes_02_a.mp3 — Maestro Battuta — Capitolo 3
+-----
+[warm] I quattro pulsanti suonano campanelle. Puoi scegliere le note che vuoi, vicine o con una pausa fra loro. Lascia che risuonino, e inventa un saluto tutto tuo.
+-----
+
+11. c06_vent_01_a.mp3 — Vento (Sbuffo) — Capitolo 3
+-----
+[warm] Io resto qui ad ascoltare. Un saluto non deve essere forte per arrivare lontano.
+-----
+
+12. c06_vent_02_a.mp3 — Vento (Sbuffo) — Capitolo 3
+-----
+[warm] Mi piace quando la sala lascia risuonare i suoni piccoli. Al concerto vorrei provarci anch’io.
+-----
+
+13. c06_maes_03_a.mp3 — Maestro Battuta — Capitolo 3
+-----
+[warm] La campanella si nasconde prima da una parte, poi dall’altra. Quando la senti a sinistra, premi l’indice. Quando la senti a destra, premi il medio. Dopo il rintocco ti rifaccio la domanda.
+-----
+
+14. c06_vent_03_a.mp3 — Vento (Sbuffo) — Capitolo 3
+-----
+[warm] Campanella, ti ho sentita anch’io! Questo nascondino mi piace: nessuno porta via niente.
+-----
+
+15. c06_maes_04_a.mp3 — Maestro Battuta — Capitolo 3
+-----
+[warm] Teniamo da parte il nostro gioco. Quando saremo tutti in orchestra, potremo ritrovarlo con altre voci.
+-----
+
+16. o03_vent_03_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[warm] Nelle percussioni mi avete lasciato cominciare. Da allora provo ad ascoltare anche fra uno sbuffo e l’altro.
+-----
+
+17. o03_vent_04_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[warm] Nelle percussioni mi avete proposto di seguirvi. Adesso, quando entro in orchestra, cerco il vostro tempo.
+-----
+
+18. o03_maes_10_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Con la campanella avevamo scelto di inventare un saluto. Vuoi provarlo anche con le campane a vento? Premi Sì per suonare ancora, oppure No per passare alla scelta del tuo strumento.
+-----
+
+19. o03_maes_11_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Adesso ogni dito fa risuonare un tubo di bambù. Puoi scegliere qualunque nota e tenerla quanto vuoi. Il saluto cambia voce: prova tu.
+-----
+
+20. o03_vent_05_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[warm] Legno, metallo... le voci cambiano, ma possiamo risponderci lo stesso.
+-----
+
+21. o03_maes_12_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Lo terremo per un’altra volta. Adesso scegliamo lo strumento che suonerai con tutta l’orchestra.
+-----
+
+22. o03_maes_13_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] La campanella si ricorda il nostro nascondino! Vuoi cercarla ancora, prima del concerto? Premi Sì per cercarla, oppure No per scegliere subito il tuo strumento.
+-----
+
+23. o03_maes_14_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Ascolta da dove arriva la campanella. Indice per sinistra, medio per destra. Sbuffo aspetta con noi, senza coprire il suo suono.
+-----
+
+24. o03_vent_06_a.mp3 — Vento (Sbuffo) — Capitolo 5
+-----
+[warm] Una volta cercavo i suoni per portarli via. Adesso li ritroviamo per suonare insieme.
+-----
+
+25. o03_maes_15_a.mp3 — Maestro Battuta — Capitolo 5
+-----
+[warm] Va bene. Lasciamo riposare la campanella e scegliamo il tuo strumento.
+-----
+
+26. eq_branch_bell_sinistra.mp3 — Maestro Battuta — Capitolo 0
+-----
+[warm] La campanella era a sinistra. Ora possiamo continuare a giocare.
+-----
+
+27. eq_branch_bell_destra.mp3 — Maestro Battuta — Capitolo 0
+-----
+[warm] La campanella era a destra. Ora possiamo continuare a giocare.
+-----

@@ -30,7 +30,7 @@ Pianoforte, campanella e flauto tengono la nota finché il pulsante resta premut
 
 **NARRATORE:**
 
-Oggi, nella sala della musica, c'è il concerto. Un concerto è quando i musicisti suonano insieme per chi è venuto ad ascoltarli. Questo è lo stesso concerto che un giorno il vento aveva interrotto. Il pianoforte, le percussioni, la campanella e il flauto sono tutti al loro posto, e ognuno ha di nuovo il suo pezzo di canzone.
+Nella sala della musica si accordano gli ultimi strumenti. Il concerto interrotto sta per ricominciare. Vicino alla finestra c’è un posto libero: è per Sbuffo.
 
 **MAESTRO BATTUTA:**
 
@@ -62,19 +62,18 @@ Prima di cominciare, Sbuffo, vorremmo sapere una cosa. Perché hai rubato la nos
 
 **SBUFFO:**
 
-Io... io giro dappertutto. Passo sopra il mare, tra gli alberi, nelle strade, dentro le case. E dappertutto sento musica. Qualcuno che canta in cucina. Una radio. Una banda, cioè tanti musicisti che suonano camminando per la strada. Ma quando mi avvicino, succede sempre la stessa cosa.
+Io... io giro dappertutto. Passo sopra il mare, tra gli alberi, nelle strade, dentro le case. E dappertutto sento musica. Qualcuno che canta in cucina. Una radio. Una banda, cioè tanti musicisti che suonano camminando per la strada. Per tanto tempo ho creduto di non poter farne parte.
 
 *[AUDIO: Rumori lontani, uno dopo l'altro: un soffio, una finestra che sbatte, dei fogli che volano, una porta che si chiude.]*
 
 **SBUFFO:**
 
-Tutti chiudono le finestre. «C'è uno spiffero!», dicono. «Che fastidio, questo vento!» Nessuno ha mai suonato con me. Nessuno ha mai risposto quando facevo una domanda. Per tutti io sono solo rumore.
+Quando mi avvicinavo, tutti chiudevano le finestre. «C’è uno spiffero!», dicevano. «Che fastidio, questo vento!» Mi sembrava di essere soltanto rumore. Quel giorno ho sentito la vostra canzone. Era bellissima. Ho pensato: se la prendo io, finalmente dovranno ascoltarmi. Ma non sapevo suonarla. L’ho stretta troppo forte, si è rotta e ho sparpagliato i pezzi. Poi siete rimasti ad ascoltarmi. Abbiamo suonato insieme. Avrei potuto chiedervelo prima, invece di portarvi via la musica. Scusate.
 
-E allora, quel giorno, ho sentito la vostra canzone. Era la più bella che avessi mai sentito. E ho pensato: se la prendo io, finalmente tutti dovranno ascoltare me. Ma io non sapevo suonarla. L'ho stretta troppo forte, e si è rotta in tanti pezzi. Li ho sparpagliati dappertutto, e li ho scombinati. Scusate.
 
 **MAESTRO BATTUTA:**
 
-Grazie, Sbuffo. Ci vuole coraggio per dire tutto questo. Sai, giovane musicista, l'ultima volta Sbuffo ha fatto una domanda, e tu gli hai risposto. Credo che adesso ne abbia un'altra.
+Grazie per avercelo raccontato, Sbuffo. La musica possiamo condividerla. Non c’è bisogno di portarla via.
 
 *[AUDIO: Sbuffo suona sul suo flauto di Pan la stessa piccola domanda del capitolo della campanella: Do La Re (c_domanda_sbuffo), un po' più piano e più lenta.]*
 
@@ -100,11 +99,11 @@ Era un sì? Mi sembrava proprio un sì! Fffff!
 
 **MAESTRO BATTUTA:**
 
-Ti avevo promesso che avremmo trovato un posto per il vento. E un posto vuol dire uno strumento. Ma quale? Il pianoforte si suona con le dita. Il tamburo con le bacchette. Il flauto con la bocca e le dita. E tu, Sbuffo, non hai né mani né bocca.
+Hai già il tuo flauto di Pan, Sbuffo. Per questo concerto ho pensato a un altro strumento: uno che segua il tuo soffio, anche quando passa leggero.
 
 **SBUFFO:**
 
-Appunto. Io so solo soffiare.
+Basta anche un soffio leggero leggero?
 
 **MAESTRO BATTUTA:**
 
@@ -190,6 +189,100 @@ Sono un po' emozionato. Non ho mai fatto un concerto. Di solito i concerti li in
 
 ---
 
+
+Questa scena è un bonus condizionato nella regia: compare soltanto quando è
+presente l'evento `bonus:duet`. Tutte le sue righe richiedono lo stesso evento.
+
+**MAESTRO BATTUTA:**
+
+Prima del concerto, c'è una musica in più. Hai ritrovato una frase della nostra canzone: adesso puoi usarla per un piccolo duetto con Sbuffo. Vuoi provarlo? Premi Sì per suonare, oppure No per passare alla scelta dello strumento.
+
+*[INTERAZIONE — MODALITÀ SCELTA: Sì apre il ramo A del duetto; No apre il ramo B. Nessuna risposta sbagliata. Nel silenzio il Maestro aspetta.]*
+
+### Ramo A — Suoniamo ancora
+
+**MAESTRO BATTUTA:**
+
+Questa volta a te l'ocarina e a Sbuffo il flauto di Pan. Puoi scegliere qualunque nota, lunga o corta. Ascoltatevi e lasciate un po' di spazio anche all'altro. Non c'è una prova da superare.
+
+*[INTERAZIONE: Suono libero con l'ocarina sopra l'accompagnamento del duetto con Sbuffo, per la durata dell'accompagnamento. Nessun giudizio.]*
+
+**SBUFFO:**
+
+Che bello, c'è spazio anche per me! Posso risponderti! Prima pensavo che per farmi ascoltare dovessi soffiare più forte di tutti. Adesso basta una nota.
+
+### Ramo B — Teniamolo per un'altra volta
+
+**MAESTRO BATTUTA:**
+
+Va bene! Il nostro duetto ti aspetterà per un'altra volta. Adesso scegliamo lo strumento che suonerai nel concerto.
+
+*[CONVERGENZA: Dopo il duetto o il rinvio, tutti raggiungono la scelta dello strumento e il concerto originale.]*
+
+**SBUFFO:**
+
+Nelle percussioni mi avete lasciato cominciare. Da allora provo ad ascoltare anche fra uno sbuffo e l’altro.
+
+**SBUFFO:**
+
+Nelle percussioni mi avete proposto di seguirvi. Adesso, quando entro in orchestra, cerco il vostro tempo.
+
+**MAESTRO BATTUTA:**
+
+Con la campanella avevamo scelto di inventare un saluto. Vuoi provarlo anche con le campane a vento? Premi Sì per suonare ancora, oppure No per passare alla scelta del tuo strumento.
+
+*[INTERAZIONE: Bonus del saluto, disponibile solo dopo la scelta A della Scena 6 della campanella. Sì apre A; No apre B.]*
+
+### Ramo A — Un saluto di bambù
+
+**MAESTRO BATTUTA:**
+
+Adesso ogni dito fa risuonare un tubo di bambù. Puoi scegliere qualunque nota e tenerla quanto vuoi. Il saluto cambia voce: prova tu.
+
+*[INTERAZIONE: Suono libero con le campane di bambù sopra l’accompagnamento delle campane a vento. Nessun giudizio.]*
+
+**SBUFFO:**
+
+Legno, metallo... le voci cambiano, ma possiamo risponderci lo stesso.
+
+### Ramo B — Conserviamo il saluto
+
+**MAESTRO BATTUTA:**
+
+Lo terremo per un’altra volta. Adesso scegliamo lo strumento che suonerai con tutta l’orchestra.
+
+*[CONVERGENZA: Il bonus del saluto torna alla scelta dello strumento.]*
+
+**MAESTRO BATTUTA:**
+
+La campanella si ricorda il nostro nascondino! Vuoi cercarla ancora, prima del concerto? Premi Sì per cercarla, oppure No per scegliere subito il tuo strumento.
+
+*[INTERAZIONE: Bonus del nascondino, disponibile solo dopo la scelta B della Scena 6 della campanella. Sì apre A; No apre B.]*
+
+### Ramo A — Ritroviamo i rintocchi
+
+**MAESTRO BATTUTA:**
+
+Ascolta da dove arriva la campanella. Indice per sinistra, medio per destra. Sbuffo aspetta con noi, senza coprire il suo suono.
+
+*[INTERAZIONE: Rintocco a sinistra con domanda dopo l’ascolto. Due tentativi, poi si spiega il lato senza giudizio.]*
+
+*[INTERAZIONE: Rintocco a destra con la stessa regola.]*
+
+**SBUFFO:**
+
+Una volta cercavo i suoni per portarli via. Adesso li ritroviamo per suonare insieme.
+
+### Ramo B — Il concerto ci aspetta
+
+**MAESTRO BATTUTA:**
+
+Va bene. Lasciamo riposare la campanella e scegliamo il tuo strumento.
+
+*[CONVERGENZA: Anche questo bonus ritorna alla scelta dello strumento e al finale comune.]*
+
+---
+
 ## Scena 4 — Il tuo strumento
 
 **MAESTRO BATTUTA:**
@@ -212,7 +305,7 @@ Ottima scelta! Prova un momento il tuo strumento, per scaldare le dita. Al conce
 
 Signore e signori, pianoforte, percussioni, campanella, flauto, campane a vento... e il nostro giovane musicista! Il concerto comincia. Al mio segnale!
 
-*[AUDIO: TAC, TAC... TOC! e «Uno, due, tre... via!».]*
+*[AUDIO: TAC, TAC... TOC!, una battuta sola.]*
 
 *[INTERAZIONE: Suono libero nel concerto (`libero` lungo una canzone): l'orchestra suona tutta la canzone, otto battute, centro Fa, 100 battiti al minuto. Ogni strumento suona il suo pezzo nell'ordine della canzone, sopra la base di tutti. Le campane a vento di Sbuffo tintinnano piano alla fine di ogni frase, quando il pezzo di uno strumento finisce. Il bambino suona liberamente con lo strumento scelto per tutta la canzone: ogni nota suona e niente si valuta. La base non usa mai le note vietate (`docs/music/01-palette.md`), quindi qualunque nota del bambino sta bene.]*
 
@@ -254,7 +347,7 @@ Grazie, giovane musicista. Sei stato il primo a rispondermi, e il primo a suonar
 
 **MAESTRO BATTUTA:**
 
-Tutta la canzone adesso è nel tuo quaderno delle canzoni. Dal menu puoi tornare al concerto quando vuoi, scegliere uno strumento e suonare con tutti noi. E anche con Sbuffo, naturalmente. Grazie, giovane musicista. Senza di te, questa canzone sarebbe rimasta in pezzi.
+La canzone adesso la conosci anche tu. Quando vorrai tornare a suonarla, noi saremo qui. Grazie, giovane musicista. Senza di te, questa canzone sarebbe rimasta in pezzi.
 
 *[AUDIO: Il Maestro batte la bacchetta: TAC, TAC... TOC. L'orchestra suona l'ultimo accordo della canzone, lungo, e le campane a vento lo accompagnano mentre si spegne.]*
 

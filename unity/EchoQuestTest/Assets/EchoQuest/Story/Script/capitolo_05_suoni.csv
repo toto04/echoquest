@@ -1,18 +1,18 @@
 id,sezione,ramo,descrizione,dentro_battuta,file_audio,stato,riga_copione
-o00_sfx_01,o00,,"La sala della musica, piena di piccoli rumori: sedie che si spostano, un leggio, il pianoforte che prova una nota, il tamburo che dà un colpo leggero, la campanella che tintinna, il flauto che fa una scala che sale. Il Maestro batte la bacchetta sul leggio: TAC, TAC.",,,da trovare,29
-o00_sfx_02,o00,,"Silenzio. Poi tre colpetti leggeri sul vetro di una finestra: tic, tic, tic.",,,da trovare,39
-o00_sfx_03,o00,,"La finestra si apre piano. Un soffio leggero entra nella sala, senza far volare nessun foglio.",,,da trovare,45
-o01_sfx_01,o01,,"Rumori lontani, uno dopo l'altro: un soffio, una finestra che sbatte, dei fogli che volano, una porta che si chiude.",,,da trovare,67
-o01_sfx_02,o01,,"Sbuffo suona sul suo flauto di Pan la stessa piccola domanda del capitolo della campanella: Do La Re (c_domanda_sbuffo), un po' più piano e più lenta.",,,da trovare,79
-o01_sfx_03,o01,,"Un soffio felice gira tutto intorno all'ascoltatore, e questa volta non fa volare niente.",,,da trovare,95
-o02_sfx_01,o02,,"Le campane a vento di bambù suonano da sole, mosse da un soffio leggero: tanti tocchi di legno cavo, morbidi, che si accavallano. Più è lungo il tubo, più il suono è basso.",,,da trovare,115
-o02_sfx_02,o02,,"Sbuffo soffia. Le campane a vento suonano piene e felici, e il loro tintinnio si muove da sinistra a destra con il vento.",,,da trovare,135
-o03_sfx_01,o03,,Il pianoforte suona le battute 1 e 2 della canzone: la testa e il TA... TA-TA.,,,da trovare,153
-o03_sfx_02,o03,,"Le percussioni suonano il galoppo, battute 3 e 4.",,,da trovare,159
-o03_sfx_03,o03,,"La campanella suona la domanda e la risposta, battute 7 e 8.",,,da trovare,165
-o03_sfx_04,o03,,"Il flauto suona la testa a pieno fiato, battute 5 e 6.",,,da trovare,171
-o05_sfx_01,o05,,"TAC, TAC... TOC! e «Uno, due, tre... via!».",,,da trovare,215
-o05_sfx_02,o05,,"Un applauso grande e caldo. Dentro l'applauso, le campane a vento di Sbuffo tintinnano felici.",,,da trovare,231
-o99_sfx_01,o99,,"Le campane a vento suonano piano, mosse da un soffio leggero. Sotto, il flauto e il pianoforte ricordano la testa della canzone, molto piano.",,,da trovare,243
-o99_sfx_02,o99,,"Il vento esce piano dalla finestra. Le campane a vento suonano un'ultima volta, da sole.",,,da trovare,253
-o99_sfx_03,o99,,"Il Maestro batte la bacchetta: TAC, TAC... TOC. L'orchestra suona l'ultimo accordo della canzone, lungo, e le campane a vento lo accompagnano mentre si spegne.",,,da trovare,259
+o00_sfx_01,o00,,"La sala della musica, piena di piccoli rumori: sedie che si spostano, un leggio, il pianoforte che prova una nota, il tamburo che dà un colpo leggero, la campanella che tintinna, il flauto che fa una scala che sale. Il Maestro batte la bacchetta sul leggio: TAC, TAC.",,o00_sfx_01.wav,presente,29
+o00_sfx_02,o00,,"Silenzio. Poi tre colpetti leggeri sul vetro di una finestra: tic, tic, tic.",,o00_sfx_02.wav,presente,39
+o00_sfx_03,o00,,"La finestra si apre piano. Un soffio leggero entra nella sala, senza far volare nessun foglio.",,o00_sfx_03.wav,presente,45
+o01_sfx_01,o01,,"Rumori lontani, uno dopo l'altro: un soffio, una finestra che sbatte, dei fogli che volano, una porta che si chiude.",,o01_sfx_01.wav,presente,67
+o01_sfx_02,o01,,"Sbuffo suona sul suo flauto di Pan la stessa piccola domanda del capitolo della campanella: Do La Re (c_domanda_sbuffo), un po' più piano e più lenta.",,o01_sfx_02.wav,presente,78
+o01_sfx_03,o01,,"Un soffio felice gira tutto intorno all'ascoltatore, e questa volta non fa volare niente.",,o01_sfx_03.wav,presente,94
+o02_sfx_01,o02,,"Le campane a vento di bambù suonano da sole, mosse da un soffio leggero: tanti tocchi di legno cavo, morbidi, che si accavallano. Più è lungo il tubo, più il suono è basso.",,o02_sfx_01.wav,presente,114
+o02_sfx_02,o02,,"Sbuffo soffia. Le campane a vento suonano piene e felici, e il loro tintinnio si muove da sinistra a destra con il vento.",,o02_sfx_02.wav,presente,134
+o03_sfx_01,o03,,Il pianoforte suona le battute 1 e 2 della canzone: la testa e il TA... TA-TA.,,o03_sfx_01_acuto.wav o03_sfx_01_grave.wav,presente,152
+o03_sfx_02,o03,,"Le percussioni suonano il galoppo, battute 3 e 4.",,o03_sfx_02.wav,presente,158
+o03_sfx_03,o03,,"La campanella suona la domanda e la risposta, battute 7 e 8.",,o03_sfx_03.wav,presente,164
+o03_sfx_04,o03,,"Il flauto suona la testa a pieno fiato, battute 5 e 6.",,o03_sfx_04.wav,presente,170
+o05_sfx_01,o05,,"TAC, TAC... TOC!, una battuta sola.",,o05_sfx_01.wav,presente,308
+o05_sfx_02,o05,,"Un applauso grande e caldo. Dentro l'applauso, le campane a vento di Sbuffo tintinnano felici.",,o05_sfx_02.wav,presente,324
+o99_sfx_01,o99,,"Le campane a vento suonano piano, mosse da un soffio leggero. Sotto, il flauto e il pianoforte ricordano la testa della canzone, molto piano.",,o99_sfx_01.wav,presente,336
+o99_sfx_02,o99,,"Il vento esce piano dalla finestra. Le campane a vento suonano un'ultima volta, da sole.",,o99_sfx_02.wav,presente,346
+o99_sfx_03,o99,,"Il Maestro batte la bacchetta: TAC, TAC... TOC. L'orchestra suona l'ultimo accordo della canzone, lungo, e le campane a vento lo accompagnano mentre si spegne.",,o99_sfx_03.wav,presente,352

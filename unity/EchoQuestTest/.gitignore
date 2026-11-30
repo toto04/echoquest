@@ -51,6 +51,10 @@ crashlytics-build.properties
 /Assets/Plugins/Vosk.meta
 /Assets/StreamingAssets/Vosk/
 /Assets/StreamingAssets/Vosk.meta
-# (the Plugins and StreamingAssets folders hold only Vosk for now: drop these two lines when something else goes there)
-/Assets/Plugins.meta
-/Assets/StreamingAssets.meta
+
+# Pinned Steam Audio native libraries are required in fresh checkouts and builds.
+!/Assets/Plugins/SteamAudio/Binaries/**/*.so
+!/Assets/Plugins/SteamAudio/Binaries/**/*.dll
+!/Assets/Plugins/SteamAudio/Binaries/**/*.a
+!/Assets/Plugins/SteamAudio/Binaries/**/*.lib
+!/Assets/Plugins/SteamAudio/Binaries/**/*.dylib

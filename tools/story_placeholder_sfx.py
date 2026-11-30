@@ -51,7 +51,7 @@ ONLY, ONLY_SECTIONS = set(), set()
 for _arg in sys.argv[3:]:
     if re.fullmatch(r"[a-z]\d\d", _arg):
         ONLY_SECTIONS.add(_arg)
-    elif re.fullmatch(r"[a-z]\d\d_sfx_\d\d|x_\w+", _arg):
+    elif re.fullmatch(r"[a-z]\d\d_sfx_\d\d(_\w+)?|x_\w+", _arg):
         ONLY.add(_arg)
     else:
         ONLY.add(f"p00_sfx_{int(_arg):02d}")
@@ -157,24 +157,60 @@ def piano(freq, dur=2.0, vel=0.7, damp=None, cents=0.0, sag=0.0, wobble=0.0):
     return out
 
 
+_CLAPS = ["v_Clap_rr1", "v_Clap_rr2", "v_Clap_rr3", "v_Clap_rr4", "v_SoloClap_vl3"]
+_clap_turn = [0]
+
+
 def clap():
-    burst = []
-    for rep in range(3):  # a clap is a few very close bursts
-        burst += [random.uniform(-1, 1) * math.exp(-i / (0.004 * SR)) for i in range(int(0.006 * SR))]
-    burst += [random.uniform(-1, 1) * math.exp(-i / (0.03 * SR)) for i in range(int(0.12 * SR))]
-    return biquad(biquad(burst, "bp", 1400, 0.8), "hp", 400)
+    """A real hand clap (VCSL, CC0), a different recording each time so a row of claps is not robotic.
+    Playtest 2026-11-30: the synthesised clap did not sound like hands."""
+    name = _CLAPS[_clap_turn[0] % len(_CLAPS)]
+    _clap_turn[0] += 1
+    with wave.open(f"{MONO}/{name}.wav") as w:
+        data = array("h", w.readframes(w.getnframes()))
+    x = [v / 32768 for v in data]
+    peak = max(abs(v) for v in x) or 1.0
+    for i, v in enumerate(x):  # drop the silence before the attack
+        if abs(v) > 0.05 * peak:
+            x = x[max(0, i - 24):]
+            break
+    return fade([v * 0.9 / peak for v in x[: int(0.45 * SR)]], 0.0, 0.08)
+
+
+def wind_whistle(dur=2.0, f0=900.0, f1=1300.0, q=18.0, seed=3):
+    """Wind whistling through a gap: noise through a narrow resonance whose pitch drifts and swells,
+    as real wind does (playtest 2026-11-30: the pure tone whistle sounded like a strange "fiuu")."""
+    rnd = random.Random(seed)
+    n = int(dur * SR)
+    noise = [rnd.uniform(-1, 1) for _ in range(n)]
+    out = [0.0] * n
+    block = int(0.02 * SR)
+    y1 = y2 = 0.0
+    for start in range(0, n, block):
+        t = start / n
+        f = f0 + (f1 - f0) * t + 80 * math.sin(2 * math.pi * 0.7 * start / SR) + 40 * math.sin(2 * math.pi * 1.9 * start / SR + 1)
+        w0 = 2 * math.pi * f / SR
+        alpha = math.sin(w0) / (2 * q)
+        b0, a0, a1, a2 = alpha, 1 + alpha, -2 * math.cos(w0), 1 - alpha
+        for i in range(start, min(n, start + block)):
+            x = noise[i]
+            y = (b0 * x - b0 * (noise[i - 2] if i >= 2 else 0.0) - a1 * y1 - a2 * y2) / a0
+            y2, y1 = y1, y
+            out[i] = y
+    env = [math.sin(math.pi * i / n) ** 1.2 * (0.75 + 0.25 * math.sin(2 * math.pi * 0.9 * i / SR)) for i in range(n)]
+    peak = max(abs(v) for v in out) or 1.0
+    return [o * e / peak for o, e in zip(out, env)]
+
+
+def wind(dur, start=0.0, bright=2400, seed=1):
+    """A real wind (the Sonniss storm) with its body and its hiss: brighter and fuller than before."""
+    x = load("storm", start, start + dur)
+    return biquad(biquad(x, "lp", bright), "hp", 90)
 
 
 def whistle(dur=0.9, f0=1700, f1=800):
-    n = int(dur * SR)
-    out, ph = [], 0.0
-    for i in range(n):
-        t = i / n
-        f = f0 + (f1 - f0) * t + 25 * math.sin(2 * math.pi * 6 * i / SR)
-        ph += 2 * math.pi * f / SR
-        env = math.sin(math.pi * t) ** 1.5
-        out.append(env * (0.6 * math.sin(ph) + 0.08 * random.uniform(-1, 1)))
-    return out
+    """Kept for the old cues; new wind uses wind_whistle."""
+    return wind_whistle(dur, min(f0, f1), max(f0, f1), seed=int(f0))
 
 
 def normalize(x, peak_db=-3.0):
@@ -204,16 +240,28 @@ def save(name, x, peak_db=-3.0):
 
 
 def tom(vel=0.8):
-    """A floor tom: BUM."""
-    n = int(0.6 * SR)
-    out, ph = [], 0.0
-    for i in range(n):
-        t = i / SR
-        f = 70 + 60 * math.exp(-t / 0.05)
-        ph += 2 * math.pi * f / SR
-        out.append(vel * math.exp(-t / 0.22) * math.sin(ph))
-    hit = biquad([random.uniform(-1, 1) * math.exp(-i / (0.02 * SR)) for i in range(int(0.08 * SR))], "lp", 900)
-    return mix(out, hit, 0, 0.5 * vel)
+    """A real drum stroke (a VCSL timpani hit, CC0), short: playtest 2026-11-30, the synthesised tom did not
+    sound like a drum."""
+    x = cached(lambda name: onset_trimmed_early(load(name)), "v_Timpani3_Hit_v3_rr1_Sum")
+    x = fade(x[: int(0.7 * SR)], 0.0, 0.25)
+    peak = max(abs(v) for v in x) or 1.0
+    return [v * vel / peak for v in x]
+
+
+def bum(vel=0.9):
+    """BUM: the big concert bass drum (VCSL, CC0)."""
+    x = cached(lambda name: onset_trimmed_early(load(name)), "v_bassdrum_hit_f")
+    x = fade(x[: int(1.4 * SR)], 0.0, 0.6)
+    peak = max(abs(v) for v in x) or 1.0
+    return [v * vel / peak for v in x]
+
+
+def onset_trimmed_early(x, threshold=0.02):
+    peak = max(abs(v) for v in x) or 1.0
+    for i, v in enumerate(x):
+        if abs(v) > threshold * peak:
+            return x[max(0, i - 48):]
+    return x
 
 
 def campanella(note="A5", vel=0.5, dur=2.5):
@@ -226,23 +274,35 @@ def campanella(note="A5", vel=0.5, dur=2.5):
 BELL_NOTES = {"F": ("A5", "C6"), "Dm7": ("A5", "C6"), "Bb": ("F5", "D5"), "Csus4": ("F5", "C6"), "Gm7": ("F5", "D5")}
 
 
+# The flute of the whole story is an ocarina (VCSL, CC0): playtest 2026-11-30, the recorder was too high and harsh.
+OCARINA = [("v_StdOcarina_Sus_D4", 293.66), ("v_StdOcarina_Sus_E4", 329.63), ("v_StdOcarina_Sus_A4", 440.0),
+           ("v_StdOcarina_Sus_C5", 523.25)]
+_OCARINA_CACHE = {}
+
+
+def ocarina(freq, dur, level=0.09, staccato=False):
+    """One ocarina note `dur` seconds long, soft (RMS about `level`), a little darker than the raw recording.
+    staccato = cut short, as if out of breath."""
+    name, base = min(OCARINA, key=lambda s: abs(math.log(freq / s[1])))
+    if name not in _OCARINA_CACHE:
+        raw = load(name)
+        peak = max(abs(v) for v in raw) or 1.0
+        start = next((i for i, v in enumerate(raw) if abs(v) > 0.03 * peak), 0)
+        _OCARINA_CACHE[name] = raw[start:]
+    src, ratio = _OCARINA_CACHE[name], freq / base
+    length = 0.13 if staccato else dur
+    n = min(int((length + 0.15) * SR), int((len(src) - 2) / ratio))
+    x = [src[int(i * ratio)] + (src[int(i * ratio) + 1] - src[int(i * ratio)]) * (i * ratio - int(i * ratio)) for i in range(n)]
+    x = biquad(x, "lp", 2600)
+    x = fade(x, 0.04 if not staccato else 0.01, 0.05 if staccato else 0.15)
+    rms = math.sqrt(sum(v * v for v in x[: int(0.3 * SR)]) / max(1, min(len(x), int(0.3 * SR))))
+    gain = min(level / max(rms, 1e-9), 0.85 / max(abs(v) for v in x))
+    return [v * gain for v in x]
+
+
 def flute(freq, dur, vel=0.5, breath=0.08):
-    """A flute-like tone: soft attack, gentle vibrato, a little breath noise."""
-    n = int(dur * SR)
-    out, ph = [], 0.0
-    attack, release = 0.07, min(0.15, dur / 3)
-    env = []
-    for i in range(n):
-        t = i / SR
-        vib = 12 * math.sin(2 * math.pi * 5.2 * t) * min(1.0, max(0.0, (t - 0.25) / 0.3))
-        ph += 2 * math.pi * freq * 2 ** (vib / 1200) / SR
-        e = min(1.0, t / attack) * min(1.0, max(0.0, (dur - t) / release))
-        env.append(e)
-        out.append(vel * e * (math.sin(ph) + 0.22 * math.sin(2 * ph) + 0.1 * math.sin(3 * ph) + 0.04 * math.sin(4 * ph)))
-    air = biquad([random.uniform(-1, 1) for _ in range(n)], "bp", min(freq * 2, 8000), 2.0)
-    for i in range(n):
-        out[i] += breath * vel * env[i] * air[i]
-    return out
+    """The orchestra's flute in the prologue and the first chapter: the same ocarina as chapter 4."""
+    return ocarina(freq, dur, level=0.13 * vel)
 
 
 _CACHE = {}
@@ -395,14 +455,18 @@ if wanted(6):
     mix(x, flute(NOTE["C5"], 1.6, 0.6), 0.0, 0.6)
     save(cue(6), x, -3)
 
-if wanted(7):  # one clap in a big room (the reverb comes from Unity). MISSING: footsteps.
-    save(cue(7), mix(silence(1.0), clap(), 0.05), -4)
+if wanted(7):  # steps in a big room, then one clap that rings a little (the reverb comes from Unity)
+    x = silence(2.4)
+    for k, t in enumerate((0.0, 0.55, 1.1, 1.65)):  # footsteps on the wooden stage (Kenney, CC0)
+        mix(x, load(f"k_footstep_wood_{k:03d}"), t, 0.8)
+    mix(x, clap(), 2.4)
+    save(cue(7), x + silence(0.8), -4)
 if wanted(8):  # two claps
     save(cue(8), mix(mix(silence(1.4), clap(), 0.05), clap(), 0.6), -4)
 
 # "C'è chi fa bum bum / din din / suoni delicati / tutti insieme".
 if wanted(9):
-    save(cue(9), mix(mix(silence(1.4), tom(0.9), 0.0), tom(0.9), 0.5), -3)  # BUM, BUM
+    save(cue(9), mix(mix(silence(2.2), bum(0.9), 0.0), bum(0.9), 0.7), -3)  # BUM, BUM: the bass drum
 if wanted(10):
     save(cue(10), mix(mix(silence(3.0), campanella("C6", 0.5), 0.0), campanella("A5", 0.5), 0.6), -6)  # DIN, DIN (campanella)
 if wanted(11):
@@ -452,8 +516,9 @@ if wanted(17):
     save(cue(17), fade(x[:int(length * SR)], 0, 2.0), -3)
 
 if wanted(18):  # a gust of wind crosses the room, light at first, then more insistent (never deafening)
-    storm = biquad(biquad(load("storm", 0.0, 8.0), "lp", 1200), "hp", 120)
-    save(cue(18), fade(ramp(storm, 0.15, 0.7), 2.5, 1.2), -6)
+    x = ramp(wind(8.0, 0.0), 0.2, 0.9)
+    mix(x, wind_whistle(4.0, 700, 1100, seed=18), 3.6, 0.18)
+    save(cue(18), fade(x, 2.0, 1.2), -4)
 if wanted(19):  # FFFF... a door bangs softly, papers flutter
     x = mix(silence(2.6), load("whoosh"), 0.0)
     mix(x, fade(load("woodhit30", 1.9, 3.4), 0.003, 0.6), 0.55, 0.35)
@@ -471,11 +536,11 @@ if wanted(21):  # the piano tries the theme: two wrong notes, a stuck key, a pau
     # Also loops under the narrator ("la canzone continua, ma non è più la stessa").
     save(cue(21), mix(silence(BAR + 2.8), broken_theme(1.0)), -6)
 if wanted(22):  # musical silence, only a light wind (loopable bed)
-    bed = biquad(biquad(load("storm", 8.0, 16.0), "lp", 600), "hp", 100)
-    save(cue(22), fade(bed, 1.0, 1.0), -14)
-if wanted(23):  # the wind leaves quickly, a last whistle
-    x = mix(silence(2.0), load("whoosh"), 0.0)
-    mix(x, whistle(), 0.45, 0.25)
+    bed = wind(8.0, 8.0, bright=1400)
+    save(cue(22), fade(bed, 1.0, 1.0), -11)
+if wanted(23):  # the wind leaves quickly: a gust that goes away, whistling in the door as it passes
+    x = fade(wind(3.0, 2.0, bright=3000), 0.05, 1.6)
+    mix(x, wind_whistle(1.8, 1100, 800, seed=23), 0.4, 0.22)
     save(cue(23), fade(x, 0, 0.6), -4)
 
 
@@ -558,6 +623,14 @@ def one_breath(k=2, speed=1.0, gain=1.0):
     return [v * gain for v in x]
 
 
+def interaction_voice(name):
+    """A recorded line from Audio/Interazioni as mono 48 kHz samples (used inside sound cues)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", __file__.rsplit("/tools/", 1)[0] +
+                          f"/unity/EchoQuestTest/Assets/EchoQuest/Story/Audio/Interazioni/{name}.wav",
+                          "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], check=True, capture_output=True).stdout
+    return [v / 32768 for v in array("h", raw)]
+
+
 def blip(freq, dur=0.22, vel=0.5):
     """A neutral, soft signal tone (not an instrument)."""
     n = int(dur * SR)
@@ -608,7 +681,12 @@ if wanted1(14):  # TA... TA... TA: three slow, regular claps
 if wanted1(15):
     save(cue1(15), steps([0.0, 0.9, 1.8]), -4)  # TUM... TUM... TUM: three slow steps
 if wanted1(16):
-    save(cue1(16), steps([0.24 * k for k in range(9)]), -4)  # running: faster steps
+    # running across the wooden stage of the room: quick, heavy steps, cloth and a short breath
+    x = steps([0.19 * k for k in range(12)], vel=1.0)
+    for k in range(0, 12, 3):
+        mix(x, load(f"k_cloth{1 + k // 3 % 4}"), 0.19 * k, 0.35)
+    mix(x, one_breath(1, 1.2, 0.35), 0.4)
+    save(cue1(16), x, -3)
 if wanted1(18):  # the Maestro's rhythm, then the piano imitates it on the index note D4, as the child just did
     x = tac_tac_toc() + silence(1.6)
     mix(x, phrase([(0.0, "D4", 0.15), (0.32, "D4", 0.15), (0.95, "D4", 0.35)], 0.6, 0.9), 1.8)  # short, so it doesn't ring under the voice
@@ -619,8 +697,8 @@ if wanted1(20):  # a breath of wind far away (the same storm as Sbuffo in the pr
     x = fade(biquad(load("storm", 4.0, 8.0), "lp", 900), 1.0, 1.5)
     mix(x, load("k_creak1"), 1.6, 0.6)
     save(cue1(20), x, -8)
-if wanted1(21):  # the wind blows a few more seconds, then calms down
-    save(cue1(21), fade(ramp(biquad(load("storm", 9.0, 14.0), "lp", 800), 0.8, 0.1), 0.6, 2.0), -8)
+if wanted1(21):  # the wind calms down (not a new gust: playtest 2026-11-30, too many of Sbuffo's breaths in a row)
+    save(cue1(21), fade(ramp(wind(2.5, 9.0, bright=900), 0.5, 0.0), 0.0, 1.2), -14)
 if wanted1(22):  # the Maestro sighs once: a single, slowed-down exhale
     sigh = fade(load("pant", 3.86, 4.62), 0.04, 0.35)  # only the exhale of one breath
     save(cue1(22), biquad(resample(sigh, 0.85), "lp", 3000) + silence(0.2), -12)
@@ -634,12 +712,15 @@ if wanted1(24):  # the piano tries again and again, hesitating more each time; t
     save(cue1(24), x + silence(0.4), -4)
 if wanted1(25):  # two quick steps towards the door, then a stop
     save(cue1(25), steps([0.0, 0.3], vel=1.0), -4)
-if wanted1(26):  # starts running, stumbles after two steps and stops, out of breath
-    x = steps([0.0, 0.22, 0.44])
-    mix(x, load("k_cloth3"), 0.5, 0.8)
-    mix(x, load("k_impactSoft_medium_000"), 0.6, 0.8)
-    mix(x, load("k_footstep_wood_003"), 0.95, 0.6)
-    mix(x, one_breath(4, 1.0, 0.5), 1.2)
+if wanted1(26):  # starts running, trips over his own feet: a scuff, a stumble, a bump, "Ops!", a breath
+    x = steps([0.0, 0.19, 0.38, 0.57], vel=1.0)
+    mix(x, load("k_cloth3"), 0.62, 0.9)
+    mix(x, biquad([random.uniform(-1, 1) * math.exp(-i / (0.08 * SR)) for i in range(int(0.3 * SR))], "lp", 1800), 0.66, 0.5)  # the scuff
+    mix(x, load("k_footstep_wood_003"), 0.8, 1.0)
+    mix(x, load("k_footstep_wood_001"), 0.92, 0.9)
+    mix(x, fade(load("woodhit30", 1.9, 2.6), 0.003, 0.3), 1.05, 0.45)  # a bump on the stage
+    mix(x, interaction_voice("eq_s01_extra_24_ops"), 1.15, 0.9)
+    mix(x, one_breath(4, 1.0, 0.4), 2.1)
     save(cue1(26), x + silence(0.2), -4)
 if wanted1(27):
     save(cue1(27), phrase([(0.0, "F4"), (0.6, "A4")], 0.4, 2.0), -6)  # two soft, encouraging notes
@@ -660,11 +741,11 @@ if wanted1(32):  # the sounds stop, a short silence
     save(cue1(32), mix(silence(1.2), phrase([(0.0, "D4", 0.08), (0.0, "F4", 0.08)], 0.4, 0.4)), -12)
 if wanted1(33):
     save(cue1(33), phrase([(0.0, "F4"), (0.5, "A4"), (1.0, "C5")], 0.4, 1.6), -6)  # three sweet notes
-if wanted1(11):  # four little, well separated neutral signals (not instruments yet), on the four button pitches
-    x = silence(3.6)
+if wanted1(11):  # the four buttons, one after the other: index, middle, ring and little finger, each its piano note
+    x = silence(4.4)                 # (playtest 2026-11-30: the neutral beeps did not say what they were)
     for k, n in enumerate(BUTTONS):
-        mix(x, blip(NOTE[n]), k * 0.9)
-    save(cue1(11), x, -8)
+        mix(x, piano(NOTE[n], 1.0, 0.6, damp=0.5), k * 0.9)
+    save(cue1(11), x, -6)
 if wanted1(34):  # the piano in the distance tries the song and stops before the last note
     save(cue1(34), biquad(stolen_try(0.6, 0.45), "lp", 2000) + silence(0.4), -8)
 if wanted1(35):  # memory of the full song, a pause, then the live piano without the last note
@@ -803,9 +884,11 @@ for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):
         if selected(name):
             save(name, fade(key_note(register, letter, 4.0, held=True), 0, 0.3), -4)
 
-if selected(cue2(1)):  # the last soft notes of Scene 1; one of them stays in the air and fades
-    x = phrase([(0.0, "D4", 0.5), (0.5, "F4", 0.6)], 0.35, 1.2)
-    mix(x, piano(NOTE["A4"], 5.0, 0.4), 1.0)
+if selected(cue2(1)):  # the piano, a little out of tune (Sbuffo shook it): two soft notes, the last one rings and wavers
+    x = silence(6.2)
+    mix(x, piano(NOTE["D4"], 1.2, 0.35, damp=0.5, cents=-25, wobble=10), 0.0)
+    mix(x, piano(NOTE["F4"], 1.2, 0.35, damp=0.6, cents=30, wobble=14), 0.5)
+    mix(x, piano(NOTE["A4"], 5.0, 0.4, cents=-20, sag=-35, wobble=18), 1.0)
     save(cue2(1), fade(x, 0, 2.5), -8)
 if selected(cue2(2)):  # two playful notes, F4 A4: hello (spec s2_saluto)
     save(cue2(2), music.render(SPECS["s2_saluto"], tail=1.0)[: int(1.6 * SR)], -6)
@@ -885,12 +968,9 @@ if selected(cue3(2)):  # Sbuffo's signature: intro_sbuffo (pan flute C A D, vill
     save(cue3(2), x, -4)
 kit = baton_kit() if any(selected(n) for n in (cue3(4), "x_s03_toc")) else None
 if selected(cue3(4)):
-    # the count-in: TAC, TAC... TOC, then "uno, due, tre... via!" on beats 1-4 of the second bar
-    # (the recorded words fall at 0.04, 0.65, 1.2 and 1.8 s: on the beat at 100 BPM). Exactly two
-    # bars long, so the battle loop starts on the next downbeat.
-    x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(2 * BAR * SR)]
-    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
-    x = x[: int(2 * BAR * SR)]
+    # the count-in: TAC, TAC... TOC, exactly one bar, so the battle loop starts on the next downbeat.
+    # (Playtest 2026-11-30: no "uno, due, tre... via!" after it; the baton alone says "we start".)
+    x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(BAR * SR)]  # TAC, TAC... TOC only: one bar (playtest 2026-11-30)
     save_fixed(cue3(4), x, 0.8 / max(abs(v) for v in x))
 if selected("x_s03_toc"):  # the turn cue: one TOC on beat 4
     save_fixed("x_s03_toc", music.render(SPECS["turn_cue"], kit=kit, tail=0.3), 0.7)
@@ -923,8 +1003,8 @@ for register in CHOSEN:
     if selected(f"{cue3(3)}_{register}"):  # the first phrase alone, without the backing: TA... TA-TA
         save(f"{cue3(3)}_{register}", music.render(SPECS["sfida_piano_r1"], register, tail=1.2), -4)
     if selected(f"{cue3(5)}_{register}"):  # victory: the fanfare, then the reprise with the F back (centre F)
-        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
-        mix(x, music.render(SPECS["reprise_piano"], register, tail=2.5), 2 * BAR)
+        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(BAR * SR)]
+        mix(x, music.render(SPECS["reprise_piano"], register, tail=2.5), BAR)
         save(f"{cue3(5)}_{register}", fade(x, 0, 1.5), -3)
 if selected(cue3(6)):  # Sbuffo goes away; his three notes come back softly, almost kind (C6 A5 D5)
     x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 250), 0.1, 1.5)
@@ -949,29 +1029,26 @@ for register in CHOSEN:
         save_fixed(f"x_s04_libero_{register}", fade(x, 0, 1.0), 0.42 / max(abs(v) for v in x))
 if selected(cue4(2)):  # a light bell joins the piano for a moment
     save(cue4(2), music.render(SPECS["s4_campanella"], tail=1.5), -8)
-if selected(cue4(3)):  # a small comic piano fanfare
-    save(cue4(3), music.render(SPECS["s4_fanfara_comica"], tail=1.2), -4)
-if selected(cue4(4)):  # applause: regular, then too fast, then out of time and it stops
-    times, t, gap = [], 0.0, 0.32
-    for k in range(18):
-        times.append(t)
-        gap = gap * (0.86 if k > 5 else 1.0)
-        t += max(0.07, gap) + (random.uniform(-0.04, 0.06) if k > 11 else 0)
-    x = silence(t + 0.6)
+if selected(cue4(3)):  # the "diploma": a bright little ta-dà on the piano and the bell (playtest 2026-11-30)
+    x = phrase([(0.0, "C4", 0.12), (0.16, "F4", 0.12), (0.32, "A4", None), (0.32, "C5", None), (0.32, "F3", None)], 0.6, 1.8)
+    mix(x, campanella("F5", 0.5, 2.0), 0.32)
+    mix(x, campanella("C6", 0.35, 2.0), 0.34)
+    save(cue4(3), fade(x, 0, 0.8), -4)
+if selected(cue4(4)):  # a short applause that speeds up and gets lost (playtest 2026-11-30: it was too long)
+    times = [0.0, 0.32, 0.64, 0.9, 1.1, 1.26, 1.38, 1.47, 1.6]
+    x = silence(times[-1] + 0.6)
     for k, tt in enumerate(times):
-        mix(x, clap(), tt, 0.9 if k < 12 else 0.7)
+        mix(x, clap(), tt, 0.9 if k < 6 else 0.7)
     save(cue4(4), x, -6)
 if selected(cue4(5)):  # a light breath of wind moves in the room again
     save(cue4(5), fade(biquad(load("storm", 6.0, 10.0), "lp", 900), 1.2, 1.5), -10)
 if selected(cue4(6)):  # a long blow, then a small funny puff of air
     x = fade(biquad(load("whoosh", 0.0, 2.6), "hp", 200), 0.2, 0.6)
     puff = [random.uniform(-1, 1) * math.exp(-i / (0.04 * SR)) for i in range(int(0.25 * SR))]
-    mix(x, biquad(puff, "bp", 700, 1.2), 2.7, 1.2)
-    mix(x, music.synth.slide_whistle(900, 450, 0.35, 0.25), 2.75)
+    mix(x, biquad(puff, "bp", 700, 1.2), 2.7, 1.2)   # a blow and a puff, no whistle (playtest 2026-11-30)
     save(cue4(6), x + silence(0.3), -6)
-if selected(cue4(7)):  # the wind goes away, leaving a whistle that slowly fades
-    x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 250), 0.1, 1.5)
-    mix(x, fade(whistle(2.4, 1500, 900), 0.2, 1.6), 0.8, 0.25)
+if selected(cue4(7)):  # the wind goes away: a blow that fades (Sbuffo blows, he does not whistle)
+    x = fade(biquad(load("whoosh", 0.0, 3.0), "hp", 200), 0.1, 1.8)
     save(cue4(7), x + silence(0.4), -7)
 if selected(cue4(8)):
     save(cue4(8), tac_tac_toc(), -3)  # TAC, TAC... TOC!
@@ -1244,14 +1321,14 @@ for register in CHOSEN:
         mix(x, rhythm_hits([0.0, 0.9, 1.15, 2.9, 3.35], 0.7), len(x) / SR + 0.3)
         save(f"{ct(0, 1)}_{register}", x, -6)
     if selected(f"{ct(5, 1)}_{register}"):  # fanfare, then the song up to the gallop, Sbuffo's cell softly at the end
-        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
+        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(BAR * SR)]
         rep = song([0, 1, 2, 3], register, tail=2.5)
         bed_gain = .3 / max(abs(v) for v in rep)
         rep = [v * bed_gain for v in rep]
         mix(rep, gallop_on_drums(), 2 * BAR)
         for t, n, d in ((3 * BAR + 4 * EIGHTH, "C6", 0.3), (3 * BAR + 5 * EIGHTH, "A5", 0.3), (3 * BAR + 6 * EIGHTH, "D5", 0.9)):
             mix(rep, music.synth.pan_flute(NOTE[n], d, 0.3), t)
-        mix(x, rep, 2 * BAR)
+        mix(x, rep, BAR)
         save(f"{ct(5, 1)}_{register}", fade(x, 0, 1.5), -3)
     if selected(f"t99_sfx_01_{register}"):  # a calm, regular drum under the song up to the gallop
         x = song([0, 1, 2, 3], register, tail=2.5)
@@ -1347,9 +1424,7 @@ if selected(ct(4, 1)):  # the wind comes back from far away, then Sbuffo's signa
     save(ct(4, 1), x, -4)
 if selected(ct(4, 4)):  # the count-in, two bars exactly, as in Scene 3
     kit = baton_kit()
-    x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(2 * BAR * SR)]
-    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
-    x = x[: int(2 * BAR * SR)]
+    x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(BAR * SR)]  # TAC, TAC... TOC only: one bar (playtest 2026-11-30)
     save_fixed(ct(4, 4), x, 0.8 / max(abs(v) for v in x))
 if selected(ct(4, 5)):  # the bass walks from D down to F on the exchange boundary: the music comes home
     x = silence(BAR + 1.0)
@@ -1404,13 +1479,13 @@ for register in CHOSEN:
         x = x + silence(0.4) + q + question
         save(f"{cc(0, 1)}_{register}", x, -6)
     if selected(f"{cc(5, 3)}_{register}"):  # fanfare, then the song with the bell's question and, at last, its answer
-        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
+        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(BAR * SR)]
         rep = song([0, 1, 6, 7], register, tail=2.5)
         bed_gain = .3 / max(abs(v) for v in rep)
         rep = [v * bed_gain for v in rep]
         mix(rep, call_with(SPECS_C["c_domanda_rubata"], REG_C, campana, vel=0.8), 2 * BAR)
         mix(rep, call_with(SPECS_C["c_risposta_rubata"], REG_C, campana, vel=0.8), 3 * BAR)
-        mix(x, rep, 2 * BAR)
+        mix(x, rep, BAR)
         save(f"{cc(5, 3)}_{register}", fade(x, 0, 1.5), -3)
     if selected(f"c99_sfx_01_{register}"):
         x = song([0, 1, 6, 7], register, tail=2.5)
@@ -1471,9 +1546,7 @@ if selected(cc(5, 1)):  # the wind arrives from the right and goes round the lis
     save(cc(5, 1), x, -4)
 if selected(cc(5, 2)):  # the count-in, two bars exactly
     kit = baton_kit()
-    x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(2 * BAR * SR)]
-    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
-    x = x[: int(2 * BAR * SR)]
+    x = music.render(SPECS["count_in"], kit=kit, tail=0.0)[: int(BAR * SR)]  # TAC, TAC... TOC only: one bar (playtest 2026-11-30)
     save_fixed(cc(5, 2), x, 0.8 / max(abs(v) for v in x))
 if selected(cc(5, 4)) or selected("x_c05_domanda_sbuffo"):  # Sbuffo's small question on his pan flute: C A D
     x = music.render(SPECS_C["c_domanda_sbuffo"], "normale", tail=1.5)
@@ -1531,9 +1604,6 @@ if selected("x_c05_applauso"):  # a very soft applause, "so as not to wake anyon
 SPECS_F = music.load_specs(__file__.rsplit("/tools/", 1)[0] + "/music/library/capitolo_04_flauto.yaml")
 SPECS_O = music.load_specs(__file__.rsplit("/tools/", 1)[0] + "/music/library/capitolo_05_concerto.yaml")
 REG_F = "normale"  # the flute plays the buttons in the normal register, D4-C5
-# A real baroque tenor recorder (VCSL, CC0), sustained notes, tuned to the button pitches.
-RECORDER = [("v_TenRecorder_Sus_D4_rr1_Main", NOTE["D4"]), ("v_TenRecorder_Sus_E4_rr1_Main", NOTE["E4"]),
-            ("v_TenRecorder_Sus_A4_rr1_Main", NOTE["A4"]), ("v_TenRecorder_Sus_C5_rr1_Main", NOTE["C5"])]
 # Sbuffo's bamboo wind chimes: a wooden balafon (VCSL, CC0), soft mallet, tuned to D3 F3 A3 C4 and an octave up.
 BALAFON = [("v_EthnicXylo_softM_F3_vl2_rr1_Mid", NOTE["F3"]), ("v_EthnicXylo_softM_C4_vl2_rr1_Mid", NOTE["C4"]),
            ("v_EthnicXylo_softM_F4_vl2_rr1_Mid", NOTE["F4"]), ("v_EthnicXylo_softM_C5_vl2_rr1_Mid", NOTE["C5"])]
@@ -1553,19 +1623,9 @@ def closest(samples, freq):
 
 
 def flauto(note, dur=1.0, vel=0.7, staccato=False):
-    """The flute (a real recorder), `dur` seconds long; staccato = a note cut short, as if out of breath.
-    A slow-attack sound gets a tiny key 'tic' on its onset (the report: slow attacks need a transient)."""
-    f = NOTE[note]
-    name, base = closest(RECORDER, f)
-    x = pitched(cached(lambda n: onset_trimmed(load(n), 0.03), name), f / base)
-    length = 0.13 if staccato else dur
-    x = x[: int((length + 0.12) * SR)]
-    x = fade(x, 0.004, 0.05 if staccato else 0.12)
-    rms = math.sqrt(sum(v * v for v in x[: int(0.3 * SR)]) / max(1, min(len(x), int(0.3 * SR))))
-    gain = min(0.22 * vel / max(rms, 1e-9), 0.85 / max(abs(v) for v in x))
-    x = [v * gain for v in x]
-    mix(x, [v * 0.12 * vel for v in load("k_impactWood_light_002")[: int(0.03 * SR)]], 0.0)
-    return x
+    """The flute of chapter 4: an ocarina, soft and round (playtest 2026-11-30: the recorder was too high, harsh and
+    loud, and a held note never fades like the piano, so it has to sit lower in the mix)."""
+    return ocarina(NOTE[note], dur, level=0.09 * vel, staccato=staccato)
 
 
 def flute_notes(bars, register=REG_F, staccato=False, vel=0.75, start_bar=0):
@@ -1668,17 +1728,17 @@ for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):  # the
 head = SPECS_F["f_testa"]["bars"]
 if selected("x_f02_senza_fiato") or selected(cf(0, 2)) or selected(cf(2, 1)):
     breathless = flute_call(head, staccato=True, tail=0.6)
-    save_call("x_f02_senza_fiato", breathless, gain=0.8)
+    save_call("x_f02_senza_fiato", breathless, gain=0.4)
     save(cf(0, 2), breathless, -5)
 if selected("x_f02_con_fiato") or selected(cf(2, 1)):
     legato = flute_call(head, tail=1.0)
-    save_call("x_f02_con_fiato", legato, gain=0.8)
+    save_call("x_f02_con_fiato", legato, gain=0.4)
     if selected(cf(2, 1)):  # the head without breath, a pause, then with it
         save(cf(2, 1), flute_call(head, staccato=True, tail=0.6) + silence(0.8) + legato, -5)
 for sid, name in (("f_soffio", "x_f02_soffio"), ("f_piuma", "x_f02_piuma"), ("f_testa", "x_f03_testa"), ("f_tata", "x_f03_tata"),
                   ("f_r1", "x_f04_r1"), ("f_r2", "x_f04_r2"), ("f_r3", "x_f04_r3"), ("f_un_fiato", "x_f05_un_fiato")):
     if selected(name):
-        save_call(name, flute_call(SPECS_F[sid]["bars"]), gain=0.8)
+        save_call(name, flute_call(SPECS_F[sid]["bars"]), gain=0.4)  # held notes: softer than the struck instruments
 for register in CHOSEN:
     if selected(f"{cf(0, 1)}_{register}"):  # the song with the pieces won back; at bars 5-6 only the breathless flute, then nothing
         x = song([0, 1, 2, 3], register, tail=0.3)
@@ -1689,11 +1749,11 @@ for register in CHOSEN:
         x = fade(x, 0, 0.05) + flute_call(head, staccato=True, tail=0.3) + silence(0.6)
         save(f"{cf(0, 1)}_{register}", x, -5)
     if selected(f"{cf(4, 5)}_{register}"):  # fanfare, then for the first time the whole song; Sbuffo's notes return, long
-        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(2 * BAR * SR)]
+        x = music.render(SPECS["fanfare_win_piano"], tail=0.0)[: int(BAR * SR)]
         rep = orchestra_song(register)
         for t, n, d in ((7 * BAR + 4 * EIGHTH, "C6", 0.6), (7 * BAR + 5.5 * EIGHTH, "A5", 0.6), (7 * BAR + 7 * EIGHTH, "D5", 1.6)):
             mix(rep, music.synth.pan_flute(NOTE[n], d, 0.25), t)
-        mix(x, rep, 2 * BAR)
+        mix(x, rep, BAR)
         save(f"{cf(4, 5)}_{register}", fade(x, 0, 1.5), -3)
 if selected(cf(0, 3)):  # far away, a small whistle of wind, then nothing
     x = biquad(whistle(1.1, 1500, 900), "lp", 2000)
@@ -1733,9 +1793,7 @@ if selected(cf(4, 1)):  # the wind goes round the listener, then Sbuffo's signat
 if selected(cf(4, 2)):  # Sbuffo plays his signature on the pan flute: C A D, breathy and a little shaky
     save(cf(4, 2), music.render(SPECS_C["c_domanda_sbuffo"], "normale", tail=1.5), -6)
 if selected(cf(4, 3)):  # the count-in, two bars exactly; the duel's loop starts when it ends
-    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(2 * BAR * SR)]
-    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
-    x = x[: int(2 * BAR * SR)]
+    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(BAR * SR)]  # TAC, TAC... TOC only: one bar (playtest 2026-11-30)
     save_fixed(cf(4, 3), x, 0.8 / max(abs(v) for v in x))
 if selected(cf(4, 4)):  # one bar: the bass walks home from D to F (the new loop starts right after it)
     x = silence(BAR + 0.3)
@@ -1848,11 +1906,9 @@ if any(selected(n) for n in (co(3, 3), "x_o03_campanella")):
 if any(selected(n) for n in (co(3, 4), "x_o03_flauto")):
     flute_piece = flute_call(SONG_BARS[4:6], vel=0.8)
     save(co(3, 4), flute_piece, -5)
-    save_call("x_o03_flauto", flute_piece, gain=0.8)
+    save_call("x_o03_flauto", flute_piece, gain=0.45)
 if selected(co(5, 1)):  # the count-in, two bars exactly
-    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(2 * BAR * SR)]
-    mix(x, voice_48k("eq_s03_extra_02_conteggio"), BAR, 0.9)
-    x = x[: int(2 * BAR * SR)]
+    x = music.render(SPECS["count_in"], kit=baton_kit(), tail=0.0)[: int(BAR * SR)]  # TAC, TAC... TOC only: one bar (playtest 2026-11-30)
     save_fixed(co(5, 1), x, 0.8 / max(abs(v) for v in x))
 for register in CHOSEN:
     if selected(f"x_o05_concerto_1_{register}"):  # first pass: each instrument its piece, the chimes in the breaths

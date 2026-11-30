@@ -149,6 +149,9 @@ namespace EchoQuest.Story
             return VoiceParts(id, out _);
         }
 
+        /// <summary>What the Maestro says when the child answers Yes to "Ti va di riprovare?".</summary>
+        public const string RetryYesVoice = "eq_s01_extra_25_riproviamo";
+
         private bool InteractionVoiceExists(string id) => InteractionVoiceClips(id) is { Count: > 0 };
 
         /// <summary>The first voice or clip the interaction needs that has no recording, or null when all exist.</summary>
@@ -312,7 +315,9 @@ namespace EchoQuest.Story
                             yield return InteractionExample(example, settings.Mode != InteractionMode.Rhythm);
                             if (Interrupted) yield break;
                         }
-                    if (firstAttempt && !introducedByStory && settings.Mode == InteractionMode.Compare)
+                    // A comparison asks its question every time the two examples are heard again, so the child is
+                    // never left in silence after re-listening (ascolto 2026-11-30).
+                    if (!introducedByStory && settings.Mode == InteractionMode.Compare && !string.IsNullOrEmpty(settings.Prompt))
                     {
                         yield return InteractionVoice(settings.Prompt, pauseAfter: false);
                         if (Interrupted) yield break;
@@ -333,6 +338,7 @@ namespace EchoQuest.Story
                             StagingFor(item).Choices.TryGetValue(m_InteractionSelectedButton, out var branch))
                         {
                             BranchChoice = branch;
+                            RememberDynamicChoice(item, branch);
                             LogEvent("branch " + branch);
                             RememberNextChapter(item, branch);
                             ApplyChoice(item, branch, m_InteractionSelectedButton);
@@ -365,6 +371,12 @@ namespace EchoQuest.Story
                                 yield break;
                             }
                             failedAttempts = 0;
+                            // Yes to "Ti va di riprovare?": "Ottimo, riproviamo!", not the line for a mistake.
+                            if (InteractionVoiceExists(RetryYesVoice))
+                            {
+                                yield return InteractionVoice(RetryYesVoice);
+                                continue;
+                            }
                         }
                         yield return InteractionVoice(settings.Retry);
                     }

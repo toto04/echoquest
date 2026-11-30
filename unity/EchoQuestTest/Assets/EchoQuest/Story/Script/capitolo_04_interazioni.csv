@@ -17,4 +17,4 @@ f05_int_01,f05,,interazione,"Suono libero insieme a Sbuffo (`libero`): il soffio
 f05_int_02,f05,,interazione,MODALITÀ SCELTA: Sì del pollice → ramo A (il livello extra); No del pollice → ramo B. Nessuna risposta sbagliata.,242
 f05_int_03,f05,A,interazione,"Eco di allenamento con durate (f_un_fiato, livello 4, due battute): Do, La, Faaa | Reee... Fa-Re, le battute 5 e 6 di fila, sopra loop_allenamento_flauto. Si valutano l'ordine, il ritmo relativo e le due note lunghe; con il soffio, conta solo che le note suonino, non che il soffio non si interrompa. La frase si ascolta due volte. Dopo due tentativi si prosegue comunque, con un applauso.",252
 f05_int_04,f05,,convergenza,I due rami proseguono qui.,264
-f99_int_01,f99,,interazione,"MODALITÀ SCELTA: Sì del pollice → capitolo 5, il concerto; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.",280
+f99_int_01,f99,,interazione,"MODALITÀ SCELTA: Sì del pollice → capitolo 5, il concerto; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.",280

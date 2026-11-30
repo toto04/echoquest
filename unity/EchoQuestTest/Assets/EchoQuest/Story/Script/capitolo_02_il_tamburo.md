@@ -12,11 +12,19 @@ In questo capitolo i pulsanti hanno quattro timbri distinti: **indice rullante, 
 
 **NARRATORE:**
 
-Nella sala della musica il pianoforte ha ritrovato il suo pezzo di canzone. Ma in un angolo c'è qualcuno che non riesce a stare al passo.
+Mentre il pianoforte accompagna il nostro cammino, da sinistra arrivano colpi irregolari.
 
 **MAESTRO BATTUTA:**
 
-Lo senti anche tu? Sono le percussioni! Il tamburo che hai sentito fa parte della loro famiglia. I tamburi hanno una storia molto lunga: già più di duemila anni fa, nell'antico Egitto, se ne suonavano di legno e pelle. Alcuni si portavano appesi al collo, per avere le mani libere di battere! La nostra famiglia di percussioni di solito tiene il passo di tutta l'orchestra. Oggi invece il ritmo inciampa. Sbuffo deve essere passato anche di qui. Andiamo a conoscerle. Sono a sinistra. Seguimi... e attento alla carota sul pavimento. Non chiedermi perché c'è una carota sul pavimento.
+Sono le percussioni! Il tamburo ci ha chiamati fin qui. I tamburi hanno una storia molto lunga: già più di duemila anni fa, nell’antico Egitto, se ne suonavano di legno e pelle. Alcuni si portavano appesi al collo, per avere le mani libere di battere! Oggi il loro ritmo inciampa. Avviciniamoci e ascoltiamo dove perde il passo.
+
+**MAESTRO BATTUTA:**
+
+Prima mi hai detto che forse Sbuffo vuole solo fare i dispetti. Andiamo a sentire che cosa è successo alle percussioni. Magari scopriremo qualcosa di nuovo anche su di lui.
+
+**MAESTRO BATTUTA:**
+
+Prima mi hai detto che forse Sbuffo non vuole soltanto fare i dispetti. Me lo ricordo. Ascoltiamo le percussioni, e teniamo le orecchie aperte anche per lui.
 
 *[AUDIO: Passi verso sinistra. Le percussioni si avvicinano.]*
 
@@ -164,7 +172,7 @@ Uffa! Va bene, va bene. Sfidiamoci! Se ripeti tutti i miei ritmi, il galoppo tor
 
 La musica non corre, Sbuffo. Cammina. E noi la seguiamo. Giovane musicista, la sfida funziona come quella del pianoforte: ascolti un ritmo, senti il mio TOC, e tocca a te. Nei primi due turni la frase la senti due volte. Poi, attenzione: una volta sola! Pronto? Si comincia!
 
-*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_tamburo_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
+*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_tamburo_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
 
 *[INTERAZIONE: Sfida, turno 1 (t_colibri) in uno scambio lungo: la frase due volte, il TOC, l'eco del bambino, la risposta delle percussioni. Si valutano l'ordine e il ritmo relativo. Riuscita: entra uno strato della base. Non riuscita: Sbuffo ride (taunt_sbuffo), si toglie solo lo strato più alto e la frase torna uguale, mai più lenta.]*
 
@@ -214,7 +222,7 @@ Fffff... il mio galoppo al contrario... era bello anche lui, però. Me ne vado!
 
 **MAESTRO BATTUTA:**
 
-Il galoppo è tornato! L'hai rimesso tu al suo posto. Però... ascolta Sbuffo, là in fondo. Soffia a raffiche, senza nessun passo. Proprio come le percussioni prima. Chissà... forse nessuno ha mai suonato insieme a lui. Proviamo? Tu batti il tempo, sul rullante, e sentiamo che cosa succede.
+Il galoppo è tornato! Ma ascolta Sbuffo, là in fondo: soffia a raffiche, senza nessun passo. Proviamo a offrirgli il nostro ritmo. Tu batti il tempo sul rullante, e sentiamo se il vento si unisce a noi.
 
 *[INTERAZIONE: Suono libero sul passo: il bambino batte il tempo come vuole sui suoi quattro strumenti. Ogni soffio di Sbuffo, a distanza, viene spostato sul colpo del bambino più vicino, così poco a poco il vento soffia a tempo con lui. Nessuna risposta sbagliata; dopo circa quindici secondi la musica si chiude da sola.]*
 
@@ -224,7 +232,7 @@ Ehi... che cos'era? Ho soffiato... insieme a qualcuno? Fff... Non lo so! Me ne v
 
 **MAESTRO BATTUTA:**
 
-Per un attimo Sbuffo ha soffiato a tempo. L'hai sentito anche tu? Forse il vento non vuole soltanto rubare. Forse non ha mai avuto nessuno con cui tenere il passo.
+Per un attimo Sbuffo ha soffiato a tempo con noi. Forse sta trovando un modo di stare nell’orchestra senza scompigliare la musica.
 
 ### Livello extra — Il ritmo segreto
 
@@ -256,19 +264,69 @@ Va bene! Il ritmo segreto ti aspetterà qui. Le percussioni sono pazienti: hanno
 
 ---
 
+## Scena 6 — Chi comincia?
+
+**MAESTRO BATTUTA:**
+
+Sbuffo si è fermato sulla porta. Proviamo un gioco diverso: scegliamo chi comincia. Vuoi lasciare a lui il primo soffio? Premi Sì. Se preferisci dare tu il via con le percussioni, premi No.
+
+*[INTERAZIONE: Scelta del capogioco. Sì apre A, ascoltare Sbuffo prima di rispondergli; No apre B, proporre un passo che il vento proverà a seguire. Si aspetta senza richiami.]*
+
+### Ramo A — Prima il vento
+
+**MAESTRO BATTUTA:**
+
+Prima Sbuffo, poi i tuoi colpi. Ascolta questo breve soffio fino in fondo. Dopo, puoi rispondergli con le percussioni che vuoi.
+
+**VENTO:**
+
+Comincio io. Poi mi fermo e ascolto.
+
+*[AUDIO: Un breve soffio di Sbuffo, dalla sua posizione nella sala; poi silenzio.]*
+
+*[INTERAZIONE: Risposta libera con le quattro percussioni, su un accordo morbido. Sbuffo lascia spazio; nessun soffio adattivo durante la risposta. Nessuna valutazione.]*
+
+**VENTO:**
+
+C’è posto per i miei soffi e per i tuoi colpi. Non devo riempire tutto io!
+
+### Ramo B — Prima il tuo passo
+
+**MAESTRO BATTUTA:**
+
+Questa volta inizi tu: dai alle percussioni il passo che preferisci. Sbuffo proverà a seguirti. Puoi anche cambiare ritmo.
+
+**VENTO:**
+
+Ti ascolto. Cerco un posto fra un colpo e l’altro.
+
+*[INTERAZIONE: Suono libero sulle percussioni. I soffi di Sbuffo cercano il passo del bambino con il comportamento adattivo già usato nel capitolo. Nessuna valutazione.]*
+
+**VENTO:**
+
+Seguire qualcuno è diverso da correre da solo. Posso provarci ancora.
+
+*[CONVERGENZA: Entrambi i capigioco tornano al viaggio; nessun ramo modifica il recupero della canzone.]*
+
+**MAESTRO BATTUTA:**
+
+Che cominci il vento o che cominci tu, adesso sappiamo come lasciarci spazio. Portiamo questo piccolo gioco nella nostra orchestra.
+
+---
+
 ## Epilogo — Il passo ritrovato
 
 *[AUDIO: Il rullante batte un passo regolare e tranquillo. Sopra, il pianoforte suona la canzone fino al galoppo.]*
 
 **NARRATORE:**
 
-Le percussioni hanno ritrovato il loro passo, e la canzone dell'orchestra ha di nuovo il suo galoppo. Ma Sbuffo ha sparpagliato ancora tanti suoni. E per un attimo, uno soltanto, il vento ha soffiato a tempo con qualcuno.
+Il galoppo delle percussioni si unisce alla frase del pianoforte. Per un momento anche il vento ha trovato il passo dell’orchestra.
 
 **MAESTRO BATTUTA:**
 
-Il galoppo adesso è nel tuo quaderno delle canzoni: dal menu puoi riascoltarlo e suonarlo quando vuoi. Altri strumenti ci stanno aspettando. Vuoi andare subito dal prossimo? Premi Sì per partire, oppure No per tornare al menu.
+Il galoppo è tornato nella canzone. Vuoi continuare il viaggio? Premi Sì per raggiungere il prossimo strumento, oppure No per fermarti qui.
 
-*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.]*
+*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.]*
 
 ---
 

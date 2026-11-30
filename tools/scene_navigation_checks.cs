@@ -58,7 +58,7 @@ public static class SceneNavigationChecks
             var store = new ProfileStore(directory); store.Load();
             Check(store.Profiles.Count == 1 && store.Problems.Count == 0, "version-one profile loads");
             var migrated = store.Profiles[0];
-            Check(migrated.version == 2 && migrated.autoAdvance, "migration sets new format and automatic transition default");
+            Check(migrated.version == PlayerProfile.CurrentVersion && migrated.autoAdvance && migrated.dynamics != null, "migration sets current format and automatic transition default");
             Check(migrated.CanVisit(chapter, "s01") && migrated.CanVisit(chapter, "s02") && !migrated.CanVisit(chapter, "s03"), "migration reconstructs reached scenes");
             Check(migrated.Progress("piano").Entry("s02").state.register == "acuto", "migration preserves checkpoint state");
             store.Save(migrated); store.Save(migrated);

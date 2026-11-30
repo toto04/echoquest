@@ -30,6 +30,8 @@ namespace EchoQuest.Story
         public Vector3? Position;      // null = not spatial, heard "inside the head"
         public Vector3? MoveTo;        // null = does not move
         public float MoveSeconds;      // 0 = over the whole clip
+        public float OrbitRadius, OrbitStart, OrbitSweep;
+        public string RequiresEvent = "", ExcludesEvent = "", UnlockEvent = "";
         public float Volume = 1f;
         public bool InFocus;          // the instrument being taught: directional, without distance attenuation
         public float LowpassHz;        // 0 = automatic, from the distance
@@ -118,13 +120,27 @@ namespace EchoQuest.Story
                     return new Vector3(vx ?? 0, Num(y) ?? 0, vz ?? 0);
                 }
 
+                float OrbitNumber(string name, float fallback)
+                {
+                    if (Get(name).Length == 0) return fallback;
+                    var value = Num(name);
+                    if (!value.HasValue || !float.IsFinite(value.Value)) throw new System.FormatException("Invalid orbit value: " + name);
+                    return value.Value;
+                }
                 var key = Get("id");
                 if (key.Length == 0 || key.StartsWith("#")) continue;
+                if (OrbitNumber("raggio_orbita", 0) < 0) throw new System.FormatException("Negative orbit radius");
                 map[key] = new StagingEntry
                 {
                     Position = Vec("x", "y", "z"),
                     MoveTo = Vec("a_x", "a_y", "a_z"),
                     MoveSeconds = Num("secondi_movimento") ?? 0,
+                    OrbitRadius = OrbitNumber("raggio_orbita", 0),
+                    OrbitStart = OrbitNumber("angolo_orbita", 0),
+                    OrbitSweep = OrbitNumber("arco_orbita", 360),
+                    RequiresEvent = Get("richiede_evento"),
+                    ExcludesEvent = Get("esclude_evento"),
+                    UnlockEvent = Get("sblocca_evento"),
                     Volume = Num("volume") ?? 1,
                     InFocus = Get("primo_piano").ToLowerInvariant() is "sì" or "si" or "x" or "1" or "yes",
                     LowpassHz = Num("filtro_hz") ?? 0,

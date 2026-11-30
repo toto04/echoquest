@@ -12,7 +12,7 @@ In tutto il capitolo i quattro pulsanti suonano come **campanelle accordate sull
 
 **NARRATORE:**
 
-Nella sala della musica, a destra, una campanella continua a fare la stessa domanda. La fa una volta, poi un'altra. E aspetta. Ma la risposta non arriva mai.
+Ci spostiamo verso il lato destro della sala. Da lì arriva il suono della campanella.
 
 **MAESTRO BATTUTA:**
 
@@ -164,7 +164,7 @@ Fffffff... Domande, risposte, domande, risposte... che noia! La risposta della c
 
 Accettiamo! Ma niente trucchi, Sbuffo. Giovane musicista, prima ripeterai le frasi della campanella, come sempre. Poi arriveranno le domande vere: lì non dovrai ripetere, dovrai rispondere. Pronto? Si comincia!
 
-*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base del gioco (loop_domande_campanella, centro Fa, 100 battiti al minuto): non si ferma fino alla fine.]*
+*[AUDIO: Il conteggio di tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base del gioco (loop_domande_campanella, centro Fa, 100 battiti al minuto): non si ferma fino alla fine.]*
 
 *[INTERAZIONE: Sfida, turno 1 (c_r1): La Do La... Fa, in uno scambio lungo: la frase due volte, il TOC, l'eco del bambino, la risposta della campanella. Si valutano l'ordine e il ritmo relativo. Riuscita: entra uno strato della base. Non riuscita: Sbuffo ride, si toglie solo lo strato più alto e la frase torna uguale, mai più lenta.]*
 
@@ -208,13 +208,13 @@ Hai sentito? Anche Sbuffo ha fatto una domanda. Forse è la prima volta che qual
 
 **VENTO:**
 
-Mi... mi hai risposto? Nessuno... nessuno l'aveva mai fatto. Fff... Devo andare. Ma... grazie.
+Mi... mi avete risposto proprio con una canzone. Fff... Non so cosa dire. Devo andare. Ma... grazie.
 
 *[AUDIO: Il vento si allontana piano, con un fischio breve che questa volta sembra quasi una nota.]*
 
 **MAESTRO BATTUTA:**
 
-«Grazie». Sbuffo ha detto grazie! In tanti anni non l'avevo mai sentito. Forse il vento non vuole soltanto rubare. Forse vuole solo che qualcuno gli risponda.
+Sbuffo ha detto grazie. La tua risposta è arrivata fino a lui. Continuiamo ad ascoltare il vento, anche fra uno sbuffo e l’altro.
 
 ### Livello extra — La ninna nanna della campanella
 
@@ -246,19 +246,65 @@ Va bene! La ninna nanna ti aspetterà qui. Le campanelle hanno molta pazienza: p
 
 ---
 
+## Scena 6 — Un saluto o un nascondiglio
+
+**MAESTRO BATTUTA:**
+
+Ehi, Sbuffo, resta ancora un momento. La campanella ha voglia di giocare. Vuoi inventare un saluto per Sbuffo? Premi Sì. Se preferisci cercare da dove arrivano i rintocchi, premi No: facciamo un piccolo nascondino sonoro.
+
+*[INTERAZIONE: Sì apre A, inventare un saluto con le campanelle; No apre B, cercare due rintocchi nello spazio. Entrambe le scelte saranno ricordate nel concerto.]*
+
+### Ramo A — Il saluto inventato
+
+**MAESTRO BATTUTA:**
+
+I quattro pulsanti suonano campanelle. Puoi scegliere le note che vuoi, vicine o con una pausa fra loro. Lascia che risuonino, e inventa un saluto tutto tuo.
+
+**VENTO:**
+
+Io resto qui ad ascoltare. Un saluto non deve essere forte per arrivare lontano.
+
+*[INTERAZIONE: Suono libero delle quattro campanelle sull’accordo morbido di Fa. Nessun punteggio e nessuna frase da copiare.]*
+
+**VENTO:**
+
+Mi piace quando la sala lascia risuonare i suoni piccoli. Al concerto vorrei provarci anch’io.
+
+### Ramo B — Il nascondino dei rintocchi
+
+**MAESTRO BATTUTA:**
+
+La campanella si nasconde prima da una parte, poi dall’altra. Quando la senti a sinistra, premi l’indice. Quando la senti a destra, premi il medio. Dopo il rintocco ti rifaccio la domanda.
+
+*[INTERAZIONE: Un rintocco a sinistra; domanda esplicita dopo l’ascolto. Due tentativi, poi il Maestro indica il lato e si continua.]*
+
+*[INTERAZIONE: Un rintocco a destra; stessa regola. Le risposte sbagliate non cambiano lo storico della scelta. Dopo due tentativi si prosegue; nel silenzio si aspetta una risposta.]*
+
+**VENTO:**
+
+Campanella, ti ho sentita anch’io! Questo nascondino mi piace: nessuno porta via niente.
+
+*[CONVERGENZA: Saluto e nascondino terminano nello stesso epilogo.]*
+
+**MAESTRO BATTUTA:**
+
+Teniamo da parte il nostro gioco. Quando saremo tutti in orchestra, potremo ritrovarlo con altre voci.
+
+---
+
 ## Epilogo — La risposta ritrovata
 
 *[AUDIO: La campanella fa la sua domanda, e questa volta la risposta arriva subito. Sopra, il pianoforte suona la canzone con i pezzi ritrovati.]*
 
 **NARRATORE:**
 
-La campanella ha ritrovato la sua risposta, e la canzone dell'orchestra ha di nuovo la sua fine, quella che torna a casa. Ma Sbuffo ha sparpagliato ancora tanti suoni. E oggi, per la prima volta, qualcuno ha risposto al vento.
+Alla domanda della campanella, finalmente, segue la risposta. La sua frase torna a casa. E Sbuffo si allontana portando con sé un suono nuovo: il tuo saluto.
 
 **MAESTRO BATTUTA:**
 
-La domanda e la risposta della campanella adesso sono nel tuo quaderno delle canzoni: dal menu puoi riascoltarle e suonarle quando vuoi. Altri strumenti ci stanno aspettando. Vuoi andare subito dal prossimo? Premi Sì per partire, oppure No per tornare al menu.
+Adesso la campanella può di nuovo rispondere nella canzone. Proseguiamo con gli altri strumenti? Premi Sì per continuare, oppure No per fermarti qui.
 
-*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → il menu. Nel silenzio il Maestro aspetta, senza richiami.]*
+*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → il capitolo successivo non ancora giocato; No del pollice → fine del capitolo, senza passaggio automatico. Nel silenzio il Maestro aspetta, senza richiami.]*
 
 ---
 

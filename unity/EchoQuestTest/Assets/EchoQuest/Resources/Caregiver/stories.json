@@ -93,6 +93,11 @@
               "title": "Scena 5"
             },
             {
+              "id": "t06",
+              "scene": "C2_06_Scena6",
+              "title": "Chi comincia"
+            },
+            {
               "id": "t99",
               "scene": "C2_99_Epilogo",
               "title": "Epilogo"
@@ -139,6 +144,11 @@
               "id": "c05",
               "scene": "C3_05_Scena5",
               "title": "Scena 5"
+            },
+            {
+              "id": "c06",
+              "scene": "C3_06_Scena6",
+              "title": "Saluto o nascondino"
             },
             {
               "id": "c99",

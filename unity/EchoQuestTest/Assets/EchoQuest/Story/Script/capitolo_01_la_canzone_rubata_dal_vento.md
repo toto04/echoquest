@@ -583,27 +583,23 @@ Oh, che entusiasmo! Mi piace! Allora andiamo subito! Il pianoforte ci aspetta. E
 
 **MAESTRO BATTUTA:**
 
-Eccolo! È proprio qui, vicino a noi.
+Siamo arrivati. Il pianoforte prova ancora a completare la sua frase. Restiamo qui accanto a lui.
 
-*[PAUSA]*
 
-Sai, il pianoforte è uno strumento davvero interessante. Ma non voglio raccontarti tutto subito. Altrimenti che gusto ci sarebbe a scoprirlo insieme?
 
 *[AUDIO: Il pianoforte suona una singola nota grave che risuona lentamente.]*
 
 **MAESTRO BATTUTA:**
 
-Oh! È il pianoforte che ci saluta. Mi sa che è contento di avere qualcuno che lo ascolti.
+Questa nota risuona a lungo. Ascoltiamola fino in fondo.
 
-*[PAUSA]*
 
-Bene, giovane musicista. Pronto a conoscere il nostro primo strumento?
 
 *[AUDIO: TAC, TAC... TOC!]*
 
 **MAESTRO BATTUTA:**
 
-Allora... Che la musica abbia inizio!
+Adesso scopriamo come nascono i suoi suoni.
 
 *[AUDIO: Alcune note morbide di pianoforte introducono la scena successiva. La frase rimane diversa da quella incompleta rubata da Sbuffo.]*
 
@@ -767,7 +763,7 @@ Ecco la prima frase. Ascolta.
 
 TA... TA-TA! Prima un suono, poi una pausa, poi due suoni vicini. Attento: è il contrario del mio TAC, TAC... TOC! Prima uno, poi due. Pronto? Si comincia!
 
-*[AUDIO: Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC! e la voce del Maestro «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
+*[AUDIO: Il conteggio, uguale in tutto il gioco: TAC, TAC... TOC!, una battuta sola. Parte la base della sfida (loop_sfida_piano_A, centro Re, 100 battiti al minuto): non si ferma fino alla vittoria.]*
 
 *[INTERAZIONE: Sfida, turno 1 (sfida_piano_r1). Il pianoforte suona la frase due volte, il TOC dice «tocca a te», il bambino la ripete con l'indice: Re... Re-Re. Si valuta la struttura (ordine e ritmo relativo) con una tolleranza ampia. Riuscita: un suono di successo e uno strumento in più nella base. Non riuscita: Sbuffo ride, in modo buffo e mai cattivo, e la frase torna alla stessa velocità. Dopo due tentativi, «Ti va di riprovare?»; con No il Maestro suona insieme al bambino e la sfida continua. Non si rallenta mai.]*
 
@@ -949,7 +945,7 @@ Andiamo a sentire cosa vuole raccontarci!
 
 **NARRATORE:**
 
-La vostra prima avventura è appena terminata. Avete conosciuto il Maestro Battuta e il pianoforte. E avete aiutato l'orchestra a ritrovare il primo pezzo della sua canzone. Ma il viaggio è appena cominciato. Il tamburo, la campanella e il flauto aspettano ancora di ritrovare la loro parte. Sbuffo ha sparpagliato tanti altri suoni. E chissà perché desidera così tanto che tutti ascoltino soltanto lui.
+Il pianoforte continua a suonare la frase ritrovata. Il Maestro raccoglie la bacchetta: c’è un altro strumento da raggiungere.
 
 *[AUDIO: Il vento emette un piccolo fischio lontano, quasi musicale.]*
 
@@ -977,7 +973,7 @@ Oggi hai fatto qualcosa di importante. Non hai semplicemente premuto un pulsante
 
 **NARRATORE:**
 
-La prima nota è tornata. Ma la canzone ha ancora bisogno di te. Il viaggio di EchoQuest continua...
+Il Maestro si schiarisce la voce e riparte. Questa volta la bacchetta la tiene ben stretta.
 
 ---
 

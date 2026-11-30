@@ -66,7 +66,9 @@ public static class StoryBattleRuntimeChecks
         for (int i = 0; i < buttons.Length; i++)
         {
             await At(start + times[i]);
-            p.PressLogical(buttons[i]);
+            // On the exact story time: a slow Editor (an unfocused window runs at a few frames a second) would
+            // otherwise put two presses in the same frame.
+            p.PressLogicalAt(buttons[i], start + times[i]);
         }
     }
 
@@ -129,7 +131,7 @@ public static class StoryBattleRuntimeChecks
         await Until(() => p.BattleRunning, "the battle loop is scheduled", 6);
         double bar = p.BattleBarSeconds, start = p.BattleStart;
         Check(Math.Abs(bar - 2.4) < 1e-3, "100 BPM: a bar is 2.4 s");
-        Check(Math.Abs(start - Clock - 4.8) < 0.25, "the loop starts two bars (the count-in) later");
+        Check(Math.Abs(start - Clock - 2.4) < 0.25, "the loop starts one bar (the count-in, TAC TAC... TOC) later");
 
         // Round 1: D... D-D, echoed on the beat of the echo bar (bar 3 of the exchange).
         await Until(() => p.Current?.Id == "s03_int_02" && p.WaitingInteractionInput, "round 1", 8);

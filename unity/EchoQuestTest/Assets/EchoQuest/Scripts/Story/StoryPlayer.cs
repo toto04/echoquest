@@ -137,7 +137,9 @@ namespace EchoQuest.Story
 
         private void IndexClips()
         {
-            foreach (var clip in clips)
+            var indexedClips = new List<AudioClip>(clips ?? new AudioClip[0]);
+            indexedClips.AddRange(Resources.LoadAll<AudioClip>("StoryDynamics"));
+            foreach (var clip in indexedClips)
             {
                 if (clip == null) continue;
                 m_ClipsByName[clip.name] = clip;
@@ -353,7 +355,7 @@ namespace EchoQuest.Story
                 ItemIndex = index;
                 bool playedInsideVoice = item.Kind == StoryItemKind.Sound && !string.IsNullOrEmpty(item.Inside);
                 bool otherBranch = !string.IsNullOrEmpty(item.Branch) && item.Branch != BranchChoice;
-                if (playedInsideVoice || otherBranch || m_CoveredByPrevious.Contains(item.Id)) { index++; continue; }
+                if (playedInsideVoice || otherBranch || !Dynamics.Allows(StagingFor(item)) || m_CoveredByPrevious.Contains(item.Id)) { index++; continue; }
 
                 // Breathing room between lines: longer when someone else starts speaking.
                 float pause = pendingPause;

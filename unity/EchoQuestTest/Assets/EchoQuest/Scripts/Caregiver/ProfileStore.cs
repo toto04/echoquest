@@ -59,7 +59,7 @@ namespace EchoQuest.Caregiver
         private static PlayerProfile Read(string path, string id)
         {
             var p = JsonUtility.FromJson<PlayerProfile>(File.ReadAllText(path));
-            if (p != null && p.version > 2) throw new FutureVersionException();
+            if (p != null && p.version > PlayerProfile.CurrentVersion) throw new FutureVersionException();
             Validate(p, id);
             p.Upgrade();
             Validate(p, id);
@@ -67,11 +67,16 @@ namespace EchoQuest.Caregiver
         }
         private static void Validate(PlayerProfile p, string id)
         {
-            if (p == null || (p.version != 1 && p.version != 2) || p.id != id || string.IsNullOrWhiteSpace(p.name) ||
+            if (p == null || p.version < 1 || p.version > PlayerProfile.CurrentVersion || p.id != id || string.IsNullOrWhiteSpace(p.name) ||
                 p.chapters == null || p.storyState == null || p.chapters.Any(c => c == null || string.IsNullOrEmpty(c.chapterId) || c.checkpoint == null) ||
                 p.chapters.Select(c => c.chapterId).Distinct().Count() != p.chapters.Count)
                 throw new ArgumentException("Salvataggio non valido.");
-            if (p.version == 2 && p.chapters.Any(c => c.completedSections == null || c.entries == null ||
+            if (p.version == 3)
+            {
+                if (p.dynamics == null) throw new ArgumentException("Stato della storia assente.");
+                p.dynamics.Validate();
+            }
+            if (p.version >= 2 && p.chapters.Any(c => c.completedSections == null || c.entries == null ||
                 c.entries.Any(e => e == null || string.IsNullOrEmpty(e.section) || e.state == null) ||
                 c.entries.Select(e => e.section).Distinct().Count() != c.entries.Count ||
                 c.completedSections.Distinct().Count() != c.completedSections.Count))
@@ -109,7 +114,9 @@ namespace EchoQuest.Caregiver
             if (File.Exists(path))
             {
                 var previous = JsonUtility.FromJson<PlayerProfile>(File.ReadAllText(path));
-                if (previous.version == 1 && !File.Exists(path + ".v1")) File.Copy(path, path + ".v1");
+                // Older builds cannot read newer files: keep the last copy each older version wrote.
+                string old = path + ".v" + previous.version;
+                if (previous.version < PlayerProfile.CurrentVersion && !File.Exists(old)) File.Copy(path, old);
                 File.Replace(temp, path, path + ".bak");
             }
             else File.Move(temp, path);

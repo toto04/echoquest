@@ -276,22 +276,23 @@
   role: fanfare
   input: locked
   tempo: 100
-  steps_per_bar: 12
-  chords: ["Bb C5", "D"]
-  intent: "Mario-like whole-step lift Bb-C-D in triplets, parallel fifths; the final D major (Picardy) hit is allowed because input is locked"
+  steps_per_bar: 8
+  chords: [F]
+  intent: "a small happy sting after a won challenge (playtest 2026-11-30: the two-bar brass fanfare was far too much): the four buttons rising on the celesta, then a soft F chord; one bar"
   tracks:
-    brass_top:
-      instrument: brass_section
+    sparkle:
+      instrument: celesta
       layer: L3
-      bars: ["F4 F4 F4 F4 - - G4 G4 G4 G4 - -", "A4 - - - - - - - - - - ."]
-    brass_low:
-      instrument: brass_section
-      layer: L3
-      bars: ["Bb3 Bb3 Bb3 Bb3 - - C4 C4 C4 C4 - -", "D4+F#4 - - - - - - - - - - ."]
-    timpani:
+      buttons: true
+      bars: ["D F A C - - - ."]
+    pad:
+      instrument: strings
+      layer: L1
+      bars: [". . . . F2+C3+A3 - - ."]
+    hit:
       instrument: timpani
       layer: L3
-      bars: ["Bb1 . . . . . C2 . . . . .", "D2 - - - - - - - - - - ."]
+      bars: [". . . . F2 - - ."]
 
 - id: reprise_piano
   role: loop

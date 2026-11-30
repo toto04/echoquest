@@ -1,0 +1,86 @@
+EchoQuest — capitolo 1: battute registrate di nuovo dopo l'ascolto del 30 novembre 2026
+
+Stesse voci e impostazioni del resto della storia (Maestro Battuta = Antonio Farina, eleven_v4, stabilità 0,5,
+similarità 0,75). Le battute del copione erano tagliate alla fine o avevano un tono troppo triste; le risposte
+eq_ sono nuove o cambiano testo. Si registrano con:
+ELEVENLABS_API_KEY=... python3 tools/elevenlabs_voices.py docs/registrazioni-ascolto-capitolo-1.txt --force
+
+1. s01_maes_08_a.mp3 — Maestro Battuta — Era tagliata alla fine
+-----
+[proudly] Ehm, ehm! Permettimi di presentarmi come si deve. Io sono il Maestro Battuta! Direttore di questa orchestra! Grande appassionato di musica, esperto di strumenti e, a quanto pare, pessimo custode di bacchette.
+-----
+
+2. s01_maes_29_a.mp3 — Maestro Battuta — Era tagliata alla fine
+-----
+[warm] Ascolta. Mi ricordo benissimo com'era quella piccola frase prima che arrivasse il vento. Erano tre note, una dopo l'altra.
+-----
+
+3. s01_maes_31_a.mp3 — Maestro Battuta — Una pausa spezzava «piccolo»
+-----
+[playfully] Un piccolo cosa?! Un gatto? Un cane? Un panino?! Non lo sappiamo! La frase si è interrotta! Ecco, con la musica può succedere qualcosa di simile. Se manca un pezzo, manca una parte di ciò che volevamo ascoltare.
+-----
+
+4. s01_maes_44_a.mp3 — Maestro Battuta — Non fa più una domanda a cui non aspetta risposta
+-----
+[warm] Oh! È il pianoforte che ci saluta. Mi sa che è contento di avere qualcuno che lo ascolti. Bene, giovane musicista. Andiamo a conoscere il nostro primo strumento!
+-----
+
+5. s04_maes_04_a.mp3 — Maestro Battuta — Il tono era troppo triste
+-----
+[laughs] Oh. Scusa! Mi sono lasciato trasportare.
+-----
+
+6. e00_maes_03_a.mp3 — Maestro Battuta — Il tono era troppo triste: imbarazzato e divertito
+-----
+[chuckles] ...Non dire niente. Ti prego!
+-----
+
+7. eq_s01_extra_04_riprova.mp3 — Maestro Battuta — Dopo un errore: incoraggiante, non deluso
+-----
+[cheerful] Nessun problema! Ascoltiamo ancora una volta.
+-----
+
+8. eq_s01_extra_25_riproviamo.mp3 — Maestro Battuta — Dopo il Sì a «Ti va di riprovare?»
+-----
+[excited] Ottimo, riproviamo!
+-----
+
+9. eq_s01_domanda_ritmi.mp3 — Maestro Battuta — Il confronto dei battiti di mani
+-----
+[curious] Questi due ritmi ti sembrano uguali?
+-----
+
+10. eq_s01_domanda_musiche.mp3 — Maestro Battuta — Il ricordo e il pianoforte di oggi
+-----
+[curious] Le due musiche ti sembrano uguali?
+-----
+
+11. eq_s01_extra_13_scelta_finale.mp3 — Maestro Battuta — La scelta dice che cosa fa il No
+-----
+[warm] Vuoi andare subito a conoscere il pianoforte? Premi Sì. Se prima vuoi riascoltare il pezzo che manca, premi No.
+-----
+
+12. eq_s01_extra_26_pronto_pianoforte.mp3 — Maestro Battuta — Dopo il riascolto
+-----
+[warm] Andiamo dal pianoforte? Premi Sì quando sei pronto.
+-----
+
+13. eq_s01_extra_24_ops.mp3 — Maestro Battuta — Inciampa mentre corre
+-----
+[surprised] Ops! Ahia...
+-----
+
+14. f01_maes_01_a.mp3 — Maestro Battuta — Capitolo 4: il flauto è un'ocarina
+-----
+[warm] Eccolo. Il nostro flauto è un'ocarina: un flauto piccolo e rotondo, fatto di terracotta, cioè di argilla cotta nel forno. Sta tutto nelle tue due mani tenute a coppa: è liscio, un po' fresco, e dentro è vuoto. Da una parte esce un beccuccio corto: lì si appoggiano le labbra e si soffia. Sulla pancia dell'ocarina ci sono alcuni buchi rotondi, dove si appoggiano le punte delle dita. Quando soffi, l'aria entra, gira dentro la pancia vuota e trema, cioè si muove avanti e indietro molto in fretta. È l'aria che canta, non la terracotta! Se chiudi o apri un buco, la nota cambia. Ascolta.
+-----
+
+15. f01_maes_02_a.mp3 — Maestro Battuta — Capitolo 4: il flauto è un'ocarina
+-----
+[warm] I flauti sono tra gli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse. L'ocarina come la nostra, invece, è nata in Italia, a Budrio, vicino a Bologna, più di centosettant'anni fa. Il suo nome, nel dialetto di Bologna, vuol dire «piccola oca». E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Ma per farla cantare ci vuole anche l'aria. Tocco ha un piccolo orecchio che sente il tuo soffio. Tieni premuto un pulsante e soffia piano verso Tocco, come quando spegni una candelina senza fretta. Finché soffi, la nota canta.
+-----
+
+16. eq_f01_maes_02_ss.mp3 — Maestro Battuta — Capitolo 4: il flauto è un'ocarina
+-----
+[warm] I flauti sono tra gli strumenti più antichi del mondo. In una grotta in Germania hanno trovato un flauto fatto con un osso sottile di un grande uccello, con cinque buchi. Ha circa trentacinquemila anni: è così vecchio che nessuno sa più quale canzone suonasse. L'ocarina come la nostra, invece, è nata in Italia, a Budrio, vicino a Bologna, più di centosettant'anni fa. Il suo nome, nel dialetto di Bologna, vuol dire «piccola oca». E oggi l'ocarina la suoni tu! I tuoi quattro pulsanti sono come i suoi buchi: ogni dito sceglie una nota. Finché tieni premuto il pulsante, la nota continua a cantare. Quando lo lasci, la nota si ferma.
+-----

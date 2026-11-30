@@ -332,15 +332,22 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .chapter-actions { flex-direction: row; }
 .chapter-actions Button { margin-left: 10px; min-width: 120px; }
 
-.device-info {
-    margin-top: 36px;
-    padding: 4px 28px 22px 28px;
-    border-radius: 24px;
-    border-width: 1px;
-    border-color: var(--plum-700);
-    background-color: var(--plum-800);
-}
-.device-info .section-title { margin-top: 20px; font-size: 22px; }
+/* Connection status and return action share one aligned panel. */
+.settings-content { padding-bottom: 32px; }
+.settings-end { margin-top: 24px; padding: 24px 32px; border-radius: 24px; border-width: 1px; border-color: var(--plum-700); background-color: var(--plum-800); }
+.device-info .section-title { margin: 0 0 20px; font-size: 24px; }
+.device-row { flex-direction: row; padding: 16px 0; border-top-width: 1px; border-top-color: var(--plum-700); }
+.device-controller { padding-top: 0; border-top-width: 0; }
+.device-headphones { padding-bottom: 0; }
+.device-name { width: 140px; font-size: 18px; color: var(--cream); margin: 0; padding: 0; -unity-font-definition: resource("Caregiver/Fonts/AtkinsonHyperlegibleNext-Bold"); }
+.device-details { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.device-status { font-size: 17px; color: var(--cream); margin: 0; padding: 0; white-space: normal; -unity-font-definition: resource("Caregiver/Fonts/AtkinsonHyperlegibleNext-Bold"); }
+.device-hint { font-size: 15px; color: var(--lilac); margin: 4px 0 0; padding: 0; max-width: 680px; white-space: normal; }
+.settings-return { flex-direction: row; align-items: center; margin-top: 24px; padding-top: 24px; border-top-width: 1px; border-top-color: var(--plum-line); }
+.settings-return-copy { flex-grow: 1; flex-basis: 0; min-width: 0; padding-right: 28px; }
+.settings-return-title { font-size: 18px; color: var(--cream); margin: 0 0 4px; padding: 0; white-space: normal; -unity-font-definition: resource("Caregiver/Fonts/AtkinsonHyperlegibleNext-Bold"); }
+.large-text .device-name, .large-text .device-status, .large-text .settings-return-title { font-size: 22px; }
+.large-text .device-hint { font-size: 19px; }
 
 /* Settings */
 .setting-row {
@@ -455,3 +462,10 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 .compact .profile-create { flex-direction: column; align-items: stretch; }
 .compact .profile-create .name-input { flex-basis: auto; }
 .compact .profile-create > Button { margin-top: 12px; margin-left: 0; align-self: flex-start; }
+
+.compact .settings-content { padding-bottom: 24px; }
+.compact .settings-end { padding: 20px; }
+.compact .device-row, .compact .settings-return { flex-direction: column; align-items: flex-start; }
+.compact .device-name { width: auto; margin-bottom: 6px; }
+.compact .device-details, .compact .settings-return-copy { flex-basis: auto; flex-grow: 0; width: 100%; padding-right: 0; }
+.compact .settings-return > Button { margin-top: 16px; }

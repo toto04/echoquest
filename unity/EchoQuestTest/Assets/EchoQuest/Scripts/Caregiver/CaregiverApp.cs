@@ -34,7 +34,8 @@ namespace EchoQuest.Caregiver
         private PlayerProfile m_Profile;
         private bool m_Open, m_ResumeFromPause;
         private bool LargeText => m_Profile?.largeText == true;
-        private Label m_Error, m_DeviceLabel, m_KeyboardHelp, m_SectionLabel, m_SavedToast;
+        private Label m_Error, m_KeyboardHelp, m_SectionLabel, m_SavedToast;
+        private Label m_ControllerStatus, m_ControllerHint, m_MicrophoneStatus, m_MicrophoneHint;
         private double m_SavedToastUntil;
         private bool m_AnnounceSavedToast;
         private ChapterDefinition m_PlayingChapter;
@@ -45,7 +46,7 @@ namespace EchoQuest.Caregiver
         private Label m_TransitionLabel;
         private string m_LastBoundary = "";
         private bool m_HintGiven;
-        private string m_Notice = "", m_LastDevices = "", m_ProfileNameDraft = "";
+        private string m_Notice = "", m_ProfileNameDraft = "";
         private float m_NextDevices;
         private readonly List<Button> m_MenuButtons = new List<Button>();
         private int m_ControllerIndex;
@@ -134,16 +135,10 @@ namespace EchoQuest.Caregiver
             Root.EnableInClassList("compact", Screen.width < 900);
             if (Page == "playing") UpdatePlaying();
             if (!m_Open) return;
-            if (Time.unscaledTime >= m_NextDevices)
+            if (Page == "settings" && Time.unscaledTime >= m_NextDevices)
             {
                 m_NextDevices = Time.unscaledTime + 1;
-                string status = DeviceStatus();
-                if (status != m_LastDevices && m_DeviceLabel != null)
-                {
-                    m_LastDevices = status;
-                    m_DeviceLabel.text = status;
-                    m_Accessibility.UpdateText(m_DeviceLabel, status);
-                }
+                RefreshDevices();
             }
             var pad = EchoQuestController.current;
             if (pad == null || m_MenuButtons.Count == 0) return;
@@ -637,6 +632,7 @@ namespace EchoQuest.Caregiver
         }
         private void RenderSettings(VisualElement parent)
         {
+            parent.AddToClassList("settings-content");
             Text(parent, "IL PROFILO DI " + m_Profile.name.ToUpperInvariant(), "eyebrow");
             Text(parent, "Impostazioni", "page-title", AccessibilityRole.Header);
             var row = Element(parent, "setting-row");
@@ -679,12 +675,19 @@ namespace EchoQuest.Caregiver
                 SavePreferences(); Render("auto-advance-setting");
             }, "switch" + (m_Profile.autoAdvance ? " on" : ""), "auto-advance-setting", "Continua la storia automaticamente alla prossima scena dopo cinque secondi");
             m_Accessibility.Toggle(advanceToggle, m_Profile.autoAdvance, m_Profile.autoAdvance ? "Attivo" : "Disattivato");
-            DeviceInfo(parent);
-            var actions = Element(parent, "settings-actions");
-            Button(actions, "Torna alla storia", ShowHome, "primary", "back-home");
-            Text(parent, CanResume ? "Il gioco e il microfono sono in pausa. Premi Esc per riprendere dal punto in cui eri."
-                : "Quando riparti, la scena salvata ricomincia dall’inizio.", "body-copy");
+            var end = Element(parent, "settings-end");
+            DeviceInfo(end);
+            var actions = Element(end, "settings-return");
+            var returnCopy = Element(actions, "settings-return-copy");
+            bool savedScene = !string.IsNullOrEmpty(m_Profile.lastChapter) &&
+                !string.IsNullOrEmpty(m_Profile.Progress(m_Profile.lastChapter)?.section);
+            Text(returnCopy, CanResume ? "Gioco in pausa" : savedScene ? "Riparti dalla scena" : "Scegli uno strumento",
+                "settings-return-title", AccessibilityRole.Header);
+            Text(returnCopy, CanResume ? "Dal menu puoi riprendere dal punto in cui eri."
+                : savedScene ? "La scena salvata ricomincia dall’inizio." : "Scegli un capitolo da iniziare o rigiocare.", "body-copy");
+            Button(actions, "Torna indietro", ShowHome, "primary", "back-home", "Torna indietro alla scelta degli strumenti");
         }
+
         private void ToggleReducedMotion()
         {
             m_Motion.UserReduced = !m_Motion.UserReduced;
@@ -778,20 +781,54 @@ namespace EchoQuest.Caregiver
         private void DeviceInfo(VisualElement parent)
         {
             var info = Element(parent, "device-info");
-            Text(info, "Dispositivi e collegamenti", "section-title", AccessibilityRole.Header);
-            m_LastDevices = DeviceStatus();
-            m_DeviceLabel = Text(info, m_LastDevices, "body-copy");
-            Text(info, "Cuffie collegate al PC, con cavo o Bluetooth. Per il controller usa l'abbinamento Bluetooth del computer.", "body-copy");
+            Text(info, "Dispositivi", "section-title", AccessibilityRole.Header);
+            DeviceRow(info, "Controller", "controller", out m_ControllerStatus, out m_ControllerHint);
+            DeviceRow(info, "Microfono", "microphone", out m_MicrophoneStatus, out m_MicrophoneHint);
+            DeviceRow(info, "Cuffie", "headphones", out var audioStatus, out var audioHint);
+            DeviceText(audioStatus, "Collegale al PC");
+            DeviceText(audioHint, "Puoi usare il cavo o il Bluetooth.");
+            RefreshDevices();
         }
-        private string DeviceStatus()
+        private void DeviceRow(VisualElement parent, string title, string id, out Label status, out Label hint)
         {
-            string pad = EchoQuestController.current != null ? "Controller EchoQuest collegato." : "Controller non collegato. Puoi usare la tastiera.";
-            string mic = m_Profile?.voiceAnswers != true ? "Risposte vocali disattivate." : Microphone.devices.Length == 0 ?
-                "Nessun microfono disponibile. Puoi rispondere con i pulsanti." : "Microfono presente. L'ascolto si attiva soltanto nelle domande Sì/No.";
-            var speech = FindAnyObjectByType<VoiceAnswers>();
-            if (m_Profile?.voiceAnswers == true && speech != null && speech.Problem.Length > 0)
-                mic = "Risposte vocali non disponibili in questa sessione. Usa i pulsanti.";
-            return pad + "\n" + mic;
+            var row = Element(parent, "device-row device-" + id);
+            Text(row, title, "device-name", AccessibilityRole.Header);
+            var details = Element(row, "device-details");
+            status = Text(details, "", "device-status"); status.name = id + "-status";
+            hint = Text(details, "", "device-hint"); hint.name = id + "-hint";
+        }
+        private void DeviceText(Label label, string text)
+        {
+            label.text = text;
+            label.style.display = text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            m_Accessibility.UpdateText(label, text, text.Length > 0);
+        }
+        private void RefreshDevices()
+        {
+            bool connected = EchoQuestController.current != null;
+            DeviceText(m_ControllerStatus, connected ? "Collegato" : "Non collegato");
+            DeviceText(m_ControllerHint, connected ? "" : "Abbinalo nelle impostazioni Bluetooth del PC. Puoi usare anche la tastiera.");
+            string status, hint;
+            if (!m_Profile.voiceAnswers)
+            {
+                status = "Non in uso";
+                hint = "Le risposte a voce sono disattivate per questo profilo.";
+            }
+            else if (Microphone.devices.Length == 0)
+            {
+                status = "Non rilevato";
+                hint = "Collega un microfono oppure usa i pulsanti.";
+            }
+            else
+            {
+                var speech = FindAnyObjectByType<VoiceAnswers>();
+                bool unavailable = speech != null && speech.Problem.Length > 0;
+                status = unavailable ? "Non disponibile" : "Disponibile";
+                hint = unavailable ? "Le risposte a voce non sono disponibili. Usa i pulsanti."
+                    : "L’ascolto si attiva solo nelle domande Sì/No.";
+            }
+            DeviceText(m_MicrophoneStatus, status);
+            DeviceText(m_MicrophoneHint, hint);
         }
         private string ScreenDescription() => Page == "playing" ?
             (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Torna indietro riapre la scelta degli strumenti e mette in pausa il gioco. Tab per scegliere le scene disponibili e il passaggio automatico. Esc per il menu in pausa." :
@@ -801,7 +838,9 @@ namespace EchoQuest.Caregiver
             "EchoQuest. Chi gioca oggi? " + (Store.Profiles.Count < ProfileStore.MaxProfiles
                 ? "Scegli un profilo o scrivi un nome per crearne uno. " : "Scegli un profilo. Il limite di quattro profili è raggiunto. ") +
             "Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
-            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") :
+            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") +
+            " Controller " + m_ControllerStatus.text + ". " + m_ControllerHint.text + " Microfono " + m_MicrophoneStatus.text + ". " +
+            m_MicrophoneHint.text + " Collega le cuffie al PC con cavo o Bluetooth. Torna indietro riapre la scelta degli strumenti." :
             "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.";
         private static VisualElement Element(VisualElement parent, string classes)
         {

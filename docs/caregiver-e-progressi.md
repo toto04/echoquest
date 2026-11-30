@@ -322,6 +322,18 @@ header e footer. I controlli del modello coprono il blocco della quinta creazion
 caricamento senza cancellazione di profili precedenti oltre il limite. Le finestre strette
 mantengono la disposizione verticale e lo scorrimento quando necessario alla leggibilità.
 
+### Fondo delle Impostazioni
+
+Un pannello raccoglie tre righe separate: Controller, Microfono e Cuffie. Ogni riga ha
+nome, stato e istruzioni pertinenti. Controller e microfono si aggiornano senza ricreare
+la pagina; per le cuffie si indica come collegarle al PC, senza dichiarare una connessione
+che l’app non verifica. F3 include anche gli stati e le indicazioni dei dispositivi.
+
+La parte finale, separata da una linea, associa il messaggio sulla ripresa al pulsante
+"Torna indietro". In una finestra stretta la colonna dei dettagli e il pulsante passano
+sotto i rispettivi titoli. `tools/settings_layout_checks.cs` verifica aggiornamento degli
+stati, guida vocale, ritorno al menu e impaginazione normale/stretta con testo grande.
+
 ### Animazioni e riduzione del movimento
 
 Le note decorative oscillano lentamente con fasi diverse, mantenendo le lettere dritte:

@@ -79,12 +79,18 @@ namespace EchoQuest.Caregiver
             }
         }
 
-        // Layered paper-like ribbons along the bottom edge, after the EchoQuest artwork.
+        // Ribbons along the bottom edge, after the EchoQuest artwork. Colours come from the
+        // style sheet (--wave-*), so each theme draws its own: filled bands in the dark theme,
+        // thin crossing lines in the light one, as in the two versions of the presentation.
         public sealed class Waves : VisualElement
         {
-            private static readonly Color Deep = new Color32(0x3a, 0x17, 0x3c, 0xff);
-            private static readonly Color Mid = new Color32(0x56, 0x24, 0x52, 0xff);
-            private static readonly Color Ribbon = new Color32(0xf6, 0xa2, 0x6b, 0xff);
+            private static readonly CustomStyleProperty<Color> BackProp = new CustomStyleProperty<Color>("--wave-back");
+            private static readonly CustomStyleProperty<Color> FrontProp = new CustomStyleProperty<Color>("--wave-front");
+            private static readonly CustomStyleProperty<Color> LineAProp = new CustomStyleProperty<Color>("--wave-line-a");
+            private static readonly CustomStyleProperty<Color> LineBProp = new CustomStyleProperty<Color>("--wave-line-b");
+            private static readonly CustomStyleProperty<Color> LineCProp = new CustomStyleProperty<Color>("--wave-line-c");
+            private Color m_Back = new Color32(0x56, 0x24, 0x52, 0xff), m_Front = new Color32(0x3a, 0x17, 0x3c, 0xff);
+            private Color m_LineA = new Color32(0xf6, 0xa2, 0x6b, 0xff), m_LineB = Color.clear, m_LineC = Color.clear;
 
             public Waves()
             {
@@ -92,6 +98,16 @@ namespace EchoQuest.Caregiver
                 AddToClassList("waves");
                 generateVisualContent += Draw;
                 RegisterCallback<GeometryChangedEvent>(_ => MarkDirtyRepaint());
+                RegisterCallback<CustomStyleResolvedEvent>(e =>
+                {
+                    var style = e.customStyle;
+                    if (style.TryGetValue(BackProp, out var back)) m_Back = back;
+                    if (style.TryGetValue(FrontProp, out var front)) m_Front = front;
+                    if (style.TryGetValue(LineAProp, out var a)) m_LineA = a;
+                    if (style.TryGetValue(LineBProp, out var b)) m_LineB = b;
+                    if (style.TryGetValue(LineCProp, out var c)) m_LineC = c;
+                    MarkDirtyRepaint();
+                });
             }
 
             private void Draw(MeshGenerationContext context)
@@ -99,14 +115,22 @@ namespace EchoQuest.Caregiver
                 float w = contentRect.width, h = contentRect.height;
                 if (w <= 0 || h <= 0) return;
                 var p = context.painter2D;
-                Band(p, w, h, Mid, 0.30f, 0.05f, 0.55f);
-                Band(p, w, h, Deep, 0.62f, 0.40f, 0.78f);
-                p.strokeColor = Ribbon;
-                p.lineWidth = 2;
+                if (m_Back.a > 0) Band(p, w, h, m_Back, 0.30f, 0.05f, 0.55f);
+                if (m_Front.a > 0) Band(p, w, h, m_Front, 0.62f, 0.40f, 0.78f);
+                Line(p, w, h, m_LineC, 1.2f, 0.66f, 0.42f, 0.86f, 0.52f);
+                Line(p, w, h, m_LineB, 1.4f, 0.40f, 0.78f, 0.20f, 0.60f);
+                Line(p, w, h, m_LineA, 2f, 0.58f, 0.30f, 0.95f, 0.42f);
+            }
+
+            private static void Line(Painter2D p, float w, float h, Color color, float width, float start, float c1, float c2, float end)
+            {
+                if (color.a <= 0) return;
+                p.strokeColor = color;
+                p.lineWidth = width;
                 p.lineCap = LineCap.Round;
                 p.BeginPath();
-                p.MoveTo(new Vector2(0, h * 0.58f));
-                p.BezierCurveTo(new Vector2(w * 0.30f, h * 0.30f), new Vector2(w * 0.55f, h * 0.95f), new Vector2(w, h * 0.42f));
+                p.MoveTo(new Vector2(0, h * start));
+                p.BezierCurveTo(new Vector2(w * 0.30f, h * c1), new Vector2(w * 0.55f, h * c2), new Vector2(w, h * end));
                 p.Stroke();
             }
 

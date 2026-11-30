@@ -302,6 +302,19 @@ all’annuncio del controllo modificato; con un lettore nativo usa una notifica 
 Gli errori di salvataggio restano avvisi persistenti e non usano il timer del toast.
 `tools/toast_checks.cs` verifica ingombro, focus, scadenza, ripetizione e gestione degli errori.
 
+
+### Tema chiaro e scuro
+
+In Impostazioni, "Aspetto" offre Sistema, Chiaro e Scuro (`MenuTheme`, scelta salvata per il
+computer come "Riduci movimento"). Sistema legge il desktop: Windows `AppsUseLightTheme`,
+macOS `AppleInterfaceStyle`, Linux `gsettings` (`color-scheme`, poi il nome del tema GTK);
+finché la risposta non arriva resta lo scuro. Il tema chiaro riprende la versione light della
+presentazione (`deck-light.html`): carta `#fbf5ee`, testo prugna `#2a1430`, accento viola
+`#7b55a0`, note pastello (Re `#f6a16f`, Fa `#f3d3a8`, Do `#b98bb0`, La `#e4d0df`) e onde a
+linee sottili invece delle fasce piene. Contrasti sulla carta: testo 15,6:1, lilla 7,4:1,
+viola 5,3:1; carta su viola 5,3:1 (6,7:1 in hover). Il tema chiaro ridefinisce le stesse
+variabili USS sotto `.echoquest.light`; le onde leggono i loro colori da `.waves` e
+`.light .waves`. Controlli: `tools/menu_theme_checks.cs`.
 ### Impaginazione e scorrimento
 
 Header, contenuto e footer appartengono allo stesso documento: quando la pagina è

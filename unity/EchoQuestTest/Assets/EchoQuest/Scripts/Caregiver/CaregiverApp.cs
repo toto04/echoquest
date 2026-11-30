@@ -30,6 +30,10 @@ namespace EchoQuest.Caregiver
         private MenuAccessibility m_Accessibility;
         private readonly MenuSpeech m_Speech = new MenuSpeech();
         private readonly MenuMotion m_Motion = new MenuMotion();
+        private readonly MenuTheme m_Theme = new MenuTheme();
+        private Label m_IntroTitle;
+        // Rich text cannot read USS variables, so the accent word is recoloured here.
+        private string IntroTitle() => "La storia è\nnelle tue <color=" + (m_Theme.Light ? "#7B55A0" : "#F6A26B") + ">mani.</color>";
         private NoteMotion m_NoteMotion;
         private PlayerProfile m_Profile;
         private bool m_Open, m_ResumeFromPause;
@@ -91,13 +95,19 @@ namespace EchoQuest.Caregiver
 
         private void OnApplicationFocus(bool focused)
         {
-            if (focused) m_Motion.Refresh(Time.realtimeSinceStartupAsDouble, true);
+            if (focused) { m_Motion.Refresh(Time.realtimeSinceStartupAsDouble, true); m_Theme.Refresh(Time.realtimeSinceStartupAsDouble, true); }
             else StorySession.Transition.Cancel();
         }
 
         private void Update()
         {
             m_Motion.Refresh(Time.realtimeSinceStartupAsDouble);
+            m_Theme.Refresh(Time.realtimeSinceStartupAsDouble);
+            if (Root.ClassListContains("light") != m_Theme.Light)
+            {
+                Root.EnableInClassList("light", m_Theme.Light);
+                if (m_IntroTitle != null) m_IntroTitle.text = IntroTitle();
+            }
             if (m_SavedToastUntil > 0 && Time.realtimeSinceStartupAsDouble >= m_SavedToastUntil) HideSavedToast();
             Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
             bool moving = Application.isFocused && CoversScene &&
@@ -254,7 +264,7 @@ namespace EchoQuest.Caregiver
         private void Render(string focusName = null)
         {
             m_Accessibility?.Dispose();
-            Root.Clear(); m_MenuButtons.Clear(); m_ControllerIndex = -1;
+            Root.Clear(); m_MenuButtons.Clear(); m_ControllerIndex = -1; m_IntroTitle = null;
             Root.styleSheets.Clear();
             var sheet = Resources.Load<StyleSheet>("Caregiver/menu");
             if (sheet != null) Root.styleSheets.Add(sheet);
@@ -263,6 +273,7 @@ namespace EchoQuest.Caregiver
             Root.EnableInClassList("listening", Page == "playing");
             Root.EnableInClassList("choosing-profile", Page == "profiles");
             Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
+            Root.EnableInClassList("light", m_Theme.Light);
             m_Accessibility = new MenuAccessibility(m_Speech);
             Root.Add(new MenuDecor.Waves());
             var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "page-scroll" };
@@ -495,7 +506,7 @@ namespace EchoQuest.Caregiver
         {
             var layout = Element(parent, "profile-layout");
             var intro = Element(layout, "intro");
-            Text(intro, "La storia è\nnelle tue <color=#F6A26B>mani.</color>", "intro-title", AccessibilityRole.Header, "La storia è nelle tue mani.");
+            m_IntroTitle = Text(intro, IntroTitle(), "intro-title", AccessibilityRole.Header, "La storia è nelle tue mani.");
             Text(intro, "Ascolta. Scegli. Suona.", "intro-copy");
             var notes = MenuDecor.Decorative(intro, "notes");
             MenuDecor.Note(notes, "Re", "note-re");
@@ -664,6 +675,26 @@ namespace EchoQuest.Caregiver
                 ToggleReducedMotion(); Render("motion-toggle");
             }, "switch" + (m_Motion.UserReduced ? " on" : ""), "motion-toggle", "Riduci movimento su questo computer");
             m_Accessibility.Toggle(motionToggle, m_Motion.UserReduced, m_Motion.UserReduced ? "Attivo" : "Segui il sistema");
+            var themeRow = Element(parent, "setting-row");
+            var themeCopy = Element(themeRow, "setting-copy");
+            Text(themeCopy, "Aspetto", "chapter-title", AccessibilityRole.Header);
+            Text(themeCopy, "Chiaro o scuro. Sistema segue l'impostazione del computer. Questa scelta vale per il computer.", "body-copy");
+            var themeChoices = Element(themeRow, "choices");
+            foreach (var choice in new[] { ThemeChoice.System, ThemeChoice.Light, ThemeChoice.Dark })
+            {
+                bool chosen = m_Theme.Choice == choice;
+                string label = MenuTheme.Label(choice);
+                string name = "theme-" + choice.ToString().ToLowerInvariant();
+                var button = Button(themeChoices, label, () =>
+                {
+                    m_Theme.Choice = choice;
+                    m_Theme.Refresh(Time.realtimeSinceStartupAsDouble, true);
+                    m_SavedToastUntil = Time.realtimeSinceStartupAsDouble + 4;
+                    m_AnnounceSavedToast = true;
+                    Render(name);
+                }, "choice" + (chosen ? " selected" : ""), name, "Aspetto: " + label);
+                m_Accessibility.Toggle(button, chosen, chosen ? "Scelto" : "");
+            }
             var advanceRow = Element(parent, "setting-row");
             var advanceCopy = Element(advanceRow, "setting-copy");
             Text(advanceCopy, "Passaggio automatico", "chapter-title", AccessibilityRole.Header);
@@ -838,7 +869,7 @@ namespace EchoQuest.Caregiver
             "EchoQuest. Chi gioca oggi? " + (Store.Profiles.Count < ProfileStore.MaxProfiles
                 ? "Scegli un profilo o scrivi un nome per crearne uno. " : "Scegli un profilo. Il limite di quattro profili è raggiunto. ") +
             "Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
-            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") +
+            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") + " Aspetto " + MenuTheme.Label(m_Theme.Choice).ToLowerInvariant() + "." +
             " Controller " + m_ControllerStatus.text + ". " + m_ControllerHint.text + " Microfono " + m_MicrophoneStatus.text + ". " +
             m_MicrophoneHint.text + " Collega le cuffie al PC con cavo o Bluetooth. Torna indietro riapre la scelta degli strumenti." :
             "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.";

@@ -15,11 +15,57 @@
     --apricot: #f6a26b;
     --apricot-hi: #ffbb8a;
     --apricot-lo: #e88a4f;
+    /* Decoration colours, swapped by the light theme below. */
+    --braille-on: #e6d2e4;
+    --braille-off: rgba(220, 201, 220, 0.14);
+    --note-re: #f6a26b;
+    --note-fa: #f3e3d3;
+    --note-do: #f6a26b;
+    --note-la: #f3e3d3;
+    --note-text: #1f0c22;
+    --footer-bg: #3a173c;
     background-color: var(--plum-900);
     color: var(--cream);
     flex-grow: 1;
     font-size: 18px;
     -unity-font-definition: resource("Caregiver/Fonts/AtkinsonHyperlegibleNext-Regular");
+}
+
+/* Light theme, from the light version of the presentation: warm paper, plum text,
+   purple accent, pastel notes, thin crossing waves. Token names keep their dark-theme
+   role (plum-900 = page, cream = text, apricot = accent) so every rule above and below
+   works for both themes.
+   Contrast on the paper #fbf5ee: text 15.6:1, lilac 7.4:1, lilac-dim 5.4:1, purple 5.3:1;
+   paper on purple 5.3:1 (6.7:1 on hover). */
+.echoquest.light {
+    --plum-950: #ffffff;
+    --plum-900: #fbf5ee;
+    --plum-800: #ffffff;
+    --plum-700: #f1e8ef;
+    --plum-600: #e8dbe6;
+    --plum-line: #d8c7d5;
+    --cream: #2a1430;
+    --lilac: #5d4a62;
+    --lilac-dim: #7a5a7e;
+    --apricot: #7b55a0;
+    --apricot-hi: #6a4690;
+    --apricot-lo: #5c3c80;
+    --braille-on: #7a5a7e;
+    --braille-off: #ebe1e5;
+    --note-re: #f6a16f;
+    --note-fa: #f3d3a8;
+    --note-do: #b98bb0;
+    --note-la: #e4d0df;
+    --note-text: #2a1430;
+    --footer-bg: #fbf5ee;
+}
+
+.light .waves {
+    --wave-back: rgba(0, 0, 0, 0);
+    --wave-front: rgba(0, 0, 0, 0);
+    --wave-line-a: rgba(123, 85, 160, 0.55);
+    --wave-line-b: rgba(185, 139, 176, 0.45);
+    --wave-line-c: rgba(224, 122, 69, 0.35);
 }
 
 /* Display type: the chunky grotesque of the artwork. */
@@ -33,8 +79,14 @@
     -unity-font-style: normal;
 }
 
-/* Bottom ribbons */
+/* Bottom ribbons. MenuDecor.Waves reads these custom properties from its own rules,
+   so each theme sets them here: bands in the dark theme, thin lines in the light one. */
 .waves {
+    --wave-back: #562452;
+    --wave-front: #3a173c;
+    --wave-line-a: #f6a26b;
+    --wave-line-b: rgba(0, 0, 0, 0);
+    --wave-line-c: rgba(0, 0, 0, 0);
     position: absolute;
     left: 0; right: 0; bottom: 0;
     height: 190px;
@@ -55,8 +107,8 @@
 .wordmark-column { flex-direction: column; align-items: center; width: 30px; margin-right: 5px; }
 .braille-cell { flex-direction: row; margin-bottom: 7px; }
 .braille-column { flex-direction: column; margin: 0 2px; }
-.braille-dot { width: 7px; height: 7px; border-radius: 3.5px; margin-bottom: 3px; background-color: rgba(220, 201, 220, 0.14); }
-.braille-dot.raised { background-color: #e6d2e4; }
+.braille-dot { width: 7px; height: 7px; border-radius: 3.5px; margin-bottom: 3px; background-color: var(--braille-off); }
+.braille-dot.raised { background-color: var(--braille-on); }
 .brand-letter { font-size: 30px; color: var(--cream); margin: 0; padding: 0; -unity-text-align: middle-center; }
 .brand-letter.quest { color: var(--apricot); }
 .brand-letter.underline { border-bottom-width: 3px; border-bottom-color: var(--apricot); padding-bottom: 0; }
@@ -169,11 +221,13 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
     position: absolute;
     width: 72px; height: 72px;
     border-radius: 36px;
-    background-color: var(--apricot);
+    background-color: var(--note-re);
     align-items: center; justify-content: center;
 }
-.note.cream { background-color: #f3e3d3; }
-.note > Label { font-size: 24px; color: var(--plum-900); margin: 0; padding: 0; }
+.note.note-fa { background-color: var(--note-fa); }
+.note.note-do { background-color: var(--note-do); }
+.note.note-la { background-color: var(--note-la); }
+.note > Label { font-size: 24px; color: var(--note-text); margin: 0; padding: 0; }
 .note-re { left: 0; top: 10px; }
 .note-fa { left: 104px; top: 66px; width: 60px; height: 60px; border-radius: 30px; }
 .note-fa > Label { font-size: 20px; }
@@ -376,7 +430,7 @@ Button:focus { border-color: var(--cream); border-width: 3px; }
 
 /* Footer */
 /* The footer follows the document; it scrolls with the page. */
-.footer { padding: 12px 56px 14px 56px; flex-shrink: 0; background-color: #3a173c; }
+.footer { padding: 12px 56px 14px 56px; flex-shrink: 0; background-color: var(--footer-bg); }
 .keyboard-help { font-size: 14px; color: var(--lilac); white-space: normal; margin: 0; padding: 0; }
 
 /* Larger text option */

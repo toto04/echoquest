@@ -539,7 +539,6 @@ namespace EchoQuest.Caregiver
                 }
                 foreach (var chapter in group) ChapterCard(container, chapter, group.Key);
             }
-            DeviceInfo(parent);
             if (!Store.CanSave(m_Profile)) Text(parent, "Profilo recuperato in sola lettura: ripristina i file di salvataggio prima di giocare.", "notice");
         }
         private void ChapterCard(VisualElement parent, ChapterDefinition chapter, int stepNumber)
@@ -700,7 +699,7 @@ namespace EchoQuest.Caregiver
         private void DeviceInfo(VisualElement parent)
         {
             var info = Element(parent, "device-info");
-            Text(info, "Pronti per ascoltare", "section-title", AccessibilityRole.Header);
+            Text(info, "Dispositivi e collegamenti", "section-title", AccessibilityRole.Header);
             m_LastDevices = DeviceStatus();
             m_DeviceLabel = Text(info, m_LastDevices, "body-copy");
             Text(info, "Cuffie collegate al PC, con cavo o Bluetooth. Per il controller usa l'abbinamento Bluetooth del computer.", "body-copy");

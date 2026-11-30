@@ -1,0 +1,316 @@
+# EchoQuest — Il concerto del vento
+
+> **Bozza del 30 novembre 2026, da rivedere con il gruppo.** Non ci sono ancora musica, voci o regia.
+> Decisioni e domande aperte: `docs/capitoli-4-5.md`.
+
+Il **finale** della storia. Si apre solo dopo il capitolo 4, cioè quando tutti e quattro gli strumenti hanno ritrovato il loro pezzo di canzone.
+
+- Sbuffo racconta che cosa gli è successo e che cosa non gli va bene.
+- Diventa amico dell'orchestra e ci entra con uno strumento che si suona con il vento: le **campane a vento**.
+- Il bambino sceglie il suo strumento e suona **liberamente** la canzone intera insieme a tutti.
+
+Il capitolo non ha sfide e non ha risposte sbagliate. L'unica cosa da indovinare è quale strumento suona, nella Scena 3, e anche lì dopo due tentativi si prosegue.
+
+Da qui in poi Sbuffo parla con il suo nome: le sue battute sono segnate **SBUFFO** e non più **VENTO**. La voce resta quella di Luca Brasi.
+
+**Strumenti sui pulsanti.** Nelle Scene 4 e 5 i pulsanti suonano lo strumento scelto dal bambino:
+
+- pianoforte nel registro scelto nel capitolo 1;
+- percussioni con il kit del capitolo 2;
+- campanella un'ottava sopra;
+- flauto, con o senza soffio come nel capitolo 4.
+
+Pianoforte, campanella e flauto tengono la nota finché il pulsante resta premuto (il flauto, con il soffio, finché c'è il soffio) e la fermano quando lo si lascia. Le percussioni danno un colpo solo, anche se il pulsante resta premuto.
+
+---
+
+## Prologo — Prima del concerto
+
+*[AUDIO: La sala della musica, piena di piccoli rumori: sedie che si spostano, un leggio, il pianoforte che prova una nota, il tamburo che dà un colpo leggero, la campanella che tintinna, il flauto che fa una scala che sale. Il Maestro batte la bacchetta sul leggio: TAC, TAC.]*
+
+**NARRATORE:**
+
+Oggi, nella sala della musica, c'è il concerto. Un concerto è quando i musicisti suonano insieme per chi è venuto ad ascoltarli. Questo è lo stesso concerto che un giorno il vento aveva interrotto. Il pianoforte, le percussioni, la campanella e il flauto sono tutti al loro posto, e ognuno ha di nuovo il suo pezzo di canzone.
+
+**MAESTRO BATTUTA:**
+
+Ci siamo quasi! Pianoforte, pronto? Percussioni? Campanella? Flauto? Bene. Manca solo una cosa... anzi, manca qualcuno.
+
+*[AUDIO: Silenzio. Poi tre colpetti leggeri sul vetro di una finestra: tic, tic, tic.]*
+
+**MAESTRO BATTUTA:**
+
+Hai sentito? Qualcuno bussa alla finestra. Non è mai successo! Di solito il vento entra e basta.
+
+*[AUDIO: La finestra si apre piano. Un soffio leggero entra nella sala, senza far volare nessun foglio.]*
+
+**SBUFFO:**
+
+Fff... Posso entrare? Ho bussato. Ho fatto piano. Non ho fatto volare niente. Quasi niente.
+
+**MAESTRO BATTUTA:**
+
+Entra pure, Sbuffo. Ti aspettavamo.
+
+---
+
+## Scena 1 — La storia di Sbuffo
+
+**MAESTRO BATTUTA:**
+
+Prima di cominciare, Sbuffo, vorremmo sapere una cosa. Perché hai rubato la nostra canzone?
+
+**SBUFFO:**
+
+Io... io giro dappertutto. Passo sopra il mare, tra gli alberi, nelle strade, dentro le case. E dappertutto sento musica. Qualcuno che canta in cucina. Una radio. Una banda, cioè tanti musicisti che suonano camminando per la strada. Ma quando mi avvicino, succede sempre la stessa cosa.
+
+*[AUDIO: Rumori lontani, uno dopo l'altro: un soffio, una finestra che sbatte, dei fogli che volano, una porta che si chiude.]*
+
+**SBUFFO:**
+
+Tutti chiudono le finestre. «C'è uno spiffero!», dicono. «Che fastidio, questo vento!» Nessuno ha mai suonato con me. Nessuno ha mai risposto quando facevo una domanda. Per tutti io sono solo rumore.
+
+E allora, quel giorno, ho sentito la vostra canzone. Era la più bella che avessi mai sentito. E ho pensato: se la prendo io, finalmente tutti dovranno ascoltare me. Ma io non sapevo suonarla. L'ho stretta troppo forte, e si è rotta in tanti pezzi. Li ho sparpagliati dappertutto, e li ho scombinati. Scusate.
+
+**MAESTRO BATTUTA:**
+
+Grazie, Sbuffo. Ci vuole coraggio per dire tutto questo. Sai, giovane musicista, l'ultima volta Sbuffo ha fatto una domanda, e tu gli hai risposto. Credo che adesso ne abbia un'altra.
+
+*[AUDIO: Sbuffo suona sul suo flauto di Pan la stessa piccola domanda del capitolo della campanella: Do La Re (c_domanda_sbuffo), un po' più piano e più lenta.]*
+
+**SBUFFO:**
+
+Posso... posso restare? Anche se sono solo un vento?
+
+**MAESTRO BATTUTA:**
+
+Rispondigli tu, con le note che vuoi. Qualunque risposta va bene.
+
+*[INTERAZIONE: Risposta libera a Sbuffo, senza giudizio (come nel capitolo 3): il TOC, poi il bambino risponde come vuole con il pianoforte. Qualsiasi nota fa proseguire la storia. Se la risposta finisce sul medio (Fa), la campanella la accompagna con un rintocco. Se non arriva nessuna nota, risponde il Maestro con l'altalena (Fa La Fa).]*
+
+**SBUFFO:**
+
+Era un sì? Mi sembrava proprio un sì! Fffff!
+
+*[AUDIO: Un soffio felice gira tutto intorno all'ascoltatore, e questa volta non fa volare niente.]*
+
+---
+
+## Scena 2 — Uno strumento per il vento
+
+**MAESTRO BATTUTA:**
+
+Ti avevo promesso che avremmo trovato un posto per il vento. E un posto vuol dire uno strumento. Ma quale? Il pianoforte si suona con le dita. Il tamburo con le bacchette. Il flauto con la bocca e le dita. E tu, Sbuffo, non hai né mani né bocca.
+
+**SBUFFO:**
+
+Appunto. Io so solo soffiare.
+
+**MAESTRO BATTUTA:**
+
+E allora ci vuole uno strumento che suoni proprio quando passa il vento. Eccolo: l'ho appeso qui, vicino alla finestra. Si chiama **campane a vento**.
+
+In alto c'è un pezzo di legno rotondo e piatto, come un sottobicchiere, appeso a un filo. Sotto pendono tanti tubi di bambù. Il bambù è una pianta che cresce altissima: il suo fusto è una canna di legno, leggera e vuota dentro. Alcuni tubi sono lunghi, altri corti, e stanno tutti in cerchio, uno vicino all'altro, senza toccarsi. Nel mezzo del cerchio pende un pezzetto di legno rotondo. E ancora più in basso, attaccata a un filo, c'è una piccola vela: un pezzetto di legno sottile e leggero. Il vento la spinge, come spinge la tua giacca quando soffia forte. Quando arriva il vento, spinge la vela, la vela muove il pezzetto di legno, e il pezzetto di legno bussa sui tubi. Ascolta.
+
+*[AUDIO: Le campane a vento di bambù suonano da sole, mosse da un soffio leggero: tanti tocchi di legno cavo, morbidi, che si accavallano. Più è lungo il tubo, più il suono è basso.]*
+
+**MAESTRO BATTUTA:**
+
+Hai sentito? Ogni tubo ha la sua voce. I tubi lunghi fanno suoni gravi, quelli corti suoni acuti: come nel flauto di Pan di Sbuffo.
+
+**MAESTRO BATTUTA:**
+
+Già nell'antica Roma la gente appendeva vicino alle porte delle campanelle che suonavano quando passava il vento. E ancora oggi, in tante case, si appendono campane a vento alle finestre e nei giardini. Questo strumento non ha bisogno di mani: ha bisogno solo del vento.
+
+Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Soffia verso Tocco, e le campane a vento suoneranno. Più soffi a lungo, più tubi suonano.
+
+*[SENZA SOFFIO: «Prima di darlo a Sbuffo, proviamolo noi. Giovane musicista, per un momento il vento sei tu! Tieni premuto un pulsante qualsiasi, e le campane a vento suoneranno. Più lo tieni premuto, più tubi suonano.»]*
+
+*[INTERAZIONE: Suono libero con le campane a vento: finché c'è il soffio (o, senza soffio, finché un pulsante resta premuto) le campane suonano, e più a lungo si tiene, più tubi suonano; ogni pulsante muove soprattutto il suo tubo (Re, Fa, La, Do). Circa quindici secondi, sopra un accordo morbido di Fa. Nessuna risposta sbagliata.]*
+
+**SBUFFO:**
+
+Adesso tocca a me? Posso? Fff...
+
+*[AUDIO: Sbuffo soffia. Le campane a vento suonano piene e felici, e il loro tintinnio si muove da sinistra a destra con il vento.]*
+
+**SBUFFO:**
+
+Suonano! Suonano con me! Nessuno chiude la finestra! Maestro... adesso anche io ho uno strumento?
+
+**MAESTRO BATTUTA:**
+
+Adesso anche tu sei nell'orchestra, Sbuffo.
+
+---
+
+## Scena 3 — Le prove
+
+**MAESTRO BATTUTA:**
+
+Prima di un concerto si fanno le prove. Facciamo l'appello, e ogni strumento suona il suo pezzo di canzone. Ricordati bene quale dito va con quale strumento: tra poco ti servirà. Il pianoforte va con l'indice.
+
+*[AUDIO: Il pianoforte suona le battute 1 e 2 della canzone: la testa e il TA... TA-TA.]*
+
+**MAESTRO BATTUTA:**
+
+Le percussioni vanno con il medio.
+
+*[AUDIO: Le percussioni suonano il galoppo, battute 3 e 4.]*
+
+**MAESTRO BATTUTA:**
+
+La campanella va con l'anulare.
+
+*[AUDIO: La campanella suona la domanda e la risposta, battute 7 e 8.]*
+
+**MAESTRO BATTUTA:**
+
+E il flauto va con il mignolo.
+
+*[AUDIO: Il flauto suona la testa a pieno fiato, battute 5 e 6.]*
+
+**MAESTRO BATTUTA:**
+
+Adesso un gioco. Uno strumento suona da solo, e tu mi dici chi è: indice per il pianoforte, medio per le percussioni, anulare per la campanella, mignolo per il flauto.
+
+*[INTERAZIONE: Riconosci lo strumento (`riconosci` con quattro risposte): il flauto suona la sua frase. La risposta giusta è il mignolo. Dopo una risposta sbagliata il Maestro dice il nome dello strumento sbagliato in modo gentile («Quello era il pianoforte! Riascolta...») e la frase si riascolta. Due tentativi, poi il Maestro dice chi era e si prosegue.]*
+
+*[INTERAZIONE: Riconosci lo strumento: le percussioni suonano il galoppo. La risposta giusta è il medio. Stesse regole.]*
+
+*[INTERAZIONE: Riconosci lo strumento: la campanella suona la sua domanda. La risposta giusta è l'anulare. Stesse regole.]*
+
+**MAESTRO BATTUTA:**
+
+Perfetto. Le prove sono finite. Sbuffo, tutto a posto?
+
+**SBUFFO:**
+
+Sono un po' emozionato. Non ho mai fatto un concerto. Di solito i concerti li interrompo.
+
+---
+
+## Scena 4 — Il tuo strumento
+
+**MAESTRO BATTUTA:**
+
+E adesso la domanda più importante. Al concerto suonerai anche tu, insieme a tutti. Puoi scegliere qualunque strumento. Indice per il pianoforte, medio per le percussioni, anulare per la campanella, mignolo per il flauto. Quale vuoi suonare?
+
+*[INTERAZIONE — MODALITÀ SCELTA: indice → pianoforte; medio → percussioni; anulare → campanella; mignolo → flauto. I pollici non scelgono. Nel silenzio il Maestro aspetta; dopo dieci secondi ripete le quattro possibilità, una volta sola, con la voce più tranquilla. Ogni strumento si annuncia con il suo suono appena scelto. Non c'è risposta sbagliata. La scelta memorizza `strumentoConcerto`.]*
+
+**MAESTRO BATTUTA:**
+
+Ottima scelta! Prova un momento il tuo strumento, per scaldare le dita. Al concerto potrai suonare quello che vuoi, quando vuoi: con questa canzone ogni nota sta bene.
+
+*[INTERAZIONE: Suono libero con lo strumento scelto, sopra un accordo morbido di Fa, per circa dieci secondi. Nessuna risposta sbagliata.]*
+
+---
+
+## Scena 5 — Il concerto
+
+**MAESTRO BATTUTA:**
+
+Signore e signori, pianoforte, percussioni, campanella, flauto, campane a vento... e il nostro giovane musicista! Il concerto comincia. Al mio segnale!
+
+*[AUDIO: TAC, TAC... TOC! e «Uno, due, tre... via!».]*
+
+*[INTERAZIONE: Suono libero nel concerto (`libero` lungo una canzone): l'orchestra suona tutta la canzone, otto battute, centro Fa, 100 battiti al minuto. Ogni strumento suona il suo pezzo nell'ordine della canzone, sopra la base di tutti. Le campane a vento di Sbuffo tintinnano piano alla fine di ogni frase, quando il pezzo di uno strumento finisce. Il bambino suona liberamente con lo strumento scelto per tutta la canzone: ogni nota suona e niente si valuta. La base non usa mai le note vietate (`docs/music/01-palette.md`), quindi qualunque nota del bambino sta bene.]*
+
+**MAESTRO BATTUTA:**
+
+Ancora una volta, tutti insieme! E questa volta tutti suonano tutto!
+
+*[INTERAZIONE: Suono libero nel concerto, seconda volta: la stessa canzone, più piena. Come chiede `docs/music/04-battle-cues.md` per il finale, i pezzi degli strumenti si sovrappongono: ogni due battute uno strumento suona il suo pezzo e gli altri lo accompagnano con il loro. Le campane a vento tintinnano nei respiri tra un pezzo e l'altro e sotto le frasi, mai sopra la melodia mentre suona: i bambini seguono la voce più acuta (`03-backing.md`). Il bambino suona liberamente.]*
+
+**MAESTRO BATTUTA:**
+
+E adesso il colpo finale! Io batto tre volte la bacchetta, e al quarto colpo suoniamo tutti insieme, anche tu!
+
+*[INTERAZIONE: Colpo finale di tutti (`libero`, senza giudizio): tre colpi di bacchetta, poi l'accordo finale di tutta l'orchestra sul quarto. Il bambino suona con il suo strumento quando vuole: ogni nota sta bene e niente si riprova. Le campane a vento continuano a tintinnare da sole dopo l'accordo, mentre si spegne.]*
+
+*[AUDIO: Un applauso grande e caldo. Dentro l'applauso, le campane a vento di Sbuffo tintinnano felici.]*
+
+**MAESTRO BATTUTA:**
+
+Bravissimi! Che concerto! Giovane musicista, vuoi suonare la canzone ancora una volta, magari con un altro strumento? Premi Sì per suonarla ancora, oppure No per salutare l'orchestra.
+
+*[INTERAZIONE — MODALITÀ SCELTA: Sì del pollice → si torna alla scelta dello strumento (Scena 4), e da lì di nuovo al concerto; No del pollice → l'Epilogo. Nel silenzio il Maestro aspetta, senza richiami.]*
+
+---
+
+## Epilogo — La canzone di tutti
+
+*[AUDIO: Le campane a vento suonano piano, mosse da un soffio leggero. Sotto, il flauto e il pianoforte ricordano la testa della canzone, molto piano.]*
+
+**NARRATORE:**
+
+Così, nella sala della musica, la canzone è tornata intera. Anzi, è diventata un po' più grande di prima: adesso ha anche la parte del vento. Il pianoforte, le percussioni, la campanella e il flauto hanno ritrovato i loro pezzi. E Sbuffo ha trovato una cosa che cercava da tanto tempo: qualcuno che suonasse con lui.
+
+**SBUFFO:**
+
+Grazie, giovane musicista. Sei stato il primo a rispondermi, e il primo a suonare con me. Adesso devo ripartire: il vento non sta mai fermo. Ma ogni volta che senti un tintinnio vicino a una finestra, sono io che ti saluto. Fff...
+
+*[AUDIO: Il vento esce piano dalla finestra. Le campane a vento suonano un'ultima volta, da sole.]*
+
+**MAESTRO BATTUTA:**
+
+Tutta la canzone adesso è nel tuo quaderno delle canzoni. Dal menu puoi tornare al concerto quando vuoi, scegliere uno strumento e suonare con tutti noi. E anche con Sbuffo, naturalmente. Grazie, giovane musicista. Senza di te, questa canzone sarebbe rimasta in pezzi.
+
+*[AUDIO: Il Maestro batte la bacchetta: TAC, TAC... TOC. L'orchestra suona l'ultimo accordo della canzone, lungo, e le campane a vento lo accompagnano mentre si spegne.]*
+
+*[FINE DELLA STORIA. Si torna al menu.]*
+
+---
+
+## Note di sviluppo e revisione
+
+### Struttura
+
+Il capitolo è una festa, non una prova. Interazioni in ordine:
+
+1. risposta libera a Sbuffo (senza giudizio);
+2. suono libero con le campane a vento (il bambino è il vento);
+3. riconosci lo strumento ×3;
+4. scelta dello strumento;
+5. prova libera;
+6. concerto ×2 (suono libero lungo tutta la canzone);
+7. colpo finale, anche lui suono libero;
+8. scelta «ancora?».
+
+In tutto **10** interazioni. Con le ripetizioni del concerto, il bambino può restare quanto vuole.
+
+Il momento più importante è il concerto. Il bambino suona **tutta la canzone insieme all'orchestra**, e niente di quello che fa può essere sbagliato: è la ricompensa di tutto il gioco.
+
+### Musica
+
+- **La canzone:** `theme_canzone_del_concerto` (`docs/music/06-worked-example.md`), otto battute, centro Fa, accordi `F | Dm7 | Bb | Csus4 | F | Dm7 | Gm7 | F`. Sono tutti accordi sicuri con i quattro pulsanti, quindi il suono libero del bambino sta sempre bene.
+- **Le due volte:**
+  - la prima volta ogni strumento suona il suo pezzo, in ordine;
+  - la seconda volta i pezzi si sovrappongono come controcanti, come suggerisce `04-battle-cues.md` («layer every redeemed motif as a countermelody, one per 2 bars»).
+- **Il registro riservato:** il registro Do4-Re5 resta per la melodia e per il bambino. Le campane a vento suonano più in basso o senza altezza precisa, e sopra Do6 solo nelle battute in cui la melodia tace (`01-palette.md`, mappa dei registri).
+- **Le campane a vento:** tubi di bambù, accordati su Re, Fa, La, Do in un'ottava che non sia quella della campanella. Proposta: Re3-Do4, legno grave e caldo, oppure senza altezza precisa. I tocchi di legno le distinguono dal metallo della campanella.
+- **Il motivo di Sbuffo** (`C A D`, corto-corto-lungo) nel finale si sente sulle campane a vento, lento e lungo, sopra Fa invece che Re. È lo stesso motivo, ma adesso è a casa (`01-palette.md`, la ruota dei modi).
+
+### Sbuffo
+
+Sbuffo dice finalmente che cosa non gli va bene:
+
+- tutti chiudono le finestre quando arriva;
+- lo chiamano «spiffero»;
+- per tutti è solo rumore;
+- nessuno ha mai suonato con lui o gli ha mai risposto.
+
+Il suo desiderio, già accennato nell'epilogo del capitolo 1 («chissà perché desidera così tanto che tutti ascoltino soltanto lui»), viene spiegato: voleva essere ascoltato. Non lo si sconfigge. Gli si trova un posto nella canzone, come proposto nelle note del capitolo 1.
+
+### Fonti storiche
+
+- Antica Roma: piccole campane appese vicino alle porte e mosse dal vento (*tintinnabulum*). Fonte: [The Met, ornamento in bronzo appeso a un tintinnabulum](https://www.metmuseum.org/art/collection/search/255086) e [Archaeology Magazine, ritrovamento a Viminacium, Serbia, 2023](https://archaeology.org/news/2023/11/16/231116-serbia-roman-windchime).
+  - Il testo dice solo che esistevano e dove si appendevano.
+  - Non dice che servivano a tenere lontana la sfortuna, e non descrive le loro forme.
+  - Le campane a vento della storia sono di bambù, non di bronzo come quelle romane: il testo non dice che fossero uguali.
+
+### Da verificare
+
+- **Il concerto senza giudizio** non deve sembrare vuoto: il bambino deve sentire che il suo strumento conta. Per esempio il suo strumento è un po' più forte e al centro, e quando il bambino non suona la sua parte resta silenziosa. Va provato con i bambini.
+- **Le quattro risposte del riconoscimento** usano tutte e quattro le dita: è la prima volta che una scelta ne ha quattro. Va verificato che i bambini più piccoli si ricordino la mappa dopo l'appello.
+- **La parola «spiffero»** potrebbe non essere conosciuta da tutti i bambini; il contesto («C'è corrente!», «Chiudete!») dovrebbe bastare.

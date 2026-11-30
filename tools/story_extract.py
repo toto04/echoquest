@@ -47,6 +47,7 @@ CHARACTER_CODES = {
     "NARRATORE": "narr",
     "MAESTRO BATTUTA": "maes",
     "VENTO": "vent",
+    "SBUFFO": "vent",  # chapter 5: Sbuffo speaks under his own name, same voice
     "VOCE LONTANA": "lont",
 }
 

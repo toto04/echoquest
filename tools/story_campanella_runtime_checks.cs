@@ -268,8 +268,9 @@ public static class CampanellaRuntimeChecks
         p.JumpTo("c99_int_01");
         await Ready(p, "c99_int_01");
         p.PressLogical(StoryInteractionRules.Yes);
-        await Until(() => p.Current == null && p.Status.StartsWith("Fine del capitolo"), "no repeated chapter", 20);
-        Check(StoryPlayer.NextChapterScene == "", "played drum is skipped");
+        // The drum was played: the bell's epilogue goes on to the flute (chapter 4) instead.
+        await Until(() => SceneManager.GetActiveScene().name == "C4_00_Prologo", "played drum is skipped: the flute", 30);
+        Check(Logged(p, "C2_00_Prologo was already played"), "played drum is skipped");
         return $"Campanella handoffs: {checks} checks passed";
     }
 

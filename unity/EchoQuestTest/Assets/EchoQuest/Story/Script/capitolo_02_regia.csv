@@ -94,7 +94,7 @@ t05_int_05,,,,,,,,,,,,t05_maes_07,,,,"Il ritmo segreto 3+3+2 (Fa... Fa... Fa, Re
 x_t04_habanera,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
 "# --- Epilogo: la scelta del capitolo successivo (Sì = ramo A, No = ramo B). capitolo_dopo: Sì apre la campanella, se non è già stata giocata; il menu non c'è ancora, quindi altrimenti il capitolo finisce ---",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 t99_sfx_01,0,0,6,,,,,0.9,,,,,,,,Il rullante regolare sotto la canzone fino al galoppo (varianti _grave/_acuto),,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
-t99_int_01,,,,,,,,,,,,,,,5=A;6=B,"Vai al prossimo strumento? Sì = il capitolo successivo, No = il menu (quando ci sarà)",scelta,,,,,,,,,,,,,,,,,,,,,,,,,,,A=C3_00_Prologo;B=,
+t99_int_01,,,,,,,,,,,,,,,5=A;6=B,"Vai al prossimo strumento? Sì = il capitolo successivo, No = il menu (quando ci sarà)",scelta,,,,,,,,,,,,,,,,,,,,,,,,,,,A=C3_00_Prologo|C4_00_Prologo;B=,
 eq_t03_word_mela,,,,,,,,1,,,,,,,,Sillabe a 100 BPM sugli stessi attacchi della frase; voce del Maestro al centro.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 eq_t03_word_colibri,,,,,,,,1,,,,,,,,Sillabe a 100 BPM sugli stessi attacchi della frase; voce del Maestro al centro.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 eq_t03_word_tartaruga,,,,,,,,1,,,,,,,,Sillabe a 100 BPM sugli stessi attacchi della frase; voce del Maestro al centro.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

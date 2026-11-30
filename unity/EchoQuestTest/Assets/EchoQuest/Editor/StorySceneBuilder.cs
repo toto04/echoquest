@@ -74,6 +74,40 @@ namespace EchoQuest.Editor
                     ("c99", "C3_99_Epilogo", "Capitolo 3, la campanella · Epilogo"),
                 },
             },
+            // Chapter 4, the flauto (docs/capitoli-4-5.md): opens after the drum and the bell.
+            new Chapter
+            {
+                Folder = "Capitolo4_Flauto",
+                Sequence = Root + "/Script/capitolo_04_sequenza.csv",
+                Staging = Root + "/Script/capitolo_04_regia.csv",
+                Scenes = new[]
+                {
+                    ("f00", "C4_00_Prologo", "Capitolo 4, il flauto · dal Prologo"),
+                    ("f01", "C4_01_Scena1", "Capitolo 4, il flauto · Scena 1"),
+                    ("f02", "C4_02_Scena2", "Capitolo 4, il flauto · Scena 2"),
+                    ("f03", "C4_03_Scena3", "Capitolo 4, il flauto · Scena 3"),
+                    ("f04", "C4_04_Scena4", "Capitolo 4, il flauto · Scena 4"),
+                    ("f05", "C4_05_Scena5", "Capitolo 4, il flauto · Scena 5"),
+                    ("f99", "C4_99_Epilogo", "Capitolo 4, il flauto · Epilogo"),
+                },
+            },
+            // Chapter 5, the concert: the finale (docs/capitoli-4-5.md).
+            new Chapter
+            {
+                Folder = "Capitolo5_Concerto",
+                Sequence = Root + "/Script/capitolo_05_sequenza.csv",
+                Staging = Root + "/Script/capitolo_05_regia.csv",
+                Scenes = new[]
+                {
+                    ("o00", "C5_00_Prologo", "Capitolo 5, il concerto · dal Prologo"),
+                    ("o01", "C5_01_Scena1", "Capitolo 5, il concerto · Scena 1"),
+                    ("o02", "C5_02_Scena2", "Capitolo 5, il concerto · Scena 2"),
+                    ("o03", "C5_03_Scena3", "Capitolo 5, il concerto · Scena 3"),
+                    ("o04", "C5_04_Scena4", "Capitolo 5, il concerto · Scena 4"),
+                    ("o05", "C5_05_Scena5", "Capitolo 5, il concerto · Scena 5"),
+                    ("o99", "C5_99_Epilogo", "Capitolo 5, il concerto · Epilogo"),
+                },
+            },
         };
 
         private static string ScenePath(Chapter chapter, string file) => $"{ScenesPath}/{chapter.Folder}/{file}.unity";
@@ -99,6 +133,20 @@ namespace EchoQuest.Editor
         public static void BuildCampanella()
         {
             BuildChapter(Chapters[2]);
+            SyncBuildSettings();
+        }
+
+        [MenuItem("EchoQuest/Rebuild Flauto Scenes (Chapter 4)")]
+        public static void BuildFlauto()
+        {
+            BuildChapter(Chapters[3]);
+            SyncBuildSettings();
+        }
+
+        [MenuItem("EchoQuest/Rebuild Concerto Scenes (Chapter 5)")]
+        public static void BuildConcerto()
+        {
+            BuildChapter(Chapters[4]);
             SyncBuildSettings();
         }
 

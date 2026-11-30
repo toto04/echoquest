@@ -92,4 +92,4 @@ x_c05_ninna_base_l0,,,,,,,,0.4,,,,,,,,La culla in tre (non spaziale): pizzicato 
 x_c05_applauso,2,0,3,,,,,0.9,,,,,,,,"Un applauso piano piano, per non svegliare nessuno",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 "# --- Epilogo: la scelta del capitolo successivo (Sì = ramo A, No = ramo B). capitolo_dopo: Sì apre il tamburo, se non è già stato giocato; il menu non c'è ancora, quindi altrimenti il capitolo finisce ---",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 c99_sfx_01,0,0,6,,,,,0.9,,10.5,,,,,,"La domanda e subito la risposta, con il pianoforte (varianti _grave/_acuto); il Narratore entra sulla coda",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,si
-c99_int_01,,,,,,,,,,,,,,,5=A;6=B,"Vai al prossimo strumento? Sì = il capitolo successivo non ancora giocato, No = il menu (quando ci sarà)",scelta,,,,,,,,,,,,,,,,,,,,,,,,,,,A=C2_00_Prologo;B=,,,,
+c99_int_01,,,,,,,,,,,,,,,5=A;6=B,"Vai al prossimo strumento? Sì = il capitolo successivo non ancora giocato, No = il menu (quando ci sarà)",scelta,,,,,,,,,,,,,,,,,,,,,,,,,,,A=C2_00_Prologo|C4_00_Prologo;B=,,,,

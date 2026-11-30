@@ -1,0 +1,17 @@
+id,sezione,ramo,descrizione,dentro_battuta,file_audio,stato,riga_copione
+f00_sfx_01,f00,,"La sala della musica. Il pianoforte, le percussioni e la campanella suonano insieme la canzone con i pezzi ritrovati: la testa, il galoppo, la domanda e la risposta. Dove dovrebbe tornare la testa, dalle battute 5 e 6, arriva solo un flauto che fa note cortissime, tronche, come singhiozzi: Do. La. Fa. Poi l'orchestra si ferma.",,,da trovare,24
+f00_sfx_02,f00,,"Il flauto, da solo, prova la testa della canzone: Do. La. Fa. Note corte, che si spezzano subito.",,,da trovare,30
+f00_sfx_03,f00,,"Da lontano, un piccolo fischio di vento, poi niente.",,,da trovare,36
+f00_sfx_04,f00,,Passi che si allontanano dal centro della sala. Il fruscio leggero di una tenda.,,,da trovare,42
+f01_sfx_01,f01,,"Una nota lunga di flauto dolce (Fa4), morbida, che dura finché dura il fiato e si spegne piano.",,,da trovare,54
+f02_sfx_01,f02,,"La testa della canzone, Do La Fa, suonata dal flauto con note cortissime e tronche; una pausa; la stessa frase con le note piene, e il Fa finale lungo, che si spegne piano.",,,da trovare,102
+f03_sfx_01,f03,,"Il ricordo della canzone, con l'effetto di memoria: le battute 5 e 6, cioè la testa che ritorna (Do La Faaa, poi La... Do-La), suonate dal flauto con il fiato pieno.",,,da trovare,114
+f03_sfx_02,f03,,"La tenda si muove. Un soffio passa vicino all'ascoltatore, da sinistra a destra.",,,da trovare,132
+f04_sfx_01,f04,,Il vento gira intorno all'ascoltatore. Poi la sigla di Sbuffo (intro_sbuffo).,,,da trovare,138
+f04_sfx_02,f04,,"Sbuffo suona la sua sigla sul flauto di Pan: Do, La, Re, soffiate e un po' tremolanti.",,,da trovare,144
+f04_sfx_03,f04,,"Il conteggio della sfida: TAC, TAC... TOC! e «Uno, due, tre... via!». Parte la base della sfida (loop_sfida_flauto, centro Re, 100 battiti al minuto): non si ferma fino alla fine.",,,da trovare,158
+f04_sfx_04,f04,,Sul confine dello scambio la base passa da Re a Fa (f04_sfx_casa): gli strati vinti restano. È il segnale «l'hai domato».,,,da trovare,170
+f04_sfx_05,f04,,"La fanfara di vittoria, poi la ripresa: per la prima volta la canzone intera, tutte e otto le battute, con il flauto che canta la testa a pieno fiato, centro Fa, festosa. Nell'ultima battuta le tre note di Sbuffo tornano piano, e questa volta sono lunghe.",,,da trovare,190
+f05_sfx_01,f05,,"Silenzio. Solo un soffio leggerissimo, che non se ne va.",,,da trovare,204
+f05_sfx_02,f05,,"Il vento si allontana piano verso la finestra, con un fischio lungo che questa volta è proprio una nota: un Fa, che si spegne lentamente.",,,da trovare,234
+f99_sfx_01,f99,,"Il flauto suona la testa della canzone, lunga e cantabile. Sotto, piano, pianoforte, percussioni e campanella.",,,da trovare,270

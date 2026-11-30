@@ -71,5 +71,47 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/EchoQuest/Story/Scenes/Capitolo3_Campanella/C3_99_Epilogo.unity
     guid: d0e2da6e08eb0380a8a404548aaf0197
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_00_Prologo.unity
+    guid: bd4e278a704fe530bbea39830d32627c
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_01_Scena1.unity
+    guid: ba9607ae73b0804c1b07b036b152d847
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_02_Scena2.unity
+    guid: f1f0624805913f1eeb42f099a24a27bd
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_03_Scena3.unity
+    guid: 263254e9699aa286eaf4103fcb0f17f8
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_04_Scena4.unity
+    guid: 33e8d4d0bee807b78ae6ac9c5e280ef1
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_05_Scena5.unity
+    guid: 435e779e76a353f9b9d460f2b602530f
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo4_Flauto/C4_99_Epilogo.unity
+    guid: 62ded92d4b59ce7329cf786151f8f674
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_00_Prologo.unity
+    guid: 1bca4109367637ae9bbd3019e94e1f90
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_01_Scena1.unity
+    guid: 5171ae0939caae2219337c2501e7eaaa
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_02_Scena2.unity
+    guid: ccd74c79d50ae8d1bb474e97cb62980f
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_03_Scena3.unity
+    guid: e8b95ece055c2d876b68460c23914cfb
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_04_Scena4.unity
+    guid: 745564ad093365a1ea2365ab47673a74
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_05_Scena5.unity
+    guid: e2762df7b25bb4bc6a30b7e6bcb7f625
+  - enabled: 1
+    path: Assets/EchoQuest/Story/Scenes/Capitolo5_Concerto/C5_99_Epilogo.unity
+    guid: aa95bb5525be816019059884076f71f9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

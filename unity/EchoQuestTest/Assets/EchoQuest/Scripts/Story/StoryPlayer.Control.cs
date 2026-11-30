@@ -137,7 +137,11 @@ namespace EchoQuest.Story
             if (m_CapturingInteraction)
             {
                 if (!Paused)
-                    m_InteractionInput.Enqueue((button, m_CaptureStart + (InputState.currentTime - m_CaptureInputStart) * Speed));
+                {
+                    double time = m_CaptureStart + (InputState.currentTime - m_CaptureInputStart) * Speed;
+                    m_InteractionInput.Enqueue((button, time));
+                    if (button >= 1 && button <= 4) m_PendingReleases.Add((button, time + LogicalTapSeconds));
+                }
             }
             else if (button >= 1 && button <= 4) m_Choice = button - 1;
         }
@@ -148,6 +152,7 @@ namespace EchoQuest.Story
         {
             LogEvent("on-screen " + ButtonName(button));
             if (m_CapturingInteraction && !Paused) m_InteractionInput.Enqueue((button, storyTime));
+            if (button >= 1 && button <= 4) m_PendingReleases.Add((button, storyTime + LogicalTapSeconds));
         }
 
         /// <summary>Makes the interaction that is waiting for input succeed.</summary>

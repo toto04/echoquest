@@ -304,6 +304,54 @@ public static class StoryInteractionChecks
         Invalid(() => InteractionSettings.Parse(Get), "one call clip per piece");
         values["esempi"] = "x_c05_ninna_a;x_c05_ninna_b"; values["tempi"] = "0;1.2;1.8;3.0";
         Invalid(() => InteractionSettings.Parse(Get), "pulsanti and tempi have the same pieces");
+
+        // Chapter 4: long notes (durate on an echo), holding one note (tenuta) and the long final note (colpo + durata).
+        var soffio = new List<(int button, double time)> { (2, 10.0), (2, 10.6) };
+        var soffioTimes = new[] { 0f, .6f };
+        var soffioLengths = new[] { 0f, 1.2f };
+        Check(StoryInteractionRules.NotesHeld(soffio, new[] { .15, .9 }, soffioTimes, soffioLengths), "the long note held for two thirds");
+        Check(!StoryInteractionRules.NotesHeld(soffio, new[] { .15, .5 }, soffioTimes, soffioLengths), "the long note let go too soon");
+        Check(StoryInteractionRules.NotesHeld(soffio, new[] { .7, .9 }, soffioTimes, soffioLengths), "a short note held longer is fine");
+        Check(StoryInteractionRules.NotesHeld(new List<(int, double)> { (2, 10.0), (2, 10.9) }, new[] { .15, 1.25 }, soffioTimes, soffioLengths) &&
+              !StoryInteractionRules.NotesHeld(new List<(int, double)> { (2, 10.0), (2, 10.9) }, new[] { .15, .85 }, soffioTimes, soffioLengths),
+            "a slower echo needs a proportionally longer note");
+        Check(StoryInteractionRules.NotesHeld(soffio, new[] { .15, .1 }, soffioTimes, new float[0]), "no lengths: nothing to judge");
+        Check(!StoryInteractionRules.NotesHeld(soffio, new[] { .15, double.NaN }, soffioTimes, soffioLengths), "an unknown hold is not long");
+        values.Clear();
+        values["modalita"] = "eco"; values["esempi"] = "x_f02_soffio"; values["successo"] = "ok";
+        values["pulsanti"] = "2;2"; values["tempi"] = "0;0.6"; values["durate"] = "0;1.2";
+        var longNote = InteractionSettings.Parse(Get);
+        Check(longNote.Durations.Length == 2 && Math.Abs(longNote.Durations[1] - 1.2f) < 1e-6, "durate: one length per note");
+        values["durate"] = "1.2";
+        Invalid(() => InteractionSettings.Parse(Get), "durate need one length per note");
+        values["durate"] = "0;-1";
+        Invalid(() => InteractionSettings.Parse(Get), "durate are not negative");
+        values.Clear();
+        values["modalita"] = "tenuta"; values["pulsante"] = "medio"; values["durata"] = "1.5"; values["esempi"] = "x_f01_conta";
+        values["suono_pulsante"] = "x_f01_flauto_re;x_f01_flauto_fa;x_f01_flauto_la;x_f01_flauto_do"; values["riprova"] = "again";
+        var hold = InteractionSettings.Parse(Get);
+        Check(hold.Mode == InteractionMode.Hold && hold.ConfirmButton == 2 && Math.Abs(hold.HoldSeconds - 1.5f) < 1e-6, "tenuta: the middle finger for 1.5 s");
+        values["pulsante"] = "";
+        Invalid(() => InteractionSettings.Parse(Get), "tenuta needs a finger, not Yes");
+        values["pulsante"] = "medio"; values["durata"] = "";
+        Invalid(() => InteractionSettings.Parse(Get), "tenuta needs durata");
+        values.Clear();
+        values["modalita"] = "colpo"; values["esempi"] = "x_c05_bacchetta"; values["tempi"] = "1.2;1.8"; values["quota"] = "1";
+        values["suono_pulsante"] = "x_f01_flauto_fa"; values["suono_successo"] = "x_f04_accordo_finale"; values["successo"] = "ok";
+        values["riprova"] = "again"; values["durata"] = "1.8";
+        var finalNote = InteractionSettings.Parse(Get);
+        Check(finalNote.Strike && Math.Abs(finalNote.HoldSeconds - 1.8f) < 1e-6, "colpo with durata: the long final note");
+        values["modalita"] = "libero"; values["esempi"] = "x_f01_accordo";
+        Invalid(() => InteractionSettings.Parse(Get), "durata belongs to tenuta and colpo");
+
+        // Chapter 5: the instrument chosen for the concert, "again?" going back, and voices without breath.
+        var concert = StoryData.ParseStaging("id,modalita,scelte,strumento,vai_a\no04_int_01,scelta,1=A;2=B,1=x_piano;2=x_t01_tamburo,\n" +
+                                             "o05_int_04,scelta,5=A;6=B,,A=o04_int_01\n");
+        Check(concert["o04_int_01"].Instruments[2] == "x_t01_tamburo" && concert["o05_int_04"].JumpTo["A"] == "o04_int_01",
+            "strumento and vai_a");
+        var breath = StoryData.ParseStaging("id,senza_soffio,tenuta\nf01_maes_02,eq_f01_maes_02_ss,\nx_f01_flauto_re,,si\n");
+        Check(breath["f01_maes_02"].WithoutBreath == "eq_f01_maes_02_ss" && breath["x_f01_flauto_re"].Sustain && !breath["f01_maes_02"].Sustain,
+            "senza_soffio and tenuta");
         return checks;
     }
 }

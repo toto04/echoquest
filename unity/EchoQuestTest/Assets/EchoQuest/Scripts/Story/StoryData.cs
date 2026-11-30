@@ -49,8 +49,22 @@ namespace EchoQuest.Story
         /// <summary>Beats in a bar of the battle loop (metro "3/4" = 3; default 4).</summary>
         public int BattleBeats = 4;
         /// <summary>Choices: the chapter scene each branch leads to when this chapter ends (capitolo_dopo
-        /// "A=C2_00_Prologo;B="): chapter 1's Scene 5 choice opens the instrument the child picked.</summary>
+        /// "A=C2_00_Prologo;B="): chapter 1's Scene 5 choice opens the instrument the child picked. Several scenes
+        /// separated by | are tried in order and the first chapter not played yet wins ("A=C3_00_Prologo|C4_00_Prologo":
+        /// after the drum comes the bell, and when the bell is done too, the flute).</summary>
         public Dictionary<string, string> NextChapter = new Dictionary<string, string>();
+        /// <summary>Button sounds (tenuta "si"): the note lasts while the button is held and stops, with a short
+        /// fade, when it is let go (docs/capitoli-4-5.md, note tenute). Percussion leaves it empty.</summary>
+        public bool Sustain;
+        /// <summary>Voices (senza_soffio): the recording to play instead when the breath sensor is off
+        /// (StoryPlayer.BreathInput false): the same line, saying "hold the button" instead of "blow".</summary>
+        public string WithoutBreath = "";
+        /// <summary>Choices (strumento "1=x_piano;2=x_t01_tamburo"): the button-sound prefix each branch picks;
+        /// later suono_pulsante entries with {strumento} use it (chapter 5: the instrument for the concert).</summary>
+        public Dictionary<int, string> Instruments = new Dictionary<int, string>();
+        /// <summary>Choices (vai_a "A=o04_int_01"): after this choice, playback jumps to that item of the chapter
+        /// (chapter 5: "shall we play it again?" goes back to the choice of the instrument).</summary>
+        public Dictionary<string, string> JumpTo = new Dictionary<string, string>();
         public InteractionSettings Interaction;
 
         public static readonly StagingEntry Default = new StagingEntry { Position = new Vector3(0, 0, 4) };
@@ -125,6 +139,10 @@ namespace EchoQuest.Story
                     BattleBars = (int)(Num("battute") ?? 0),
                     BattleBeats = ParseMeter(Get("metro")),
                     NextChapter = ParseNextChapter(Get("capitolo_dopo")),
+                    Sustain = Get("tenuta").ToLowerInvariant() is "sì" or "si" or "x" or "1" or "yes",
+                    WithoutBreath = Get("senza_soffio"),
+                    Instruments = ParseInstruments(Get("strumento")),
+                    JumpTo = ParseNextChapter(Get("vai_a")),
                 };
             }
             return map;
@@ -148,6 +166,19 @@ namespace EchoQuest.Story
             {
                 var kv = pair.Split('=');
                 if (kv.Length == 2 && kv[0].Trim().Length > 0) map[kv[0].Trim().ToUpperInvariant()] = kv[1].Trim();
+            }
+            return map;
+        }
+
+        // "1=x_piano;2=x_t01_tamburo" -> {1: "x_piano", 2: "x_t01_tamburo"}
+        private static Dictionary<int, string> ParseInstruments(string text)
+        {
+            var map = new Dictionary<int, string>();
+            foreach (var pair in text.Split(';'))
+            {
+                var kv = pair.Split('=');
+                if (kv.Length == 2 && int.TryParse(kv[0].Trim(), out var button) && kv[1].Trim().Length > 0)
+                    map[button] = kv[1].Trim();
             }
             return map;
         }

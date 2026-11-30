@@ -309,6 +309,9 @@ namespace EchoQuest.Story
             // An invented answer belongs to the response bar.
             if (settings.FreeAnswer) close = echoBar + phrase;
             BeginInteractionCapture(false);
+            m_InteractionReleases.Clear();
+            var held = new List<double>();
+            bool judgeLength = settings.Durations.Length > 0;
             Status = settings.FreeAnswer ? "Ascolta la domanda; al TOC rispondi come vuoi" + (settings.RetryVoices.Length > 0 ? ", finendo sul medio" : "") :
                      (!withCall ? "Nessuno la suona prima: al TOC suonala a memoria" :
                       spokenModel ? "Ascolta le sillabe una volta, poi il ritmo suonato; al TOC ripetilo" :
@@ -331,6 +334,32 @@ namespace EchoQuest.Story
                 if ((!settings.FreeAnswer && taps.Count >= expectedButtons.Length) || Now >= close) break;
                 yield return null;
             }
+            if (judgeLength && !forced && taps.Count == expectedButtons.Length)
+            {
+                // Chapter 4: the long notes must last. Wait until each one is let go or has lasted long enough.
+                double speed = taps.Count > 1 && expectedTimes[expectedTimes.Length - 1] > 0
+                    ? System.Math.Clamp((taps[taps.Count - 1].time - taps[0].time) / expectedTimes[expectedTimes.Length - 1], 0.5, 2) : 1;
+                double limit = Now + 3.0;
+                while (!Interrupted && Now < limit)
+                {
+                    if (Paused) { yield return null; continue; }
+                    CollectReleases(taps, held);
+                    bool settled = true;
+                    for (int i = 0; i < taps.Count; i++)
+                        if (settings.Durations[i] > 0 && double.IsPositiveInfinity(held[i]) &&
+                            Now - taps[i].time < settings.Durations[i] * speed * StoryInteractionRules.HoldShare) settled = false;
+                    if (settled) break;
+                    while (m_InteractionInput.Count > 0)
+                    {
+                        var (button, _) = m_InteractionInput.Dequeue();
+                        if (button >= 1 && button <= 4) InteractionTapFeedback(settings, button);
+                    }
+                    yield return null;
+                }
+            }
+            CollectReleases(taps, held);
+            for (int i = 0; i < held.Count; i++)
+                if (double.IsPositiveInfinity(held[i])) held[i] = Now - taps[i].time;   // still held: it lasted until now
             EndInteractionCapture();
             if (Interrupted) yield break;
             m_InteractionAttempted = true;
@@ -340,9 +369,12 @@ namespace EchoQuest.Story
                 yield return FreeAnswerVerdict(settings, taps, forced, replyBar);
                 yield break;
             }
-            m_InteractionPassed = forced || StoryInteractionRules.MatchesPhrase(taps, expectedButtons, expectedTimes);
+            bool shape = StoryInteractionRules.MatchesPhrase(taps, expectedButtons, expectedTimes);
+            bool lengths = !judgeLength || StoryInteractionRules.NotesHeld(taps, held, expectedTimes, settings.Durations);
+            m_InteractionPassed = forced || (shape && lengths);
             LastAttempt = forced ? "passed from the overlay" : DescribeTaps(taps, expectedButtons, expectedTimes) +
-                (m_InteractionPassed ? ": matches" : ": does not match");
+                (judgeLength ? DescribeHeld(held) : "") +
+                (m_InteractionPassed ? ": matches" : shape ? ": a long note was too short" : ": does not match");
             double verdict = System.Math.Max(echoBar + phrase - beat, NextBeat(0.05));
             yield return Verdict(settings, verdict, replyBar, string.IsNullOrEmpty(settings.Reply) ? call : settings.Reply);
         }
@@ -453,6 +485,13 @@ namespace EchoQuest.Story
             sb.Append(" s; expected ");
             for (int i = 0; i < buttons.Length; i++)
                 sb.Append(i == 0 ? "" : ", ").Append($"{buttons[i]}@{times[i]:F2}");
+            return sb.Append(" s").ToString();
+        }
+
+        private static string DescribeHeld(List<double> held)
+        {
+            var sb = new System.Text.StringBuilder("; held ");
+            for (int i = 0; i < held.Count; i++) sb.Append(i == 0 ? "" : ", ").Append($"{held[i]:F2}");
             return sb.Append(" s").ToString();
         }
 

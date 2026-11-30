@@ -11,7 +11,8 @@ namespace EchoQuest.Story
     /// Beat = keep the beat over a piece (chapter 2): presses near the listed beats count, a share must hit.
     /// Recognize = listen to a sound and answer with a finger (chapter 3: long or short, left or right).
     /// Count = listen to some rings and press as many times (chapter 3); only the number counts.
-    public enum InteractionMode { Confirm, Rhythm, Compare, Note, Decision, Battle, FreePlay, Beat, Recognize, Count }
+    /// Hold = hold one note while the Maestro counts (chapter 4, the flute): it passes when the note lasts long enough.
+    public enum InteractionMode { Confirm, Rhythm, Compare, Note, Decision, Battle, FreePlay, Beat, Recognize, Count, Hold }
 
     public class InteractionSettings
     {
@@ -78,6 +79,11 @@ namespace EchoQuest.Story
         /// <summary>Beat: counting after a miss. Practice: one spoken model, then the instrument.
         /// Battle: help after two misses. Each model voice is demonstrated once per playback.</summary>
         public string[] Help = new string[0];
+        /// <summary>Battle (chapter 4): durate = the written length in seconds of each note of the call (0 = not
+        /// judged). A long note passes when it is held for at least <see cref="StoryInteractionRules.HoldShare"/> of it.</summary>
+        public float[] Durations = new float[0];
+        /// <summary>Hold, and colpo with durata: how long the note must last, in seconds.</summary>
+        public float HoldSeconds;
 
         private static string[] Split(string text) =>
             (text ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
@@ -101,6 +107,7 @@ namespace EchoQuest.Story
                     "riconosci" => InteractionMode.Recognize,
                     "conta" => InteractionMode.Count,
                     "risposta" => InteractionMode.Battle,
+                    "tenuta" => InteractionMode.Hold,
                     _ => throw new FormatException("Unknown interaction mode: " + mode),
                 },
                 Prompt = get("consegna"), Success = get("successo"), Retry = get("riprova"),
@@ -228,6 +235,29 @@ namespace EchoQuest.Story
                 "mignolo" => 4,
                 _ => throw new FormatException("Unknown confirmation button: " + get("pulsante")),
             };
+            foreach (var value in Split(get("durate")))
+            {
+                if (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float d) || d < 0 || float.IsNaN(d))
+                    throw new FormatException("durate are lengths in seconds: " + value);
+                var list = new List<float>(settings.Durations) { d };
+                settings.Durations = list.ToArray();
+            }
+            string hold = get("durata");
+            if (!string.IsNullOrEmpty(hold) &&
+                (!float.TryParse(hold, NumberStyles.Float, CultureInfo.InvariantCulture, out settings.HoldSeconds) || settings.HoldSeconds <= 0))
+                throw new FormatException("durata is the seconds a note must last: " + hold);
+            if (settings.Durations.Length > 0 && (settings.Mode != InteractionMode.Battle || settings.FreeAnswer))
+                throw new FormatException("durate belong to echo and battle rounds.");
+            if (settings.HoldSeconds > 0 && settings.Mode != InteractionMode.Hold && !settings.Strike)
+                throw new FormatException("durata belongs to tenuta and colpo.");
+            if (settings.Mode == InteractionMode.Hold)
+            {
+                // pulsante = the finger; esempi = the count that starts with the note; durata = how long it must last.
+                if (settings.ConfirmButton is < 1 or > 4 || settings.HoldSeconds <= 0 || settings.Examples.Length != 1 ||
+                    settings.Feedbacks.Length == 0 || string.IsNullOrEmpty(settings.Retry))
+                    throw new FormatException("tenuta needs pulsante (a finger), durata, the count (esempi), suono_pulsante and riprova.");
+                return settings;
+            }
             if (settings.Mode == InteractionMode.Battle)
             {
                 for (int k = 0; k < pieceButtons.Count; k++)
@@ -270,6 +300,8 @@ namespace EchoQuest.Story
                     throw new FormatException("The attack round needs the hint voice (riprova).");
                 if (settings.SuccessVoices.Length == 0 || (settings.RetryVoices.Length == 0 && !settings.Practice))
                     throw new FormatException("Battle rounds need successo and riprova voices (riprova is optional only for eco).");
+                if (settings.Durations.Length > 0 && (settings.Durations.Length != settings.Buttons.Length || settings.Pieces.Count > 1))
+                    throw new FormatException("durate: one length per note of the call (no pieces).");
                 if (settings.Pieces.Count > 1 && (settings.Attack || settings.Together || !string.IsNullOrEmpty(settings.Reply)))
                     throw new FormatException("A call in pieces has no attack round, no playing together and no replica.");
                 return settings;
@@ -408,6 +440,31 @@ namespace EchoQuest.Story
             return true;
         }
 
+
+        /// <summary>A long note counts when it lasts at least this share of its written length (docs/capitoli-4-5.md:
+        /// "una nota lunga vale se è tenuta per almeno circa due terzi della sua durata").</summary>
+        public const double HoldShare = 2.0 / 3.0;
+
+        /// <summary>The long notes of an echo (chapter 4): every note with a written length (durations, seconds;
+        /// 0 = not judged) must be held for at least <see cref="HoldShare"/> of it, at the child's own speed (the
+        /// phrase's length against the call's). Short notes are never judged: holding them a little is fine.
+        /// <paramref name="held"/> is how long each press lasted (double.PositiveInfinity = still held).</summary>
+        public static bool NotesHeld(IReadOnlyList<(int button, double time)> taps, IReadOnlyList<double> held,
+            IReadOnlyList<float> expected, IReadOnlyList<float> durations)
+        {
+            if (durations == null || durations.Count == 0) return true;
+            if (taps.Count != expected.Count || held.Count != taps.Count || durations.Count != taps.Count) return false;
+            double speed = 1;
+            if (taps.Count > 1)
+            {
+                double reference = expected[expected.Count - 1] - expected[0];
+                double duration = taps[taps.Count - 1].time - taps[0].time;
+                if (reference > 0 && duration > 0) speed = Math.Clamp(duration / reference, 0.5, 2);
+            }
+            for (int i = 0; i < taps.Count; i++)
+                if (durations[i] > 0 && !(held[i] >= durations[i] * speed * HoldShare)) return false;
+            return true;
+        }
 
         public static bool HitsMissingNote(double press, double start, IReadOnlyList<float> times, float tolerance, double deadline)
         {

@@ -208,6 +208,8 @@ namespace EchoQuest.Story
         private void Begin(string fromId, string branch)
         {
             m_StartOverride = fromId;
+            m_PendingJump = null;
+            ReleaseAllNotes();
             if (m_Run != null) StopCoroutine(m_Run);
             EndInteractionCapture();
             m_EncouragementIndex = 0;
@@ -270,6 +272,7 @@ namespace EchoQuest.Story
             m_Tails.RemoveAll(t => t == null);
             foreach (var tail in m_Tails) tail.TargetGain = voicePlaying && !tail.InFocus ? soundDuckGain : 1f;
             UpdateBattleLayers(voicePlaying);
+            UpdatePendingReleases();
 
             var pad = EchoQuestController.current;
             if (pad != null)
@@ -354,6 +357,24 @@ namespace EchoQuest.Story
                 bool repeat = m_Repeat;
                 StopForeground();
                 if (repeat) { pendingPause = 0f; continue; }
+                if (m_PendingJump != null)
+                {
+                    // A choice that goes back (staging vai_a): on with that item, in its own section.
+                    var target = m_Items.Find(i => i.Id == m_PendingJump);
+                    m_PendingJump = null;
+                    if (target != null)
+                    {
+                        section = target.Section;
+                        if (!string.IsNullOrEmpty(target.Branch)) BranchChoice = target.Branch;
+                        list = m_Items.FindAll(i => i.Section == section);
+                        ItemCount = list.Count;
+                        index = list.IndexOf(target);
+                        LogEvent("jump to " + target.Id);
+                        pendingPause = pauseAfterLine;
+                        previous = null;
+                        continue;
+                    }
+                }
 
                 var itemStaging = StagingFor(item);
                 if (itemStaging.PauseAfter.HasValue) pendingPause = Mathf.Max(0f, itemStaging.PauseAfter.Value);
@@ -396,17 +417,52 @@ namespace EchoQuest.Story
         {
             var map = StagingFor(item).NextChapter;
             if (map.Count == 0) return;
-            NextChapterScene = map.TryGetValue(branch, out var scene) ? scene : "";
+            NextChapterScene = "";
             NextChapterFrom = ChapterName;
-            int cut = NextChapterScene.IndexOf('_');
-            if (cut > 0 && PlayedChapters.Contains(NextChapterScene.Substring(0, cut)))
+            // "C3_00_Prologo|C4_00_Prologo": the first chapter of the list not played yet in this session.
+            string options = map.TryGetValue(branch, out var scenes) ? scenes : "";
+            foreach (var option in options.Split('|'))
             {
-                LogEvent("after this chapter: " + NextChapterScene + " was already played, so the end");
-                NextChapterScene = "";
-                return;
+                string scene = option.Trim();
+                int cut = scene.IndexOf('_');
+                if (scene.Length == 0) continue;
+                if (cut > 0 && PlayedChapters.Contains(scene.Substring(0, cut)))
+                {
+                    LogEvent("after this chapter: " + scene + " was already played");
+                    continue;
+                }
+                NextChapterScene = scene;
+                break;
             }
-            LogEvent("after this chapter: " + (NextChapterScene.Length > 0 ? NextChapterScene : "the end (no chapter yet)"));
+            LogEvent("after this chapter: " + (NextChapterScene.Length > 0 ? NextChapterScene : "the end (no chapter left)"));
         }
+
+        /// <summary>After a choice: the chapter's own consequences (staging strumento and vai_a).</summary>
+        private void ApplyChoice(StoryItem item, string branch, int button)
+        {
+            var staging = StagingFor(item);
+            if (staging.Instruments.TryGetValue(button, out var instrument))
+            {
+                ChosenInstrument = instrument;
+                LogEvent("instrument " + instrument);
+            }
+            if (staging.JumpTo.TryGetValue(branch, out var target) && target.Length > 0)
+            {
+                m_PendingJump = target;
+                LogEvent("then back to " + target);
+            }
+        }
+
+        /// <summary>The button-sound prefix chosen for the concert (chapter 5, staging strumento): suono_pulsante
+        /// entries with {strumento} become PREFIX_re, PREFIX_fa... Static, like the register.</summary>
+        public static string ChosenInstrument = "x_piano";
+
+        /// <summary>True when the controller's breath sensor is on (settings): the flute sounds while the child blows.
+        /// Off (the default, and the simulation): a note sounds while its button is held, and the lines that say
+        /// "blow" are replaced by their senza_soffio recording.</summary>
+        public static bool BreathInput;
+
+        private string m_PendingJump;
 
         /// <summary>The section after this one in script order (p00, s01 ... s05, e00), or null.</summary>
         private string NextSection(string current)
@@ -419,6 +475,13 @@ namespace EchoQuest.Story
         private IEnumerator PlayVoice(StoryItem item, List<StoryItem> inlineSounds)
         {
             var parts = VoiceParts(item.Id, out var usedTake);
+            string variant = StagingFor(item).WithoutBreath;
+            if (!BreathInput && variant.Length > 0 && m_ClipsByName.TryGetValue(variant, out var withoutBreath))
+            {
+                parts = new List<AudioClip> { withoutBreath };
+                usedTake = take;
+                LogEvent(item.Id + " without breath: " + variant);
+            }
             if (parts == null)
             {
                 Status = "Manca la registrazione: il testo resta a schermo";
@@ -563,6 +626,7 @@ namespace EchoQuest.Story
                 {
                     BranchChoice = mapped;
                     RememberNextChapter(item, mapped);
+                    ApplyChoice(item, mapped, m_Choice + 1);
                     LogEvent("branch " + mapped);
                 }
                 else { m_Repeat = true; yield break; }  // a button with no meaning here: ask again

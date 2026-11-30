@@ -56,18 +56,25 @@ namespace EchoQuest.Story
 #if UNITY_EDITOR
             if (UnityEditor.EditorApplication.isPaused) return;
 #endif
-            if (!m_CapturingInteraction || Paused ||
-                (!ev.IsA<StateEvent>() && !ev.IsA<DeltaStateEvent>())) return;
-            if (ev.time < m_CaptureInputStart) return;
-            double time = m_CaptureStart + (ev.time - m_CaptureInputStart) * Speed;
+            if (Paused || (!ev.IsA<StateEvent>() && !ev.IsA<DeltaStateEvent>())) return;
+            // Releases are read even between interactions, so a note held past the end of one still stops.
+            double time = m_CapturingInteraction && ev.time >= m_CaptureInputStart
+                ? m_CaptureStart + (ev.time - m_CaptureInputStart) * Speed : Now;
+            if (!m_CapturingInteraction || ev.time < m_CaptureInputStart)
+            {
+                ReadReleasesOnly(ev, device, time);
+                return;
+            }
             void Read(ButtonControl button, int number)
             {
-                if (button != null && button.ReadValueFromEvent(ev, out float value) &&
-                    value >= button.pressPointOrDefault && !button.isPressed)
+                if (button == null || !button.ReadValueFromEvent(ev, out float value)) return;
+                if (value >= button.pressPointOrDefault && !button.isPressed)
                 {
                     m_InteractionInput.Enqueue((number, time));
                     LogEvent("input " + ButtonName(number));
                 }
+                else if (value < button.pressPointOrDefault && button.isPressed)
+                    NoteReleased(number, time);   // held notes stop, and hold times are measured
             }
             if (device is Keyboard keyboard)
             {
@@ -130,6 +137,9 @@ namespace EchoQuest.Story
         private List<AudioClip> InteractionVoiceClips(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
+            if (!BreathInput && m_Staging.TryGetValue(id, out var own) && own.WithoutBreath.Length > 0 &&
+                m_ClipsByName.TryGetValue(own.WithoutBreath, out var withoutBreath))
+                return new List<AudioClip> { withoutBreath };
             if (m_ClipsByName.TryGetValue(id, out var clip)) return new List<AudioClip> { clip };
             return VoiceParts(id, out _);
         }
@@ -155,7 +165,7 @@ namespace EchoQuest.Story
                 voices.Add(settings.Retry ?? "");
             foreach (var voice in voices) if (!InteractionVoiceExists(voice)) return voice.Length > 0 ? voice : "(riprova)";
             var clips = new List<string>(settings.Examples);
-            clips.AddRange(settings.Feedbacks);
+            foreach (var feedback in settings.Feedbacks) clips.Add(WithInstrument(feedback));
             clips.AddRange(settings.Help);
             if (!string.IsNullOrEmpty(settings.StrikeSound)) clips.Add(settings.StrikeSound);
             if (!string.IsNullOrEmpty(settings.Gust)) clips.Add(settings.Gust);
@@ -200,19 +210,31 @@ namespace EchoQuest.Story
         {
             var list = settings.Feedbacks;
             if (list.Length == 0) return null;
-            return button >= 1 && button <= list.Length ? list[button - 1] : list[0];
+            string id = button >= 1 && button <= list.Length ? list[button - 1] : list[0];
+            return WithInstrument(id);
         }
+
+        /// <summary>"{strumento}_re" -> "x_t01_tamburo_re" after the concert's choice (staging strumento).</summary>
+        private static string WithInstrument(string id) => id.Replace("{strumento}", ChosenInstrument);
 
         private void InteractionTapFeedback(InteractionSettings settings, int button = 1)
         {
             string id = FeedbackFor(settings, button);
             if (string.IsNullOrEmpty(id) || !InteractionClip(id, out var clip)) return;
             var item = new StoryItem { Id = id, Kind = StoryItemKind.Sound };
-            Spawn(clip, StagingFor(item), item.Id, soundMarker);
+            var staging = StagingFor(item);
+            var source = Spawn(clip, staging, item.Id, soundMarker);
+            if (staging.Sustain) HoldNote(button, source);
         }
 
+        /// <summary>How long to let a button's sound ring before the Maestro answers: a held note (tenuta) rings
+        /// as long as the button is held, so only its first moment is waited for.</summary>
         private float FeedbackLength(InteractionSettings settings, int button) =>
-            FeedbackFor(settings, button) is { } id && InteractionClip(id, out var clip) ? clip.length : 0f;
+            FeedbackFor(settings, button) is { } id && InteractionClip(id, out var clip)
+                ? (StagingFor(new StoryItem { Id = id, Kind = StoryItemKind.Sound }).Sustain ? Mathf.Min(clip.length, HeldNoteWait) : clip.length)
+                : 0f;
+
+        private const float HeldNoteWait = 0.8f;
 
         private IEnumerator PlayInteraction(StoryItem item, InteractionSettings settings)
         {
@@ -292,6 +314,7 @@ namespace EchoQuest.Story
                     if (settings.Mode == InteractionMode.Note) yield return CaptureMissingNote(settings);
                     else if (settings.Mode == InteractionMode.Beat) yield return CaptureBeat(settings, help: tries > 0);
                     else if (settings.Mode == InteractionMode.Count) yield return CaptureCount(settings);
+                    else if (settings.Mode == InteractionMode.Hold) yield return CaptureHold(settings);
                     else yield return CaptureButtons(settings, StagingFor(item).Choices);
                     tries++;
                     EndInteractionCapture();
@@ -305,6 +328,7 @@ namespace EchoQuest.Story
                             BranchChoice = branch;
                             LogEvent("branch " + branch);
                             RememberNextChapter(item, branch);
+                            ApplyChoice(item, branch, m_InteractionSelectedButton);
                         }
                         if (settings.Registers.TryGetValue(m_InteractionSelectedButton, out var register)) SetRegister(register);
                         // Several success voices take turns (chapter 3: "Trovata!" / "Eccola!").
@@ -574,6 +598,8 @@ namespace EchoQuest.Story
                     Spawn(word, StagingFor(wordItem), settings.Help[i], characterMarker, scheduledStart: start + times[i]);
                 }
             BeginInteractionCapture(false);
+            m_InteractionReleases.Clear();
+            int strikeButton = 0;
             Status = help ? "Batti il tempo: il Maestro conta con te" : "Batti il tempo insieme alla musica";
             CurrentClip = piece.name;
             var presses = new List<double>();
@@ -589,11 +615,13 @@ namespace EchoQuest.Story
                     {
                         // One stroke only: on the beat it is the biggest drum of all, otherwise an ordinary one.
                         presses.Add(time);
+                        strikeButton = button;
                         bool onTime = System.Math.Abs(time - (start + times[times.Length - 1])) <= settings.Tolerance;
                         if (onTime && InteractionClip(settings.StrikeSound, out var big))
                             Spawn(big, StagingFor(new StoryItem { Id = settings.StrikeSound, Kind = StoryItemKind.Sound }),
                                 settings.StrikeSound, soundMarker);
-                        else InteractionTapFeedback(settings, button);
+                        // A held final note (chapter 4): the child's own note sounds too, as long as it is held.
+                        if (!onTime || settings.HoldSeconds > 0) InteractionTapFeedback(settings, button);
                         break;
                     }
                     InteractionTapFeedback(settings, button);
@@ -601,6 +629,22 @@ namespace EchoQuest.Story
                 }
                 if (settings.Strike && presses.Count > 0) break;
                 yield return null;
+            }
+            double heldFor = double.PositiveInfinity;
+            if (settings.Strike && settings.HoldSeconds > 0 && presses.Count > 0 && !forced)
+            {
+                // The final long note: it must last durata seconds from the stroke.
+                while (!Interrupted && Now - presses[0] < settings.HoldSeconds)
+                {
+                    bool letGo = false;
+                    while (m_InteractionReleases.Count > 0)
+                    {
+                        var (button, time) = m_InteractionReleases.Dequeue();
+                        if (button == strikeButton && time >= presses[0]) { heldFor = time - presses[0]; letGo = true; }
+                    }
+                    if (letGo) break;
+                    yield return null;
+                }
             }
             EndInteractionCapture();
             if ((cut || forced) && source != null) source.FadeOut(0.4f);
@@ -611,11 +655,13 @@ namespace EchoQuest.Story
             if (settings.Strike) beats.Add(start + times[times.Length - 1]);   // only the stroke's beat is judged
             else foreach (float t in times) beats.Add(start + t);
             int hits = StoryInteractionRules.BeatHits(presses, beats, settings.Tolerance);
-            m_InteractionPassed = forced || hits >= settings.Quota;
+            bool longEnough = settings.HoldSeconds <= 0 || heldFor >= settings.HoldSeconds;
+            m_InteractionPassed = forced || (hits >= settings.Quota && longEnough);
             LastAttempt = forced ? "passed from the overlay" :
                 settings.Strike ? (presses.Count == 0 ? "no stroke" :
                     $"stroke {(presses[0] - beats[0]) * 1000:+0;-0} ms from the beat (within {settings.Tolerance * 1000:F0} ms)" +
-                    (m_InteractionPassed ? ": BUM" : ": not on the beat")) :
+                    (settings.HoldSeconds > 0 ? (double.IsPositiveInfinity(heldFor) ? $", held {settings.HoldSeconds:F1} s" : $", held {heldFor:F2} s") : "") +
+                    (m_InteractionPassed ? ": BUM" : hits >= settings.Quota ? ": let go too soon" : ": not on the beat")) :
                 $"{hits} of {times.Length} beats hit within {settings.Tolerance * 1000:F0} ms (needed {settings.Quota}); " +
                 $"{presses.Count} presses" + (m_InteractionPassed ? ": passes" : ": not yet");
             LogEvent("beat " + LastAttempt);

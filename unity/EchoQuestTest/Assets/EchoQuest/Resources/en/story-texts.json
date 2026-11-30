@@ -1,0 +1,1812 @@
+{
+  "entries": [
+    {
+      "id": "p00_narr_01",
+      "text": "Have you ever listened to a song and wished it would never end? Perhaps a song you love, the kind that makes you want to clap your hands, move your feet, or hum along, even when you don't know all the words. Songs have something special about them. Some make you want to run. Others make you want to sit quietly, perhaps under a blanket, and listen. And others... well, some are so strange that you can't quite decide what they make you want to do!"
+    },
+    {
+      "id": "p00_narr_02",
+      "text": "Like that one, for example. But do you know the most interesting thing? A song can be made of lots of different sounds. A sound can be long... Or short! It can be gentle, almost a whisper... Or loud and bold! Oh, that's right. I haven't told you about the music room yet. Come along. Let me tell you."
+    },
+    {
+      "id": "p00_narr_03",
+      "text": "Imagine a very big room. So big that, if you clap your hands, the sound seems to carry on for a moment after you've stopped. This is where people come together to play musical instruments. Some play instruments that go boom, boom. Others play instruments that go ding, ding. And some make sounds so gentle that they almost seem to be sharing a secret. Together, they form an orchestra. An orchestra is a group of musicians who play together. Each has their own instrument, but they all listen to one another to make one piece of music. And today, in the music room, a very special song is about to begin."
+    },
+    {
+      "id": "p00_lont_01",
+      "text": "Oh, for the love of music! Not again! Where did I put my baton?"
+    },
+    {
+      "id": "p00_lont_02",
+      "text": "No, that's a pencil. That's a pen. This... is this a carrot?! Who put a carrot on my music stand?!"
+    },
+    {
+      "id": "p00_narr_04",
+      "text": "Oh, I think the conductor is about to arrive."
+    },
+    {
+      "id": "p00_maes_01",
+      "text": "Found it! Ladies and gentlemen, musicians one and all, instruments big, small, and every size in between... We're ready! On my signal! One... Two... Three..."
+    },
+    {
+      "id": "p00_narr_05",
+      "text": "Listen. First you hear one sound. Then another joins in. And another. Each instrument seems to have something to say, but they are all telling the same story. The music keeps growing... When, all of a sudden..."
+    },
+    {
+      "id": "p00_maes_02",
+      "text": "Wait a moment. What was that?"
+    },
+    {
+      "id": "p00_maes_03",
+      "text": "Hey! Hey, you! You can't just barge in like that! We're giving a concert!"
+    },
+    {
+      "id": "p00_vent_01",
+      "text": "Ffffffff..."
+    },
+    {
+      "id": "p00_maes_04",
+      "text": "And above all, shut that door!"
+    },
+    {
+      "id": "p00_vent_02",
+      "text": "Ffffff... NO!"
+    },
+    {
+      "id": "p00_narr_06",
+      "text": "Something is wrong. The song is still playing, but it isn't the same. Some sounds have disappeared. Others stop too soon. And the ones that remain can't seem to fit together any more."
+    },
+    {
+      "id": "p00_maes_05",
+      "text": "No, no, no! Wait! Everybody stop!"
+    },
+    {
+      "id": "p00_maes_06",
+      "text": "Something's missing. Quite a few things are missing, actually. Where has our music gone?!"
+    },
+    {
+      "id": "p00_vent_03",
+      "text": "Now I've got the music!"
+    },
+    {
+      "id": "p00_maes_07",
+      "text": "What?! Come back here at once!"
+    },
+    {
+      "id": "p00_vent_04",
+      "text": "Catch me if you can!  Ffffffff!"
+    },
+    {
+      "id": "p00_maes_08",
+      "text": "That rude wind! First he interrupts the concert, then he takes our sounds, and finally he leaves without even saying goodbye! He could at least have said good morning."
+    },
+    {
+      "id": "p00_narr_07",
+      "text": "And so, in the music room, a song has been left unfinished. The instruments are all still there. They can still make sounds. But something is missing. It's like someone telling you a story and stopping at the most exciting part. How will it end? And, more importantly... how do you find a missing song?"
+    },
+    {
+      "id": "s01_maes_01",
+      "text": "Hmm... Let's see... A sound here... A sound there... Two missing notes... A rhythm in a terrible muddle... And a baton that keeps slipping out of my hands!"
+    },
+    {
+      "id": "s01_maes_02",
+      "text": "Oh, honestly! Is nothing going to work today?!"
+    },
+    {
+      "id": "s01_maes_03",
+      "text": "There we are. Now, if only I knew where to begin... Ah! The piano! No, wait... The drum first? Or perhaps..."
+    },
+    {
+      "id": "s01_maes_04",
+      "text": "No, no, no! It can't be! That very note is missing! Wait a moment..."
+    },
+    {
+      "id": "s01_maes_05",
+      "text": "But... is somebody there? Oh! You! How long have you been here? Don't tell me you heard everything! Even the bit when I was looking for my baton? Even the carrot bit?!"
+    },
+    {
+      "id": "s01_maes_06",
+      "text": "Oh dear. How embarrassing. I promise I'm usually a very serious person. Extremely serious! I'm so serious that..."
+    },
+    {
+      "id": "s01_maes_07",
+      "text": "Let's start again, shall we?"
+    },
+    {
+      "id": "s01_maes_08",
+      "text": "Ahem! Allow me to introduce myself properly. I'm Maestro Baton! Conductor of this orchestra! Music lover, instrument expert, and, apparently, hopeless at keeping hold of batons."
+    },
+    {
+      "id": "s01_maes_09",
+      "text": "Ah! That's much better. Before every concert, I always tap my baton three times. It's my way of telling the musicians, \"Here I am! Listen! We're about to begin!\" When you hear those three taps, you can recognise me before I even say a word. Just like that!"
+    },
+    {
+      "id": "s01_maes_10",
+      "text": "That's me!"
+    },
+    {
+      "id": "s01_maes_11",
+      "text": "I have my baton. And you have something special for making music with me."
+    },
+    {
+      "id": "s01_maes_12",
+      "text": "You're holding something we'll use to make music together. It's called Lithos. It's small enough to fit in the palm of your hand. Take your time exploring it with your fingers. Run them over its surface and find the buttons."
+    },
+    {
+      "id": "s01_maes_13",
+      "text": "There are four. One for your index finger. One for your middle finger. One for your ring finger. And one for your little finger. Four fingers. Four buttons. And once we've met all the instruments... four instruments to play!"
+    },
+    {
+      "id": "s01_maes_14",
+      "text": "There are also two buttons for your thumb: Yes and No. You can use them to answer my questions. When voice answers are switched on, you can also say yes or no. The four buttons under your other fingers are for playing music."
+    },
+    {
+      "id": "s01_maes_15",
+      "text": "Well, now we've met... I expect you're wondering what's going on here. Quite right, too! Because, to be honest, I'm wondering the same thing."
+    },
+    {
+      "id": "s01_maes_16",
+      "text": "Did you hear that? That's our problem. But perhaps I'd better start at the beginning. You see, I conduct an orchestra."
+    },
+    {
+      "id": "s01_maes_17",
+      "text": "I listen to every instrument. I give a signal when it's time to start. Another when it's time to stop. I tell them when to play softly. And when to play with more energy! And I do it all with my trusty baton."
+    },
+    {
+      "id": "s01_maes_18",
+      "text": "But remember! The baton doesn't make the music. The instruments do. I help them follow the same song. And, above all, the same rhythm. Oh! Perhaps I haven't explained what rhythm is yet!"
+    },
+    {
+      "id": "s01_maes_19",
+      "text": "Let's try a little experiment. We don't need a musical instrument. We don't even need my baton! Our hands will do. Listen."
+    },
+    {
+      "id": "s01_maes_20",
+      "text": "I clapped my hands three times. And I waited the same amount of time between each clap."
+    },
+    {
+      "id": "s01_maes_21",
+      "text": "I clapped three times again. But I changed when the sounds arrived. First, two close together. Then a short pause. And then one more clap. It's a bit like walking. If you take one slow step after another..."
+    },
+    {
+      "id": "s01_maes_22",
+      "text": "But if you start running..."
+    },
+    {
+      "id": "s01_maes_23",
+      "text": "The time between your steps changes. And so does what you hear. Music can do something like that too! Would you like to hear my favourite rhythm? It's very simple. Listen."
+    },
+    {
+      "id": "s01_maes_24",
+      "text": "That's it! The sound of my baton! Two taps close together, then a third after a short pause. I use it so often that all the musicians recognise me."
+    },
+    {
+      "id": "s01_maes_25",
+      "text": "The piano just copied my rhythm! Wonderful! After everything that's happened, it can still play a little joke on me."
+    },
+    {
+      "id": "s01_maes_26",
+      "text": "All right, all right. Time to be serious again."
+    },
+    {
+      "id": "s01_maes_27",
+      "text": "There... That's the noise I was hoping not to hear again."
+    },
+    {
+      "id": "s01_maes_28",
+      "text": "Puff. That mischievous wind. You know, I don't usually mind the wind. On a hot day, a gentle breeze can be lovely. And when it blows through the trees, it can make some very interesting sounds. But Puff... Oh, Puff is another story! He huffs when he's happy. He huffs when he's angry. He huffs when he's bored. And when somebody politely asks him to stop... he huffs even harder! Once he blew so hard that all my sheet music flew away. It took me three days to put it back in order. Three days! And you wouldn't believe how many times I had to start again!"
+    },
+    {
+      "id": "s01_maes_29",
+      "text": "Listen. I remember exactly how that little phrase sounded before the wind arrived. Three notes, one after another."
+    },
+    {
+      "id": "s01_maes_30",
+      "text": "The piano is still here. Its keys work. It can still play lots of notes. But it can't finish that part of our song any more. It's like someone beginning a sentence... \"Once upon a time, there was a little...\""
+    },
+    {
+      "id": "s01_maes_31",
+      "text": "A little what?! A cat? A dog? A sandwich?! We don't know! The sentence stopped! Something like that can happen in music too. When a piece is missing, part of what we wanted to hear is missing too."
+    },
+    {
+      "id": "s01_maes_32",
+      "text": "Oh, poor piano. It's trying again. But that piece won't come back. And do you know the worst part? Puff didn't just take a piece of the piano's part. He scattered lots of pieces of our song! One instrument has lost a phrase. Another has lost its rhythm. And another can't remember when to join in. If we don't do something, the concert won't be able to start again! It happened so quickly that I didn't even find out where those pieces went."
+    },
+    {
+      "id": "s01_maes_33",
+      "text": "I could run after him..."
+    },
+    {
+      "id": "s01_maes_34",
+      "text": "Or perhaps I'd better not. And I can't listen to all the instruments at once. I could really use someone to help me get started. Someone who wants to listen. To discover new sounds. To try, even when something seems difficult."
+    },
+    {
+      "id": "s01_maes_35",
+      "text": "We can discover it all together. I'll tell you how the instruments are made. I'll let you hear their sounds. I'll explain how they work. And once you can recognise them, you can try playing them too!"
+    },
+    {
+      "id": "s01_maes_36",
+      "text": "Here's how our journey will work. We'll meet one instrument at a time. We'll listen to it. We'll discover what makes it special. Then we'll help it find the part of the song that Puff took away. Sometimes we'll need to recognise a sound. Sometimes we'll need to remember a rhythm. And sometimes we'll try playing together. Every time we help an instrument, we'll bring back another piece of our song. And little by little... one sound at a time... one rhythm at a time..."
+    },
+    {
+      "id": "s01_maes_37",
+      "text": "Our orchestra will be able to play its song again!"
+    },
+    {
+      "id": "s01_maes_38",
+      "text": "And who knows? Perhaps along the way we'll discover why Puff decided to steal all that music. Now I think about it, I really don't understand why he did it. But we'll find out later. For now... we have a song to find!"
+    },
+    {
+      "id": "s01_maes_39",
+      "text": "I think someone has been listening to our conversation. The piano! It's calling us! But before we go, there's one more little thing I need to ask you."
+    },
+    {
+      "id": "s01_maes_40",
+      "text": "Good idea! Sometimes, before trying to fix something, it helps to listen carefully to what's missing."
+    },
+    {
+      "id": "s01_maes_41",
+      "text": "In the second version, the last note is missing. Now we know what we're looking for."
+    },
+    {
+      "id": "s01_maes_42",
+      "text": "Oh, I like your enthusiasm! Let's go! The piano is waiting. And I think it has plenty of interesting things to tell us!"
+    },
+    {
+      "id": "s01_maes_43",
+      "text": "We've arrived. The piano is still trying to finish its phrase. Let's stay here beside it."
+    },
+    {
+      "id": "s01_maes_44",
+      "text": "That note rings for a long time. Let's listen until it ends."
+    },
+    {
+      "id": "s01_maes_45",
+      "text": "Now let's discover how it makes its sounds."
+    },
+    {
+      "id": "s02_narr_01",
+      "text": "The piano's last note hangs in the air for a few seconds. Then everything is quiet again. Maestro Baton stops beside the instrument. For once, he isn't rushing, muttering, or dropping his baton. He's listening."
+    },
+    {
+      "id": "s02_maes_01",
+      "text": "Here we are. This is the piano. Did you hear? It just said hello! Don't mind me talking to instruments sometimes. It's my way of listening carefully. Let me help you imagine how it's made. It has a large wooden body resting on legs. Inside are strings. In front of the player is a long row of keys: little smooth levers, side by side. Some stand a little higher than the others. When the pianist presses a key... a little hammer inside the piano strikes a string. The string begins to vibrate: it moves backwards and forwards very, very quickly. And that movement makes the sound. Listen."
+    },
+    {
+      "id": "s02_maes_02",
+      "text": "Press a key, a string vibrates, and you hear a sound! And guess what? From now on, the button under your index finger is a piano key. Press it and make the string vibrate!"
+    },
+    {
+      "id": "s02_maes_03",
+      "text": "Now listen to these two sounds."
+    },
+    {
+      "id": "s02_maes_04",
+      "text": "The first is low: deep, like a very low voice. The second is high: lighter, like a voice going up. Can you hear it changing, little by little?"
+    },
+    {
+      "id": "s02_maes_05",
+      "text": "When I try making a high voice, I sound like a whistling kettle! Peee! Ahem... Better leave that to the piano. Do you know why its full name is pianoforte? Those are Italian words: piano means soft, and forte means loud. It can play gently, or with more energy. Now listen carefully and tell me: do you think these are the same notes?"
+    },
+    {
+      "id": "s02_maes_06",
+      "text": "The notes were the same. Only the energy changed. Low and high tell us about pitch. Soft and loud tell us how much energy we put into playing. More than three hundred years ago, in Italy, a craftsman named Bartolomeo Cristofori built one of the first pianos so it could go from soft to loud. That's where the name comes from! Oh, I've been doing all the talking. Will you play something else for us?"
+    },
+    {
+      "id": "s02_maes_07",
+      "text": "Oh. There it is again: the missing piece. The piano isn't broken. Its keys work. You've heard them yourself. It's that phrase of the song that Puff muddled up. To put it back together, we'll need to listen, remember the rhythm, and put the sounds in the right places. And this time we'll do it together!"
+    },
+    {
+      "id": "s02_maes_08",
+      "text": "But first, I'd like you to make a choice. The piano will lend us its voice. Which do you prefer? The low, deep voice... or the high, light voice? For the low voice, press the button under your index finger. For the high voice, press the button under your middle finger. There's no wrong choice. Take all the time you need."
+    },
+    {
+      "id": "s02_maes_09",
+      "text": "You chose the low sound! It has a deep voice, doesn't it? From now on, the button under your index finger sounds like this."
+    },
+    {
+      "id": "s02_maes_10",
+      "text": "You chose the high sound! It has a light voice, doesn't it? From now on, the button under your index finger sounds like this."
+    },
+    {
+      "id": "s02_maes_11",
+      "text": "Let's have it play my rhythm. Listen to the piano, then play it back."
+    },
+    {
+      "id": "s02_maes_12",
+      "text": "Hear that? The same rhythm can have different voices, low or high. Our piano is ready. And so are you. Soon we'll hear a little phrase and try playing it back. If it doesn't work straight away, we try again. That's what musicians do. Once, I started conducting after the orchestra had already finished!"
+    },
+    {
+      "id": "s02_maes_13",
+      "text": "All right, all right. Let's not tell everyone. Take a breath... and here we go."
+    },
+    {
+      "id": "s02_narr_02",
+      "text": "The first instrument of the journey is ready to play with you. The orchestra's song is still unfinished. But now you know where to begin."
+    },
+    {
+      "id": "s03_vent_01",
+      "text": "Ffffff... Heeeey! Maestro Batonaaa! What are you doing? Looking for the sounds I took?"
+    },
+    {
+      "id": "s03_maes_01",
+      "text": "Puff! Give that music back at once! It isn't yours!"
+    },
+    {
+      "id": "s03_vent_02",
+      "text": "Want the first piece of the song? Then challenge me! I'll play, and you play it back. If you can, I'll give it back. But you'll never manage it!"
+    },
+    {
+      "id": "s03_maes_02",
+      "text": "We'll see about that. And I'm not alone. I have a new musician helping me!"
+    },
+    {
+      "id": "s03_vent_03",
+      "text": "We'll see! Listen to my theme tune!"
+    },
+    {
+      "id": "s03_maes_03",
+      "text": "That's his music: three mischievous notes. Here's how the challenge works. The piano plays a short phrase twice. Then you'll hear my TOCK. That means it's your turn. Play it back with Lithos. You don't need to be perfect. It's the rhythm that matters. Oh, I nearly forgot! You'll need the button under your middle finger too. That's another piano key. Try pressing it."
+    },
+    {
+      "id": "s03_maes_04",
+      "text": "Here's the first phrase. Listen."
+    },
+    {
+      "id": "s03_maes_05",
+      "text": "TA... TA-TA! First a sound, then a pause, then two sounds close together. Careful: it's the other way round from my TAP, TAP... TOCK! First one, then two. Ready? Here we go!"
+    },
+    {
+      "id": "s03_maes_06",
+      "text": "Listen: Puff changed a note! Now your middle finger plays the note in the middle."
+    },
+    {
+      "id": "s03_maes_07",
+      "text": "The piano is finding its song again! But Puff has mixed up the notes once more. Now the phrase starts with your ring finger: ring finger, middle finger, index finger. Listen carefully, then play it back!"
+    },
+    {
+      "id": "s03_vent_04",
+      "text": "What?! Impossible!  Fffff... All right, all right. Keep your note! But you'll never find the others!"
+    },
+    {
+      "id": "s03_maes_08",
+      "text": "Did you hear? The note! It's back! You put it in the right place! I've conducted so many concerts, but I've never found a piece of a song with Lithos's help before! I'd say this is a day to remember. If I forget it, Puff will never let me hear the end of it."
+    },
+    {
+      "id": "s04_narr_01",
+      "text": "The piano plays again. Its notes follow one another without stopping. The little phrase that the wind broke is finally complete. And as the piano plays, something new happens."
+    },
+    {
+      "id": "s04_maes_01",
+      "text": "Oh! Did you hear? A little bell! When we find a piece of the song, the other instruments begin finding their places too. Come on, let's play with them! Press the buttons whenever you like. Whichever note you choose will fit the music."
+    },
+    {
+      "id": "s04_maes_02",
+      "text": "Wonderful! Do you know what makes me happiest? Now you know the piano too. You know there are vibrating strings inside it. You've heard its low and high sounds. And you've learned to play it with Lithos. So, technically... you've just become a musician in our orchestra!"
+    },
+    {
+      "id": "s04_maes_03",
+      "text": "Normally, I'd give you a certificate. But Puff took my papers too. So for now, you'll have to make do with a round of applause."
+    },
+    {
+      "id": "s04_maes_04",
+      "text": "Oh. Sorry. I got a bit carried away."
+    },
+    {
+      "id": "s04_vent_01",
+      "text": "Ffffff... Hey! That's the note I took! I hid it really well!"
+    },
+    {
+      "id": "s04_maes_05",
+      "text": "Perhaps not quite well enough."
+    },
+    {
+      "id": "s04_vent_02",
+      "text": "You'll never find them all! And I don't understand why you like playing together so much anyway. I can make plenty of noise all by myself! Listen!  FFFFFFFFF!"
+    },
+    {
+      "id": "s04_maes_06",
+      "text": "Yes, Puff. We know you're very good at blowing."
+    },
+    {
+      "id": "s04_vent_03",
+      "text": "Then why don't you listen to me?! Never mind! You're not getting the other sounds back!  Ffffff!"
+    },
+    {
+      "id": "s04_maes_07",
+      "text": "Did you hear what he said? \"Why don't you listen to me?\" Strange. I've never heard Puff talk like that. Tell me: do you think Puff only wants to cause trouble?"
+    },
+    {
+      "id": "s04_maes_08",
+      "text": "Perhaps. Usually he comes in, blows, makes a mess, and runs away. But today, there was something different in his voice."
+    },
+    {
+      "id": "s04_maes_09",
+      "text": "I think so too. Perhaps he doesn't just want to steal music. Perhaps he wants someone to listen to him."
+    },
+    {
+      "id": "s04_maes_10",
+      "text": "We'll find out along the way. For now, we need to keep finding our song."
+    },
+    {
+      "id": "s04_maes_11",
+      "text": "Well, young musician! Ready for the next adventure? This time I won't choose which instrument we visit. You will."
+    },
+    {
+      "id": "s05_maes_01",
+      "text": "Wait... I can hear two different things. Listen with me. On one side... there's a drum. It makes a sound when someone strikes its tightly stretched skin. Boom... Boom... It almost seems to be calling us. And on the other side... there's a little bell. Its sound is clear, and it keeps ringing for a moment."
+    },
+    {
+      "id": "s05_maes_02",
+      "text": "They both need our help, but we can't visit them both at once. Which would you like to meet first? For the drum, press the button under your index finger. For the bell, press the button under your middle finger. There's no wrong choice. Our song needs them both."
+    },
+    {
+      "id": "s05_maes_03",
+      "text": "The drum! Good idea! That deep sound really seems to have something to tell us. Let's find out what happened to its rhythm!"
+    },
+    {
+      "id": "s05_maes_04",
+      "text": "The bell! Did you hear how it keeps ringing after each strike? I wonder which part of the song it lost. Let's hear what it has to tell us!"
+    },
+    {
+      "id": "e00_narr_01",
+      "text": "The piano keeps playing its recovered phrase. The Maestro picks up his baton. There is another instrument to visit."
+    },
+    {
+      "id": "e00_maes_01",
+      "text": "Hey! Before we go, let's play the first phrase of the challenge one more time: TA... TA-TA. I'll play it, and you play it back with your index finger!"
+    },
+    {
+      "id": "e00_maes_02",
+      "text": "Today you did something important. You listened. You made choices. You tried. And you helped an instrument find its place in the music again. Remember: in an orchestra, we don't all have to be the same. Everyone has a different sound. That's what makes the music interesting. And if, along the way, you hear... that's me! Maestro Baton! Always ready to help. And, if possible, to stop losing my baton."
+    },
+    {
+      "id": "e00_maes_03",
+      "text": "Don't say a word. Please."
+    },
+    {
+      "id": "e00_narr_02",
+      "text": "The Maestro clears his throat and sets off again. This time, he holds his baton tightly."
+    },
+    {
+      "id": "t00_narr_01",
+      "text": "As the piano accompanies our journey, uneven beats come from the left."
+    },
+    {
+      "id": "t00_maes_01",
+      "text": "It's the percussion family! The drum has called us here. Drums have a very long history. More than two thousand years ago, in ancient Egypt, people played drums made of wood and skin. Some hung round the neck, leaving both hands free to play! Today their rhythm is stumbling. Let's move closer and listen for where it loses its step."
+    },
+    {
+      "id": "t01_maes_01",
+      "text": "Here we are. A little family of percussion instruments is waiting for us. They make sounds when you strike them. The snare drum has a skin stretched across a round body. Underneath, little metal wires vibrate and rattle. The timpani drum has a skin stretched over a large, hollow metal bowl. The cymbal is a metal disc. Imagine your hands following its edge all the way round. The cowbell is hollow metal, with an opening. You strike it on the outside with a beater. Each body vibrates differently. Listen to them one at a time."
+    },
+    {
+      "id": "t01_maes_02",
+      "text": "Do you know what percussion does in an orchestra? Keeps the beat. It's like a heartbeat: it beats steadily, and the other instruments can follow. Listen to the snare drum."
+    },
+    {
+      "id": "t01_maes_03",
+      "text": "Now you have four percussion instruments! Your index finger plays the snare: a crisp hit with a rattle. Your middle finger plays the deep timpani. Your ring finger plays the ringing metal cymbal. And your little finger plays the cowbell. Try them however you like. There's no wrong hit!"
+    },
+    {
+      "id": "t01_maes_04",
+      "text": "What a wonderful racket! Every finger has a different sound. Let's try your little finger now. The cowbell is under it. Press!"
+    },
+    {
+      "id": "t01_maes_05",
+      "text": "Now listen to the snare drum: before Puff came... and today. The sound is the same. It's the rhythm that Puff muddled up!"
+    },
+    {
+      "id": "t01_maes_06",
+      "text": "Puff blew away their steady beat. An orchestra without a beat is like a group trying to sing together, but everyone starts at a different time. I'd still be on my first \"la\" when everyone else had finished!"
+    },
+    {
+      "id": "t02_maes_01",
+      "text": "The percussion family needs someone to remind it how a steady beat goes. Let's try this: the orchestra plays, and you keep the beat with your index finger on the snare drum, along with the music. First, listen to my count."
+    },
+    {
+      "id": "t02_maes_02",
+      "text": "Well done! Now something a little harder. Halfway through, the music will become very quiet. Only a soft rustling sound will remain. You'll need to keep the beat yourself, without stopping."
+    },
+    {
+      "id": "t02_maes_03",
+      "text": "Hear that? The snare drum is keeping step with you again! Now a question for your ears. The same beat can be slow as a snail or fast as a rabbit. In music, that speed is called tempo. Listen to these two."
+    },
+    {
+      "id": "t02_maes_04",
+      "text": "And now?"
+    },
+    {
+      "id": "t02_maes_05",
+      "text": "I'll tell you a secret. When I conduct, I sometimes go as fast as a rabbit when I should be a snail. Luckily, the percussion family always brings me back to the right pace. When it isn't stumbling, of course."
+    },
+    {
+      "id": "t03_maes_01",
+      "text": "Percussion instruments don't talk like us. But we can give their rhythms words. First I'll say the syllables once, in time with the music. Then you'll hear the same rhythm on the snare drum. After my TOCK, it's your turn: play it back with your index finger. Let's start with apple: two evenly spaced hits."
+    },
+    {
+      "id": "t03_maes_02",
+      "text": "Second word: butterfly. Two quick hits, then one with a longer pause after it. First the syllables, just once. Then listen to the snare drum, and try after the TOCK."
+    },
+    {
+      "id": "t03_maes_03",
+      "text": "Third word: caterpillar. Two hits close together, then two more, further apart. Listen to the syllables once, then the rhythm on the snare drum. At the TOCK, you try."
+    },
+    {
+      "id": "t03_maes_04",
+      "text": "You're a percussion player already! Now the same word gets a different sound. Play the two quick hits on the cymbal with your ring finger. Play the long one on the snare with your index finger. Listen, then try!"
+    },
+    {
+      "id": "t03_maes_05",
+      "text": "Did you hear? That rhythm sounds like a horse galloping! And that's exactly the piece of our song the percussion family lost: the gallop. Listen to how it sounded before Puff came."
+    },
+    {
+      "id": "t03_maes_06",
+      "text": "Poor percussion family. The gallop is only a memory now. Let's help them play it again!"
+    },
+    {
+      "id": "t04_vent_01",
+      "text": "Ffffff... You again! Found the percussion family, have you? Too bad! I taught them a new gallop. Backwards! Listen. Mine is much better!"
+    },
+    {
+      "id": "t04_maes_01",
+      "text": "Backwards?! Wait, wait. Young musician, help me out. Let's have our percussion instruments play both rhythms. The first is the one from the memory. The second is the one Puff turned round. Listen carefully!"
+    },
+    {
+      "id": "t04_vent_02",
+      "text": "Hmph! All right, all right. A challenge! If you play back all my rhythms, the percussion family gets the gallop back. But I warn you: I'm very fast!"
+    },
+    {
+      "id": "t04_maes_02",
+      "text": "Music doesn't race, Puff. It walks. And we follow it. Young musician, this challenge works like the piano one. You hear a rhythm, then my TOCK, and it's your turn. In the first two rounds, you'll hear the phrase twice. Then, careful: just once! Ready? Here we go!"
+    },
+    {
+      "id": "t04_maes_03",
+      "text": "Now just once! Two sounds: cymbal and snare drum!"
+    },
+    {
+      "id": "t04_maes_04",
+      "text": "Hear that? The music has come home! Now the real gallop: ring finger, ring finger, little finger... then again, and your middle finger at the end!"
+    },
+    {
+      "id": "t04_vent_03",
+      "text": "Nooo... How did you do that?! That was my favourite gallop!"
+    },
+    {
+      "id": "t05_maes_01",
+      "text": "Nearly there! Now you start. Remember the piano rhythm you found? This time, play it on percussion: index finger, middle finger, index finger. Snare, timpani, snare. Nobody plays it first. You remember it yourself!"
+    },
+    {
+      "id": "t05_maes_02",
+      "text": "And now, the final hit! I'll count three beats. On the fourth, press a button. Let's make all the percussion instruments sound together!"
+    },
+    {
+      "id": "t05_vent_01",
+      "text": "Fffff... My backwards gallop... It was nice too, you know. I'm leaving!"
+    },
+    {
+      "id": "t05_maes_03",
+      "text": "The gallop is back! But listen to Puff over there. He's blowing in gusts, without any steady beat. Let's offer him our rhythm. Keep the beat on the snare drum, and let's hear whether the wind joins us."
+    },
+    {
+      "id": "t05_vent_02",
+      "text": "Hey... What was that? Was I blowing... along with someone?  Fff... I don't know! I'm really leaving now!"
+    },
+    {
+      "id": "t05_maes_04",
+      "text": "For a moment Puff blew in time with us. Perhaps he's finding a way to be in the orchestra without jumbling up the music."
+    },
+    {
+      "id": "t05_maes_05",
+      "text": "Before we say goodbye, I have a surprise for our bravest percussion players. Remember the bass when the music came home? It played a secret rhythm, a little uneven. Would you like to try it? Press Yes to try, or No to say goodbye to the percussion family."
+    },
+    {
+      "id": "t05_maes_06",
+      "text": "Listen carefully: three hits on the timpani, with a little space between them. Then the snare comes in, with your index finger. This last hit is closer to the one before it. That's the secret rhythm!"
+    },
+    {
+      "id": "t05_maes_07",
+      "text": "The percussion family's secret rhythm! Few musicians can play it on their first try. It took me three years. And a carrot."
+    },
+    {
+      "id": "t05_maes_08",
+      "text": "All right! The secret rhythm will be waiting here. Percussion instruments are patient. They've learned to keep the beat, not to race."
+    },
+    {
+      "id": "t99_narr_01",
+      "text": "The percussion family's gallop joins the piano's phrase. For a moment, even the wind found the orchestra's beat."
+    },
+    {
+      "id": "t99_maes_01",
+      "text": "The gallop is back in the song. Shall we continue our journey? Press Yes to visit the next instrument, or No to stop here."
+    },
+    {
+      "id": "c00_narr_01",
+      "text": "We move towards the right side of the room. The sound of the little bell comes from there."
+    },
+    {
+      "id": "c00_maes_01",
+      "text": "Ah, the bell! Did you hear? It's asking a question. In our song, its question was always followed by an answer. But today... nothing. Puff stole its answer!"
+    },
+    {
+      "id": "c00_maes_02",
+      "text": "Poor bell. Bells have a long history too. In ancient Roman times, about two thousand years ago, people rang small metal bells. Some hung around animals' necks, tinkling as they walked. But ours belongs to the orchestra! Let's go and meet it, on the right. Walk softly. Bells can be a little shy."
+    },
+    {
+      "id": "c01_maes_01",
+      "text": "Here it is. Our bell has a handle and a small, hollow metal body. From the handle, the body widens to a round rim, with its opening facing down. Imagine a finger following that rim all the way round. A little piece of metal hangs inside. It's called the clapper. When you shake the handle, the clapper hits the wall from inside. The metal vibrates, which means it trembles very quickly. It keeps moving after the hit. That's why the sound hangs in the air. Listen."
+    },
+    {
+      "id": "c01_maes_02",
+      "text": "Its sound is high and clear, like a light voice that carries a long way. Now your buttons are bells! Play however you like. Every bell sounds good with all the others."
+    },
+    {
+      "id": "c01_maes_03",
+      "text": "What a lovely bell concert! Did you notice how each sound keeps vibrating? Now listen: first I'll let it ring... then I'll stop it with my hand."
+    },
+    {
+      "id": "c01_maes_04",
+      "text": "Let's play a game. I'll ring the bell just once. If the sound is long, press your index finger. If it's short, press your middle finger."
+    },
+    {
+      "id": "c01_maes_05",
+      "text": "You have excellent ears. Last time, I confused a little bell with the doorbell. I opened the door, and nobody was there. Just a carrot."
+    },
+    {
+      "id": "c02_maes_01",
+      "text": "The bell has a habit: it hides! To find it, you'll need your ears. When it rings on the left, press your index finger. When it rings on the right, press your middle finger. Ready?"
+    },
+    {
+      "id": "c02_maes_02",
+      "text": "Found it! Now a different game. How many times does it ring? Listen to the chimes, then press your index finger the same number of times."
+    },
+    {
+      "id": "c03_maes_01",
+      "text": "The bell always says hello like this! Two notes: one high, then one a little lower. The first is under your little finger. Press the button under your little finger!"
+    },
+    {
+      "id": "c03_maes_02",
+      "text": "Now listen to the greeting. First the bell plays it twice, then you'll hear my TOCK, and you play it back. Little finger, then ring finger."
+    },
+    {
+      "id": "c03_maes_03",
+      "text": "Hello to you too! And now the bell's favourite phrase: ding, dong, ding. Ring finger, little finger, ring finger."
+    },
+    {
+      "id": "c03_maes_04",
+      "text": "Did you notice something? Those phrases hang in the air, like someone calling \"Hello...?\" and waiting. They're questions. Listen: first the bell's phrase, then another phrase."
+    },
+    {
+      "id": "c03_maes_05",
+      "text": "This phrase that comes home is called the swing. It goes up and comes back down: middle finger, ring finger, middle finger. From now on, it's your phrase. Play it back!"
+    },
+    {
+      "id": "c04_maes_01",
+      "text": "Now let's play like two friends having a conversation. The bell asks a question, and you answer with your swing. The same one every time. Whatever the bell asks, your swing comes home."
+    },
+    {
+      "id": "c04_maes_02",
+      "text": "Well done! Now a longer question. Listen: it goes up, and up... and stays high. The answer is almost the same. Only the last note changes. Instead of staying high, it comes down, home, to your middle finger."
+    },
+    {
+      "id": "c04_maes_03",
+      "text": "Now I'll play the answer Puff stole from the bell. Listen to the memory: first the question, then the answer."
+    },
+    {
+      "id": "c04_maes_04",
+      "text": "You've got it! Now you know the bell's answer too. Let's hope Puff can't hear us..."
+    },
+    {
+      "id": "c05_vent_01",
+      "text": "Ffffff... Questions, answers, questions, answers... How boring! I've got the bell's answer, and I'm not giving it back! Unless... let's play a game. I ask the questions, and you answer. If you get it wrong, I keep the answer forever!"
+    },
+    {
+      "id": "c05_maes_01",
+      "text": "We accept! But no tricks, Puff. Young musician, first you'll play the bell's phrases back, as usual. Then come the real questions. You won't copy those. You'll answer them. Ready? Here we go!"
+    },
+    {
+      "id": "c05_maes_02",
+      "text": "Now the real question! Don't copy it. Answer it, just like in the memory!"
+    },
+    {
+      "id": "c05_vent_02",
+      "text": "Grrr! All right, you knew that one. But not this one! This question is brand new!"
+    },
+    {
+      "id": "c05_maes_03",
+      "text": "A new question means a new answer. Make one up! Play any notes you like, as long as the last one comes home to your middle finger. Your swing will work beautifully too."
+    },
+    {
+      "id": "c05_maes_04",
+      "text": "And now the final chime! I'll tap my baton three times. On the fourth beat, ring the bell: one single, clear chime."
+    },
+    {
+      "id": "c05_vent_03",
+      "text": "Ffff... You won. Keep your answer. Nobody ever answers me anyway."
+    },
+    {
+      "id": "c05_maes_05",
+      "text": "Did you hear? Puff asked a question too. Perhaps it's the first time anyone has listened. Would you like to answer him? Any answer will do. If the last note comes home to your middle finger, it'll sound even lovelier."
+    },
+    {
+      "id": "c05_vent_04",
+      "text": "You... you answered me with a song. Fff... I don't know what to say. I have to go. But... thank you."
+    },
+    {
+      "id": "c05_maes_06",
+      "text": "Puff said thank you. Your answer reached him. Let's keep listening to the wind, even between his gusts."
+    },
+    {
+      "id": "c05_maes_07",
+      "text": "Before we say goodbye, I have a surprise for our bravest musicians. The bell knows a lullaby that rocks in a different way: one, two, three... one, two, three. Would you like to try? Press Yes to try, or No to say goodbye to the bell."
+    },
+    {
+      "id": "c05_maes_08",
+      "text": "Listen to how it rocks: a long note and a short one, a long note and a short one... and at the end, a very long note that falls asleep."
+    },
+    {
+      "id": "c05_maes_09",
+      "text": "Shhh... I think Puff has fallen asleep somewhere too. Or perhaps it's me who's falling asleep."
+    },
+    {
+      "id": "c05_maes_10",
+      "text": "All right! The lullaby will wait here for you. Bells are very patient. They can keep ringing for a long time."
+    },
+    {
+      "id": "c99_narr_01",
+      "text": "At last, an answer follows the little bell's question. Its phrase comes home. And Puff drifts away carrying a new sound with him: your greeting."
+    },
+    {
+      "id": "c99_maes_01",
+      "text": "Now the little bell can answer in the song again. Shall we go on to the other instruments? Press Yes to continue, or No to stop here."
+    },
+    {
+      "id": "f00_narr_01",
+      "text": "In the music room, the song is almost whole again. The piano has found its phrase, the percussion family its gallop, and the bell its answer. But there's a gap in the middle of the song. That's where the flute should sing. And this is how the flute sings today..."
+    },
+    {
+      "id": "f00_maes_01",
+      "text": "Poor flute! All the notes are there. I can hear them: C, A, F. But they come out very short, as though it's running out of air. Do you know what that means? Puff didn't steal its notes. He stole its breath!"
+    },
+    {
+      "id": "f00_maes_02",
+      "text": "The flute is at the far end of the room, near the window. Let's go over. Gently, though. The flute has a delicate sound, and today it's a little tired."
+    },
+    {
+      "id": "f01_maes_01",
+      "text": "Here it is. Our flute is an ocarina: a small, rounded flute made of terracotta, which is clay baked in an oven. It fits inside your two cupped hands. It feels smooth and a little cool, and it's hollow inside. A short mouthpiece sticks out from one side. That's where you put your lips and blow. There are round holes on the ocarina's belly for your fingertips. When you blow, air enters its hollow belly and vibrates: it moves backwards and forwards very quickly. It's the air that sings, not the clay! Open or close a hole, and the note changes. Listen."
+    },
+    {
+      "id": "f01_maes_02",
+      "text": "Flutes are among the oldest instruments in the world. In a cave in Germany, people found one made from a large bird's thin bone, with five holes. It's about thirty-five thousand years old. So old that nobody knows what song it played. An ocarina like ours was first made in Budrio, near Bologna in Italy, more than a hundred and seventy years ago. Its name means little goose in the local dialect. And today, you get to play the ocarina! Your four buttons are like its holes: each finger chooses a note. But it needs air to sing too. Lithos has a little ear that hears you blowing. Hold down a button and blow gently towards Lithos, as though you're carefully blowing out a little candle. As long as you blow, the note sings."
+    },
+    {
+      "id": "f01_maes_03",
+      "text": "Hear that? The flute has a little breath again! Now a test for a real flute player. Hold your middle finger down and keep the note going while I count to four. Ready? Start whenever you like."
+    },
+    {
+      "id": "f01_maes_04",
+      "text": "Four! What a lovely long note. Now try your little finger. That's the flute's highest note."
+    },
+    {
+      "id": "f01_maes_05",
+      "text": "Well done. The first time I played a flute, I blew so hard that it squeaked. The neighbour's cat ran onto the roof. It didn't come down until evening."
+    },
+    {
+      "id": "f02_maes_01",
+      "text": "Music has long notes and short notes, just like words. Listen to this: \"blow... slooow\". The first part is short. The second is very long. The flute plays it like this: your middle finger twice, first short, then long. Then you'll hear my TOCK, and it's your turn."
+    },
+    {
+      "id": "f02_maes_02",
+      "text": "Blow... slooow! Now a phrase that goes down, like sliding down a slide: \"up... dooown\". Ring finger short, middle finger long."
+    },
+    {
+      "id": "f02_maes_03",
+      "text": "Now listen carefully. I'll play the same phrase twice. First, how the flute plays it today, without its breath. Then, how it played before Puff came."
+    },
+    {
+      "id": "f03_maes_01",
+      "text": "Now I'll play the piece of the song Puff stole from the flute. Listen to the memory, and tell me whether you recognise it."
+    },
+    {
+      "id": "f03_maes_02",
+      "text": "Did you recognise it? It's the piano's phrase! The one you found on your first adventure. It comes twice in the song. The piano plays it the first time, and the flute the second time. But the flute sings it with long notes, because it has breath. Let's try the first piece: little finger, ring finger, then a very long middle-finger note."
+    },
+    {
+      "id": "f03_maes_03",
+      "text": "And now the second piece. You know this one very well. It's our TA... TA-TA! Index finger long, then middle finger and index finger."
+    },
+    {
+      "id": "f03_maes_04",
+      "text": "You've got it! The opening of the song, with all its breath. Now we just need to bring it back to the flute. And I think I know who will try to stop us..."
+    },
+    {
+      "id": "f04_vent_01",
+      "text": "Fffff... There you are. The piano, the percussion, the bell... you've taken everything back! But not the flute's breath. Breath belongs to me. I'm the wind! Who knows more about blowing than I do? And I've got a flute too. Listen!"
+    },
+    {
+      "id": "f04_maes_01",
+      "text": "That's a pan flute. It isn't just one tube. It's a row of reed tubes, tied together from longest to shortest. Reeds are plants with hollow stems. There are no finger holes. You blow across the edge of a tube, and each tube has its own note. Long tubes make low notes; short tubes make high ones. People in ancient Greece played it thousands of years ago. Its name comes from Pan, a character in their stories: a god of the woods and shepherds who, according to the legend, was always playing it."
+    },
+    {
+      "id": "f04_vent_02",
+      "text": "Well done, Maestro. But the lesson's over. Time to play!"
+    },
+    {
+      "id": "f04_maes_02",
+      "text": "Then let's have a challenge, Puff. Your notes against ours. Young musician, Puff will play the flute's phrases, and you'll play them back. Mind the long notes! If we manage it, the flute gets its breath back. Ready? Here we go!"
+    },
+    {
+      "id": "f04_maes_03",
+      "text": "Puff put his notes where the flute's notes should be! Now we'll put them right. Listen: the backing music is coming home."
+    },
+    {
+      "id": "f04_vent_03",
+      "text": "Grrr... All right, you knew that one. But I'm not playing the next piece! Guess it yourself, if you can!"
+    },
+    {
+      "id": "f04_maes_04",
+      "text": "Never mind, Puff. Our musician already knows it. Play the second piece from memory. Our TA... TA-TA, with a long first note."
+    },
+    {
+      "id": "f04_maes_05",
+      "text": "And now the longest note of all: the one that finishes the phrase. I'll tap my baton three times. On the fourth beat, press your middle finger and hold the note until the end of the bar, while the whole orchestra plays with you."
+    },
+    {
+      "id": "f05_vent_01",
+      "text": "Ffff... You won. As always. Keep your breath."
+    },
+    {
+      "id": "f05_maes_01",
+      "text": "Wait, Puff. We've already kept the beat with you and answered your notes. This time you don't need a challenge to stay."
+    },
+    {
+      "id": "f05_vent_02",
+      "text": "Usually, when I arrive, people close their windows."
+    },
+    {
+      "id": "f05_maes_02",
+      "text": "You can stay here. Blow gently, Puff. Young musician, accompany the wind with the ocarina. Long notes, any ones you like. Listen to each other. There is no winning or losing here."
+    },
+    {
+      "id": "f05_vent_03",
+      "text": "This time I don't have to make you get it wrong. I can listen... and answer."
+    },
+    {
+      "id": "f05_maes_03",
+      "text": "That's right. Puff, the concert is about to begin again. This time from beginning to end, with a part for you too."
+    },
+    {
+      "id": "f05_vent_04",
+      "text": "Me? I can play the panpipes, but in front of the whole orchestra... what if I blow too hard?"
+    },
+    {
+      "id": "f05_maes_04",
+      "text": "Leave that to us. We'll find a place for the wind."
+    },
+    {
+      "id": "f05_maes_05",
+      "text": "Before we say goodbye, a challenge for our bravest flute players. Can you play the flute's whole piece in one breath? The opening and the TA... TA-TA, one after the other, without stopping. Would you like to try? Press Yes to try, or No to say goodbye to the flute."
+    },
+    {
+      "id": "f05_maes_06",
+      "text": "Listen to the flute. Two pieces, joined together. Then it's your turn. If you're using breath control, try to keep blowing gently until the end."
+    },
+    {
+      "id": "f05_maes_07",
+      "text": "All in one breath! To play it like that, I have to fill myself with air like a balloon. Afterwards, I feel a little dizzy."
+    },
+    {
+      "id": "f05_maes_08",
+      "text": "All right! The challenge will wait here for you. The flute is patient. It knows how to wait for the right breath."
+    },
+    {
+      "id": "f99_narr_01",
+      "text": "With the ocarina, the last part of the song has returned too. Puff has stopped by the window to listen to the musicians getting ready. This time the concert can reach its ending."
+    },
+    {
+      "id": "f99_maes_01",
+      "text": "And now, the concert! Shall we join the other musicians? Press Yes to continue, or No to stop here."
+    },
+    {
+      "id": "o00_narr_01",
+      "text": "In the music room, the last instruments are being tuned. The interrupted concert is about to begin again. There is a place free by the window. It's for Puff."
+    },
+    {
+      "id": "o00_maes_01",
+      "text": "Nearly ready! Piano, ready? Percussion? Bell? Flute? Good. There's just one thing missing... or rather, someone."
+    },
+    {
+      "id": "o00_maes_02",
+      "text": "Did you hear? Someone is knocking at the window. That's never happened before! Usually, the wind just comes straight in."
+    },
+    {
+      "id": "o00_vent_01",
+      "text": "Fff... May I come in? I knocked. I was gentle. I didn't blow anything away. Almost anything."
+    },
+    {
+      "id": "o00_maes_03",
+      "text": "Come in, Puff. We've been waiting for you."
+    },
+    {
+      "id": "o01_maes_01",
+      "text": "Before we begin, Puff, there's something we'd like to know. Why did you steal our song?"
+    },
+    {
+      "id": "o01_vent_01",
+      "text": "I... I travel everywhere. Over the sea, among the trees, along streets and into houses. Everywhere I hear music. Someone singing in the kitchen. A radio. A marching band: lots of musicians playing as they walk along the street. For a long time I thought I couldn't be part of it."
+    },
+    {
+      "id": "o01_vent_02",
+      "text": "When I came near, everyone closed their windows. There's a draught, they said. What a nuisance, this wind! I felt I was nothing but noise. That day I heard your song. It was beautiful. I thought: if I take it, they'll finally have to listen to me. But I didn't know how to play it. I held it too tightly, it broke, and I scattered the pieces. Then you stayed and listened to me. We played together. I could have asked you first, instead of taking your music away. I'm sorry."
+    },
+    {
+      "id": "o01_maes_02",
+      "text": "Thank you for telling us, Puff. We can share the music. There's no need to take it away."
+    },
+    {
+      "id": "o01_vent_03",
+      "text": "Can... can I stay? Even though I'm only a wind?"
+    },
+    {
+      "id": "o01_maes_03",
+      "text": "Answer him yourself, with any notes you like. Any answer will do."
+    },
+    {
+      "id": "o01_vent_04",
+      "text": "Was that a yes? It sounded like a yes to me!  Fffff!"
+    },
+    {
+      "id": "o02_maes_01",
+      "text": "You already have your panpipes, Puff. For this concert I've thought of another instrument. One that follows your breath, even when it blows gently."
+    },
+    {
+      "id": "o02_vent_01",
+      "text": "Is a very, very gentle breath enough?"
+    },
+    {
+      "id": "o02_maes_02",
+      "text": "Then we need an instrument that plays when the wind passes. Here it is. I've hung it near the window. It's called wind chimes. At the top is a flat, round piece of wood, like a coaster, hanging from a cord. Below it hang several bamboo tubes. Bamboo is a plant that grows very tall. Its stem is a light, hollow, woody tube. Some tubes are long and others short. They hang in a circle, close together without touching. A little round piece of wood hangs in the middle. Further down, on another cord, there's a little sail: a thin, light piece of wood. The wind pushes it, just as it pushes your coat when it blows hard. When the wind comes, it pushes the sail. The sail moves the little wooden clapper, and the clapper knocks against the tubes. Listen."
+    },
+    {
+      "id": "o02_maes_03",
+      "text": "Did you hear? Each tube has its own voice. Long tubes make low sounds, and short tubes make high sounds. Just like Puff's pan flute."
+    },
+    {
+      "id": "o02_maes_04",
+      "text": "In ancient Rome, people hung little bells near doorways that rang when the wind passed. Even today, people hang wind chimes at windows and in gardens. This instrument doesn't need hands. It only needs the wind. Before we give it to Puff, let's try it ourselves. Young musician, for a moment, you're the wind! Blow towards Lithos, and the wind chimes will play. The longer you blow, the more tubes join in."
+    },
+    {
+      "id": "o02_vent_02",
+      "text": "Is it my turn now? May I?  Fff..."
+    },
+    {
+      "id": "o02_vent_03",
+      "text": "They're playing! They're playing with me! Nobody's shutting the window! Maestro... do I have an instrument now too?"
+    },
+    {
+      "id": "o02_maes_05",
+      "text": "Now you're in the orchestra too, Puff."
+    },
+    {
+      "id": "o03_maes_01",
+      "text": "Before a concert, we rehearse. Let's call the instruments one by one, and each will play its piece of the song. Remember which finger goes with which instrument. You'll need it soon. The piano goes with your index finger."
+    },
+    {
+      "id": "o03_maes_02",
+      "text": "Percussion goes with your middle finger."
+    },
+    {
+      "id": "o03_maes_03",
+      "text": "The bell goes with your ring finger."
+    },
+    {
+      "id": "o03_maes_04",
+      "text": "And the flute goes with your little finger."
+    },
+    {
+      "id": "o03_maes_05",
+      "text": "Now a game. One instrument plays alone, and you tell me which it is. Index finger for piano, middle finger for percussion, ring finger for bell, little finger for flute."
+    },
+    {
+      "id": "o03_maes_06",
+      "text": "Perfect. Rehearsal is over. Everything all right, Puff?"
+    },
+    {
+      "id": "o03_vent_01",
+      "text": "I'm a little nervous. I've never given a concert before. Usually, I interrupt them."
+    },
+    {
+      "id": "o04_maes_01",
+      "text": "And now the most important question. You'll play in the concert too, with everyone else. Choose any instrument. Index finger for piano, middle finger for percussion, ring finger for bell, little finger for flute. Which would you like to play?"
+    },
+    {
+      "id": "o04_maes_02",
+      "text": "Good choice! Try your instrument for a moment to warm up your fingers. During the concert, play whatever you like, whenever you like. Every note fits this song."
+    },
+    {
+      "id": "o05_maes_01",
+      "text": "Ladies and gentlemen, piano, percussion, bell, flute, wind chimes... and our young musician! The concert begins. On my signal!"
+    },
+    {
+      "id": "o05_maes_02",
+      "text": "Once more, all together! This time, everyone plays everything!"
+    },
+    {
+      "id": "o05_maes_03",
+      "text": "And now, the final note! I'll tap my baton three times, and on the fourth beat, we all play together. You too!"
+    },
+    {
+      "id": "o05_maes_04",
+      "text": "Well done, everyone! What a concert! Young musician, would you like to play the song again, perhaps with another instrument? Press Yes to play again, or No to say goodbye to the orchestra."
+    },
+    {
+      "id": "o99_narr_01",
+      "text": "And so, in the music room, the song became whole again. In fact, it grew a little bigger than before. Now it has a part for the wind too. The piano, percussion, bell, and flute found their missing pieces. And Puff found something he'd been looking for for a long time: someone to play with."
+    },
+    {
+      "id": "o99_vent_01",
+      "text": "Thank you, young musician. You were the first to answer me, and the first to play with me. Now I have to go. The wind never stays still. But whenever you hear a tinkling sound near a window, that's me saying hello.  Fff..."
+    },
+    {
+      "id": "o99_maes_01",
+      "text": "Now you know the song too. Whenever you want to come back and play it, we'll be here. Thank you, young musician. Without you, this song would still be in pieces."
+    },
+    {
+      "id": "eq_t01_extra_01_mignolo",
+      "text": "There's your little finger! That's the cowbell."
+    },
+    {
+      "id": "eq_t01_domanda_regolare",
+      "text": "Is the second rhythm as steady as the first?"
+    },
+    {
+      "id": "eq_t01_extra_02_inciampa",
+      "text": "That's right. The second one stumbles."
+    },
+    {
+      "id": "eq_t02_extra_01_conta",
+      "text": "One. Two. Three. Four."
+    },
+    {
+      "id": "eq_t02_extra_02_passo_ok",
+      "text": "Such a steady beat! Just like a heartbeat."
+    },
+    {
+      "id": "eq_t02_extra_03_passo_riprova",
+      "text": "Listen to the bass drum: boom, boom, boom, boom. This time, let's count together."
+    },
+    {
+      "id": "eq_t02_domanda_veloce",
+      "text": "Is the second one faster?"
+    },
+    {
+      "id": "eq_t02_extra_04_coniglio",
+      "text": "That's right! The second one runs like a rabbit!"
+    },
+    {
+      "id": "eq_t02_extra_05_lumaca",
+      "text": "No. This time, the second one walks like a snail."
+    },
+    {
+      "id": "eq_t03_extra_01_parola_ok",
+      "text": "The percussion family understood you!"
+    },
+    {
+      "id": "eq_t03_extra_02_parola_ok_alt",
+      "text": "What a lovely rhythm!"
+    },
+    {
+      "id": "eq_t03_extra_03_due_tamburi",
+      "text": "Two sounds, one word!"
+    },
+    {
+      "id": "eq_t04_extra_01_contrario",
+      "text": "Exactly! Puff turned it all backwards!"
+    },
+    {
+      "id": "eq_t04_extra_02_colibri",
+      "text": "But-ter-fly."
+    },
+    {
+      "id": "eq_t04_extra_03_insieme",
+      "text": "Shall we play it together, nice and gently?"
+    },
+    {
+      "id": "eq_t05_extra_01_suggerimento",
+      "text": "The percussion family will give you a hint. Listen, then try again."
+    },
+    {
+      "id": "eq_t05_extra_02_bum",
+      "text": "BOOM! What a hit!"
+    },
+    {
+      "id": "eq_t05_extra_03_ancora_bum",
+      "text": "Nearly! Let's start again."
+    },
+    {
+      "id": "eq_t05_extra_04_quasi_storto",
+      "text": "Nearly! The last hit comes a little sooner. Listen again."
+    },
+    {
+      "id": "eq_c01_domanda_corto",
+      "text": "Is the second sound shorter?"
+    },
+    {
+      "id": "eq_c01_extra_01_mano",
+      "text": "Exactly! The hand stopped the vibration."
+    },
+    {
+      "id": "eq_c01_domanda_lungo",
+      "text": "Long or short? Index finger for long. Middle finger for short."
+    },
+    {
+      "id": "eq_c01_extra_02_lungo",
+      "text": "Long! It rang all the way to the end."
+    },
+    {
+      "id": "eq_c01_extra_03_corto",
+      "text": "Short! The hand stopped it straight away."
+    },
+    {
+      "id": "eq_c02_domanda_dove",
+      "text": "Where is it ringing? Index finger for left. Middle finger for right."
+    },
+    {
+      "id": "eq_c02_domanda_fermata",
+      "text": "Where did it stop?"
+    },
+    {
+      "id": "eq_c02_extra_01_trovata",
+      "text": "Found it!"
+    },
+    {
+      "id": "eq_c02_extra_02_trovata_alt",
+      "text": "There it is! You have excellent ears."
+    },
+    {
+      "id": "eq_c02_domanda_quante",
+      "text": "How many times did it ring? Press your index finger the same number of times."
+    },
+    {
+      "id": "eq_c02_extra_03_due",
+      "text": "Two! That's right."
+    },
+    {
+      "id": "eq_c02_extra_04_tre",
+      "text": "Three! You're very good at counting with your ears."
+    },
+    {
+      "id": "eq_c03_extra_01_mignolo",
+      "text": "There's your little finger! That's the highest bell."
+    },
+    {
+      "id": "eq_c03_extra_02_campanella_ok",
+      "text": "The bell heard you!"
+    },
+    {
+      "id": "eq_c03_domanda_finita",
+      "text": "Does the second phrase sound finished to you?"
+    },
+    {
+      "id": "eq_c03_extra_03_risposta",
+      "text": "That's right! The second one comes home. It's an answer!"
+    },
+    {
+      "id": "eq_c03_extra_04_altalena",
+      "text": "That's your swing. Remember it. We'll need it!"
+    },
+    {
+      "id": "eq_c04_extra_01_su_giu",
+      "text": "Up... and down!"
+    },
+    {
+      "id": "eq_c04_extra_02_ultima_casa",
+      "text": "The same... but the last note comes home!"
+    },
+    {
+      "id": "eq_c04_extra_03_risposta_ok",
+      "text": "What a lovely answer!"
+    },
+    {
+      "id": "eq_c05_extra_01_torna_casa",
+      "text": "Lovely! Now bring it home to your middle finger."
+    },
+    {
+      "id": "eq_c05_extra_02_rintocco_ok",
+      "text": "What a clear, ringing chime!"
+    },
+    {
+      "id": "eq_c05_extra_03_rintocco_ancora",
+      "text": "Nearly! Let's start again."
+    },
+    {
+      "id": "eq_f01_maes_02_ss",
+      "text": "Flutes are among the oldest instruments in the world. In a cave in Germany, people found one made from a large bird's thin bone, with five holes. It's about thirty-five thousand years old. So old that nobody knows what song it played. An ocarina like ours was first made in Budrio, near Bologna in Italy, more than a hundred and seventy years ago. Its name means little goose in the local dialect. And today, you get to play the ocarina! Your four buttons are like its holes: each finger chooses a note. As long as you hold a button down, the note keeps singing. When you let go, it stops."
+    },
+    {
+      "id": "eq_f05_maes_06_ss",
+      "text": "Listen to the flute. Two pieces, joined together. Then it's your turn, without stopping."
+    },
+    {
+      "id": "eq_o02_maes_04_ss",
+      "text": "In ancient Rome, people hung little bells near doorways that rang when the wind passed. Even today, people hang wind chimes at windows and in gardens. This instrument doesn't need hands. It only needs the wind. Before we give it to Puff, let's try it ourselves. Young musician, for a moment, you're the wind! Hold down any button, and the wind chimes will play. The longer you hold it, the more tubes join in."
+    },
+    {
+      "id": "eq_f01_extra_01_ancora_fiato",
+      "text": "Nearly! A little more breath."
+    },
+    {
+      "id": "eq_f01_extra_01_ancora_fiato_ss",
+      "text": "Nearly! Hold it down a little longer."
+    },
+    {
+      "id": "eq_f01_extra_02_basta_cosi",
+      "text": "That's fine. The flute has a little breath already. Let's move on!"
+    },
+    {
+      "id": "eq_f02_extra_01_fiato_ok",
+      "text": "What a lovely long breath!"
+    },
+    {
+      "id": "eq_f02_extra_02_fiato_ok_alt",
+      "text": "That's it!"
+    },
+    {
+      "id": "eq_f02_extra_03_soffio",
+      "text": "The last one is very long: blow... slooow!"
+    },
+    {
+      "id": "eq_f02_extra_04_scivolo",
+      "text": "Up... dooown! The last one is long."
+    },
+    {
+      "id": "eq_f02_extra_05_avanti",
+      "text": "All right, let's move on. We'll meet those long notes again soon."
+    },
+    {
+      "id": "eq_f02_domanda_lunghe",
+      "text": "Are the notes longer in the second phrase?"
+    },
+    {
+      "id": "eq_f02_extra_06_fiato",
+      "text": "That's right! The second one has its breath!"
+    },
+    {
+      "id": "eq_f03_extra_01_testa",
+      "text": "Hold the middle-finger note nice and long at the end!"
+    },
+    {
+      "id": "eq_f03_extra_02_tata",
+      "text": "The first note is long: TAAA... TA-TA!"
+    },
+    {
+      "id": "eq_f04_extra_01_corta",
+      "text": "Short, short! Just how I like it!"
+    },
+    {
+      "id": "eq_f04_extra_03_insieme",
+      "text": "Shall we play it together?"
+    },
+    {
+      "id": "eq_f04_extra_04_nota_lunga",
+      "text": "Such a long note! The flute has found its breath!"
+    },
+    {
+      "id": "eq_f04_extra_05_ancora",
+      "text": "Nearly! Let's start again."
+    },
+    {
+      "id": "eq_o03_domanda_chi",
+      "text": "Who's playing? Index finger for piano. Middle finger for percussion. Ring finger for bell. Little finger for flute."
+    },
+    {
+      "id": "eq_o03_extra_01_flauto",
+      "text": "The flute! Well done."
+    },
+    {
+      "id": "eq_o03_extra_02_percussioni",
+      "text": "Percussion! That's right."
+    },
+    {
+      "id": "eq_o03_extra_03_campanella",
+      "text": "The bell! What good ears!"
+    },
+    {
+      "id": "eq_o03_extra_04_era_flauto",
+      "text": "It was the flute. Hear how it sings those long notes?"
+    },
+    {
+      "id": "eq_o03_extra_05_era_percussioni",
+      "text": "It was percussion. Hear those beats?"
+    },
+    {
+      "id": "eq_o03_extra_06_era_campanella",
+      "text": "It was the bell. Hear how it rings?"
+    },
+    {
+      "id": "eq_s02_extra_05_nota_tenuta",
+      "text": "There it is! You made that note! If you hold the button down, the note keeps singing. When you let go, it stops."
+    },
+    {
+      "id": "eq_ripeti_maestro",
+      "text": "I didn't quite catch that. Could you say it again?"
+    },
+    {
+      "id": "eq_ripeti_narratore",
+      "text": "I didn't quite catch that. Could you say it again?"
+    },
+    {
+      "id": "eq_ripeti_vento",
+      "text": "I didn't quite catch that. Could you say it again?"
+    },
+    {
+      "id": "s02_maes_01_p1",
+      "text": "Here we are. This is the piano. Did you hear? It just said hello! Don't mind me talking to instruments sometimes. It's my way of listening carefully. Let me help you imagine how it's made. It has a large wooden body resting on legs. Inside are strings. In front of the player is a long row of keys: little smooth levers, side by side. Some stand a little higher than the others. When the pianist presses a key..."
+    },
+    {
+      "id": "s02_maes_01_p2",
+      "text": "A little hammer inside the piano strikes a string. The string begins to vibrate: it moves backwards and forwards very, very quickly. And that movement makes the sound. Listen."
+    },
+    {
+      "id": "s02_maes_08_p1",
+      "text": "But first, I'd like you to make a choice. The piano will lend us its voice. Which do you prefer? The low, deep voice..."
+    },
+    {
+      "id": "s02_maes_08_p2",
+      "text": "Or the high, light voice?"
+    },
+    {
+      "id": "s02_maes_08_p3",
+      "text": "For the low voice, press the button under your index finger. For the high voice, press the button under your middle finger. There's no wrong choice. Take all the time you need."
+    },
+    {
+      "id": "eq_s02_extra_01_nota_tua",
+      "text": "There it is! You made that note!"
+    },
+    {
+      "id": "eq_s02_extra_02_stesse_note",
+      "text": "That's right! They're the same notes."
+    },
+    {
+      "id": "eq_s02_extra_03_ritmo_pianoforte",
+      "text": "The piano played my rhythm with the voice you chose!"
+    },
+    {
+      "id": "eq_s03_extra_01_medio",
+      "text": "A different note! Your middle finger plays a little higher than your index finger."
+    },
+    {
+      "id": "eq_s03_extra_02_conteggio",
+      "text": "One, two, three... go!"
+    },
+    {
+      "id": "eq_s03_extra_03_turno_riuscito",
+      "text": "Perfect!"
+    },
+    {
+      "id": "eq_s03_extra_04_turno_riuscito_alt",
+      "text": "That's the way!"
+    },
+    {
+      "id": "eq_s03_extra_05_insieme",
+      "text": "Let's do it together. I'll count, you press."
+    },
+    {
+      "id": "eq_s03_extra_06_sbuffo_ride",
+      "text": "Nearly! But not quite!"
+    },
+    {
+      "id": "eq_s03_extra_07_sbuffo_ride_alt",
+      "text": "Fffff! Try again, if you can!"
+    },
+    {
+      "id": "s05_maes_01_p1",
+      "text": "Wait... I can hear two different things. Listen with me. On one side..."
+    },
+    {
+      "id": "s05_maes_01_p2",
+      "text": "There's a drum. It makes a sound when someone strikes its tightly stretched skin. Boom... Boom... It almost seems to be calling us. And on the other side..."
+    },
+    {
+      "id": "s05_maes_01_p3",
+      "text": "There's a little bell. Its sound is clear, and it keeps ringing for a moment."
+    },
+    {
+      "id": "s05_maes_03_p1",
+      "text": "The drum! Good idea! That deep sound really seems to have something to tell us."
+    },
+    {
+      "id": "s05_maes_03_p2",
+      "text": "Let's find out what happened to its rhythm!"
+    },
+    {
+      "id": "s05_maes_04_p1",
+      "text": "The bell! Did you hear how it keeps ringing after each strike? I wonder which part of the song it lost."
+    },
+    {
+      "id": "s05_maes_04_p2",
+      "text": "Let's hear what it has to tell us!"
+    },
+    {
+      "id": "e00_maes_02_p1",
+      "text": "Today you did something important. You listened. You made choices. You tried. And you helped an instrument find its place in the music again. Remember: in an orchestra, we don't all have to be the same. Everyone has a different sound. That's what makes the music interesting. And if, along the way, you hear..."
+    },
+    {
+      "id": "e00_maes_02_p2",
+      "text": "That's me! Maestro Baton! Always ready to help. And, if possible, to stop losing my baton."
+    },
+    {
+      "id": "eq_e00_extra_01_risata",
+      "text": "Heh, heh, heh..."
+    },
+    {
+      "id": "eq_s01_extra_01_tocco",
+      "text": "I have my baton. And you have something special for making music with me."
+    },
+    {
+      "id": "eq_s01_extra_02_ritmo_regolare",
+      "text": "Now you try! Press the button under your index finger three times, keeping the same rhythm. Listen first, then try."
+    },
+    {
+      "id": "eq_s01_extra_03_primo_ritmo",
+      "text": "Well done! You just played your first rhythm!"
+    },
+    {
+      "id": "eq_s01_extra_04_riprova",
+      "text": "No problem! Let's listen once more."
+    },
+    {
+      "id": "eq_s01_domanda_ritmi",
+      "text": "Do these two rhythms sound the same to you?"
+    },
+    {
+      "id": "eq_s01_extra_06_ritmi_diversi",
+      "text": "Exactly! They're two different rhythms!"
+    },
+    {
+      "id": "eq_s01_extra_07_ritmo_maestro",
+      "text": "Now try my rhythm. Press the button under your index finger twice close together. Wait a little, then press once more. Listen first, then try."
+    },
+    {
+      "id": "eq_s01_extra_08_nota_mancante",
+      "text": "This time, you try too. Press the button under your index finger when the third note should arrive."
+    },
+    {
+      "id": "eq_s01_extra_09_nota_trovata",
+      "text": "Right there! That's where the missing sound belongs."
+    },
+    {
+      "id": "eq_s01_domanda_aiuto",
+      "text": "Hey... Wait a moment. Perhaps I've just found the right person! You! Yes, you! What do you say? Would you like to help me find our music?"
+    },
+    {
+      "id": "eq_s01_extra_11_grazie",
+      "text": "Hooray! Thank you for helping!"
+    },
+    {
+      "id": "eq_s01_extra_12_pollice",
+      "text": "There are also two buttons for your thumb: Yes and No. You can use them to answer my questions. When voice answers are switched on, you can also say yes or no. The four buttons under your other fingers are for playing music."
+    },
+    {
+      "id": "eq_s01_extra_13_scelta_finale",
+      "text": "Would you like to go and meet the piano now? Press Yes. If you'd like to hear the missing piece again first, press No."
+    },
+    {
+      "id": "eq_s01_extra_14_attesa",
+      "text": "All right. Take all the time you need. I'll stay here."
+    },
+    {
+      "id": "eq_s01_extra_15_ancora",
+      "text": "Would you like to try again?"
+    },
+    {
+      "id": "eq_s01_extra_16_migliorare",
+      "text": "No hurry! There's plenty of time to improve. Let's carry on with our adventure."
+    },
+    {
+      "id": "eq_s01_extra_17_migliorare_alt",
+      "text": "Don't worry! We can always get better!"
+    },
+    {
+      "id": "eq_s01_extra_18_squadra",
+      "text": "I have my baton, and you have Lithos. We could make a great team! Will you join me?"
+    },
+    {
+      "id": "eq_s01_extra_19_pianoforte",
+      "text": "Would you like to find out what the piano is trying to tell us?"
+    },
+    {
+      "id": "eq_s01_extra_20_compagno",
+      "text": "I'm bound to lose my baton again! I could use an adventure companion. Are you in?"
+    },
+    {
+      "id": "eq_s01_extra_21_insieme",
+      "text": "We can start with just one note. Would you like to try together?"
+    },
+    {
+      "id": "eq_s01_extra_22_manca_nota",
+      "text": "Exactly! The last note is missing from the second version."
+    },
+    {
+      "id": "eq_s01_tocco_prova",
+      "text": "Press the button under your index finger. Let's hear the sound you make!"
+    },
+    {
+      "id": "eq_s01_tocco_riuscito",
+      "text": "There it is! You made that sound!"
+    },
+    {
+      "id": "eq_t03_word_mela",
+      "text": "Apple."
+    },
+    {
+      "id": "eq_t03_word_colibri",
+      "text": "but... ter... fly"
+    },
+    {
+      "id": "eq_t03_word_tartaruga",
+      "text": "cat... er... pil... lar"
+    },
+    {
+      "id": "eq_lang_select_en",
+      "text": "Choose your language. Index finger for Italian. Middle finger for English."
+    },
+    {
+      "id": "eq_lang_selected_en",
+      "text": "English. Press Yes to begin, or No to choose again."
+    },
+    {
+      "id": "eq_lang_choose_again_en",
+      "text": "Index finger for Italian. Middle finger for English."
+    },
+    {
+      "id": "eq_voice_answers_on",
+      "text": "You can press Yes or No, or say yes or no into the microphone."
+    },
+    {
+      "id": "eq_voice_answers_buttons",
+      "text": "Use the Yes and No buttons to answer."
+    },
+    {
+      "id": "eq_count_one",
+      "text": "One."
+    },
+    {
+      "id": "eq_count_two",
+      "text": "Two."
+    },
+    {
+      "id": "eq_count_three",
+      "text": "Three."
+    },
+    {
+      "id": "eq_count_four",
+      "text": "Four."
+    },
+    {
+      "id": "eq_count_go",
+      "text": "Go!"
+    },
+    {
+      "id": "t00_maes_02",
+      "text": "Earlier you told me that perhaps Puff just wants to play tricks. Let's listen to what happened to the percussion family. We might learn something new about him too."
+    },
+    {
+      "id": "t00_maes_03",
+      "text": "Earlier you told me that perhaps Puff wants more than to play tricks. I remember. Let's listen to the percussion family, and keep our ears open for him too."
+    },
+    {
+      "id": "o03_maes_07",
+      "text": "Before the concert, there's some extra music. You've recovered a phrase from our song. Now you can use it for a little duet with Puff. Would you like to try? Press Yes to play, or No to go on to choosing your instrument."
+    },
+    {
+      "id": "o03_maes_08",
+      "text": "This time you have the ocarina and Puff has the panpipes. Choose any notes, long or short. Listen to each other and leave some space for your partner. There's no test to pass."
+    },
+    {
+      "id": "o03_vent_02",
+      "text": "Wonderful, there's room for me too! I can answer you! I used to think I had to blow harder than everyone else to be heard. Now one note is enough."
+    },
+    {
+      "id": "o03_maes_09",
+      "text": "All right! Our duet will wait for another time. Now let's choose the instrument you'll play in the concert."
+    },
+    {
+      "id": "t06_maes_01",
+      "text": "Puff has stopped in the doorway. Let's try a different game: choosing who starts. Would you like to let him blow first? Press Yes. If you'd rather start with the percussion, press No."
+    },
+    {
+      "id": "t06_maes_02",
+      "text": "Puff first, then your beats. Listen right to the end of this short gust. Afterwards, answer with any percussion sounds you like."
+    },
+    {
+      "id": "t06_vent_01",
+      "text": "I'll start. Then I'll stop and listen."
+    },
+    {
+      "id": "t06_vent_02",
+      "text": "There's room for my gusts and your beats. I don't have to fill every space!"
+    },
+    {
+      "id": "t06_maes_03",
+      "text": "This time you start. Give the percussion any beat you like. Puff will try to follow. You can change the rhythm too."
+    },
+    {
+      "id": "t06_vent_03",
+      "text": "I'm listening. I'm looking for a space between your beats."
+    },
+    {
+      "id": "t06_vent_04",
+      "text": "Following someone is different from rushing along alone. I can try again."
+    },
+    {
+      "id": "t06_maes_04",
+      "text": "Whether the wind starts or you do, now we know how to leave each other space. Let's bring this little game into our orchestra."
+    },
+    {
+      "id": "c06_maes_01",
+      "text": "Hey, Puff, stay a moment longer. The little bell wants to play. Would you like to make up a greeting for Puff? Press Yes. If you'd rather find where the ringing comes from, press No. We'll play sound hide-and-seek."
+    },
+    {
+      "id": "c06_maes_02",
+      "text": "The four buttons play little bells. Choose any notes, close together or with a pause between them. Let them ring, and make up a greeting of your own."
+    },
+    {
+      "id": "c06_vent_01",
+      "text": "I'll stay here and listen. A greeting doesn't have to be loud to travel far."
+    },
+    {
+      "id": "c06_vent_02",
+      "text": "I like it when the room lets small sounds ring out. I'd like to try that at the concert too."
+    },
+    {
+      "id": "c06_maes_03",
+      "text": "The bell hides on one side, then the other. When you hear it on your left, press your index finger. When you hear it on your right, press your middle finger. After it rings, I'll ask you again."
+    },
+    {
+      "id": "c06_vent_03",
+      "text": "Little bell, I heard you too! I like this hide-and-seek. Nobody takes anything away."
+    },
+    {
+      "id": "c06_maes_04",
+      "text": "Let's keep our game for later. When we're all in the orchestra, we can play it again with other voices."
+    },
+    {
+      "id": "o03_vent_03",
+      "text": "You let me start with the percussion. Since then I've been trying to listen between my gusts too."
+    },
+    {
+      "id": "o03_vent_04",
+      "text": "With the percussion, you asked me to follow you. Now, when I join the orchestra, I look for your beat."
+    },
+    {
+      "id": "o03_maes_10",
+      "text": "With the little bell, we chose to make up a greeting. Would you like to try it with the wind chimes too? Press Yes to play again, or No to go on to choosing your instrument."
+    },
+    {
+      "id": "o03_maes_11",
+      "text": "Now each finger makes a bamboo tube ring. Choose any note and hold it as long as you like. Our greeting has a different voice. You try."
+    },
+    {
+      "id": "o03_vent_05",
+      "text": "Wood, metal... the voices change, but we can still answer each other."
+    },
+    {
+      "id": "o03_maes_12",
+      "text": "We'll save it for another time. Now let's choose the instrument you'll play with the whole orchestra."
+    },
+    {
+      "id": "o03_maes_13",
+      "text": "The little bell remembers our hide-and-seek! Would you like to find it again before the concert? Press Yes to look for it, or No to choose your instrument straight away."
+    },
+    {
+      "id": "o03_maes_14",
+      "text": "Listen for where the little bell is. Index finger for left, middle finger for right. Puff is waiting with us, without covering its sound."
+    },
+    {
+      "id": "o03_vent_06",
+      "text": "I used to look for sounds to take them away. Now we find them so we can play together."
+    },
+    {
+      "id": "o03_maes_15",
+      "text": "All right. Let's let the little bell rest and choose your instrument."
+    },
+    {
+      "id": "eq_branch_bell_sinistra",
+      "text": "The little bell was on the left. Now we can keep playing."
+    },
+    {
+      "id": "eq_branch_bell_destra",
+      "text": "The little bell was on the right. Now we can keep playing."
+    },
+    {
+      "id": "difficulty_MemoryChallenge",
+      "text": "Now let's try from memory. Remember the phrase you've already learnt. After my TOCK, you start. If it doesn't come straight away, we'll listen to it together."
+    },
+    {
+      "id": "difficulty_Guided",
+      "text": "We'll listen to the phrase twice. Then play it back after my TOCK."
+    },
+    {
+      "id": "difficulty_Standard",
+      "text": "Let's use the usual rules. Listen carefully, then it's your turn."
+    },
+    {
+      "id": "difficulty_Challenge",
+      "text": "This time we'll hear the phrase once. After my TOCK, it's your turn."
+    },
+    {
+      "id": "p00_narr_02_p1",
+      "text": "Like that one, for example. But do you know the most interesting thing? A song can be made of lots of different sounds. A sound can be long..."
+    },
+    {
+      "id": "p00_narr_02_p2",
+      "text": "Or short!"
+    },
+    {
+      "id": "p00_narr_02_p3",
+      "text": "It can be gentle, almost a whisper..."
+    },
+    {
+      "id": "p00_narr_02_p4",
+      "text": "Or loud and bold!"
+    },
+    {
+      "id": "p00_narr_02_p5",
+      "text": "Oh, that's right. I haven't told you about the music room yet. Come along. Let me tell you."
+    },
+    {
+      "id": "p00_narr_03_p1",
+      "text": "Imagine a very big room. So big that, if you clap your hands, the sound seems to carry on for a moment after you've stopped."
+    },
+    {
+      "id": "p00_narr_03_p2",
+      "text": "This is where people come together to play musical instruments. Some play instruments that go boom, boom."
+    },
+    {
+      "id": "p00_narr_03_p3",
+      "text": "Others play instruments that go ding, ding."
+    },
+    {
+      "id": "p00_narr_03_p4",
+      "text": "And some make sounds so gentle that they almost seem to be sharing a secret."
+    },
+    {
+      "id": "p00_narr_03_p5",
+      "text": "Together, they form an orchestra."
+    },
+    {
+      "id": "p00_narr_03_p6",
+      "text": "An orchestra is a group of musicians who play together. Each has their own instrument, but they all listen to one another to make one piece of music. And today, in the music room, a very special song is about to begin."
+    },
+    {
+      "id": "s01_maes_36_p1",
+      "text": "Here's how our journey will work. We'll meet one instrument at a time. We'll listen to it. We'll discover what makes it special. Then we'll help it find the part of the song that Puff took away. Sometimes we'll need to recognise a sound. Sometimes we'll need to remember a rhythm. And sometimes we'll try playing together. Every time we help an instrument, we'll bring back another piece of our song. And little by little..."
+    },
+    {
+      "id": "s01_maes_36_p2",
+      "text": "one sound at a time..."
+    },
+    {
+      "id": "s01_maes_36_p3",
+      "text": "one rhythm at a time..."
+    },
+    {
+      "id": "eq_s01_extra_25_riproviamo",
+      "text": "Great, let's try again!"
+    },
+    {
+      "id": "eq_s01_domanda_musiche",
+      "text": "Do the two pieces of music sound the same to you?"
+    },
+    {
+      "id": "eq_s01_extra_26_pronto_pianoforte",
+      "text": "Shall we go to the piano? Press Yes when you're ready."
+    },
+    {
+      "id": "eq_s01_extra_24_ops",
+      "text": "Oops! Ouch..."
+    }
+  ]
+}

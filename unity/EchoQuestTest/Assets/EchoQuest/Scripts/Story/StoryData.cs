@@ -94,7 +94,10 @@ namespace EchoQuest.Story
                 items.Add(new StoryItem
                 {
                     Section = Get("sezione"), Branch = Get("ramo"), Kind = kind, Id = Get("id"),
-                    Character = Get("personaggio"), Text = Get("testo"), Inside = Get("dentro_battuta"),
+                    Character = Get("personaggio"),
+                    Text = kind == StoryItemKind.Voice ? StoryLocalization.Text(Get("id"), Get("testo"))
+                        : GameLanguage.T(Get("testo"), kind == StoryItemKind.Sound ? "Sound" : "Your turn"),
+                    Inside = Get("dentro_battuta"),
                 });
             }
             return items;

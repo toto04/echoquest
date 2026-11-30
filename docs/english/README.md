@@ -1,86 +1,87 @@
-# Copione inglese per ElevenLabs
+# Versione inglese di EchoQuest
 
-Bozza completa del 30 novembre 2026, da rivedere prima della registrazione.
+La scelta **Italiano / English** è disponibile prima di scegliere un profilo,
+nelle impostazioni e nel pannello di sviluppo. Vale per il computer e viene
+ricordata al prossimo avvio. Tastiera, controller e guida vocale del menu usano
+lo stesso percorso di selezione.
 
-- `recording-script.txt`: 390 registrazioni inglesi, numerate, con nome file,
-  personaggio e solo il testo da pronunciare fra separatori `-----`.
-- `recording-manifest.csv`: 397 righe con ID logico, capitolo, personaggio,
-  voice ID attuale, fonte, italiano, inglese, destinazione e note di montaggio.
-  Sei righe sono testi completi di riferimento per battute divise in parti;
-  una è un alias da riutilizzare. Restano 390 registrazioni distinte.
-- `language-selector-it.txt`: 3 nuovi prompt italiani per la scelta bilingue.
+La localizzazione comprende i cinque capitoli, le nuove diramazioni, il duetto
+facoltativo, istruzioni, domande, riprove, difficoltà e varianti senza soffio.
+I nomi inglesi sono **Maestro Baton**, **Puff** e **Lithos**. L'interfaccia e la
+guida vocale seguono la lingua scelta. Le musiche senza parole restano condivise.
 
-Le 390 registrazioni inglesi comprendono 325 battute del Maestro, 24 del
-Narratore e 41 di Sbuffo. Circa 52 mila caratteri di testo TTS, tag inclusi:
-è un conteggio del testo, non una stima del costo o dei crediti ElevenLabs.
+Cambiare lingua riavvia la scena corrente. Se il menu l'aveva messa in pausa,
+la pausa resta attiva. Le voci precedenti vengono fermate, il riconoscitore
+vocale viene sostituito e i risultati delle risposte precedenti sono invalidati.
+La scelta non cambia i progressi o la difficoltà del bambino.
 
-## Scelte della bozza
+## Copione e audio
 
-Inglese semplice per bambini, con grafia britannica. I nomi Maestro Battuta,
-Sbuffo e Lithos rimangono quelli italiani, in attesa di una scelta definitiva.
-Le tre voci restano quelle dei campioni già generati: Antonio Farina, Corrado
-Noventa e Luca Brasi. «Voce lontana» è il Maestro, non un quarto attore.
-Per le domande Sì/No si parla di Yes/No. La presentazione spiega la risposta
-vocale solo quando la funzione è attiva. Le scelte fra note continuano a usare
-le dita previste dal copione, senza convertirle in domande yes/no.
+- `recording-manifest.csv`: 452 testi inglesi; 442 registrazioni, nove testi
+  parent di riferimento per le parti separate e un alias audio.
+- `recording-script.txt`: generato dal manifest; contiene solo le 442
+  registrazioni da sintetizzare, con ID, voce e testo fra separatori.
+- `Resources/en/story-texts.json`: testi narrativi caricati dal gioco, generati
+  dallo stesso manifest. Gli ID e le regie rimangono condivisi con l'italiano.
+- Le registrazioni sono in `Story/Audio/en/` e `Resources/en/`. Sono state
+  sintetizzate con le tre voci esistenti e `eleven_v4`, stabilità 0,5 e
+  similarità 0,75. La narrazione del Maestro usa l'ocarina presente nel gioco.
+- Nove cue derivati sostituiscono conteggi italiani e l'interiezione del
+  Maestro nella caduta. L'alias della parola ritmica riusa l'audio già montato.
+  I clip di gioco inglesi sono quindi 452, oltre agli originali conservati.
 
-Le descrizioni degli strumenti usano materiali, forme, movimenti e suoni.
-Non chiedono di guardare né presuppongono ricordi visivi. Le informazioni
-storiche derivano dal copione italiano; questa traduzione non costituisce una
-nuova verifica delle fonti storiche.
+Le parole ritmiche sono **apple**, **butterfly**, **caterpillar**, rispettivamente
+di due, tre e quattro sillabe. I conteggi e le sillabe sono montati sul ritmo
+esistente a 100 BPM; il tempo spontaneo del TTS non determina il gioco.
+Apple è registrata con pronuncia naturale e divisa sulla chiusura della p.
+Le altre due parole sono registrate con pause fra sillabe, poi ricomposte.
+Gli originali restano nelle cartelle `_originali`; le registrazioni sostituite
+o di riferimento sono in `_references`. Il builder esclude entrambe.
 
-## Ritmo e montaggio
+Le parti narrative separate preservano gli esempi sonori dentro le frasi.
+Le pause del Narratore sono allungate con la pipeline già usata per l'italiano.
+Non viene usata una voce italiana per sostituire una registrazione inglese
+mancante: i controlli di copertura segnalano il file da aggiungere.
 
-- `mela` diventa **apple**, due sillabe.
-- `colibrì` diventa **butterfly**, tre sillabe.
-- `tartaruga` diventa **caterpillar**, quattro sillabe.
-- `sof-fiooo` diventa **blow... slooow**, due sillabe, corta e lunga.
-- `su... giù` diventa **up... down**. Il segnale TOC si chiama **TOCK**;
-  il ritmo della bacchetta è **TAP, TAP... TOCK**.
-- Do, La, Fa vengono detti **C, A, F**. Non cambia l'altezza delle note.
+## Ricostruzione
 
-Registrare le sillabe chiaramente e montarle sugli attacchi esistenti a 100 BPM;
-non fidarsi della cadenza spontanea del TTS. I manifest temporali italiani
-contengono intervalli di taglio validi solo per i file italiani: vanno rifatti
-per gli audio inglesi. Il manifest inglese annota i nuovi attacchi richiesti.
-`eq_t04_extra_02_colibri` riusa `eq_t03_word_colibri`.
+Dalla radice del repository:
 
-Il conteggio completo e le parole isolate One, Two, Three, Four, Go sono
-intenzionali: le parole isolate servono per il montaggio preciso dei segnali
-musicali. I conteggi italiani già incorporati negli Sfx devono essere rimontati
-in inglese. La musica senza parole rimane condivisa.
+```sh
+python3 tools/english_assets.py
+python3 tools/elevenlabs_voices.py docs/english/recording-script.txt --lang en --dry-run
+# Con ELEVENLABS_API_KEY nell'ambiente, per sintetizzare i file mancanti:
+python3 tools/elevenlabs_voices.py docs/english/recording-script.txt --lang en --jobs 3
+python3 tools/english_assets.py --archive-reference-audio
+python3 tools/english_audio.py
+python3 tools/stretch_pauses.py --voice-dir unity/EchoQuestTest/Assets/EchoQuest/Story/Audio/en/Voice --originals-dir unity/EchoQuestTest/Assets/EchoQuest/Story/Audio/en/Voice/_originali --chars narr
+python3 tools/english_assets.py --check-audio
+bash tools/get_vosk.sh
+```
 
-Le battute con suffisso `_p1`, `_p2` ecc. restano separate per inserire gli
-esempi sonori fra una parte e l'altra. I testi parent sono solo riferimento.
-Una sola take inglese `_a` è prevista; non occorre duplicare ogni frase in `_b`.
+Infine eseguire **EchoQuest / Rebuild Story Scenes** nell'Editor per aggiornare
+i riferimenti serializzati. Non modificare direttamente i file delle scene.
+Le generazioni riprendono saltando i file presenti. Per cambiare una battuta
+conservare il vecchio originale e rigenerare esplicitamente quella battuta.
 
-## Copertura e limiti
+Il modello inglese offline è `vosk-model-small-en-us-0.15`; quello italiano
+rimane separato. Entrambi sono installati da `tools/get_vosk.sh` e ignorati da
+Git. I pulsanti restano disponibili quando manca il modello o il microfono.
+Fonte dei modelli e licenze: https://alphacephei.com/vosk/models.
 
-La bozza copre tutte le 382 voci distinte inventariate nei cinque CSV `voci`,
-negli elenchi `registrazioni-*.txt` riconosciuti dal formato corrente, nel CSV
-interattivo di scena 1 e negli inviti/riprova separati. Le regie non richiamano
-ID `eq_` di consegna, successo, riprova, domanda o variante senza soffio assenti
-dal manifest. Sono incluse tutte le 263 righe dei CSV narrativi.
+## Verifiche e limiti
 
-A queste si aggiungono 15 righe: due nuovi equivalenti inglesi per gli inviti
-Lithos già presenti solo come audio, tre parole ritmiche montate, tre prompt
-inglesi del selettore, due messaggi sulla disponibilità della risposta vocale,
-e cinque parole isolate per il conteggio. Per i due equivalenti Lithos non è
-stata ricostruita una trascrizione italiana: le righe sono indicate come nuove
-formulazioni, non come traduzioni verificate dell'audio esistente.
+I controlli sono in `tools/test_english_assets.py`, `tools/test_elevenlabs_voices.py`
+e `tools/language_checks.cs`. Quest'ultimo verifica testi, prompt delle regie,
+varianti senza soffio, risposte vocali, selettore e cambi di lingua in pausa,
+compresi cambi ripetuti nello stesso frame. Usa profili temporanei.
 
-Le varianti con e senza soffio sono entrambe previste. Le prime vanno attivate
-solo quando la funzione esiste. I riferimenti al menu e al quaderno delle
-canzoni sono conservati dal copione italiano: il loro sviluppo è distinto
-dalla scrittura e registrazione di queste battute.
+Il controllo italiano documenta un segnaposto preesistente: `p00_vent_01`
+(`Ffffffffff...`) non ha una registrazione italiana, come indicato nel CSV
+`voci`. La versione inglese ha la propria registrazione.
 
-## Prima di generare
-
-Rivedere nomi, pronuncia delle voci e inglese con un ascoltatore anglofono.
-Nessuno dei file nuovi è stato sintetizzato in questa fase.
-
-**Non eseguire ancora `tools/elevenlabs_voices.py` su questo copione.** Il tool
-attuale usa la destinazione italiana e salta file omonimi già presenti.
-La cartella `Audio/en/` nel manifest è una destinazione proposta, ancora da
-supportare nel tool e nel gioco. Conservare gli ID logici evita di duplicare
-le regie, ma occorre separare le lingue prima dell'indicizzazione dei clip.
+La pronuncia delle voci, il comfort in cuffia e l'uso da parte di bambini
+richiedono una prova d'ascolto umana. La verifica del riconoscitore con campioni
+sintetizzati non sostituisce una prova con microfono reale. Le voci di sistema
+per il menu devono essere disponibili sul sistema operativo; Windows e macOS
+richiedono una verifica sui rispettivi dispositivi.

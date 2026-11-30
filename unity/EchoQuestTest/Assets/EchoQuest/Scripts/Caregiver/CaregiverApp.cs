@@ -33,7 +33,7 @@ namespace EchoQuest.Caregiver
         private readonly MenuTheme m_Theme = new MenuTheme();
         private Label m_IntroTitle;
         // Rich text cannot read USS variables, so the accent word is recoloured here.
-        private string IntroTitle() => "La storia è\nnelle tue <color=" + (m_Theme.Light ? "#7B55A0" : "#F6A26B") + ">mani.</color>";
+        private string IntroTitle() => GameLanguage.T("La storia è\nnelle tue <color=", "The story is\nin your <color=") + (m_Theme.Light ? "#7B55A0" : "#F6A26B") + GameLanguage.T(">mani.</color>", ">hands.</color>");
         private NoteMotion m_NoteMotion;
         private PlayerProfile m_Profile;
         private bool m_Open, m_ResumeFromPause;
@@ -119,14 +119,14 @@ namespace EchoQuest.Caregiver
                 if (kb.f4Key.wasPressedThisFrame)
                 {
                     ToggleReducedMotion();
-                    m_Accessibility?.Announce(m_Motion.Reduced ? "Movimenti decorativi ridotti." : "Animazioni delicate attive.", true);
+                    m_Accessibility?.Announce(m_Motion.Reduced ? GameLanguage.T("Movimenti decorativi ridotti.", "Decorative motion reduced.") : GameLanguage.T("Animazioni delicate attive.", "Gentle animations enabled."), true);
                 }
                 if (kb.f2Key.wasPressedThisFrame)
                 {
                     m_Speech.Enabled = !m_Speech.Enabled;
                     m_Speech.Stop();
-                    m_Speech.Speak(m_Speech.Enabled ? "Guida vocale attiva. Tab per spostarti, Invio per scegliere. F3 per rileggere la schermata."
-                        : "Guida vocale spenta. F2 per riaccenderla.", true);
+                    m_Speech.Speak(m_Speech.Enabled ? GameLanguage.T("Guida vocale attiva. Tab per spostarti, Invio per scegliere. F3 per rileggere la schermata.", "Voice guide on. Tab to move, Enter to choose. F3 to read the screen again.")
+                        : GameLanguage.T("Guida vocale spenta. F2 per riaccenderla.", "Voice guide off. Press F2 to turn it on again."), true);
                     if (m_KeyboardHelp != null)
                     {
                         m_KeyboardHelp.text = KeyboardHelp();
@@ -217,7 +217,7 @@ namespace EchoQuest.Caregiver
                 Page = "home"; Root.style.display = DisplayStyle.None;
                 m_Accessibility?.Dispose(); m_Accessibility = null;
             }
-            Notify("Modalità sviluppo: i comandi di debug non modificano i progressi dei bambini.");
+            Notify(GameLanguage.T("Modalità sviluppo: i comandi di debug non modificano i progressi dei bambini.", "Development mode: debug controls do not change children's progress."));
         }
         public void Notify(string message)
         {
@@ -286,18 +286,19 @@ namespace EchoQuest.Caregiver
             m_Accessibility.Add(brand, "EchoQuest", AccessibilityRole.Header);
             if (Page == "playing")
             {
-                var back = Button(header, "Torna indietro", ShowHome, "secondary", "back-to-story",
-                    "Torna indietro alla scelta degli strumenti e metti in pausa il gioco");
-                back.tooltip = "Metti in pausa e torna alla scelta degli strumenti.";
+                var back = Button(header, GameLanguage.T("Torna indietro", "Go back"), ShowHome, "secondary", "back-to-story",
+                    GameLanguage.T("Torna indietro alla scelta degli strumenti e metti in pausa il gioco", "Go back to choosing an instrument and pause the game"));
+                back.tooltip = GameLanguage.T("Metti in pausa e torna alla scelta degli strumenti.", "Pause and return to choosing an instrument.");
             }
             // Without a chosen profile there is only one page, so no navigation.
             else if (m_Profile != null && Page != "setup")
             {
                 var nav = Element(header, "navigation");
-                Tab(nav, "Profili", "profiles", ShowProfiles);
-                Tab(nav, "La storia", "home", ShowHome);
-                Tab(nav, "Impostazioni", "settings", ShowSettings);
+                Tab(nav, GameLanguage.T("Profili", "Profiles"), "profiles", ShowProfiles);
+                Tab(nav, GameLanguage.T("La storia", "The story"), "home", ShowHome);
+                Tab(nav, GameLanguage.T("Impostazioni", "Settings"), "settings", ShowSettings);
             }
+            if (m_Profile == null) RenderLanguageChoices(header);
             var content = Element(document, "page");
             if (Page == "profiles") RenderProfiles(content);
             else if (Page == "setup") RenderSetup(content);
@@ -310,7 +311,7 @@ namespace EchoQuest.Caregiver
             m_Accessibility.UpdateText(m_Error, m_Notice, !string.IsNullOrEmpty(m_Notice));
             var footer = Element(document, "footer");
             m_KeyboardHelp = Text(footer, KeyboardHelp(), "keyboard-help");
-            m_SavedToast = Text(Root, "Preferenze salvate.", "saved-toast");
+            m_SavedToast = Text(Root, GameLanguage.T("Preferenze salvate.", "Preferences saved."), "saved-toast");
             m_SavedToast.name = "preferences-toast";
             m_SavedToast.pickingMode = PickingMode.Ignore;
             bool toastVisible = Time.realtimeSinceStartupAsDouble < m_SavedToastUntil;
@@ -329,7 +330,7 @@ namespace EchoQuest.Caregiver
             Root.schedule.Execute(() =>
             {
                 if (!m_Open) return;
-                string feedback = m_AnnounceSavedToast && Time.realtimeSinceStartupAsDouble < m_SavedToastUntil ? "Preferenze salvate."
+                string feedback = m_AnnounceSavedToast && Time.realtimeSinceStartupAsDouble < m_SavedToastUntil ? GameLanguage.T("Preferenze salvate.", "Preferences saved.")
                     : string.IsNullOrEmpty(m_Notice) ? null : m_Notice;
                 m_AnnounceSavedToast = false;
                 if (focusName != null) m_Accessibility.Focus(Root.Q<VisualElement>(focusName), feedback);
@@ -339,7 +340,7 @@ namespace EchoQuest.Caregiver
                 {
                     // One short spoken hint per session, so a caregiver who cannot see the screen finds the guide.
                     m_HintGiven = true;
-                    m_Speech.Speak("EchoQuest. Premi F2 per la guida vocale.", true);
+                    m_Speech.Speak(GameLanguage.T("EchoQuest. Premi F2 per la guida vocale.", "EchoQuest. Press F2 for the voice guide. Premi F2 per la guida vocale."), true);
                 }
             }).ExecuteLater(100);
         }
@@ -358,14 +359,14 @@ namespace EchoQuest.Caregiver
             m_LastBoundary = "";
             var layout = Element(parent, "playing");
             var copy = Element(layout, "playing-copy");
-            Text(copy, "IN ASCOLTO" + (m_Profile != null ? " · " + m_Profile.name.ToUpperInvariant() : ""), "eyebrow");
-            Text(copy, chapter?.title ?? "La storia", "intro-title");
+            Text(copy, GameLanguage.T("IN ASCOLTO", "LISTENING") + (m_Profile != null ? " · " + m_Profile.name.ToUpperInvariant() : ""), "eyebrow");
+            Text(copy, chapter?.Title ?? GameLanguage.T("La storia", "The story"), "intro-title");
             m_SectionLabel = Text(copy, SectionText(), "playing-section");
             var notes = MenuDecor.Decorative(copy, "notes playing-notes");
-            MenuDecor.Note(notes, "Re", "note-re");
-            MenuDecor.Note(notes, "Fa", "note-fa cream");
-            MenuDecor.Note(notes, "Do", "note-do");
-            MenuDecor.Note(notes, "La", "note-la cream");
+            MenuDecor.Note(notes, GameLanguage.T("Re", "D"), "note-re");
+            MenuDecor.Note(notes, GameLanguage.T("Fa", "F"), "note-fa cream");
+            MenuDecor.Note(notes, GameLanguage.T("Do", "C"), "note-do");
+            MenuDecor.Note(notes, GameLanguage.T("La", "A"), "note-la cream");
 
             var navigation = Element(layout, "scene-navigation");
             var cards = Element(navigation, "scene-cards");
@@ -375,28 +376,28 @@ namespace EchoQuest.Caregiver
             {
                 var section = chapter.sections[i];
                 var button = Button(cards, "", () => StorySession.GoToSection(section.id),
-                    "scene-card", "scene-" + section.id, section.title);
+                    "scene-card", "scene-" + section.id, section.Title);
                 bool bookend = i == 0 || i == chapter.sections.Length - 1;
-                button.Add(Decor(bookend ? section.title : i.ToString("00"),
+                button.Add(Decor(bookend ? section.Title : i.ToString("00"),
                     "scene-card-number" + (bookend ? " scene-card-bookend" : "")));
                 button.Add(Decor("", "scene-card-state"));
                 m_SceneCards.Add(button);
             }
             var controls = Element(navigation, "scene-controls");
             var automaticCopy = MenuDecor.Decorative(controls, "automatic-copy");
-            automaticCopy.Add(Decor("Continua la storia", "automatic-title"));
+            automaticCopy.Add(Decor(GameLanguage.T("Continua la storia", "Continue the story"), "automatic-title"));
             m_AutomaticState = Decor("", "automatic-state");
             automaticCopy.Add(m_AutomaticState);
             m_Automatic = Button(controls, "", ToggleAutomaticAdvance, "automatic-toggle", "auto-advance",
-                "Continua la storia automaticamente alla prossima scena dopo cinque secondi");
+                GameLanguage.T("Continua la storia automaticamente alla prossima scena dopo cinque secondi", "Continue the story automatically to the next scene after five seconds"));
             m_AutomaticIcon = new MenuDecor.ClockIcon();
             m_Automatic.Add(m_AutomaticIcon);
             RefreshAutomaticAdvance();
             var boundary = Element(navigation, "scene-boundary");
             m_TransitionLabel = Text(boundary, "", "scene-transition");
             m_TransitionLabel.name = "scene-transition";
-            m_StayHere = Button(boundary, "Resta qui", () => StorySession.Transition.Cancel(), "text-button", "stay-here");
-            m_Conclude = Button(navigation, "Termina capitolo", () => StorySession.NextSection(), "secondary", "conclude-chapter");
+            m_StayHere = Button(boundary, GameLanguage.T("Resta qui", "Stay here"), () => StorySession.Transition.Cancel(), "text-button", "stay-here");
+            m_Conclude = Button(navigation, GameLanguage.T("Termina capitolo", "Finish chapter"), () => StorySession.NextSection(), "secondary", "conclude-chapter");
         }
         private void ToggleAutomaticAdvance()
         {
@@ -412,10 +413,10 @@ namespace EchoQuest.Caregiver
         {
             bool active = m_Profile.autoAdvance;
             m_Automatic.EnableInClassList("on", active);
-            m_Automatic.tooltip = "Continua la storia in automatico: " + (active ? "attivo" : "disattivato");
-            m_AutomaticState.text = active ? "Alla prossima scena dopo 5 secondi" : "Scegli tu quando continuare";
+            m_Automatic.tooltip = GameLanguage.T("Continua la storia in automatico: ", "Continue the story automatically: ") + (active ? GameLanguage.T("attivo", "on") : GameLanguage.T("disattivato", "off"));
+            m_AutomaticState.text = active ? GameLanguage.T("Alla prossima scena dopo 5 secondi", "Next scene after 5 seconds") : GameLanguage.T("Scegli tu quando continuare", "Choose when to continue");
             m_AutomaticIcon.MarkDirtyRepaint();
-            m_Accessibility.Toggle(m_Automatic, active, active ? "Attivo" : "Disattivato");
+            m_Accessibility.Toggle(m_Automatic, active, active ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Disattivato", "Off"));
         }
 
         private int CurrentSectionIndex()
@@ -428,7 +429,7 @@ namespace EchoQuest.Caregiver
         private string SectionText()
         {
             int index = CurrentSectionIndex();
-            return index >= 0 ? StorySession.Chapter.sections[index].title : "";
+            return index >= 0 ? StorySession.Chapter.sections[index].Title : "";
         }
         private void UpdatePlaying()
         {
@@ -449,7 +450,7 @@ namespace EchoQuest.Caregiver
             if (index < 0) return;
             var chapter = m_PlayingChapter;
             var progress = m_Profile.Progress(chapter.id);
-            string title = chapter.sections[index].title;
+            string title = chapter.sections[index].Title;
             if (m_SectionLabel.text != title)
             {
                 m_SectionLabel.text = title;
@@ -461,33 +462,33 @@ namespace EchoQuest.Caregiver
                 bool current = i == index;
                 bool completed = progress.completed || progress.completedSections.Contains(entry.id);
                 bool available = m_Profile.CanVisit(chapter, entry.id);
-                string state = current && !StorySession.Transition.AtEnd ? "In ascolto" : completed ? "Completata" : available ? "Disponibile" : "Da sbloccare";
+                string state = current && !StorySession.Transition.AtEnd ? GameLanguage.T("In ascolto", "Listening") : completed ? GameLanguage.T("Completata", "Completed") : available ? GameLanguage.T("Disponibile", "Available") : GameLanguage.T("Da sbloccare", "Locked");
                 var card = m_SceneCards[i];
                 card.EnableInClassList("current", current);
                 card.EnableInClassList("complete", completed);
                 card.Q<Label>(className: "scene-card-state").text = state;
                 m_Accessibility.SetEnabled(card, available);
                 m_Accessibility.SetSelected(card, current);
-                m_Accessibility.UpdateText(card, entry.title + ", " + state);
+                m_Accessibility.UpdateText(card, entry.Title + ", " + state);
             }
             var transition = StorySession.Transition;
             bool last = index == chapter.sections.Length - 1;
             m_Conclude.style.display = last && transition.AtEnd ? DisplayStyle.Flex : DisplayStyle.None;
-            m_Accessibility.UpdateText(m_Conclude, "Termina capitolo", last && transition.AtEnd);
+            m_Accessibility.UpdateText(m_Conclude, GameLanguage.T("Termina capitolo", "Finish chapter"), last && transition.AtEnd);
             string message = !transition.AtEnd ? "" : transition.Counting ?
-                (last ? "Conclusione tra " : "Prossima scena tra ") + Mathf.CeilToInt(transition.Remaining) + " secondi" :
-                "Scena completata. Prosegui quando vuoi.";
+                (last ? GameLanguage.T("Conclusione tra ", "Finishing in ") : GameLanguage.T("Prossima scena tra ", "Next scene in ")) + Mathf.CeilToInt(transition.Remaining) + GameLanguage.T(" secondi", " seconds") :
+                GameLanguage.T("Scena completata. Prosegui quando vuoi.", "Scene completed. Continue when you're ready.");
             if (m_TransitionLabel.text != message)
             {
                 m_TransitionLabel.text = message;
                 m_Accessibility.UpdateText(m_TransitionLabel, message, message.Length > 0);
             }
             m_StayHere.style.display = transition.AtEnd ? DisplayStyle.Flex : DisplayStyle.None;
-            m_Accessibility.UpdateText(m_StayHere, "Resta qui: ferma il passaggio automatico", transition.AtEnd);
+            m_Accessibility.UpdateText(m_StayHere, GameLanguage.T("Resta qui: ferma il passaggio automatico", "Stay here: stop automatic advance"), transition.AtEnd);
             if (transition.AtEnd && m_LastBoundary != chapter.sections[index].id)
             {
                 m_LastBoundary = chapter.sections[index].id;
-                m_Accessibility.Announce(title + " completata. " + message + ". Puoi fermare il passaggio con Resta qui.");
+                m_Accessibility.Announce(title + GameLanguage.T(" completata. ", " completed. ") + message + GameLanguage.T(". Puoi fermare il passaggio con Resta qui.", ". You can stop automatic advance with Stay here."));
             }
             else if (!transition.AtEnd) m_LastBoundary = "";
         }
@@ -495,32 +496,32 @@ namespace EchoQuest.Caregiver
         {
             // The current tab stays put: re-rendering would wipe what is being typed.
             Button(nav, text, () => { if (Page != page) show(); }, "nav-button" + (Page == page ? " current" : ""), page + "-tab",
-                text + (Page == page ? ", pagina attuale" : ""));
+                text + (Page == page ? GameLanguage.T(", pagina attuale", ", current page") : ""));
         }
         private string KeyboardHelp() => Page == "playing" ?
-            "Tab: scene e controlli · Invio: scegli · Esc: pausa e menu · F2: guida vocale " +
-            (m_Speech.Enabled ? "attiva" : "spenta") + " · F4: riduci movimento" :
-            "Tab: sposta il focus   ·   Invio: scegli   ·   Esc: pausa / riprendi   ·   F2: guida vocale " +
-            (m_Speech.Enabled ? "attiva" : "spenta") + "   ·   F3: rileggi   ·   F4: riduci movimento";
+            GameLanguage.T("Tab: scene e controlli · Invio: scegli · Esc: pausa e menu · F2: guida vocale ", "Tab: scenes and controls · Enter: choose · Esc: pause and menu · F2: voice guide ") +
+            (m_Speech.Enabled ? GameLanguage.T("attiva", "on") : GameLanguage.T("spenta", "off")) + GameLanguage.T(" · F4: riduci movimento", " · F4: reduce motion") :
+            GameLanguage.T("Tab: sposta il focus   ·   Invio: scegli   ·   Esc: pausa / riprendi   ·   F2: guida vocale ", "Tab: move focus   ·   Enter: choose   ·   Esc: pause / resume   ·   F2: voice guide ") +
+            (m_Speech.Enabled ? GameLanguage.T("attiva", "on") : GameLanguage.T("spenta", "off")) + GameLanguage.T("   ·   F3: rileggi   ·   F4: riduci movimento", "   ·   F3: read again   ·   F4: reduce motion");
         private void RenderProfiles(VisualElement parent)
         {
             var layout = Element(parent, "profile-layout");
             var intro = Element(layout, "intro");
-            m_IntroTitle = Text(intro, IntroTitle(), "intro-title", AccessibilityRole.Header, "La storia è nelle tue mani.");
-            Text(intro, "Ascolta. Scegli. Suona.", "intro-copy");
+            m_IntroTitle = Text(intro, IntroTitle(), "intro-title", AccessibilityRole.Header, GameLanguage.T("La storia è nelle tue mani.", "The story is in your hands."));
+            Text(intro, GameLanguage.T("Ascolta. Scegli. Suona.", "Listen. Choose. Play."), "intro-copy");
             var notes = MenuDecor.Decorative(intro, "notes");
-            MenuDecor.Note(notes, "Re", "note-re");
-            MenuDecor.Note(notes, "Fa", "note-fa cream");
-            MenuDecor.Note(notes, "Do", "note-do");
-            MenuDecor.Note(notes, "La", "note-la cream");
+            MenuDecor.Note(notes, GameLanguage.T("Re", "D"), "note-re");
+            MenuDecor.Note(notes, GameLanguage.T("Fa", "F"), "note-fa cream");
+            MenuDecor.Note(notes, GameLanguage.T("Do", "C"), "note-do");
+            MenuDecor.Note(notes, GameLanguage.T("La", "A"), "note-la cream");
             var panel = Element(layout, "profile-panel");
-            Text(panel, "Chi gioca oggi?", "page-title", AccessibilityRole.Header);
+            Text(panel, GameLanguage.T("Chi gioca oggi?", "Who's playing today?"), "page-title", AccessibilityRole.Header);
             var profiles = Store.Profiles.ToArray();
             var list = Element(panel, "profile-list" + (profiles.Length == 1 ? " single-profile" : ""));
             foreach (var profile in profiles)
             {
                 var row = Element(list, "profile-row");
-                string completed = $"{profile.chapters.Count(c => c.completed)} di {StoryCatalog.Chapters.Count()} capitoli completati";
+                string completed = GameLanguage.T($"{profile.chapters.Count(c => c.completed)} di {StoryCatalog.Chapters.Count()} capitoli completati", $"{profile.chapters.Count(c => c.completed)} of {StoryCatalog.Chapters.Count()} chapters completed");
                 var button = Button(row, "", () => SelectProfile(profile), "profile-button", "profile-" + profile.id, profile.name + ", " + completed);
                 var initial = MenuDecor.Decorative(button, "avatar");
                 initial.Add(new Label(profile.name.Substring(0, 1).ToUpperInvariant()) { pickingMode = PickingMode.Ignore });
@@ -531,16 +532,16 @@ namespace EchoQuest.Caregiver
             foreach (var problem in Store.Problems) Text(panel, problem, "notice");
             if (Store.Profiles.Count >= ProfileStore.MaxProfiles)
             {
-                Text(panel, Store.Profiles.Count == ProfileStore.MaxProfiles ? "4 profili su 4"
-                    : "Limite di 4 profili raggiunto.", "profile-limit");
+                Text(panel, Store.Profiles.Count == ProfileStore.MaxProfiles ? GameLanguage.T("4 profili su 4", "4 of 4 profiles")
+                    : GameLanguage.T("Limite di 4 profili raggiunto.", "The limit of 4 profiles has been reached."), "profile-limit");
                 return;
             }
             var form = Element(panel, "profile-form");
-            Text(form, "Nuovo profilo", "section-title", AccessibilityRole.Header);
+            Text(form, GameLanguage.T("Nuovo profilo", "New profile"), "section-title", AccessibilityRole.Header);
             var createRow = Element(form, "profile-create");
-            var field = new TextField("Nome o soprannome") { name = "profile-name", maxLength = 40, value = m_ProfileNameDraft };
+            var field = new TextField(GameLanguage.T("Nome o soprannome", "Name or nickname")) { name = "profile-name", maxLength = 40, value = m_ProfileNameDraft };
             field.AddToClassList("name-input"); createRow.Add(field);
-            m_Accessibility.Add(field, "Nome o soprannome del nuovo profilo", AccessibilityRole.TextField);
+            m_Accessibility.Add(field, GameLanguage.T("Nome o soprannome del nuovo profilo", "Name or nickname for the new profile"), AccessibilityRole.TextField);
             field.RegisterValueChangedCallback(e => m_ProfileNameDraft = e.newValue);
             void Create()
             {
@@ -551,45 +552,45 @@ namespace EchoQuest.Caregiver
                     ShowSetup(profile);
                 }
                 catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is IOException || e is UnauthorizedAccessException)
-                { Notify(e is ArgumentException || e is InvalidOperationException ? e.Message : "Non riesco a creare il profilo. Controlla l'accesso alla cartella dei salvataggi."); field.Focus(); }
+                { Notify(e is ArgumentException || e is InvalidOperationException ? e.Message : GameLanguage.T("Non riesco a creare il profilo. Controlla l'accesso alla cartella dei salvataggi.", "I can't create the profile. Check access to the save folder.")); field.Focus(); }
             }
             field.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { Create(); e.StopPropagation(); } });
-            Button(createRow, "Crea profilo", Create, "primary", "create-profile");
+            Button(createRow, GameLanguage.T("Crea profilo", "Create profile"), Create, "primary", "create-profile");
         }
         private void RenderHome(VisualElement parent)
         {
-            Text(parent, "LA STORIA DI " + m_Profile.name.ToUpperInvariant(), "eyebrow");
-            Text(parent, "Una nota. Poi un’orchestra.", "page-title", AccessibilityRole.Header);
+            Text(parent, GameLanguage.T("LA STORIA DI ", "THE STORY OF ") + m_Profile.name.ToUpperInvariant(), "eyebrow");
+            Text(parent, GameLanguage.T("Una nota. Poi un’orchestra.", "One note. Then an orchestra."), "page-title", AccessibilityRole.Header);
             var hero = Element(parent, "story-hero");
             var info = Element(hero, "hero-copy");
             var story = StoryCatalog.Stories[0];
-            Text(info, story.title, "story-title", AccessibilityRole.Header);
-            Text(info, story.description, "hero-description");
+            Text(info, story.Title, "story-title", AccessibilityRole.Header);
+            Text(info, story.Description, "hero-description");
             int count = m_Profile.chapters.Count(c => c.completed);
             var meter = MenuDecor.Decorative(info, "meter");
             foreach (var chapter in story.chapters)
                 MenuDecor.Decorative(meter, "meter-step" + (m_Profile.Completed(chapter.id) ? " done" : ""));
-            Text(info, $"{count} di {story.chapters.Length} capitoli completati", "hero-progress");
+            Text(info, GameLanguage.T($"{count} di {story.chapters.Length} capitoli completati", $"{count} of {story.chapters.Length} chapters completed"), "hero-progress");
             var last = StoryCatalog.Find(m_Profile.lastChapter);
             if (CanResume)
             {
-                Text(info, "In pausa · " + StorySession.Chapter.title, "body-copy");
-                Button(hero, "Riprendi dalla pausa", ResumeSession, "primary", "continue");
+                Text(info, GameLanguage.T("In pausa · ", "Paused · ") + StorySession.Chapter.Title, "body-copy");
+                Button(hero, GameLanguage.T("Riprendi dalla pausa", "Resume playing"), ResumeSession, "primary", "continue");
             }
             else if (last != null && m_Profile.Progress(last.id)?.section.Length > 0)
             {
                 var section = last.sections.FirstOrDefault(s => s.id == m_Profile.Progress(last.id).section);
-                Text(info, "Dall’inizio di " + (section?.title ?? "scena salvata") + " · " + last.title, "body-copy");
-                Button(hero, "Riparti dalla scena", () => StartChapter(last, false), "primary", "continue",
-                    "Riparti dall'inizio di " + (section?.title ?? "scena salvata") + ", " + last.title);
+                Text(info, GameLanguage.T("Dall’inizio di ", "From the start of ") + (section?.Title ?? GameLanguage.T("scena salvata", "saved scene")) + " · " + last.Title, "body-copy");
+                Button(hero, GameLanguage.T("Riparti dalla scena", "Restart scene"), () => StartChapter(last, false), "primary", "continue",
+                    GameLanguage.T("Riparti dall'inizio di ", "Restart from the beginning of ") + (section?.Title ?? GameLanguage.T("scena salvata", "saved scene")) + ", " + last.Title);
             }
             else
             {
                 var next = story.chapters.FirstOrDefault(c => m_Profile.Available(c) && !m_Profile.Completed(c.id)) ?? story.chapters[0];
-                Button(hero, count == 0 ? "Inizia dal pianoforte" : "Vai · " + next.title, () => StartChapter(next, true), "primary", "continue");
+                Button(hero, count == 0 ? GameLanguage.T("Inizia dal pianoforte", "Start with the piano") : GameLanguage.T("Vai · ", "Play · ") + next.Title, () => StartChapter(next, true), "primary", "continue");
             }
-            Text(parent, "Scegli uno strumento", "section-title", AccessibilityRole.Header);
-            Text(parent, "Le scene salvate ripartono dall’inizio. Puoi riascoltare i capitoli completati.", "body-copy");
+            Text(parent, GameLanguage.T("Scegli uno strumento", "Choose an instrument"), "section-title", AccessibilityRole.Header);
+            Text(parent, GameLanguage.T("Le scene salvate ripartono dall’inizio. Puoi riascoltare i capitoli completati.", "Saved scenes restart from the beginning. You can replay completed chapters."), "body-copy");
             // Step = 1 + the deepest prerequisite. Chapters on the same step are parallel
             // branches (the child picks which first), so they share a row.
             var step = new Dictionary<string, int>();
@@ -600,12 +601,12 @@ namespace EchoQuest.Caregiver
                 var container = parent;
                 if (group.Count() > 1)
                 {
-                    Text(parent, "Quale suoni per primo?", "branch-caption");
+                    Text(parent, GameLanguage.T("Quale suoni per primo?", "Which will you play first?"), "branch-caption");
                     container = Element(parent, "chapter-group");
                 }
                 foreach (var chapter in group) ChapterCard(container, chapter, group.Key);
             }
-            if (!Store.CanSave(m_Profile)) Text(parent, "Profilo recuperato in sola lettura: ripristina i file di salvataggio prima di giocare.", "notice");
+            if (!Store.CanSave(m_Profile)) Text(parent, GameLanguage.T("Profilo recuperato in sola lettura: ripristina i file di salvataggio prima di giocare.", "Recovered profile is read-only: restore the save files before playing."), "notice");
         }
         private void ChapterCard(VisualElement parent, ChapterDefinition chapter, int stepNumber)
         {
@@ -613,15 +614,15 @@ namespace EchoQuest.Caregiver
                 string rowState = m_Profile.Completed(chapter.id) ? " complete" : m_Profile.Available(chapter) ? " open" : " locked";
                 var row = Element(parent, "chapter-row" + rowState);
                 var number = Element(row, "chapter-number");
-                Text(number, stepNumber.ToString("00"), "chapter-number-text", AccessibilityRole.StaticText, "Tappa " + stepNumber);
+                Text(number, stepNumber.ToString("00"), "chapter-number-text", AccessibilityRole.StaticText, GameLanguage.T("Tappa ", "Stage ") + stepNumber);
                 var details = Element(row, "chapter-details");
-                Text(details, chapter.title, "chapter-title", AccessibilityRole.Header);
+                Text(details, chapter.Title, "chapter-title", AccessibilityRole.Header);
                 string state = m_Profile.State(chapter);
                 Text(details, state, "chapter-state" + (m_Profile.Completed(chapter.id) ? " complete" : ""));
                 if (!m_Profile.Available(chapter))
                 {
-                    string needed = string.Join(" e ", chapter.requires.Where(id => !m_Profile.Completed(id)).Select(id => StoryCatalog.Find(id).title));
-                    Text(details, "Completa prima: " + needed + ".", "body-copy");
+                    string needed = string.Join(GameLanguage.T(" e ", " and "), chapter.requires.Where(id => !m_Profile.Completed(id)).Select(id => StoryCatalog.Find(id).Title));
+                    Text(details, GameLanguage.T("Completa prima: ", "Complete first: ") + needed + ".", "body-copy");
                 }
                 else
                 {
@@ -631,54 +632,55 @@ namespace EchoQuest.Caregiver
                     if (inProgress)
                     {
                         var section = chapter.sections.FirstOrDefault(s => s.id == progress.section);
-                        Text(details, "Scena salvata: " + (section?.title ?? "inizio capitolo"), "body-copy");
-                        Button(actions, "Riparti dalla scena", () => StartChapter(chapter, false), "secondary", "resume-" + chapter.id,
-                            "Riparti dall'inizio di " + (section?.title ?? "scena salvata") + ", " + chapter.title);
+                        Text(details, GameLanguage.T("Scena salvata: ", "Saved scene: ") + (section?.Title ?? GameLanguage.T("inizio capitolo", "chapter beginning")), "body-copy");
+                        Button(actions, GameLanguage.T("Riparti dalla scena", "Restart scene"), () => StartChapter(chapter, false), "secondary", "resume-" + chapter.id,
+                            GameLanguage.T("Riparti dall'inizio di ", "Restart from the beginning of ") + (section?.Title ?? GameLanguage.T("scena salvata", "saved scene")) + ", " + chapter.Title);
                     }
-                    Button(actions, m_Profile.Completed(chapter.id) ? "Rigioca" : inProgress ? "Ricomincia" : "Inizia",
+                    Button(actions, m_Profile.Completed(chapter.id) ? GameLanguage.T("Rigioca", "Replay") : inProgress ? GameLanguage.T("Ricomincia", "Restart") : GameLanguage.T("Inizia", "Start"),
                         () => StartChapter(chapter, true), "secondary", "start-" + chapter.id,
-                        (m_Profile.Completed(chapter.id) ? "Rigioca " : inProgress ? "Ricomincia " : "Inizia ") + chapter.title);
+                        (m_Profile.Completed(chapter.id) ? GameLanguage.T("Rigioca ", "Replay ") : inProgress ? GameLanguage.T("Ricomincia ", "Restart ") : GameLanguage.T("Inizia ", "Start ")) + chapter.Title);
                 }
             }
         }
         private void RenderSettings(VisualElement parent)
         {
             parent.AddToClassList("settings-content");
-            Text(parent, "IL PROFILO DI " + m_Profile.name.ToUpperInvariant(), "eyebrow");
-            Text(parent, "Impostazioni", "page-title", AccessibilityRole.Header);
+            Text(parent, GameLanguage.T("IL PROFILO DI ", "PROFILE FOR ") + m_Profile.name.ToUpperInvariant(), "eyebrow");
+            Text(parent, GameLanguage.T("Impostazioni", "Settings"), "page-title", AccessibilityRole.Header);
+            RenderLanguageChoices(parent);
             var row = Element(parent, "setting-row");
             var copy = Element(row, "setting-copy");
             Text(copy, VoiceQuestion, "chapter-title", AccessibilityRole.Header);
             Text(copy, VoiceExplanation, "body-copy");
-            var toggle = Button(row, m_Profile.voiceAnswers ? "Attive" : "Disattivate", () =>
+            var toggle = Button(row, m_Profile.voiceAnswers ? GameLanguage.T("Attive", "On") : GameLanguage.T("Disattivate", "Off"), () =>
             {
                 SetVoiceAnswers(!m_Profile.voiceAnswers);
                 SavePreferences(); Render("voice-toggle");
             }, "switch" + (m_Profile.voiceAnswers ? " on" : ""), "voice-toggle", VoiceQuestion);
-            m_Accessibility.Toggle(toggle, m_Profile.voiceAnswers, m_Profile.voiceAnswers ? "Attive" : "Disattivate");
+            m_Accessibility.Toggle(toggle, m_Profile.voiceAnswers, m_Profile.voiceAnswers ? GameLanguage.T("Attive", "On") : GameLanguage.T("Disattivate", "Off"));
             var textRow = Element(parent, "setting-row");
             var textCopy = Element(textRow, "setting-copy");
             Text(textCopy, TextQuestion, "chapter-title", AccessibilityRole.Header);
             Text(textCopy, TextExplanation, "body-copy");
-            var textToggle = Button(textRow, LargeText ? "Più grande" : "Normale", () =>
+            var textToggle = Button(textRow, LargeText ? GameLanguage.T("Più grande", "Larger") : GameLanguage.T("Normale", "Normal"), () =>
             {
                 m_Profile.largeText = !m_Profile.largeText;
                 SavePreferences(); Render("text-size");
             }, "switch" + (LargeText ? " on" : ""), "text-size", TextQuestion);
-            m_Accessibility.Toggle(textToggle, LargeText, LargeText ? "Più grande" : "Normale");
+            m_Accessibility.Toggle(textToggle, LargeText, LargeText ? GameLanguage.T("Più grande", "Larger") : GameLanguage.T("Normale", "Normal"));
             var motionRow = Element(parent, "setting-row");
             var motionCopy = Element(motionRow, "setting-copy");
-            Text(motionCopy, "Riduci movimento", "chapter-title", AccessibilityRole.Header);
-            Text(motionCopy, "Ferma l'oscillazione delle note e gli effetti di movimento dei pulsanti. La preferenza del sistema viene sempre rispettata. Questa scelta vale per il computer.", "body-copy");
-            var motionToggle = Button(motionRow, m_Motion.UserReduced ? "Attivo" : "Segui il sistema", () =>
+            Text(motionCopy, GameLanguage.T("Riduci movimento", "Reduce motion"), "chapter-title", AccessibilityRole.Header);
+            Text(motionCopy, GameLanguage.T("Ferma l'oscillazione delle note e gli effetti di movimento dei pulsanti. La preferenza del sistema viene sempre rispettata. Questa scelta vale per il computer.", "Stops swaying notes and button motion effects. The system preference is always respected. This setting applies to this computer."), "body-copy");
+            var motionToggle = Button(motionRow, m_Motion.UserReduced ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Segui il sistema", "Follow system"), () =>
             {
                 ToggleReducedMotion(); Render("motion-toggle");
-            }, "switch" + (m_Motion.UserReduced ? " on" : ""), "motion-toggle", "Riduci movimento su questo computer");
-            m_Accessibility.Toggle(motionToggle, m_Motion.UserReduced, m_Motion.UserReduced ? "Attivo" : "Segui il sistema");
+            }, "switch" + (m_Motion.UserReduced ? " on" : ""), "motion-toggle", GameLanguage.T("Riduci movimento su questo computer", "Reduce motion on this computer"));
+            m_Accessibility.Toggle(motionToggle, m_Motion.UserReduced, m_Motion.UserReduced ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Segui il sistema", "Follow system"));
             var themeRow = Element(parent, "setting-row");
             var themeCopy = Element(themeRow, "setting-copy");
-            Text(themeCopy, "Aspetto", "chapter-title", AccessibilityRole.Header);
-            Text(themeCopy, "Chiaro o scuro. Sistema segue l'impostazione del computer. Questa scelta vale per il computer.", "body-copy");
+            Text(themeCopy, GameLanguage.T("Aspetto", "Appearance"), "chapter-title", AccessibilityRole.Header);
+            Text(themeCopy, GameLanguage.T("Chiaro o scuro. Sistema segue l'impostazione del computer. Questa scelta vale per il computer.", "Light or dark. System follows the computer's setting. This choice applies to this computer."), "body-copy");
             var themeChoices = Element(themeRow, "choices");
             foreach (var choice in new[] { ThemeChoice.System, ThemeChoice.Light, ThemeChoice.Dark })
             {
@@ -692,12 +694,12 @@ namespace EchoQuest.Caregiver
                     m_SavedToastUntil = Time.realtimeSinceStartupAsDouble + 4;
                     m_AnnounceSavedToast = true;
                     Render(name);
-                }, "choice" + (chosen ? " selected" : ""), name, "Aspetto: " + label);
-                m_Accessibility.Toggle(button, chosen, chosen ? "Scelto" : "");
+                }, "choice" + (chosen ? " selected" : ""), name, GameLanguage.T("Aspetto: ", "Appearance: ") + label);
+                m_Accessibility.Toggle(button, chosen, chosen ? GameLanguage.T("Scelto", "Selected") : "");
             }
             var levelRow = Element(parent, "setting-row");
             var levelCopy = Element(levelRow, "setting-copy");
-            Text(levelCopy, "Difficoltà delle sfide musicali", "chapter-title", AccessibilityRole.Header);
+            Text(levelCopy, GameLanguage.T("Difficoltà delle sfide musicali", "Musical challenge difficulty"), "chapter-title", AccessibilityRole.Header);
             Text(levelCopy, DifficultyExplanation(m_Profile.dynamics.difficulty), "body-copy");
             var levelChoices = Element(levelRow, "choices");
             foreach (var level in new[] { ChallengeDifficulty.Guided, ChallengeDifficulty.Standard, ChallengeDifficulty.Challenge })
@@ -709,51 +711,73 @@ namespace EchoQuest.Caregiver
                 {
                     m_Profile.dynamics.difficulty = level;
                     SaveStoryPreference(); Render(name);
-                }, "choice" + (chosen ? " selected" : ""), name, "Difficoltà: " + label);
-                m_Accessibility.Toggle(button, chosen, chosen ? "Scelto" : "");
+                }, "choice" + (chosen ? " selected" : ""), name, GameLanguage.T("Difficoltà: ", "Difficulty: ") + label);
+                m_Accessibility.Toggle(button, chosen, chosen ? GameLanguage.T("Scelto", "Selected") : "");
             }
             var windRow = Element(parent, "setting-row");
             var windCopy = Element(windRow, "setting-copy");
-            Text(windCopy, "Vento che gira attorno", "chapter-title", AccessibilityRole.Header);
-            Text(windCopy, "In cuffia il vento si sposta attorno al bambino, anche dietro. Spegnilo se il movimento confonde o dà fastidio: il vento resta fermo e udibile.", "body-copy");
+            Text(windCopy, GameLanguage.T("Vento che gira attorno", "Moving wind"), "chapter-title", AccessibilityRole.Header);
+            Text(windCopy, GameLanguage.T("In cuffia il vento si sposta attorno al bambino, anche dietro. Spegnilo se il movimento confonde o dà fastidio: il vento resta fermo e udibile.", "In headphones, the wind moves around the child, including behind them. Turn this off if the movement is confusing or uncomfortable. The wind stays still and audible."), "body-copy");
             bool wind = m_Profile.dynamics.windMotion;
-            var windToggle = Button(windRow, wind ? "Attivo" : "Fermo", () =>
+            var windToggle = Button(windRow, wind ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Fermo", "Still"), () =>
             {
                 m_Profile.dynamics.windMotion = !m_Profile.dynamics.windMotion;
                 SaveStoryPreference(); Render("wind-motion");
-            }, "switch" + (wind ? " on" : ""), "wind-motion", "Vento che gira attorno in cuffia");
-            m_Accessibility.Toggle(windToggle, wind, wind ? "Attivo" : "Fermo");
+            }, "switch" + (wind ? " on" : ""), "wind-motion", GameLanguage.T("Vento che gira attorno in cuffia", "Wind moving around in headphones"));
+            m_Accessibility.Toggle(windToggle, wind, wind ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Fermo", "Still"));
             var advanceRow = Element(parent, "setting-row");
             var advanceCopy = Element(advanceRow, "setting-copy");
-            Text(advanceCopy, "Passaggio automatico", "chapter-title", AccessibilityRole.Header);
-            Text(advanceCopy, "Dopo una scena completata, passa alla successiva in 5 secondi. Puoi fermare il conto alla rovescia con Resta qui.", "body-copy");
-            var advanceToggle = Button(advanceRow, m_Profile.autoAdvance ? "Attivo" : "Disattivato", () =>
+            Text(advanceCopy, GameLanguage.T("Passaggio automatico", "Automatic advance"), "chapter-title", AccessibilityRole.Header);
+            Text(advanceCopy, GameLanguage.T("Dopo una scena completata, passa alla successiva in 5 secondi. Puoi fermare il conto alla rovescia con Resta qui.", "After a scene is completed, move to the next after 5 seconds. You can stop the countdown with Stay here."), "body-copy");
+            var advanceToggle = Button(advanceRow, m_Profile.autoAdvance ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Disattivato", "Off"), () =>
             {
                 m_Profile.autoAdvance = !m_Profile.autoAdvance;
                 StorySession.Transition.Cancel();
                 SavePreferences(); Render("auto-advance-setting");
-            }, "switch" + (m_Profile.autoAdvance ? " on" : ""), "auto-advance-setting", "Continua la storia automaticamente alla prossima scena dopo cinque secondi");
-            m_Accessibility.Toggle(advanceToggle, m_Profile.autoAdvance, m_Profile.autoAdvance ? "Attivo" : "Disattivato");
+            }, "switch" + (m_Profile.autoAdvance ? " on" : ""), "auto-advance-setting", GameLanguage.T("Continua la storia automaticamente alla prossima scena dopo cinque secondi", "Continue the story automatically to the next scene after five seconds"));
+            m_Accessibility.Toggle(advanceToggle, m_Profile.autoAdvance, m_Profile.autoAdvance ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Disattivato", "Off"));
             var end = Element(parent, "settings-end");
             DeviceInfo(end);
             var actions = Element(end, "settings-return");
             var returnCopy = Element(actions, "settings-return-copy");
             bool savedScene = !string.IsNullOrEmpty(m_Profile.lastChapter) &&
                 !string.IsNullOrEmpty(m_Profile.Progress(m_Profile.lastChapter)?.section);
-            Text(returnCopy, CanResume ? "Gioco in pausa" : savedScene ? "Riparti dalla scena" : "Scegli uno strumento",
+            Text(returnCopy, CanResume ? GameLanguage.T("Gioco in pausa", "Game paused") : savedScene ? GameLanguage.T("Riparti dalla scena", "Restart scene") : GameLanguage.T("Scegli uno strumento", "Choose an instrument"),
                 "settings-return-title", AccessibilityRole.Header);
-            Text(returnCopy, CanResume ? "Dal menu puoi riprendere dal punto in cui eri."
-                : savedScene ? "La scena salvata ricomincia dall’inizio." : "Scegli un capitolo da iniziare o rigiocare.", "body-copy");
-            Button(actions, "Torna indietro", ShowHome, "primary", "back-home", "Torna indietro alla scelta degli strumenti");
+            Text(returnCopy, CanResume ? GameLanguage.T("Dal menu puoi riprendere dal punto in cui eri.", "From the menu you can resume where you left off.")
+                : savedScene ? GameLanguage.T("La scena salvata ricomincia dall’inizio.", "The saved scene restarts from the beginning.") : GameLanguage.T("Scegli un capitolo da iniziare o rigiocare.", "Choose a chapter to start or replay."), "body-copy");
+            Button(actions, GameLanguage.T("Torna indietro", "Go back"), ShowHome, "primary", "back-home", GameLanguage.T("Torna indietro alla scelta degli strumenti", "Go back to choosing an instrument"));
+        }
+
+        private void RenderLanguageChoices(VisualElement parent)
+        {
+            var row = Element(parent, "setting-row");
+            Text(row, GameLanguage.T("Lingua / Language", "Language / Lingua"), "chapter-title", AccessibilityRole.Header);
+            var choices = Element(row, "choices");
+            foreach (var language in new[] { Language.Italian, Language.English })
+            {
+                bool selected = GameLanguage.Current == language;
+                string name = language == Language.Italian ? "language-it" : "language-en";
+                var button = Button(choices, language == Language.Italian ? "Italiano" : "English", () =>
+                {
+                    m_Speech.Stop();
+                    m_Notice = "";
+                    StorySession.Transition.Clear();
+                    m_ResumeFromPause = false;
+                    GameLanguage.Current = language;
+                    Render(name);
+                }, "choice" + (selected ? " selected" : ""), name);
+                m_Accessibility.Toggle(button, selected, selected ? GameLanguage.T("Scelto", "Selected") : "");
+            }
         }
 
         private static string DifficultyLabel(ChallengeDifficulty level) =>
-            level == ChallengeDifficulty.Guided ? "Guidata" : level == ChallengeDifficulty.Challenge ? "Sfida" : "Standard";
+            level == ChallengeDifficulty.Guided ? GameLanguage.T("Guidata", "Guided") : level == ChallengeDifficulty.Challenge ? GameLanguage.T("Sfida", "Challenge") : "Standard";
         private static string DifficultyExplanation(ChallengeDifficulty level) =>
-            (level == ChallengeDifficulty.Guided ? "Guidata: il Maestro fa sentire la frase due volte prima della risposta, anche nei turni a memoria."
-            : level == ChallengeDifficulty.Challenge ? "Sfida: la frase si sente una volta; nei turni a memoria il primo tentativo è senza esempio."
-            : "Standard: gli esercizi come sono stati scritti.") +
-            " Vale per i giochi a eco; la prova in corso finisce con le regole con cui è iniziata.";
+            (level == ChallengeDifficulty.Guided ? GameLanguage.T("Guidata: il Maestro fa sentire la frase due volte prima della risposta, anche nei turni a memoria.", "Guided: the Maestro plays the phrase twice before the answer, including memory rounds.")
+            : level == ChallengeDifficulty.Challenge ? GameLanguage.T("Sfida: la frase si sente una volta; nei turni a memoria il primo tentativo è senza esempio.", "Challenge: the phrase is played once. In memory rounds, the first attempt has no example.")
+            : GameLanguage.T("Standard: gli esercizi come sono stati scritti.", "Standard: exercises as originally written.")) +
+            GameLanguage.T(" Vale per i giochi a eco; la prova in corso finisce con le regole con cui è iniziata.", " Applies to echo games. The current attempt keeps the rules it started with.");
         // Difficulty and wind do not invalidate an exact resume: the current attempt keeps its rules.
         private void SaveStoryPreference()
         {
@@ -772,16 +796,16 @@ namespace EchoQuest.Caregiver
                 var button = Root.Q<Button>("motion-toggle");
                 if (button != null)
                 {
-                    button.text = m_Motion.UserReduced ? "Attivo" : "Segui il sistema";
+                    button.text = m_Motion.UserReduced ? GameLanguage.T("Attivo", "On") : GameLanguage.T("Segui il sistema", "Follow system");
                     button.EnableInClassList("on", m_Motion.UserReduced);
                     m_Accessibility.Toggle(button, m_Motion.UserReduced, button.text);
                 }
             }
         }
-        private const string VoiceQuestion = "Risposte Sì/No a voce";
-        private const string VoiceExplanation = "Il bambino può dire sì o no nelle domande. I pulsanti restano sempre disponibili; la narrazione continua anche con questa opzione spenta.";
-        private const string TextQuestion = "Testo più grande";
-        private const string TextExplanation = "Ingrandisce le scritte di questo menu per chi lo legge.";
+        private static string VoiceQuestion => GameLanguage.T("Risposte Sì/No a voce", "Spoken Yes/No answers");
+        private static string VoiceExplanation => GameLanguage.T("Il bambino può dire sì o no nelle domande. I pulsanti restano sempre disponibili; la narrazione continua anche con questa opzione spenta.", "The child can say yes or no to questions. Buttons are always available. The story continues with this option off too.");
+        private static string TextQuestion => GameLanguage.T("Testo più grande", "Larger text");
+        private static string TextExplanation => GameLanguage.T("Ingrandisce le scritte di questo menu per chi lo legge.", "Makes the text in this menu larger for people reading it.");
         private void SetVoiceAnswers(bool value)
         {
             m_Profile.voiceAnswers = value;
@@ -798,13 +822,13 @@ namespace EchoQuest.Caregiver
         }
         private void RenderSetup(VisualElement parent)
         {
-            Text(parent, "NUOVO PROFILO", "eyebrow");
-            Text(parent, "Due domande per " + m_Profile.name + ".", "page-title", AccessibilityRole.Header);
-            Text(parent, "Potrai cambiare queste scelte quando vuoi nelle Impostazioni.", "lead");
+            Text(parent, GameLanguage.T("NUOVO PROFILO", "NEW PROFILE"), "eyebrow");
+            Text(parent, GameLanguage.T("Due domande per ", "Two questions for ") + m_Profile.name + ".", "page-title", AccessibilityRole.Header);
+            Text(parent, GameLanguage.T("Potrai cambiare queste scelte quando vuoi nelle Impostazioni.", "You can change these choices at any time in Settings."), "lead");
             Question(parent, "setup-voice", VoiceQuestion, VoiceExplanation, m_Profile.voiceAnswers, SetVoiceAnswers);
             Question(parent, "setup-text", TextQuestion, TextExplanation, m_Profile.largeText, v => m_Profile.largeText = v);
             var actions = Element(parent, "settings-actions");
-            Button(actions, "Inizia il percorso", () => { SaveQuietly(); ShowHome(); }, "primary", "setup-done");
+            Button(actions, GameLanguage.T("Inizia il percorso", "Start the journey"), () => { SaveQuietly(); ShowHome(); }, "primary", "setup-done");
         }
         private void Question(VisualElement parent, string name, string question, string explanation, bool value, Action<bool> set)
         {
@@ -816,17 +840,17 @@ namespace EchoQuest.Caregiver
             foreach (bool option in new[] { true, false })
             {
                 bool chosen = option == value;
-                string text = option ? "Sì" : "No";
+                string text = option ? GameLanguage.T("Sì", "Yes") : "No";
                 var button = Button(choices, text, () => { set(option); SaveQuietly(); Render(name + (option ? "-yes" : "-no")); },
                     "choice" + (chosen ? " selected" : ""), name + (option ? "-yes" : "-no"), question + ": " + text);
-                m_Accessibility.Toggle(button, chosen, chosen ? "Scelto" : "");
+                m_Accessibility.Toggle(button, chosen, chosen ? GameLanguage.T("Scelto", "Selected") : "");
             }
         }
         private void SaveQuietly()
         {
             try { Store.Save(m_Profile); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
-            { HideSavedToast(); m_Notice = "Scelta applicata, ma non salvata. Controlla l'accesso alla cartella dei salvataggi."; }
+            { HideSavedToast(); m_Notice = GameLanguage.T("Scelta applicata, ma non salvata. Controlla l'accesso alla cartella dei salvataggi.", "Choice applied but not saved. Check access to the save folder."); }
         }
         private void SavePreferences()
         {
@@ -841,7 +865,7 @@ namespace EchoQuest.Caregiver
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
             {
                 HideSavedToast();
-                m_Notice = "Preferenza applicata in memoria, ma non salvata. Controlla l'accesso alla cartella dei salvataggi e riprova.";
+                m_Notice = GameLanguage.T("Preferenza applicata in memoria, ma non salvata. Controlla l'accesso alla cartella dei salvataggi e riprova.", "Preference applied in memory but not saved. Check access to the save folder and try again.");
             }
         }
         private void HideSavedToast()
@@ -855,12 +879,12 @@ namespace EchoQuest.Caregiver
         private void DeviceInfo(VisualElement parent)
         {
             var info = Element(parent, "device-info");
-            Text(info, "Dispositivi", "section-title", AccessibilityRole.Header);
+            Text(info, GameLanguage.T("Dispositivi", "Devices"), "section-title", AccessibilityRole.Header);
             DeviceRow(info, "Controller", "controller", out m_ControllerStatus, out m_ControllerHint);
-            DeviceRow(info, "Microfono", "microphone", out m_MicrophoneStatus, out m_MicrophoneHint);
-            DeviceRow(info, "Cuffie", "headphones", out var audioStatus, out var audioHint);
-            DeviceText(audioStatus, "Collegale al PC");
-            DeviceText(audioHint, "Puoi usare il cavo o il Bluetooth.");
+            DeviceRow(info, GameLanguage.T("Microfono", "Microphone"), "microphone", out m_MicrophoneStatus, out m_MicrophoneHint);
+            DeviceRow(info, GameLanguage.T("Cuffie", "Headphones"), "headphones", out var audioStatus, out var audioHint);
+            DeviceText(audioStatus, GameLanguage.T("Collegale al PC", "Connect them to the computer"));
+            DeviceText(audioHint, GameLanguage.T("Puoi usare il cavo o il Bluetooth.", "You can use a cable or Bluetooth."));
             RefreshDevices();
         }
         private void DeviceRow(VisualElement parent, string title, string id, out Label status, out Label hint)
@@ -880,42 +904,42 @@ namespace EchoQuest.Caregiver
         private void RefreshDevices()
         {
             bool connected = EchoQuestController.current != null;
-            DeviceText(m_ControllerStatus, connected ? "Collegato" : "Non collegato");
-            DeviceText(m_ControllerHint, connected ? "" : "Abbinalo nelle impostazioni Bluetooth del PC. Puoi usare anche la tastiera.");
+            DeviceText(m_ControllerStatus, connected ? GameLanguage.T("Collegato", "Connected") : GameLanguage.T("Non collegato", "Not connected"));
+            DeviceText(m_ControllerHint, connected ? "" : GameLanguage.T("Abbinalo nelle impostazioni Bluetooth del PC. Puoi usare anche la tastiera.", "Pair it in the computer's Bluetooth settings. You can also use the keyboard."));
             string status, hint;
             if (!m_Profile.voiceAnswers)
             {
-                status = "Non in uso";
-                hint = "Le risposte a voce sono disattivate per questo profilo.";
+                status = GameLanguage.T("Non in uso", "Not in use");
+                hint = GameLanguage.T("Le risposte a voce sono disattivate per questo profilo.", "Spoken answers are turned off for this profile.");
             }
             else if (Microphone.devices.Length == 0)
             {
-                status = "Non rilevato";
-                hint = "Collega un microfono oppure usa i pulsanti.";
+                status = GameLanguage.T("Non rilevato", "Not detected");
+                hint = GameLanguage.T("Collega un microfono oppure usa i pulsanti.", "Connect a microphone or use the buttons.");
             }
             else
             {
                 var speech = FindAnyObjectByType<VoiceAnswers>();
                 bool unavailable = speech != null && speech.Problem.Length > 0;
-                status = unavailable ? "Non disponibile" : "Disponibile";
-                hint = unavailable ? "Le risposte a voce non sono disponibili. Usa i pulsanti."
-                    : "L’ascolto si attiva solo nelle domande Sì/No.";
+                status = unavailable ? GameLanguage.T("Non disponibile", "Unavailable") : GameLanguage.T("Disponibile", "Available");
+                hint = unavailable ? GameLanguage.T("Le risposte a voce non sono disponibili. Usa i pulsanti.", "Spoken answers are unavailable. Use the buttons.")
+                    : GameLanguage.T("L’ascolto si attiva solo nelle domande Sì/No.", "The microphone listens only during Yes/No questions.");
             }
             DeviceText(m_MicrophoneStatus, status);
             DeviceText(m_MicrophoneHint, hint);
         }
         private string ScreenDescription() => Page == "playing" ?
-            (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Torna indietro riapre la scelta degli strumenti e mette in pausa il gioco. Tab per scegliere le scene disponibili e il passaggio automatico. Esc per il menu in pausa." :
+            (StorySession.Chapter?.Title ?? GameLanguage.T("La storia", "The story")) + ". " + SectionText() + GameLanguage.T(". Torna indietro riapre la scelta degli strumenti e mette in pausa il gioco. Tab per scegliere le scene disponibili e il passaggio automatico. Esc per il menu in pausa.", ". Go back reopens instrument selection and pauses the game. Tab to choose available scenes and automatic advance. Esc for the pause menu.") :
             Page == "setup" ?
-            "Nuovo profilo " + m_Profile.name + ". Due domande: risposte sì no a voce, e testo più grande. Si possono cambiare dopo nelle Impostazioni. Tab per spostarti, Invio per scegliere." :
+            GameLanguage.T("Nuovo profilo ", "New profile ") + m_Profile.name + GameLanguage.T(". Due domande: risposte sì no a voce, e testo più grande. Si possono cambiare dopo nelle Impostazioni. Tab per spostarti, Invio per scegliere.", ". Two questions: spoken yes or no answers, and larger text. You can change these later in Settings. Tab to move, Enter to choose.") :
             Page == "profiles" ?
-            "EchoQuest. Chi gioca oggi? " + (Store.Profiles.Count < ProfileStore.MaxProfiles
-                ? "Scegli un profilo o scrivi un nome per crearne uno. " : "Scegli un profilo. Il limite di quattro profili è raggiunto. ") +
-            "Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :
-            Page == "settings" ? "Impostazioni di " + m_Profile.name + ". Risposte Sì No a voce " + (m_Profile.voiceAnswers ? "attive." : "disattivate.") + " Testo " + (LargeText ? "più grande." : "normale.") + " Aspetto " + MenuTheme.Label(m_Theme.Choice).ToLowerInvariant() + "." + " Difficoltà " + DifficultyLabel(m_Profile.dynamics.difficulty).ToLowerInvariant() + ". Vento " + (m_Profile.dynamics.windMotion ? "che gira." : "fermo.") +
-            " Controller " + m_ControllerStatus.text + ". " + m_ControllerHint.text + " Microfono " + m_MicrophoneStatus.text + ". " +
-            m_MicrophoneHint.text + " Collega le cuffie al PC con cavo o Bluetooth. Torna indietro riapre la scelta degli strumenti." :
-            "Il percorso di " + m_Profile.name + ". Sbuffo e la canzone rubata. " + m_Profile.chapters.Count(c => c.completed) + " capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.";
+            GameLanguage.T("EchoQuest. Chi gioca oggi? ", "EchoQuest. Who's playing today? ") + (Store.Profiles.Count < ProfileStore.MaxProfiles
+                ? GameLanguage.T("Scegli un profilo o scrivi un nome per crearne uno. ", "Choose a profile or type a name to create one. ") : GameLanguage.T("Scegli un profilo. Il limite di quattro profili è raggiunto. ", "Choose a profile. The limit of four profiles has been reached. ")) +
+            GameLanguage.T("Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi.", "Tab and Shift Tab to move, Enter to choose. On the controller: index finger back, middle finger forward, ring finger choose, little finger read again.") :
+            Page == "settings" ? GameLanguage.T("Impostazioni di ", "Settings for ") + m_Profile.name + GameLanguage.T(". Risposte Sì No a voce ", ". Spoken Yes No answers ") + (m_Profile.voiceAnswers ? GameLanguage.T("attive.", "on.") : GameLanguage.T("disattivate.", "off.")) + GameLanguage.T(" Testo ", " Text ") + (LargeText ? GameLanguage.T("più grande.", "larger.") : GameLanguage.T("normale.", "normal.")) + GameLanguage.T(" Aspetto ", " Appearance ") + MenuTheme.Label(m_Theme.Choice).ToLowerInvariant() + "." + GameLanguage.T(" Difficoltà ", " Difficulty ") + DifficultyLabel(m_Profile.dynamics.difficulty).ToLowerInvariant() + GameLanguage.T(". Vento ", ". Wind ") + (m_Profile.dynamics.windMotion ? GameLanguage.T("che gira.", "moving.") : GameLanguage.T("fermo.", "still.")) +
+            GameLanguage.T(" Controller ", " Controller ") + m_ControllerStatus.text + ". " + m_ControllerHint.text + GameLanguage.T(" Microfono ", " Microphone ") + m_MicrophoneStatus.text + ". " +
+            m_MicrophoneHint.text + GameLanguage.T(" Collega le cuffie al PC con cavo o Bluetooth. Torna indietro riapre la scelta degli strumenti.", " Connect headphones to the computer by cable or Bluetooth. Go back reopens instrument selection.") :
+            GameLanguage.T("Il percorso di ", "The journey of ") + m_Profile.name + GameLanguage.T(". Sbuffo e la canzone rubata. ", ". Puff and the Stolen Song. ") + m_Profile.chapters.Count(c => c.completed) + GameLanguage.T(" capitoli completati. Riprendi dalla pausa continua dal punto esatto; Riparti dalla scena ricomincia la scena salvata. Scegli uno strumento. Tab per spostarti, Invio per scegliere.", " chapters completed. Resume playing continues where you left off. Restart scene starts the saved scene again. Choose an instrument. Tab to move, Enter to choose.");
         private static VisualElement Element(VisualElement parent, string classes)
         {
             var element = new VisualElement();

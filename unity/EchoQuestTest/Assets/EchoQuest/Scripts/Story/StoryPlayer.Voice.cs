@@ -45,10 +45,10 @@ namespace EchoQuest.Story
             if (!ListensForYesNo || UnityEngine.Time.realtimeSinceStartup < m_NextRepeat || m_RepeatSource != null) return;
             string speaker = SpeechRepeatSpeaker(m_QuestionSpeaker);
             if (speaker == null) return;
-            var clip = UnityEngine.Resources.Load<UnityEngine.AudioClip>("VoiceAnswers/eq_ripeti_" + speaker);
+            var clip = LocalizedResource("VoiceAnswers", "eq_ripeti_" + speaker);
             if (clip == null) return;
             m_NextRepeat = UnityEngine.Time.realtimeSinceStartup + clip.length + 3f;
-            Status = "Non ho sentito bene, potresti ripetere?";
+            Status = GameLanguage.T("Non ho sentito bene, potresti ripetere?", "I didn't quite hear. Could you say that again?");
             m_RepeatSource = Spawn(clip, m_QuestionStaging, m_QuestionSpeaker, null, isVoice: true);
         }
 

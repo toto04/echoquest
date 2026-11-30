@@ -18,6 +18,8 @@ namespace EchoQuest.Story
         public TextAsset staging;
         [Tooltip("Voice and sound clips, named after their ids (see Story/README.md)")]
         public AudioClip[] clips;
+        [Tooltip("English clips (Story/Audio/en), same names as the Italian ones; used when GameLanguage is English")]
+        public AudioClip[] englishClips;
 
         [Header("Playback")]
         public string section = "p00";
@@ -113,7 +115,39 @@ namespace EchoQuest.Story
             if (sequence != null) m_Items = StoryData.ParseSequence(sequence.text);
             if (staging != null) m_Staging = StoryData.ParseStaging(staging.text);
             IndexClips();
+            GameLanguage.Changed += OnLanguageChanged;
             if (GetComponent<VoiceAnswers>() == null) gameObject.AddComponent<VoiceAnswers>();
+        }
+
+        private void OnDestroy() => GameLanguage.Changed -= OnLanguageChanged;
+
+        private void OnLanguageChanged()
+        {
+            bool paused = Paused;
+            if (sequence != null) m_Items = StoryData.ParseSequence(sequence.text);
+            foreach (var speech in GetComponents<VoiceAnswers>())
+            {
+                speech.enabled = false;
+                Destroy(speech);
+            }
+            gameObject.AddComponent<VoiceAnswers>();
+            IndexClips();
+            m_AnnouncedDifficulty = null;
+            Restart();
+            if (paused && !Paused) TogglePause();
+        }
+
+        /// <summary>A clip from Resources in the current language; missing English recordings return null.</summary>
+        public static AudioClip LocalizedResource(string folder, string name)
+        {
+            if (GameLanguage.English)
+            {
+                var english = Resources.Load<AudioClip>(GameLanguage.ResourcesFolder(folder) + "/" + name);
+                if (english != null) return english;
+                Debug.LogWarning($"[Story] No English recording for {folder}/{name}");
+                return null;
+            }
+            return Resources.Load<AudioClip>(folder + "/" + name);
         }
 
         private IEnumerator Start()
@@ -123,7 +157,7 @@ namespace EchoQuest.Story
             // "C2_03_Scena3" -> "C2": this chapter counts as played (until the game saves progress).
             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if (scene.IndexOf('_') > 0) PlayedChapters.Add(scene.Substring(0, scene.IndexOf('_')));
-            Status = autoStart ? "Sto per cominciare..." : "Premi Spazio per cominciare";
+            Status = autoStart ? GameLanguage.T("Sto per cominciare...", "Getting ready to start...") : GameLanguage.T("Premi Spazio per cominciare", "Press Space to start");
             if (autoStart) yield return new WaitForSeconds(startDelay);
             else
             {
@@ -135,13 +169,26 @@ namespace EchoQuest.Story
         }
 
 
+        // Music and effects are shared. English uses its own spoken recordings, including takes and parts.
         private void IndexClips()
         {
+            m_Voices.Clear(); m_CoveredByPrevious.Clear(); m_Sounds.Clear(); m_SoundVariants.Clear(); m_ClipsByName.Clear();
             var indexedClips = new List<AudioClip>(clips ?? new AudioClip[0]);
             indexedClips.AddRange(Resources.LoadAll<AudioClip>("StoryDynamics"));
-            foreach (var clip in indexedClips)
+            int englishStart = indexedClips.Count;
+            if (GameLanguage.English)
             {
+                indexedClips.AddRange(englishClips ?? new AudioClip[0]);
+                indexedClips.AddRange(Resources.LoadAll<AudioClip>(GameLanguage.ResourcesFolder("StoryDynamics")));
+            }
+            for (int i = 0; i < indexedClips.Count; i++)
+            {
+                var clip = indexedClips[i];
                 if (clip == null) continue;
+                var voice = VoiceName.Match(clip.name);
+                // Spoken Italian recordings must never fill a missing English line.
+                if (GameLanguage.English && i < englishStart &&
+                    ((voice.Success && voice.Groups["ch"].Value != "sfx") || clip.name.StartsWith("eq_") || GameLanguage.IsSpokenSound(clip.name))) continue;
                 m_ClipsByName[clip.name] = clip;
                 var v = VoiceName.Match(clip.name);
                 if (v.Success && v.Groups["ch"].Value != "sfx")
@@ -333,7 +380,7 @@ namespace EchoQuest.Story
                         StopBattle();
                         Current = null;
                         CurrentClip = "";
-                        Status = "Scena completata";
+                        Status = GameLanguage.T("Scena completata", "Scene completed");
                         StorySession.EndSection(this);
                         while (StorySession.Owns(this) && !StorySession.Transition.Requested) yield return null;
                         if (!StorySession.Owns(this)) yield break;
@@ -364,7 +411,7 @@ namespace EchoQuest.Story
                     pause = Mathf.Max(pause, pauseOnSpeakerChange);
                 if (pause > 0f && !m_Repeat)
                 {
-                    Status = "Pausa";
+                    Status = GameLanguage.T("Pausa", "Paused");
                     yield return Wait(pause);
                 }
 
@@ -425,8 +472,8 @@ namespace EchoQuest.Story
             StopBattle();
             Current = null;
             CurrentClip = "";
-            Status = continueToNextSection ? "Fine del capitolo. Backspace per ricominciare."
-                                           : "Fine della scena. Backspace per ricominciare.";
+            Status = continueToNextSection ? GameLanguage.T("Fine del capitolo. Backspace per ricominciare.", "End of chapter. Backspace to restart.")
+                                           : GameLanguage.T("Fine della scena. Backspace per ricominciare.", "End of scene. Backspace to restart.");
             if (StorySession.Finish(this)) yield break;
             // Direct scene playback keeps the development handoff.
             if (continueToNextSection && NextChapterFrom == ChapterName && !string.IsNullOrEmpty(NextChapterScene))
@@ -434,7 +481,7 @@ namespace EchoQuest.Story
                 string scene = NextChapterScene;
                 NextChapterScene = NextChapterFrom = "";
                 LogEvent("next chapter: " + scene);
-                Status = "Si continua con il capitolo scelto...";
+                Status = GameLanguage.T("Si continua con il capitolo scelto...", "Continuing with the chosen chapter...");
                 yield return Wait(pauseBetweenSections + pauseAfterLine);
                 UnityEngine.SceneManagement.SceneManager.LoadScene(scene);
             }
@@ -523,9 +570,9 @@ namespace EchoQuest.Story
             }
             if (parts == null)
             {
-                Status = "Manca la registrazione: il testo resta a schermo";
+                Status = GameLanguage.T("Manca la registrazione: il testo resta a schermo", "Recording missing: the text stays on screen");
                 LogEvent("missing voice " + item.Id);
-                CurrentClip = "(nessun audio)";
+                CurrentClip = GameLanguage.T("(nessun audio)", "(no audio)");
                 yield return Wait(Mathf.Max(1.5f, item.Text.Length / missingVoiceCharsPerSecond));
                 foreach (var s in inlineSounds) { if (Interrupted) yield break; yield return PlaySound(s); }
                 yield break;
@@ -540,8 +587,8 @@ namespace EchoQuest.Story
                 int soundIndex = 0;
                 for (int p = 0; p < parts.Count; p++)
                 {
-                    Status = parts.Count > 1 ? $"Voce, pezzo {p + 1} di {parts.Count}" : "Voce";
-                    CurrentClip = parts[p].name + (usedTake != take ? $" (versione {usedTake})" : "");
+                    Status = parts.Count > 1 ? GameLanguage.T($"Voce, pezzo {p + 1} di {parts.Count}", $"Voice, part {p + 1} of {parts.Count}") : GameLanguage.T("Voce", "Voice");
+                    CurrentClip = parts[p].name + (usedTake != take ? GameLanguage.T($" (versione {usedTake})", $" (take {usedTake})") : "");
                     var source = Spawn(parts[p], staging, item.Character, MarkerFor(item), isVoice: true);
                     bool lastPiece = p == parts.Count - 1 && soundIndex >= inlineSounds.Count;
                     yield return WaitForPlayback(source, lastPiece ? overlap : 0f);
@@ -612,15 +659,15 @@ namespace EchoQuest.Story
         {
             if (!SoundClip(item.Id, out var clip))
             {
-                Status = "Manca il suono " + item.Id;
+                Status = GameLanguage.T("Manca il suono ", "Missing sound ") + item.Id;
                 LogEvent("missing sound " + item.Id);
-                CurrentClip = "(nessun audio)";
+                CurrentClip = GameLanguage.T("(nessun audio)", "(no audio)");
                 Debug.Log($"[Story] Missing sound {item.Id}: {item.Text}");
                 yield return Wait(0.6f);
                 yield break;
             }
             var staging = StagingFor(item);
-            Status = staging.Loop ? "Suono (continua di sottofondo)" : "Suono";
+            Status = staging.Loop ? GameLanguage.T("Suono (continua di sottofondo)", "Sound (continues in the background)") : GameLanguage.T("Suono", "Sound");
             CurrentClip = clip.name;
             // A sound that starts the battle loop is scheduled, so the loop can start exactly when it ends.
             // During a battle it replaces the loop on the next exchange boundary (chapter 2: the bass walks
@@ -650,7 +697,7 @@ namespace EchoQuest.Story
         {
             WaitingChoice = true;
             m_Choice = -1;
-            Status = "Aspetto una risposta: 1-4 o i pulsanti del Sasso (Spazio = il primo)";
+            Status = GameLanguage.T("Aspetto una risposta: 1-4 o i pulsanti del Sasso (Spazio = il primo)", "Waiting for an answer: 1-4 or Lithos's buttons (Space = first)");
             CurrentClip = "";
             while (m_Choice < 0 && !Interrupted) yield return null;
             WaitingChoice = false;
@@ -724,6 +771,7 @@ namespace EchoQuest.Story
         private SpatialSource Spawn(AudioClip clip, StagingEntry staging, string label, Material marker,
             bool isVoice = false, bool loop = false, double? scheduledStart = null)
         {
+            if (isVoice) label = StoryLocalization.Character(label);
             var go = new GameObject(clip.name, typeof(AudioSource), typeof(SpatialSource));
             go.transform.SetParent(transform, true);
             var src = go.GetComponent<SpatialSource>();

@@ -17,7 +17,8 @@ namespace EchoQuest.Story
     [RequireComponent(typeof(StoryPlayer))]
     public class VoiceAnswers : MonoBehaviour
     {
-        public const string ModelFolder = "Vosk/vosk-model-small-it-0.22";
+        public static string ModelFolder => ModelFolderFor(GameLanguage.English);
+        public static string ModelFolderFor(bool english) => english ? "Vosk/vosk-model-small-en-us-0.15" : "Vosk/vosk-model-small-it-0.22";
         private const int Rate = 16000;
         private const string Grammar = "[\"sì\", \"no\", \"[unk]\"]";
 
@@ -40,7 +41,7 @@ namespace EchoQuest.Story
 
         private StoryPlayer m_Player;
         // The model is loaded once per session and shared by the scenes (about 90 MB, a second to load).
-        private static IntPtr s_Model;
+        private static readonly Dictionary<string, IntPtr> s_Models = new Dictionary<string, IntPtr>();
         private static readonly object s_ModelLock = new object();
         private IntPtr m_Grammar, m_Free;
         private Thread m_Worker;
@@ -69,24 +70,33 @@ namespace EchoQuest.Story
                 return;
             }
             // Loading the model takes about a second: off the main thread.
-            m_Worker = new Thread(() => Work(path)) { IsBackground = true, Name = "Vosk" };
+            bool english = GameLanguage.English;
+            m_Worker = new Thread(() => Work(path, english)) { IsBackground = true, Name = "Vosk" };
             m_Worker.Start();
         }
 
-        private void Work(string path)
+        private void Work(string path, bool english)
         {
             string error = "";
+            IntPtr model;
             lock (s_ModelLock)
-                if (s_Model == IntPtr.Zero) s_Model = VoskNative.LoadModel(path, out error);
-            if (s_Model == IntPtr.Zero)
+            {
+                if (!s_Models.TryGetValue(path, out model))
+                {
+                    model = VoskNative.LoadModel(path, out error);
+                    if (model != IntPtr.Zero) s_Models.Add(path, model);
+                }
+            }
+            if (model == IntPtr.Zero)
             {
                 Problem = error;
+                m_Utterances.Dispose();
                 return;
             }
             try
             {
-                m_Grammar = VoskNative.NewRecognizer(s_Model, Rate, Grammar);
-                m_Free = VoskNative.NewRecognizer(s_Model, Rate, null);
+                m_Grammar = VoskNative.NewRecognizer(model, Rate, english ? "[\"yes\", \"no\", \"[unk]\"]" : Grammar);
+                m_Free = VoskNative.NewRecognizer(model, Rate, null);
                 if (m_Grammar == IntPtr.Zero || m_Free == IntPtr.Zero)
                 {
                     Problem = "speech recognizer could not start";
@@ -98,7 +108,7 @@ namespace EchoQuest.Story
                     if (m_Stopped) break;
                     string grammarText = VoskNative.Recognize(m_Grammar, item.samples);
                     string freeText = VoskNative.Recognize(m_Free, item.samples);
-                    m_Results.Enqueue((StoryInteractionRules.YesNoFromSpeech(grammarText, freeText), $"{grammarText} / {freeText}", item.window));
+                    m_Results.Enqueue((StoryInteractionRules.YesNoFromSpeech(grammarText, freeText, english), $"{grammarText} / {freeText}", item.window));
                 }
             }
             finally

@@ -53,7 +53,7 @@ namespace EchoQuest.Story
             bool memory = authored.Attack && selected == ChallengeDifficulty.Challenge && firstTry;
             if (m_AnnouncedDifficulty == selected && m_AnnouncedMemory == memory ||
                 m_AnnouncedDifficulty == null && selected == ChallengeDifficulty.Standard) yield break;
-            var clip = Resources.Load<AudioClip>("StoryDynamics/difficulty_" + (memory ? "MemoryChallenge" : selected.ToString()));
+            var clip = LocalizedResource("StoryDynamics", "difficulty_" + (memory ? "MemoryChallenge" : selected.ToString()));
             if (clip == null) { Debug.LogError("Missing difficulty instruction: " + selected); yield break; }
             var source = Spawn(clip, StagingEntry.Default, "MAESTRO BATTUTA", characterMarker, isVoice: true);
             yield return WaitForPlayback(source);

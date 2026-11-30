@@ -1,3 +1,4 @@
+using EchoQuest.Story;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,13 +13,14 @@ namespace EchoQuest.Caregiver
         public const int MaxProfiles = 4;
         public readonly string DirectoryPath;
         public readonly List<PlayerProfile> Profiles = new List<PlayerProfile>();
-        public readonly List<string> Problems = new List<string>();
+        private readonly List<Func<string>> m_Problems = new List<Func<string>>();
+        public IReadOnlyList<string> Problems => m_Problems.Select(problem => problem()).ToArray();
         private readonly HashSet<string> m_ReadOnly = new HashSet<string>();
         public ProfileStore(string directory) { DirectoryPath = directory; }
 
         public void Load()
         {
-            Profiles.Clear(); Problems.Clear(); m_ReadOnly.Clear();
+            Profiles.Clear(); m_Problems.Clear(); m_ReadOnly.Clear();
             try
             {
                 Directory.CreateDirectory(DirectoryPath);
@@ -29,7 +31,7 @@ namespace EchoQuest.Caregiver
                 foreach (string path in files) LoadProfile(path);
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-            { Problems.Add("Non riesco a leggere i profili. Controlla l'accesso alla cartella dei salvataggi."); }
+            { m_Problems.Add(() => GameLanguage.T("Non riesco a leggere i profili. Controlla l'accesso alla cartella dei salvataggi.", "I can't read profiles. Check access to the save folder.")); }
         }
 
         private void LoadProfile(string path)
@@ -40,7 +42,7 @@ namespace EchoQuest.Caregiver
             catch (FutureVersionException)
             {
                 m_ReadOnly.Add(id);
-                Problems.Add("Un profilo richiede una versione più recente di EchoQuest. Il file è stato conservato.");
+                m_Problems.Add(() => GameLanguage.T("Un profilo richiede una versione più recente di EchoQuest. Il file è stato conservato.", "A profile requires a newer version of EchoQuest. Its file has been preserved."));
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
             {
@@ -49,10 +51,10 @@ namespace EchoQuest.Caregiver
                     Profiles.Add(Read(path + ".bak", id));
                     // Preserve the damaged original and backup until the caregiver can inspect them.
                     m_ReadOnly.Add(id);
-                    Problems.Add("Un profilo è stato recuperato dalla copia di sicurezza. È consultabile, ma non può salvare nuovi progressi finché il file danneggiato non viene ripristinato.");
+                    m_Problems.Add(() => GameLanguage.T("Un profilo è stato recuperato dalla copia di sicurezza. È consultabile, ma non può salvare nuovi progressi finché il file danneggiato non viene ripristinato.", "A profile was recovered from backup. You can view it, but new progress cannot be saved until the damaged file is restored."));
                 }
                 catch (Exception backupError) when (backupError is IOException || backupError is UnauthorizedAccessException || backupError is ArgumentException || backupError is FutureVersionException)
-                { Problems.Add("Un profilo non è leggibile. I suoi file sono stati conservati; gli altri profili restano disponibili."); }
+                { m_Problems.Add(() => GameLanguage.T("Un profilo non è leggibile. I suoi file sono stati conservati; gli altri profili restano disponibili.", "A profile could not be read. Its files have been preserved. Other profiles are still available.")); }
             }
         }
 
@@ -87,9 +89,9 @@ namespace EchoQuest.Caregiver
         {
             name = (name ?? "").Trim();
             if (name.Length == 0 || name.Length > 40 || name.Any(char.IsControl))
-                throw new ArgumentException("Scrivi un nome da 1 a 40 caratteri.");
+                throw new ArgumentException(GameLanguage.T("Scrivi un nome da 1 a 40 caratteri.", "Enter a name between 1 and 40 characters."));
             if (Profiles.Count >= MaxProfiles)
-                throw new InvalidOperationException("Puoi avere al massimo quattro profili su questo dispositivo.");
+                throw new InvalidOperationException(GameLanguage.T("Puoi avere al massimo quattro profili su questo dispositivo.", "You can have up to four profiles on this device."));
             var profile = new PlayerProfile { id = Guid.NewGuid().ToString("N"), name = name };
             Save(profile);
             Profiles.Add(profile);
@@ -99,7 +101,7 @@ namespace EchoQuest.Caregiver
         {
             if (!Guid.TryParseExact(profile.id, "N", out _)) throw new ArgumentException("ID profilo non valido.");
             Validate(profile, profile.id);
-            if (!CanSave(profile)) throw new IOException("Il profilo recuperato è in sola lettura. Ripristina il salvataggio prima di giocare.");
+            if (!CanSave(profile)) throw new IOException(GameLanguage.T("Il profilo recuperato è in sola lettura. Ripristina il salvataggio prima di giocare.", "The recovered profile is read-only. Restore the save before playing."));
             Directory.CreateDirectory(DirectoryPath);
             string path = Path.Combine(DirectoryPath, profile.id + ".json");
             string temp = path + ".tmp";

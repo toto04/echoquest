@@ -8,6 +8,8 @@ The file lists one entry per recording:
     [warm] The text to say, with an optional ElevenLabs audio tag in square brackets.
     -----
 
+With --lang en (docs/english/recording-script.txt) the same names go under Audio/en/ and Resources/en/.
+
 Story lines (f01_maes_02_a) go to Audio/Voice, interaction lines (eq_...) to Audio/Interazioni, as
 16-bit mono WAV at 44.1 kHz, like the earlier recordings. Files that already exist are skipped, so the
 script can be run again after adding lines; --force records them again. Afterwards run
@@ -22,12 +24,14 @@ Usage (from the repo root; the key is read from the environment, never from the 
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import fnmatch
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -49,8 +53,19 @@ def voice_for(who: str) -> str:
     raise SystemExit(f"unknown character: {who}")
 
 
+RESOURCES = Path("unity/EchoQuestTest/Assets/EchoQuest/Resources")
+LANG = "it"
+
+
 def target(file_id: str) -> Path:
-    return AUDIO / ("Interazioni" if file_id.startswith("eq_") else "Voice") / f"{file_id}.wav"
+    """Where a recording goes. English files keep the Italian names under an en/ folder; lines the
+    game loads from Resources (StoryDynamics, VoiceAnswers) go to Resources/en/<folder>."""
+    if LANG == "it":
+        return AUDIO / ("Interazioni" if file_id.startswith("eq_") else "Voice") / f"{file_id}.wav"
+    for folder in (RESOURCES / name for name in ("StoryDynamics", "VoiceAnswers")):
+        if folder.is_dir() and (folder / f"{file_id}.wav").exists():
+            return RESOURCES / LANG / folder.name / f"{file_id}.wav"
+    return AUDIO / LANG / ("Interazioni" if file_id.startswith("eq_") else "Voice") / f"{file_id}.wav"
 
 
 def synthesize(key: str, voice: str, text: str, model: str) -> bytes:
@@ -70,8 +85,14 @@ def synthesize(key: str, voice: str, text: str, model: str) -> bytes:
 
 def to_wav(mp3: bytes, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "mp3", "-i", "-", "-ac", "1", "-ar", "44100",
-                    "-sample_fmt", "s16", str(path)], input=mp3, check=True)
+    with tempfile.NamedTemporaryFile(prefix="_tts_", suffix=".wav", dir=path.parent, delete=False) as pending:
+        temporary = Path(pending.name)
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "mp3", "-i", "-", "-ac", "1", "-ar", "44100",
+                        "-sample_fmt", "s16", str(temporary)], input=mp3, check=True)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def main() -> int:
@@ -81,7 +102,12 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="record again files that already exist")
     ap.add_argument("--model", default="eleven_v4")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--jobs", type=int, choices=range(1, 4), default=1, help="Concurrent recordings (1-3)")
+    ap.add_argument("--lang", default="it", choices=["it", "en"],
+                    help="en: record the English script into Audio/en and Resources/en, keeping the Italian files")
     args = ap.parse_args()
+    global LANG
+    LANG = args.lang
     entries = [m.groupdict() for m in ENTRY.finditer(args.script.read_text(encoding="utf-8"))]
     todo = [e for e in entries
             if (not args.only or any(fnmatch.fnmatch(e["file"], g) for g in args.only))
@@ -90,14 +116,22 @@ def main() -> int:
     print(f"{len(entries)} entries, {len(todo)} to record ({chars} characters)")
     if args.dry_run:
         for e in todo:
-            print(f"  {e['file']:40s} {e['who']:18s} {e['text'][:70]}")
+            print(f"  {e['file']:40s} {e['who']:18s} {str(target(e['file'])):70s} {e['text'][:50]}")
         return 0
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key:
         raise SystemExit("set ELEVENLABS_API_KEY")
-    for k, e in enumerate(todo, 1):
-        to_wav(synthesize(key, voice_for(e["who"]), e["text"].strip(), args.model), target(e["file"]))
-        print(f"[{k}/{len(todo)}] {target(e['file'])}", flush=True)
+    def record(entry):
+        path = target(entry["file"])
+        to_wav(synthesize(key, voice_for(entry["who"]), entry["text"].strip(), args.model), path)
+        return path
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as executor:
+        for start in range(0, len(todo), args.jobs):
+            # Bound each batch so an API failure cannot drain credits on queued work.
+            futures = [executor.submit(record, entry) for entry in todo[start:start + args.jobs]]
+            for k, future in enumerate(futures, start + 1):
+                print(f"[{k}/{len(todo)}] {future.result()}", flush=True)
     return 0
 
 

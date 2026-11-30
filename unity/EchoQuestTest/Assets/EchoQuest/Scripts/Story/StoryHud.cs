@@ -30,7 +30,7 @@ namespace EchoQuest.Story
                 if (player.listener != null)
                 {
                     var p = cam.WorldToScreenPoint(player.listener.position);
-                    GUI.Label(new Rect(p.x - 40, Screen.height - p.y + 18, 80, 20), "Tu", m_Tag);
+                    GUI.Label(new Rect(p.x - 40, Screen.height - p.y + 18, 80, 20), GameLanguage.T("Tu", "You"), m_Tag);
                 }
             }
         }

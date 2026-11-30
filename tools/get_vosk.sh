@@ -14,8 +14,6 @@ set -euo pipefail
 REPO="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 ASSETS="$REPO/unity/EchoQuestTest/Assets"
 PLUGINS="$ASSETS/Plugins/Vosk"
-MODEL_NAME="vosk-model-small-it-0.22"
-MODEL_DIR="$ASSETS/StreamingAssets/Vosk/$MODEL_NAME"
 FORCE=0
 [ "${1:-}" = "--force" ] && FORCE=1
 
@@ -44,11 +42,23 @@ wheel 0.3.42 macosx_10_6_universal2 "$PLUGINS/macOS" libvosk.dyld
 # Unity loads macOS plugins by their .dylib name.
 if [ -f "$PLUGINS/macOS/libvosk.dyld" ]; then mv -f "$PLUGINS/macOS/libvosk.dyld" "$PLUGINS/macOS/libvosk.dylib"; fi
 
-if [ "$FORCE" -eq 1 ] || [ ! -f "$MODEL_DIR/conf/model.conf" ]; then
-  curl -fsSL -o "$TMP/model.zip" "https://alphacephei.com/vosk/models/$MODEL_NAME.zip"
-  mkdir -p "$(dirname "$MODEL_DIR")"
-  rm -rf "$MODEL_DIR"
-  unzip -q "$TMP/model.zip" -d "$(dirname "$MODEL_DIR")"
-  echo "Italian model -> $MODEL_DIR"
-fi
-echo "Vosk is ready."
+# Official small models: https://alphacephei.com/vosk/models (Apache 2.0).
+for MODEL_NAME in vosk-model-small-it-0.22 vosk-model-small-en-us-0.15; do
+  MODEL_DIR="$ASSETS/StreamingAssets/Vosk/$MODEL_NAME"
+  if [ "$FORCE" -eq 1 ] || [ ! -f "$MODEL_DIR/conf/model.conf" ]; then
+    curl -fsSL -o "$TMP/model.zip" "https://alphacephei.com/vosk/models/$MODEL_NAME.zip"
+    unzip -q "$TMP/model.zip" -d "$TMP"
+    mkdir -p "$(dirname "$MODEL_DIR")"
+    if [ -d "$MODEL_DIR" ]; then
+      if [ "$FORCE" -eq 1 ]; then
+        mv "$MODEL_DIR" "$TMP/previous-$MODEL_NAME"
+      else
+        echo "Incomplete model directory already exists: $MODEL_DIR; rerun with --force to replace it." >&2
+        exit 1
+      fi
+    fi
+    mv "$TMP/$MODEL_NAME" "$MODEL_DIR"
+    echo "Speech model -> $MODEL_DIR"
+  fi
+done
+echo "Vosk is ready for Italian and English."

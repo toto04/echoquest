@@ -174,7 +174,7 @@ namespace EchoQuest.Story
             }
             if (m_Battle == null)
             {
-                Status = "La sfida ha bisogno della base: in regia manca il suono con la colonna 'base'";
+                Status = GameLanguage.T("La sfida ha bisogno della base: in regia manca il suono con la colonna 'base'", "The challenge needs its backing track: the staging base column has no sound");
                 Debug.LogError("[Story] " + Status + " (" + item.Id + ")");
                 while (!Interrupted) yield return null;
                 yield break;
@@ -322,10 +322,10 @@ namespace EchoQuest.Story
             m_InteractionReleases.Clear();
             var held = new List<double>();
             bool judgeLength = settings.Durations.Length > 0;
-            Status = settings.FreeAnswer ? "Ascolta la domanda; al TOC rispondi come vuoi" + (settings.RetryVoices.Length > 0 ? ", finendo sul medio" : "") :
-                     (!withCall ? "Nessuno la suona prima: al TOC suonala a memoria" :
-                      spokenModel ? "Ascolta le sillabe una volta, poi il ritmo suonato; al TOC ripetilo" :
-                      calls == 1 ? "Ascolta la frase una volta; al TOC ripetila" : "Ascolta la frase due volte; al TOC ripetila");
+            Status = settings.FreeAnswer ? GameLanguage.T("Ascolta la domanda; al TOC rispondi come vuoi", "Listen to the question. Answer as you like after the TOCK") + (settings.RetryVoices.Length > 0 ? GameLanguage.T(", finendo sul medio", ", ending on your middle finger") : "") :
+                     (!withCall ? GameLanguage.T("Nessuno la suona prima: al TOC suonala a memoria", "No example this time. Play from memory after the TOCK") :
+                      spokenModel ? GameLanguage.T("Ascolta le sillabe una volta, poi il ritmo suonato; al TOC ripetilo", "Listen to the syllables once, then the rhythm. Play it back after the TOCK") :
+                      calls == 1 ? GameLanguage.T("Ascolta la frase una volta; al TOC ripetila", "Listen to the phrase once. Play it back after the TOCK") : GameLanguage.T("Ascolta la frase due volte; al TOC ripetila", "Listen to the phrase twice. Play it back after the TOCK"));
             var taps = new List<(int button, double time)>();
             bool forced = false;
             while (!Interrupted)
@@ -434,7 +434,7 @@ namespace EchoQuest.Story
             // In an answer round the companion plays the answer with the child, not the question.
             ScheduleBattleClip(string.IsNullOrEmpty(settings.Reply) ? call : settings.Reply, echoBar);
             BeginInteractionCapture(false);
-            Status = "Suoniamola insieme";
+            Status = GameLanguage.T("Suoniamola insieme", "Let's play it together");
             while (!Interrupted && Now < echoBar + b.Bar)
             {
                 while (m_InteractionInput.Count > 0)

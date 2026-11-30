@@ -135,7 +135,8 @@ namespace EchoQuest.Editor
             var player = storyGo.AddComponent<StoryPlayer>();
             player.sequence = AssetDatabase.LoadAssetAtPath<TextAsset>(sequencePath);
             player.staging = AssetDatabase.LoadAssetAtPath<TextAsset>(stagingPath);
-            player.clips = FindClips();
+            player.clips = FindClips(false);
+            player.englishClips = FindClips(true);
             player.section = section;
             player.listener = listenerGo.transform;
             player.characterMarker = GetMaterial("StoryMarkerCharacter", new Color(1.00f, 0.62f, 0.20f));
@@ -156,13 +157,14 @@ namespace EchoQuest.Editor
             Debug.Log($"[Story] Built {scenePath} ({section}) with {player.clips.Length} clips");
         }
 
-        private static AudioClip[] FindClips()
+        private static AudioClip[] FindClips(bool english)
         {
             var clips = new List<AudioClip>();
             foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { AudioPath }))
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
                 if (path.Contains("/_")) continue;   // e.g. Voice/_da_dividere: recordings not split yet
+                if (path.StartsWith(AudioPath + "/en/", System.StringComparison.Ordinal) != english) continue;
                 clips.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(path));
             }
             return clips.ToArray();

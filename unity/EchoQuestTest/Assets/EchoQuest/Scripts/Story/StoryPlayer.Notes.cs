@@ -118,7 +118,7 @@ namespace EchoQuest.Story
         {
             BeginInteractionCapture(false);
             m_InteractionReleases.Clear();
-            Status = $"Tieni premuto {ButtonName(settings.ConfirmButton)} mentre il Maestro conta";
+            Status = GameLanguage.T($"Tieni premuto {ButtonName(settings.ConfirmButton)} mentre il Maestro conta", $"Hold {ButtonName(settings.ConfirmButton)} while the Maestro counts");
             double start = double.NaN;
             SpatialSource count = null;
             float countLength = 0f;

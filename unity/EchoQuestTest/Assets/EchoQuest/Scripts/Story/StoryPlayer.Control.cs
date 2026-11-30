@@ -59,10 +59,10 @@ namespace EchoQuest.Story
             "p00" => "Intro",
             "e00" => "Epilogo",
             _ when section.Length != 3 || !int.TryParse(section.Substring(1), out int n) => section,
-            _ when section[0] == 's' => "Scena " + int.Parse(section.Substring(1)),
+            _ when section[0] == 's' => GameLanguage.T("Scena ", "Scene ") + int.Parse(section.Substring(1)),
             _ when section.EndsWith("00") => "Prologo",
             _ when section.EndsWith("99") => "Epilogo",
-            _ => "Scena " + int.Parse(section.Substring(1)),
+            _ => GameLanguage.T("Scena ", "Scene ") + int.Parse(section.Substring(1)),
         };
 
         public void LogEvent(string message)

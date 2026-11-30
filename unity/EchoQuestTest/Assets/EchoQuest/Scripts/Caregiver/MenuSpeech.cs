@@ -1,3 +1,4 @@
+using EchoQuest.Story;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -27,18 +28,18 @@ namespace EchoQuest.Caregiver
 #if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
             string encodedText = Convert.ToBase64String(Encoding.UTF8.GetBytes(text));
             string command = "Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
-                "$s.Speak([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" + encodedText + "'))); $s.Dispose()";
+                "$s.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::NotSet, [System.Speech.Synthesis.VoiceAge]::NotSet, 1, [System.Globalization.CultureInfo]::GetCultureInfo('" + GameLanguage.T("it", "en") + "')); $s.Speak([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" + encodedText + "'))); $s.Dispose()";
             string file = "powershell.exe";
             string arguments = "-NoProfile -NonInteractive -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(command));
 #elif UNITY_EDITOR_OSX || (UNITY_STANDALONE_OSX && !UNITY_EDITOR)
             string file = "/usr/bin/say";
-            string arguments = "-- " + Quote(text);
+            string arguments = "-v " + GameLanguage.T("Alice", "Daniel") + " -- " + Quote(text);
 #elif UNITY_EDITOR_LINUX || (UNITY_STANDALONE_LINUX && !UNITY_EDITOR)
             string file = File.Exists("/usr/bin/espeak-ng") ? "/usr/bin/espeak-ng" : "/usr/bin/espeak";
-            if (!File.Exists(file)) { Problem = "Guida vocale non disponibile: installa espeak-ng sul computer."; return; }
-            string arguments = "-v it -s 165 -- " + Quote(text);
+            if (!File.Exists(file)) { Problem = GameLanguage.T("Guida vocale non disponibile: installa espeak-ng sul computer.", "Voice guide unavailable: install espeak-ng on this computer."); return; }
+            string arguments = "-v " + GameLanguage.T("it", "en-gb") + " -s 165 -- " + Quote(text);
 #else
-            Problem = "Guida vocale non disponibile su questa piattaforma.";
+            Problem = GameLanguage.T("Guida vocale non disponibile su questa piattaforma.", "Voice guide unavailable on this platform.");
             return;
 #endif
 #if UNITY_STANDALONE || UNITY_EDITOR
@@ -49,7 +50,7 @@ namespace EchoQuest.Caregiver
                 Problem = "";
             }
             catch (Exception e) when (e is System.ComponentModel.Win32Exception || e is InvalidOperationException)
-            { Problem = "Non riesco ad avviare la guida vocale del computer."; }
+            { Problem = GameLanguage.T("Non riesco ad avviare la guida vocale del computer.", "I can't start the computer's voice guide."); }
 #endif
         }
         private static string Quote(string text) => "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";

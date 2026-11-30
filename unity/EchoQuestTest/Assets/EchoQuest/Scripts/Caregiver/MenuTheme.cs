@@ -1,3 +1,4 @@
+using EchoQuest.Story;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -48,7 +49,7 @@ namespace EchoQuest.Caregiver
         }
 
         public static string Label(ThemeChoice choice) =>
-            choice == ThemeChoice.Light ? "Chiaro" : choice == ThemeChoice.Dark ? "Scuro" : "Sistema";
+            choice == ThemeChoice.Light ? GameLanguage.T("Chiaro", "Light") : choice == ThemeChoice.Dark ? GameLanguage.T("Scuro", "Dark") : GameLanguage.T("Sistema", "System");
 
 #if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
         // HKCU\...\Themes\Personalize\AppsUseLightTheme: 1 light, 0 dark.

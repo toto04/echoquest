@@ -46,14 +46,14 @@ namespace EchoQuest.Caregiver
             (chapter.requires ?? Array.Empty<string>()).All(Completed);
         public string State(ChapterDefinition chapter)
         {
-            if (!Available(chapter)) return "Da sbloccare";
+            if (!Available(chapter)) return GameLanguage.T("Da sbloccare", "Locked");
             var progress = Progress(chapter.id);
-            if (progress?.completed == true) return "Completato";
-            return progress == null ? "Disponibile" : "In corso";
+            if (progress?.completed == true) return GameLanguage.T("Completato", "Completed");
+            return progress == null ? GameLanguage.T("Disponibile", "Available") : GameLanguage.T("In corso", "In progress");
         }
         public ChapterProgress StartChapter(ChapterDefinition chapter, bool restart)
         {
-            if (!Available(chapter)) throw new InvalidOperationException("Capitolo ancora da sbloccare.");
+            if (!Available(chapter)) throw new InvalidOperationException(GameLanguage.T("Capitolo ancora da sbloccare.", "Chapter is still locked."));
             var progress = Progress(chapter.id);
             if (progress == null)
             {
@@ -72,7 +72,7 @@ namespace EchoQuest.Caregiver
         }
         public void Checkpoint(string chapterId, string section, NarrativeState state)
         {
-            var progress = Progress(chapterId) ?? throw new InvalidOperationException("Capitolo non avviato.");
+            var progress = Progress(chapterId) ?? throw new InvalidOperationException(GameLanguage.T("Capitolo non avviato.", "Chapter has not been started."));
             progress.section = section;
             progress.checkpoint = state.Copy();
             var entry = progress.Entry(section);
@@ -92,7 +92,7 @@ namespace EchoQuest.Caregiver
         }
         public void FinishSection(ChapterDefinition chapter, string section, NarrativeState state = null)
         {
-            var progress = Progress(chapter.id) ?? throw new InvalidOperationException("Capitolo non avviato.");
+            var progress = Progress(chapter.id) ?? throw new InvalidOperationException(GameLanguage.T("Capitolo non avviato.", "Chapter has not been started."));
             if (!chapter.HasSection(section)) throw new ArgumentException("Scena inesistente.");
             if (!progress.completedSections.Contains(section)) progress.completedSections.Add(section);
             int next = Array.FindIndex(chapter.sections, s => s.id == section) + 1;
@@ -133,7 +133,7 @@ namespace EchoQuest.Caregiver
         }
         public void Complete(string chapterId, NarrativeState state)
         {
-            var progress = Progress(chapterId) ?? throw new InvalidOperationException("Capitolo non avviato.");
+            var progress = Progress(chapterId) ?? throw new InvalidOperationException(GameLanguage.T("Capitolo non avviato.", "Chapter has not been started."));
             if (!progress.replay) storyState = state.Copy();
             progress.completed = true;
             // A finished replay offers a new replay, rather than resuming its epilogue.

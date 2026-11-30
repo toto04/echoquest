@@ -196,7 +196,7 @@ namespace EchoQuest.Story
             {
                 if (Interrupted) yield break;
                 CurrentClip = clip.name;
-                Status = "Consegna o risposta del Maestro";
+                Status = GameLanguage.T("Consegna o risposta del Maestro", "Instructions or the Maestro's answer");
                 var source = Spawn(clip, staging, item.Character, MarkerFor(item), isVoice: true);
                 yield return WaitForPlayback(source);
             }
@@ -209,7 +209,7 @@ namespace EchoQuest.Story
             InteractionClip(id, out var clip);
             var item = new StoryItem { Id = id, Kind = StoryItemKind.Sound };
             CurrentClip = clip.name;
-            Status = "Ascolta l'esempio";
+            Status = GameLanguage.T("Ascolta l'esempio", "Listen to the example");
             var source = Spawn(clip, StagingFor(item), id, soundMarker);
             yield return WaitForPlayback(source);
             if (pauseAfter) yield return Wait(pauseAfterSound);
@@ -250,7 +250,7 @@ namespace EchoQuest.Story
         {
             if (MissingInteractionAsset(settings) is { } missing)
             {
-                Status = $"Mancano gli audio dell'interazione {item.Id}: {missing}";
+                Status = GameLanguage.T($"Mancano gli audio dell'interazione {item.Id}: {missing}", $"Missing interaction recordings for {item.Id}: {missing}");
                 Debug.LogError("[Story] " + Status);
                 while (!Interrupted) yield return null;
                 yield break;
@@ -267,7 +267,7 @@ namespace EchoQuest.Story
             }
             if (settings.Mode == InteractionMode.Decision && StagingFor(item).Choices.Count < 2)
             {
-                Status = "Mancano i rami della scelta per " + item.Id;
+                Status = GameLanguage.T("Mancano i rami della scelta per ", "Missing choice branches for ") + item.Id;
                 Debug.LogError("[Story] " + Status);
                 while (!Interrupted) yield return null;
                 yield break;
@@ -408,7 +408,7 @@ namespace EchoQuest.Story
                 var source = Spawn(piece, StagingFor(new StoryItem { Id = settings.Examples[0], Kind = StoryItemKind.Sound }),
                     settings.Examples[0], soundMarker, scheduledStart: start);
                 BeginInteractionCapture(false);
-                Status = "Suona quando vuoi: ogni nota sta bene con la musica";
+                Status = GameLanguage.T("Suona quando vuoi: ogni nota sta bene con la musica", "Play whenever you like. Every note fits the music");
                 CurrentClip = piece.name;
                 int notes = 0;
                 double firstTap = 0, lastTap = 0;
@@ -480,7 +480,7 @@ namespace EchoQuest.Story
             BeginInteractionCapture(true);
             WaitingRetryChoice = true;
             m_ListenYesNo = true;
-            Status = "Ti va di riprovare? S/Y: sì · N: continuiamo la storia";
+            Status = GameLanguage.T("Ti va di riprovare? S/Y: sì · N: continuiamo la storia", "Would you like to try again? S/Y: yes · N: continue the story");
             try
             {
                 while (!Interrupted)
@@ -514,7 +514,7 @@ namespace EchoQuest.Story
             var taps = new List<double>();
             bool declined = false;
             int declineIndex = 0;
-            Status = "Aspetto la tua risposta";
+            Status = GameLanguage.T("Aspetto la tua risposta", "Waiting for your answer");
             double lastActivity = Now;
             while (!Interrupted)
             {
@@ -571,7 +571,7 @@ namespace EchoQuest.Story
                             if (Interrupted) yield break;
                             BeginInteractionCapture(true, settings.ConfirmButton);
                             m_ListenYesNo = true;
-                            Status = "Aspetto la tua risposta: S/Y sì · N no";
+                            Status = GameLanguage.T("Aspetto la tua risposta: S/Y sì · N no", "Waiting for your answer: S/Y yes · N no");
                         }
                         continue;
                     }
@@ -624,7 +624,7 @@ namespace EchoQuest.Story
             BeginInteractionCapture(false);
             m_InteractionReleases.Clear();
             int strikeButton = 0;
-            Status = help ? "Batti il tempo: il Maestro conta con te" : "Batti il tempo insieme alla musica";
+            Status = help ? GameLanguage.T("Batti il tempo: il Maestro conta con te", "Keep the beat. The Maestro counts with you") : GameLanguage.T("Batti il tempo insieme alla musica", "Keep the beat with the music");
             CurrentClip = piece.name;
             var presses = new List<double>();
             bool forced = false;
@@ -699,7 +699,7 @@ namespace EchoQuest.Story
         private IEnumerator CaptureCount(InteractionSettings settings)
         {
             BeginInteractionCapture(false);
-            Status = $"Premi tante volte quanti sono i rintocchi";
+            Status = GameLanguage.T("Premi tante volte quanti sono i rintocchi", "Press once for each bell ring");
             int presses = 0;
             double last = 0;
             while (!Interrupted)
@@ -742,7 +742,7 @@ namespace EchoQuest.Story
             var source = Spawn(clip, StagingFor(sound), sound.Id, soundMarker, scheduledStart: start);
             source.Source.bypassReverbZones = true;
             BeginInteractionCapture(false);
-            Status = "Premi nel momento della terza nota";
+            Status = GameLanguage.T("Premi nel momento della terza nota", "Press when the third note would sound");
             CurrentClip = clip.name;
             double deadline = start + clip.length + MissingNoteResponseSeconds;
             while (!Interrupted)
@@ -765,13 +765,13 @@ namespace EchoQuest.Story
                 }
                 if (m_InteractionPassed) break;
                 if (Now >= deadline) break;
-                if (Now >= start + clip.length) Status = "Ora premi 1 nel silenzio";
+                if (Now >= start + clip.length) Status = GameLanguage.T("Ora premi 1 nel silenzio", "Now press 1 in the silence");
                 yield return null;
             }
             // A complete listening window counts as a try even if no button was pressed.
             if (!Interrupted) m_InteractionAttempted = true;
             EndInteractionCapture();
-            if (!Interrupted) Status = m_InteractionPassed ? "Nota riconosciuta" : "Ascolta la fine dell’esempio";
+            if (!Interrupted) Status = m_InteractionPassed ? GameLanguage.T("Nota riconosciuta", "Note recognised") : GameLanguage.T("Ascolta la fine dell’esempio", "Listen until the example ends");
             while (!Interrupted && Now < start + clip.length + pauseAfterSound) yield return null;
         }
     }

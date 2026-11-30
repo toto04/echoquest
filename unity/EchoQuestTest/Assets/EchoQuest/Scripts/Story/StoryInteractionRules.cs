@@ -446,7 +446,7 @@ namespace EchoQuest.Story
         /// only knows "sì" and "no" and once by a free one. It counts only when they agree, so anything else ("boh",
         /// "forse", the Maestro's own voice) is ignored: the grammar alone would force every sound into sì or no.
         /// The free recognizer often hears a short "sì" as "s" or "se". Returns Yes, No, or 0 (no answer).</summary>
-        public static int YesNoFromSpeech(string grammarText, string freeText)
+        public static int YesNoFromSpeech(string grammarText, string freeText, bool english = false)
         {
             var heard = (grammarText ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             var free = (freeText ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -457,6 +457,12 @@ namespace EchoQuest.Story
                 return true;
             }
             var head = free;
+            if (english)
+            {
+                if (AllOf(heard, "yes") && AllOf(head, "yes")) return Yes;
+                if (AllOf(heard, "no") && AllOf(head, "no")) return No;
+                return 0;
+            }
             if (AllOf(heard, "sì", "si") && AllOf(head, "sì", "si", "s", "se")) return Yes;
             if (AllOf(heard, "no") && AllOf(head, "no")) return No;
             return 0;

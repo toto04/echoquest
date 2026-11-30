@@ -31,7 +31,7 @@ namespace EchoQuest.Caregiver
 
         public static void Launch(ProfileStore store, PlayerProfile profile, ChapterDefinition chapter, bool restart)
         {
-            if (!store.CanSave(profile)) throw new IOException("Questo profilo è in sola lettura: ripristina prima il salvataggio.");
+            if (!store.CanSave(profile)) throw new IOException(GameLanguage.T("Questo profilo è in sola lettura: ripristina prima il salvataggio.", "This profile is read-only. Restore the save first."));
             var progress = profile.StartChapter(chapter, restart);
             Store = store; Profile = profile; Chapter = chapter; Player = null;
             Transition.Clear();
@@ -120,7 +120,7 @@ namespace EchoQuest.Caregiver
             try { Store.Save(Profile); SaveProblem = ""; return true; }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
             {
-                SaveProblem = "Non riesco a salvare i progressi. La sessione resta in memoria. Controlla l'accesso alla cartella e riprova prima di chiudere.";
+                SaveProblem = GameLanguage.T("Non riesco a salvare i progressi. La sessione resta in memoria. Controlla l'accesso alla cartella e riprova prima di chiudere.", "I can't save progress. The session remains in memory. Check folder access and try again before closing.");
                 CaregiverApp.Instance?.Notify(SaveProblem);
                 return false;
             }

@@ -272,3 +272,14 @@ unlocked bonuses, challenge difficulty and wind motion survive restarts and stay
 separate per child. Development jumps work on a copy. Difficulty and wind motion
 are profile settings. The checkpoint catalog includes the two new branch scenes.
 See [caregiver and progress](caregiver-e-progressi.md).
+
+### English localisation (2026-12-01)
+
+Italian/English selection is available before profile selection, in settings
+and in development controls. Includes all five chapters, branches, difficulty
+prompts, no-breath variants, English narrative text and system menu speech.
+The English cast uses Maestro Baton, Puff and Lithos. Separate Vosk models
+recognise Italian sì/no and English yes/no; changing language invalidates old
+answers and restarts the scene while preserving a menu pause.
+English recording and beat-alignment pipelines retain the Italian assets.
+See [recordings, checks and listening limits](english/README.md).

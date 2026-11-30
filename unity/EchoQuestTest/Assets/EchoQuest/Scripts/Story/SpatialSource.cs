@@ -101,7 +101,7 @@ namespace EchoQuest.Story
                 {
                     var dot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                     Destroy(dot.GetComponent<Collider>());
-                    dot.name = "Segnaposto";
+                    dot.name = GameLanguage.T("Segnaposto", "Placeholder");
                     dot.transform.SetParent(transform, false);
                     dot.transform.localScale = Vector3.one * 0.8f;
                     dot.GetComponent<Renderer>().sharedMaterial = marker;

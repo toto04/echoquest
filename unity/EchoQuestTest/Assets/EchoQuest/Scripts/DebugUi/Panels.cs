@@ -65,18 +65,22 @@ namespace EchoQuest.DebugUi
             GUILayout.EndHorizontal();
             p.continueToNextSection = Ui.Toggle("Play on into the next scene (off = this scene only)", p.continueToNextSection);
 
-            StoryPlayer.VoiceAnswers = Ui.Toggle("Risposte a voce (Sì/No)", StoryPlayer.VoiceAnswers);
+            GUILayout.BeginHorizontal();
+            if (Ui.Button("Italiano", !GameLanguage.English)) GameLanguage.Current = Language.Italian;
+            if (Ui.Button("English", GameLanguage.English)) GameLanguage.Current = Language.English;
+            GUILayout.EndHorizontal();
+            StoryPlayer.VoiceAnswers = Ui.Toggle(GameLanguage.T("Risposte a voce (Sì/No)", "Spoken answers (Yes/No)"), StoryPlayer.VoiceAnswers);
             var speech = p.GetComponent<VoiceAnswers>();
-            if (speech != null) Ui.Text(speech.Problem.Length > 0 ? speech.Problem : speech.Listening ? "Microfono in ascolto" : "Microfono in attesa");
+            if (speech != null) Ui.Text(speech.Problem.Length > 0 ? speech.Problem : speech.Listening ? GameLanguage.T("Microfono in ascolto", "Microphone listening") : GameLanguage.T("Microfono in attesa", "Microphone waiting"));
 
             GUILayout.BeginHorizontal();
             foreach (ChallengeDifficulty level in System.Enum.GetValues(typeof(ChallengeDifficulty)))
-                if (Ui.Button(level == ChallengeDifficulty.Guided ? "Guidata" : level == ChallengeDifficulty.Standard ? "Standard" : "Sfida", p.Dynamics.difficulty == level)) p.SetDifficulty(level);
+                if (Ui.Button(level == ChallengeDifficulty.Guided ? GameLanguage.T("Guidata", "Guided") : level == ChallengeDifficulty.Standard ? "Standard" : GameLanguage.T("Sfida", "Challenge"), p.Dynamics.difficulty == level)) p.SetDifficulty(level);
             GUILayout.EndHorizontal();
-            Ui.Text("Difficoltà effettiva: " + p.EffectiveDifficulty + (p.DifficultySupported ? "" : " (esercizio originale)"));
-            bool wind = Ui.Toggle("Movimento del vento", p.Dynamics.windMotion);
+            Ui.Text(GameLanguage.T("Difficoltà effettiva: ", "Effective difficulty: ") + p.EffectiveDifficulty + (p.DifficultySupported ? "" : GameLanguage.T(" (esercizio originale)", " (original exercise)")));
+            bool wind = Ui.Toggle(GameLanguage.T("Movimento del vento", "Wind movement"), p.Dynamics.windMotion);
             if (wind != p.Dynamics.windMotion) p.SetWindMotion(wind);
-            if (!p.HasSpatializer) Ui.Text("Ascolto stereo: resa binaurale non configurata.");
+            if (!p.HasSpatializer) Ui.Text(GameLanguage.T("Ascolto stereo: resa binaurale non configurata.", "Stereo audio: binaural spatialisation is not configured."));
 
             // Development only: audio pitch and every wait scale together (StoryPlayer.Clock.cs).
             GUILayout.BeginHorizontal();

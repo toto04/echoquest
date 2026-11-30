@@ -1,3 +1,4 @@
+using EchoQuest.Story;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,13 +8,17 @@ namespace EchoQuest.Caregiver
 {
     [Serializable] public sealed class StoryDefinition
     {
-        public string id, title, description;
+        public string id, title, description, englishTitle, englishDescription;
+        public string Title => GameLanguage.T(title, englishTitle);
+        public string Description => GameLanguage.T(description, englishDescription);
         public ChapterDefinition[] chapters;
     }
 
     [Serializable] public sealed class ChapterDefinition
     {
-        public string id, title, description, folder, sequence, staging;
+        public string id, title, description, folder, sequence, staging, englishTitle, englishDescription;
+        public string Title => GameLanguage.T(title, englishTitle);
+        public string Description => GameLanguage.T(description, englishDescription);
         public string[] requires;
         public SectionDefinition[] sections;
         public string ScenePath(string section = null)
@@ -24,7 +29,11 @@ namespace EchoQuest.Caregiver
         public bool HasSection(string section) => sections.Any(s => s.id == section);
     }
 
-    [Serializable] public sealed class SectionDefinition { public string id, scene, title; }
+    [Serializable] public sealed class SectionDefinition
+    {
+        public string id, scene, title, englishTitle;
+        public string Title => GameLanguage.T(title, englishTitle);
+    }
 
     public static class StoryCatalog
     {

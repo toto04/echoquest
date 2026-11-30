@@ -24,16 +24,16 @@ namespace EchoQuest.Caregiver
         {
             if ((!Enabled && !force) || string.IsNullOrWhiteSpace(text)) return;
             Stop();
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+#if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
             string encodedText = Convert.ToBase64String(Encoding.UTF8.GetBytes(text));
             string command = "Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
                 "$s.Speak([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" + encodedText + "'))); $s.Dispose()";
             string file = "powershell.exe";
             string arguments = "-NoProfile -NonInteractive -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(command));
-#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+#elif UNITY_EDITOR_OSX || (UNITY_STANDALONE_OSX && !UNITY_EDITOR)
             string file = "/usr/bin/say";
             string arguments = "-- " + Quote(text);
-#elif UNITY_STANDALONE_LINUX || UNITY_EDITOR_LINUX
+#elif UNITY_EDITOR_LINUX || (UNITY_STANDALONE_LINUX && !UNITY_EDITOR)
             string file = File.Exists("/usr/bin/espeak-ng") ? "/usr/bin/espeak-ng" : "/usr/bin/espeak";
             if (!File.Exists(file)) { Problem = "Guida vocale non disponibile: installa espeak-ng sul computer."; return; }
             string arguments = "-v it -s 165 -- " + Quote(text);

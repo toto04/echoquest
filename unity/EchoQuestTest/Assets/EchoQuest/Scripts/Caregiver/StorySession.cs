@@ -16,12 +16,14 @@ namespace EchoQuest.Caregiver
         public static string SaveProblem { get; private set; } = "";
         public static bool Active => Profile != null && Chapter != null;
         private static string s_ExpectedScene;
+        public static SceneTransition Transition { get; } = new SceneTransition();
+        public static bool Owns(StoryPlayer player) => Active && Player == player;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Reset()
         {
             Store = null; Profile = null; Chapter = null; Player = null;
-            s_ExpectedScene = null; SaveProblem = "";
+            s_ExpectedScene = null; SaveProblem = ""; Transition.Clear();
         }
 
         public static void Launch(ProfileStore store, PlayerProfile profile, ChapterDefinition chapter, bool restart)
@@ -29,6 +31,7 @@ namespace EchoQuest.Caregiver
             if (!store.CanSave(profile)) throw new IOException("Questo profilo è in sola lettura: ripristina prima il salvataggio.");
             var progress = profile.StartChapter(chapter, restart);
             Store = store; Profile = profile; Chapter = chapter; Player = null;
+            Transition.Clear();
             Apply(progress.checkpoint);
             StoryPlayer.PlayedChapters.Clear();
             foreach (var c in StoryCatalog.Chapters.Where(c => profile.Completed(c.id)))
@@ -72,6 +75,35 @@ namespace EchoQuest.Caregiver
             if (!Active || Player != player) return;
             Profile.Checkpoint(Chapter.id, player.section, Capture());
             Save();
+        }
+        public static void EndSection(StoryPlayer player)
+        {
+            if (!Owns(player)) return;
+            Profile.FinishSection(Chapter, player.section, Capture());
+            if (player.section == Chapter.sections[Chapter.sections.Length - 1].id)
+                Profile.Complete(Chapter.id, Capture());
+            Save();
+            Transition.Begin(Profile.autoAdvance);
+        }
+        public static bool GoToSection(string section)
+        {
+            if (!Active || Player == null || !Profile.CanVisit(Chapter, section)) return false;
+            var progress = Profile.Progress(Chapter.id);
+            if (progress.completed) progress.replay = true;
+            var entry = progress.Entry(section);
+            var state = entry?.state.Copy() ?? Profile.storyState.Copy();
+            if (entry == null) state.nextScene = state.nextFrom = "";
+            Transition.Clear();
+            Apply(state);
+            Player.PlayManagedSection(section);
+            return true;
+        }
+        public static bool NextSection()
+        {
+            if (!Active || Player == null) return false;
+            if (Transition.AtEnd) return Transition.Request();
+            int current = Array.FindIndex(Chapter.sections, s => s.id == Player.section);
+            return current >= 0 && current + 1 < Chapter.sections.Length && GoToSection(Chapter.sections[current + 1].id);
         }
         public static bool Save()
         {

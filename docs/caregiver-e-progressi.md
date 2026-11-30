@@ -61,7 +61,8 @@ Situazione precedente all'implementazione (contesto del piano):
 ## Granularità e ripresa
 
 1. **Granularità confermata:** i capitoli selezionabili corrispondono agli strumenti;
-   le scene interne sono punti di ripresa, non attività selezionabili dal menu.
+   le scene interne sono punti di ripresa, selezionabili anche durante l’ascolto dopo
+   la richiesta successiva descritta sotto.
 2. **Comportamento implementato:** ripresa dall'inizio della scena, con stato narrativo
    salvato al suo ingresso. Le scelte della replica non sovrascrivono il percorso principale.
 
@@ -193,32 +194,34 @@ computer), F3 rilegge sempre la schermata; all'apertura un solo avviso dice di p
 
 ### Durante il gioco
 
-Con "Inizia", "Riprendi" o "Continua" la scena di sviluppo non si vede: resta una schermata
-viola "In ascolto" con capitolo e sezione attuale. Non ha controlli e non parla; tastiera
-e controller vanno al gioco, Esc apre il menu in pausa. I comandi di debug (salti) escono
-dalla sessione gestita e mostrano di nuovo la scena.
+Con "Inizia", "Riprendi" o "Continua" resta la schermata viola «In ascolto», con capitolo,
+sezione attuale e navigazione delle scene. La frase esplicativa sulle cuffie è stata rimossa.
+Il controller continua a servire il gioco; Tab e Invio raggiungono card e controlli, Esc apre
+il menu in pausa. Spazio e frecce della tastiera non rispondono anche al gioco quando il
+focus è su un controllo della navigazione. I salti di debug restano separati dai progressi.
 
-### Proposta successiva: scene selezionabili durante l'ascolto
+### Scene selezionabili durante l'ascolto
 
 Richiesta del 30 novembre: aggiungere nella schermata viola una sequenza compatta di
-card in alto a destra, frecce precedente/successiva e passaggio automatico dopo cinque
-secondi dalla fine della scena. **Proposta da discutere; non ancora implementata.**
-Questa estende la schermata «In ascolto», oggi priva di controlli.
+card in alto a destra e passaggio automatico dopo cinque secondi dalla fine della scena.
+Le frecce sono state rimosse su richiesta: la navigazione usa direttamente le card. **Implementato nel branch caregiver.**
 
-Comportamento consigliato:
+Comportamento:
 
-- Ogni card contiene numero, titolo e stato testuale. Intro ed epilogo hanno i propri
-  nomi; le scene interne sono numerate. La selezione attuale è evidente anche senza colore.
+- Le card compatte mostrano Intro, numeri ed Epilogo, senza ripetere «Scena» o il
+  titolo «Le scene». Conservano lo stato testuale e i nomi completi per lo screen reader.
+  Card e timer stanno nella stessa schermata. La selezione attuale è evidente anche senza colore.
 - Nel primo percorso sono selezionabili la scena attuale e quelle già raggiunte;
-  le future indicano il prerequisito. Un capitolo completato permette di rigiocare
-  qualsiasi sua scena. Indietro riparte dall'inizio della scena precedente.
-- La freccia successiva si abilita quando la scena termina naturalmente, comprese le
+  le future restano bloccate. Un capitolo completato permette di rigiocare
+  qualsiasi sua scena. Selezionare una card riparte dall’inizio della scena.
+- La card successiva si abilita quando la scena termina naturalmente, comprese le
   interazioni. Per una scena rigiocata è possibile andare anche a una scena successiva
   già raggiunta. Selezionare una card non assegna completamenti.
-- Alla fine della scena appare «Scena completata · Prossima scena tra 5 secondi», con
-  «Vai alla prossima» e «Resta qui». Il conto alla rovescia riguarda il passaggio alla
+- Alla fine della scena appare «Prossima scena tra 5 secondi», con
+  «Resta qui»; la card successiva è selezionabile. Alla fine dell’Epilogo è disponibile
+  «Termina capitolo». Il conto alla rovescia riguarda il passaggio alla
   scena successiva, non il tempo a disposizione per rispondere agli esercizi.
-- «Resta qui» cancella l'automatismo; avanti resta disponibile. Pausa, apertura del menu,
+- «Resta qui» cancella l’automatismo; la card successiva resta disponibile. Pausa, apertura del menu,
   cambio scena, perdita del focus dell'app o interazione con i controlli fermano il
   conto alla rovescia. Le impostazioni del profilo permettono di disattivare l'automatismo.
 - Tastiera e screen reader accedono a titoli, stati e azioni. Un solo annuncio di fine
@@ -227,17 +230,21 @@ Comportamento consigliato:
 - Nell'ultima scena del capitolo non si inventa una destinazione: si conserva la
   progressione narrativa e il ritorno al menu già previsti.
 
-Prima dell'implementazione: confermare la proposta di accesso alle scene già raggiunte
-e il comportamento dell'automatismo quando si usano i controlli.
+Le scene raggiunte/completate e gli stati al loro ingresso sono salvati separatamente.
+Le azioni usano la sessione del profilo, senza chiamare `SetSection`/`JumpTo` del debug.
+Il formato è ora alla versione 2: il caricamento ricostruisce i progressi dei profili
+versione 1 dal checkpoint e dai capitoli completati. Al primo salvataggio viene conservato
+anche il file originale con suffisso `.json.v1`, indipendente dalla copia `.bak` rotante.
+L'opzione del passaggio automatico è per profilo e si trova sia nella schermata di ascolto
+sia nelle Impostazioni. Durante l’ascolto è un pulsante con icona, stato attivo/disattivo,
+tooltip ed etichetta accessibile; il cambio non ricrea la pagina e non mostra un avviso di
+salvataggio riuscito. La fine dell'epilogo assegna il completamento del capitolo prima
+di attendere la scelta o il timer di conclusione.
 
-Integrazione prevista: registrare separatamente scene raggiunte/completate e stato al
-loro ingresso; il checkpoint corrente da solo non rappresenta tutti i progressi.
-Le nuove azioni appartengono alla sessione del profilo e non devono chiamare i salti
-di debug (`SetSection`/`JumpTo`), che oggi la scollegano dai salvataggi. Per i profili
-esistenti usare il checkpoint per ricostruire le scene precedenti e il completamento
-del capitolo per quelle di un capitolo concluso, conservando i file originali nella migrazione.
-
-Verifiche previste: blocco delle scene future; fine naturale e sblocco; avanti manuale
+Controlli in `tools/scene_navigation_checks.cs`:
+21 casi su timer, progressione e migrazione e 22 in Play mode sulla navigazione,
+compresi ingombri dei controlli, testo grande e pulsante a icona.
+Coprono: blocco delle scene future; fine naturale e sblocco; selezione manuale
 senza doppio passaggio al termine del timer; cancellazione del timer; pausa e focus;
 riavvio e ripresa; replica senza perdita di sblocchi; navigazione accessibile senza
 interferenze con gli input degli esercizi; percorso dev invariato.

@@ -58,16 +58,23 @@ namespace EchoQuest.Caregiver
         private static PlayerProfile Read(string path, string id)
         {
             var p = JsonUtility.FromJson<PlayerProfile>(File.ReadAllText(path));
-            if (p != null && p.version > 1) throw new FutureVersionException();
+            if (p != null && p.version > 2) throw new FutureVersionException();
+            Validate(p, id);
+            p.Upgrade();
             Validate(p, id);
             return p;
         }
         private static void Validate(PlayerProfile p, string id)
         {
-            if (p == null || p.version != 1 || p.id != id || string.IsNullOrWhiteSpace(p.name) ||
+            if (p == null || (p.version != 1 && p.version != 2) || p.id != id || string.IsNullOrWhiteSpace(p.name) ||
                 p.chapters == null || p.storyState == null || p.chapters.Any(c => c == null || string.IsNullOrEmpty(c.chapterId) || c.checkpoint == null) ||
                 p.chapters.Select(c => c.chapterId).Distinct().Count() != p.chapters.Count)
                 throw new ArgumentException("Salvataggio non valido.");
+            if (p.version == 2 && p.chapters.Any(c => c.completedSections == null || c.entries == null ||
+                c.entries.Any(e => e == null || string.IsNullOrEmpty(e.section) || e.state == null) ||
+                c.entries.Select(e => e.section).Distinct().Count() != c.entries.Count ||
+                c.completedSections.Distinct().Count() != c.completedSections.Count))
+                throw new ArgumentException("Progressi delle scene non validi.");
         }
         public bool CanSave(PlayerProfile p) => !m_ReadOnly.Contains(p.id);
         public PlayerProfile Create(string name)
@@ -96,7 +103,12 @@ namespace EchoQuest.Caregiver
                 stream.Flush(true);
             }
             Read(temp, profile.id);
-            if (File.Exists(path)) File.Replace(temp, path, path + ".bak");
+            if (File.Exists(path))
+            {
+                var previous = JsonUtility.FromJson<PlayerProfile>(File.ReadAllText(path));
+                if (previous.version == 1 && !File.Exists(path + ".v1")) File.Copy(path, path + ".v1");
+                File.Replace(temp, path, path + ".bak");
+            }
             else File.Move(temp, path);
         }
         private sealed class FutureVersionException : Exception { }

@@ -207,7 +207,11 @@ namespace EchoQuest.Story
         };
 
 
-        public void Restart() => Begin(null, "A");
+        public void Restart()
+        {
+            if (m_Run != null && StorySession.Owns(this)) StorySession.GoToSection(section);
+            else Begin(null, "A");
+        }
 
         private void Begin(string fromId, string branch)
         {
@@ -230,8 +234,16 @@ namespace EchoQuest.Story
             m_Run = StartCoroutine(RunSection());
         }
 
+        internal void PlayManagedSection(string target)
+        {
+            section = target;
+            startFrom = "";
+            Begin(null, "A");
+        }
+
         public void TogglePause()
         {
+            if (StorySession.Owns(this)) StorySession.Transition.Cancel();
             Paused = !Paused;
             AudioListener.pause = Paused;
             RebaseInteractionClock();
@@ -246,7 +258,7 @@ namespace EchoQuest.Story
             var kb = Keyboard.current;
             if (kb != null)
             {
-                if (kb.spaceKey.wasPressedThisFrame)
+                if (kb.spaceKey.wasPressedThisFrame && !CaregiverApp.PlayingControlFocused)
                 {
                     if (WaitingChoice) m_Choice = 0;
                     else TogglePause();
@@ -259,7 +271,7 @@ namespace EchoQuest.Story
                 if (kb.digit3Key.wasPressedThisFrame) m_Choice = 2;
                 if (kb.digit4Key.wasPressedThisFrame) m_Choice = 3;
 
-                if (listener != null)
+                if (listener != null && !CaregiverApp.PlayingControlFocused)
                 {
                     float turn = (kb.rightArrowKey.isPressed ? 1f : 0f) - (kb.leftArrowKey.isPressed ? 1f : 0f);
                     listener.Rotate(0f, turn * headTurnDegreesPerSecond * Time.unscaledDeltaTime, 0f);
@@ -311,6 +323,20 @@ namespace EchoQuest.Story
                 {
                     // The chapter goes on in the same scene: the next section starts after a normal
                     // pause, while the last sound of this one may still be ringing.
+                    if (StorySession.Owns(this))
+                    {
+                        // Finish narration and interaction feedback before enabling navigation.
+                        while (Paused || VoicePlaying) yield return null;
+                        EndBedsUntil(null);
+                        StopBattle();
+                        Current = null;
+                        CurrentClip = "";
+                        Status = "Scena completata";
+                        StorySession.EndSection(this);
+                        while (StorySession.Owns(this) && !StorySession.Transition.Requested) yield return null;
+                        if (!StorySession.Owns(this)) yield break;
+                        StorySession.Transition.Clear();
+                    }
                     string next = continueToNextSection ? NextSection(section) : null;
                     if (next == null) break;
                     section = next;

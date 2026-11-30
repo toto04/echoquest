@@ -86,7 +86,7 @@ namespace EchoQuest.Story
                 Read(keyboard.yKey, StoryInteractionRules.Yes);
                 Read(keyboard.sKey, StoryInteractionRules.Yes);
                 Read(keyboard.nKey, StoryInteractionRules.No);
-                if (WaitingChoice) Read(keyboard.spaceKey, m_InteractionConfirmButton);
+                if (WaitingChoice && !EchoQuest.Caregiver.CaregiverApp.PlayingControlFocused) Read(keyboard.spaceKey, m_InteractionConfirmButton);
             }
             else if (device is EchoQuest.Input.EchoQuestController)
             {

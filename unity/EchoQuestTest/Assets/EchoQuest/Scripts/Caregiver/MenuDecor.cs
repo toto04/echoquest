@@ -49,6 +49,51 @@ namespace EchoQuest.Caregiver
             return element;
         }
 
+        public sealed class AutomaticIcon : VisualElement
+        {
+            private bool m_Active;
+            public AutomaticIcon()
+            {
+                pickingMode = PickingMode.Ignore;
+                AddToClassList("automatic-icon");
+                generateVisualContent += Draw;
+            }
+            public void SetActive(bool active) { m_Active = active; MarkDirtyRepaint(); }
+            private void Draw(MeshGenerationContext context)
+            {
+                var p = context.painter2D;
+                p.strokeColor = resolvedStyle.color;
+                p.fillColor = resolvedStyle.color;
+                p.lineWidth = 1.8f;
+                p.lineCap = LineCap.Round;
+                p.BeginPath();
+                p.MoveTo(new Vector2(5, 9));
+                p.BezierCurveTo(new Vector2(7, 2), new Vector2(20, 2), new Vector2(22, 9));
+                p.LineTo(new Vector2(22, 5));
+                p.MoveTo(new Vector2(22, 9));
+                p.LineTo(new Vector2(18, 9));
+                p.MoveTo(new Vector2(23, 19));
+                p.BezierCurveTo(new Vector2(21, 26), new Vector2(8, 26), new Vector2(6, 19));
+                p.LineTo(new Vector2(6, 23));
+                p.MoveTo(new Vector2(6, 19));
+                p.LineTo(new Vector2(10, 19));
+                p.Stroke();
+                p.BeginPath();
+                p.MoveTo(new Vector2(12, 10));
+                p.LineTo(new Vector2(18, 14));
+                p.LineTo(new Vector2(12, 18));
+                p.ClosePath();
+                p.Fill();
+                if (!m_Active)
+                {
+                    p.BeginPath();
+                    p.MoveTo(new Vector2(3, 25));
+                    p.LineTo(new Vector2(25, 3));
+                    p.Stroke();
+                }
+            }
+        }
+
         // Layered paper-like ribbons along the bottom edge, after the EchoQuest artwork.
         public sealed class Waves : VisualElement
         {

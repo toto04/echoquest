@@ -17,6 +17,8 @@ namespace EchoQuest.Caregiver
     {
         public static CaregiverApp Instance { get; private set; }
         public static bool IsOpen => Instance != null && Instance.m_Open;
+        public static bool PlayingControlFocused => Instance != null && Instance.Page == "playing" &&
+            Instance.Root?.focusController?.focusedElement is Button;
         // True while the purple screen hides the scene: the menu, or the "now playing" screen.
         public static bool CoversScene => Instance != null && (Instance.m_Open || Instance.Page == "playing");
         public ProfileStore Store { get; private set; }
@@ -34,6 +36,11 @@ namespace EchoQuest.Caregiver
         private bool LargeText => m_Profile?.largeText == true;
         private Label m_Error, m_DeviceLabel, m_KeyboardHelp, m_SectionLabel;
         private ChapterDefinition m_PlayingChapter;
+        private readonly List<Button> m_SceneCards = new List<Button>();
+        private Button m_Conclude, m_StayHere, m_Automatic;
+        private MenuDecor.AutomaticIcon m_AutomaticIcon;
+        private Label m_TransitionLabel;
+        private string m_LastBoundary = "";
         private bool m_HintGiven;
         private string m_Notice = "", m_LastDevices = "";
         private float m_NextDevices;
@@ -66,6 +73,8 @@ namespace EchoQuest.Caregiver
             m_Document = gameObject.AddComponent<UIDocument>();
             m_Document.panelSettings = m_Panel;
             Root.style.display = DisplayStyle.None;
+            Root.RegisterCallback<PointerDownEvent>(_ => { if (Page == "playing") StorySession.Transition.Cancel(); });
+            Root.RegisterCallback<FocusInEvent>(_ => { if (Page == "playing") StorySession.Transition.Cancel(); });
         }
 
         private void OnDestroy()
@@ -79,6 +88,7 @@ namespace EchoQuest.Caregiver
         private void OnApplicationFocus(bool focused)
         {
             if (focused) m_Motion.Refresh(Time.realtimeSinceStartupAsDouble, true);
+            else StorySession.Transition.Cancel();
         }
 
         private void Update()
@@ -110,7 +120,7 @@ namespace EchoQuest.Caregiver
                     else if (CanResume) ResumeSession();
                     else if (Page != "profiles") ShowHome();
                 }
-                if (m_Open && kb.f3Key.wasPressedThisFrame)
+                if ((m_Open || Page == "playing") && kb.f3Key.wasPressedThisFrame)
                     m_Accessibility?.Announce(ScreenDescription(), true);
             }
             Root.EnableInClassList("compact", Screen.width < 900);
@@ -147,10 +157,12 @@ namespace EchoQuest.Caregiver
             m_ControllerIndex = (m_ControllerIndex + direction + m_MenuButtons.Count) % m_MenuButtons.Count;
             m_MenuButtons[m_ControllerIndex].Focus();
         }
-        private bool CanResume => StorySession.Active && StorySession.Player != null && StorySession.Player.Current != null;
+        private bool CanResume => StorySession.Active && StorySession.Player != null &&
+            (StorySession.Player.Current != null || StorySession.Transition.AtEnd);
 
         private void Open()
         {
+            StorySession.Transition.Cancel();
             if (!m_Open)
             {
                 var player = FindAnyObjectByType<StoryPlayer>();
@@ -181,7 +193,11 @@ namespace EchoQuest.Caregiver
         public void OnDevelopmentMode()
         {
             // Debug commands leave the managed session: show the scene for development.
-            if (Page == "playing") { Page = "home"; Root.style.display = DisplayStyle.None; }
+            if (Page == "playing")
+            {
+                Page = "home"; Root.style.display = DisplayStyle.None;
+                m_Accessibility?.Dispose(); m_Accessibility = null;
+            }
             Notify("Modalità sviluppo: i comandi di debug non modificano i progressi dei bambini.");
         }
         public void Notify(string message)
@@ -230,6 +246,7 @@ namespace EchoQuest.Caregiver
             if (sheet != null) Root.styleSheets.Add(sheet);
             Root.AddToClassList("echoquest");
             Root.EnableInClassList("large-text", LargeText);
+            Root.EnableInClassList("listening", Page == "playing");
             Root.EnableInClassList("reduce-motion", m_Motion.Reduced);
             m_Accessibility = new MenuAccessibility(m_Speech);
             Root.Add(new MenuDecor.Waves());
@@ -262,8 +279,10 @@ namespace EchoQuest.Caregiver
             m_NoteMotion = new NoteMotion(Root);
             if (Page == "playing")
             {
-                // Nothing to navigate while the child plays; keep screen readers quiet.
-                m_Accessibility.Dispose(); m_Accessibility = null;
+                // Expose the controls without announcing them over the story.
+                m_Accessibility.Activate();
+                RefreshPlayingControls();
+                if (focusName != null) Root.schedule.Execute(() => Root.Q<VisualElement>(focusName)?.Focus());
                 return;
             }
             m_Accessibility.Activate();
@@ -280,8 +299,6 @@ namespace EchoQuest.Caregiver
                 }
             }).ExecuteLater(100);
         }
-        // The screen shown while a chapter plays: same look as the menu, no controls,
-        // no speech. The game keeps all keyboard and controller input; Esc opens the menu.
         private void ShowPlaying()
         {
             m_Open = false;
@@ -293,34 +310,136 @@ namespace EchoQuest.Caregiver
         {
             var chapter = StorySession.Chapter;
             m_PlayingChapter = chapter;
+            m_LastBoundary = "";
             var layout = Element(parent, "playing");
-            Text(layout, "IN ASCOLTO" + (m_Profile != null ? " · " + m_Profile.name.ToUpperInvariant() : ""), "eyebrow");
-            Text(layout, chapter?.title ?? "La storia", "intro-title");
-            m_SectionLabel = Text(layout, SectionText(), "playing-section");
-            Text(layout, "La storia suona nelle cuffie. Il bambino gioca con il controller.", "lead");
-            var notes = MenuDecor.Decorative(layout, "notes playing-notes");
+            var copy = Element(layout, "playing-copy");
+            Text(copy, "IN ASCOLTO" + (m_Profile != null ? " · " + m_Profile.name.ToUpperInvariant() : ""), "eyebrow");
+            Text(copy, chapter?.title ?? "La storia", "intro-title");
+            m_SectionLabel = Text(copy, SectionText(), "playing-section");
+            var notes = MenuDecor.Decorative(copy, "notes playing-notes");
             MenuDecor.Note(notes, "Re", "note-re");
             MenuDecor.Note(notes, "Fa", "note-fa cream");
             MenuDecor.Note(notes, "Do", "note-do");
             MenuDecor.Note(notes, "La", "note-la cream");
+
+            var navigation = Element(layout, "scene-navigation");
+            var cards = Element(navigation, "scene-cards");
+            m_SceneCards.Clear();
+            if (chapter == null) return;
+            for (int i = 0; i < chapter.sections.Length; i++)
+            {
+                var section = chapter.sections[i];
+                var button = Button(cards, "", () => StorySession.GoToSection(section.id),
+                    "scene-card", "scene-" + section.id, section.title);
+                bool bookend = i == 0 || i == chapter.sections.Length - 1;
+                button.Add(Decor(bookend ? section.title : i.ToString("00"),
+                    "scene-card-number" + (bookend ? " scene-card-bookend" : "")));
+                button.Add(Decor("", "scene-card-state"));
+                m_SceneCards.Add(button);
+            }
+            var controls = Element(navigation, "scene-controls");
+            m_Automatic = Button(controls, "", ToggleAutomaticAdvance, "automatic-toggle", "auto-advance",
+                "Passaggio automatico dopo cinque secondi");
+            m_AutomaticIcon = new MenuDecor.AutomaticIcon();
+            m_Automatic.Add(m_AutomaticIcon);
+            RefreshAutomaticAdvance();
+            var boundary = Element(navigation, "scene-boundary");
+            m_TransitionLabel = Text(boundary, "", "scene-transition");
+            m_TransitionLabel.name = "scene-transition";
+            m_StayHere = Button(boundary, "Resta qui", () => StorySession.Transition.Cancel(), "text-button", "stay-here");
+            m_Conclude = Button(navigation, "Termina capitolo", () => StorySession.NextSection(), "secondary", "conclude-chapter");
+        }
+        private void ToggleAutomaticAdvance()
+        {
+            m_Profile.autoAdvance = !m_Profile.autoAdvance;
+            if (StorySession.Transition.AtEnd) StorySession.Transition.Begin(m_Profile.autoAdvance);
+            m_Notice = "";
+            SaveQuietly();
+            RefreshAutomaticAdvance();
+            m_Accessibility.Announce(m_Automatic.tooltip + ".");
+            if (!string.IsNullOrEmpty(m_Notice)) Notify(m_Notice);
+        }
+        private void RefreshAutomaticAdvance()
+        {
+            bool active = m_Profile.autoAdvance;
+            m_Automatic.EnableInClassList("on", active);
+            m_Automatic.tooltip = "Passaggio automatico: " + (active ? "attivo" : "disattivato");
+            m_AutomaticIcon.SetActive(active);
+            m_Accessibility.Toggle(m_Automatic, active, active ? "Attivo" : "Disattivato");
+        }
+
+        private int CurrentSectionIndex()
+        {
+            var chapter = StorySession.Chapter;
+            if (chapter == null) return -1;
+            string id = StorySession.Player != null ? StorySession.Player.section : m_Profile?.Progress(chapter.id)?.section;
+            return Array.FindIndex(chapter.sections, s => s.id == id);
         }
         private string SectionText()
         {
-            var chapter = StorySession.Chapter;
-            string id = StorySession.Player != null ? StorySession.Player.section : m_Profile?.Progress(chapter?.id ?? "")?.section;
-            var section = chapter?.sections.FirstOrDefault(s => s.id == id);
-            return section != null ? section.title : "";
+            int index = CurrentSectionIndex();
+            return index >= 0 ? StorySession.Chapter.sections[index].title : "";
         }
         private void UpdatePlaying()
         {
             if (!StorySession.Active) { Page = "home"; Root.style.display = DisplayStyle.None; return; }
-            // A finished chapter can launch the next one by itself: follow it.
             if (StorySession.Chapter != m_PlayingChapter) { Render(); return; }
-            if (m_SectionLabel != null && Time.frameCount % 30 == 0)
+            var player = StorySession.Player;
+            if (player != null)
             {
-                string text = SectionText();
-                if (m_SectionLabel.text != text) m_SectionLabel.text = text;
+                if (player.Paused || !Application.isFocused) StorySession.Transition.Cancel();
+                else StorySession.Transition.Tick(Time.unscaledDeltaTime);
             }
+            RefreshPlayingControls();
+        }
+        private void RefreshPlayingControls()
+        {
+            if (m_PlayingChapter == null || m_Accessibility == null) return;
+            int index = CurrentSectionIndex();
+            if (index < 0) return;
+            var chapter = m_PlayingChapter;
+            var progress = m_Profile.Progress(chapter.id);
+            string title = chapter.sections[index].title;
+            if (m_SectionLabel.text != title)
+            {
+                m_SectionLabel.text = title;
+                m_Accessibility.UpdateText(m_SectionLabel, title);
+            }
+            for (int i = 0; i < m_SceneCards.Count; i++)
+            {
+                var entry = chapter.sections[i];
+                bool current = i == index;
+                bool completed = progress.completed || progress.completedSections.Contains(entry.id);
+                bool available = m_Profile.CanVisit(chapter, entry.id);
+                string state = current && !StorySession.Transition.AtEnd ? "In ascolto" : completed ? "Completata" : available ? "Disponibile" : "Da sbloccare";
+                var card = m_SceneCards[i];
+                card.EnableInClassList("current", current);
+                card.EnableInClassList("complete", completed);
+                card.Q<Label>(className: "scene-card-state").text = state;
+                m_Accessibility.SetEnabled(card, available);
+                m_Accessibility.SetSelected(card, current);
+                m_Accessibility.UpdateText(card, entry.title + ", " + state);
+            }
+            var transition = StorySession.Transition;
+            bool last = index == chapter.sections.Length - 1;
+            m_Conclude.style.display = last && transition.AtEnd ? DisplayStyle.Flex : DisplayStyle.None;
+            m_Accessibility.UpdateText(m_Conclude, "Termina capitolo", last && transition.AtEnd);
+            string message = !transition.AtEnd ? "" : transition.Counting ?
+                (last ? "Conclusione tra " : "Prossima scena tra ") + Mathf.CeilToInt(transition.Remaining) + " secondi" :
+                "Scena completata. Prosegui quando vuoi.";
+            if (m_TransitionLabel.text != message)
+            {
+                m_TransitionLabel.text = message;
+                m_Accessibility.UpdateText(m_TransitionLabel, message, message.Length > 0);
+            }
+            m_StayHere.style.display = transition.AtEnd ? DisplayStyle.Flex : DisplayStyle.None;
+            m_Accessibility.UpdateText(m_StayHere, "Resta qui: ferma il passaggio automatico", transition.AtEnd);
+            if (transition.AtEnd && m_LastBoundary != chapter.sections[index].id)
+            {
+                m_LastBoundary = chapter.sections[index].id;
+                m_Accessibility.Announce(title + " completata. " + message + ". Puoi fermare il passaggio con Resta qui.");
+            }
+            else if (!transition.AtEnd) m_LastBoundary = "";
         }
         private void Tab(VisualElement nav, string text, string page, Action show)
         {
@@ -328,7 +447,7 @@ namespace EchoQuest.Caregiver
             Button(nav, text, () => { if (Page != page) show(); }, "nav-button" + (Page == page ? " current" : ""), page + "-tab",
                 text + (Page == page ? ", pagina attuale" : ""));
         }
-        private string KeyboardHelp() => Page == "playing" ? "Esc: pausa e menu del caregiver · F4: riduci movimento" :
+        private string KeyboardHelp() => Page == "playing" ? "Tab: scene e controlli · Invio: scegli · Esc: pausa e menu · F4: riduci movimento" :
             "Tab: sposta il focus   ·   Invio: scegli   ·   Esc: pausa / riprendi   ·   F2: guida vocale " +
             (m_Speech.Enabled ? "attiva" : "spenta") + "   ·   F3: rileggi   ·   F4: riduci movimento";
         private void RenderProfiles(VisualElement parent)
@@ -484,6 +603,17 @@ namespace EchoQuest.Caregiver
                 ToggleReducedMotion(); Render("motion-toggle");
             }, "switch" + (m_Motion.UserReduced ? " on" : ""), "motion-toggle", "Riduci movimento su questo computer");
             m_Accessibility.Toggle(motionToggle, m_Motion.UserReduced, m_Motion.UserReduced ? "Attivo" : "Segui il sistema");
+            var advanceRow = Element(parent, "setting-row");
+            var advanceCopy = Element(advanceRow, "setting-copy");
+            Text(advanceCopy, "Passaggio automatico", "chapter-title", AccessibilityRole.Header);
+            Text(advanceCopy, "Dopo una scena completata, passa alla successiva in 5 secondi. Puoi fermare il conto alla rovescia con Resta qui.", "body-copy");
+            var advanceToggle = Button(advanceRow, m_Profile.autoAdvance ? "Attivo" : "Disattivato", () =>
+            {
+                m_Profile.autoAdvance = !m_Profile.autoAdvance;
+                StorySession.Transition.Cancel();
+                SavePreferences(); Render("auto-advance-setting");
+            }, "switch" + (m_Profile.autoAdvance ? " on" : ""), "auto-advance-setting", "Passaggio automatico dopo cinque secondi");
+            m_Accessibility.Toggle(advanceToggle, m_Profile.autoAdvance, m_Profile.autoAdvance ? "Attivo" : "Disattivato");
             DeviceInfo(parent);
             var actions = Element(parent, "settings-actions");
             Button(actions, "Torna alla storia", ShowHome, "primary", "back-home");
@@ -579,7 +709,9 @@ namespace EchoQuest.Caregiver
                 mic = "Risposte vocali non disponibili in questa sessione. Usa i pulsanti.";
             return pad + "\n" + mic;
         }
-        private string ScreenDescription() => Page == "setup" ?
+        private string ScreenDescription() => Page == "playing" ?
+            (StorySession.Chapter?.title ?? "La storia") + ". " + SectionText() + ". Tab per scegliere i blocchi disponibili e il passaggio automatico. Esc per il menu in pausa." :
+            Page == "setup" ?
             "Nuovo profilo " + m_Profile.name + ". Due domande: risposte sì no a voce, e testo più grande. Si possono cambiare dopo nelle Impostazioni. Tab per spostarti, Invio per scegliere." :
             Page == "profiles" ?
             "EchoQuest. Chi gioca oggi? Scegli un profilo o scrivi un nome per crearne uno. Tab e Maiusc Tab per spostarti, Invio per scegliere. Con il controller: indice indietro, medio avanti, anulare scegli, mignolo rileggi." :

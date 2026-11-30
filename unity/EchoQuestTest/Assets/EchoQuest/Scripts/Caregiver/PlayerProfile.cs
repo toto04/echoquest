@@ -11,18 +11,28 @@ namespace EchoQuest.Caregiver
         { register = register, instrument = instrument, nextScene = nextScene, nextFrom = nextFrom };
     }
 
+    [Serializable] public sealed class SectionCheckpoint
+    {
+        public string section;
+        public NarrativeState state = new NarrativeState();
+    }
+
     [Serializable] public sealed class ChapterProgress
     {
         public string chapterId, section;
         public bool completed, replay;
         public NarrativeState checkpoint = new NarrativeState();
+        public List<string> completedSections = new List<string>();
+        public List<SectionCheckpoint> entries = new List<SectionCheckpoint>();
+        public SectionCheckpoint Entry(string id) => entries.FirstOrDefault(e => e.section == id);
     }
 
     [Serializable] public sealed class PlayerProfile
     {
-        public int version = 1;
+        public int version = 2;
         public string id, name, lastChapter = "";
         public bool voiceAnswers, largeText;
+        public bool autoAdvance = true;
         public NarrativeState storyState = new NarrativeState();
         public List<ChapterProgress> chapters = new List<ChapterProgress>();
 
@@ -61,6 +71,53 @@ namespace EchoQuest.Caregiver
             var progress = Progress(chapterId) ?? throw new InvalidOperationException("Capitolo non avviato.");
             progress.section = section;
             progress.checkpoint = state.Copy();
+            var entry = progress.Entry(section);
+            if (entry == null)
+            {
+                entry = new SectionCheckpoint { section = section };
+                progress.entries.Add(entry);
+            }
+            entry.state = state.Copy();
+        }
+        public bool CanVisit(ChapterDefinition chapter, string section)
+        {
+            if (!chapter.HasSection(section)) return false;
+            var progress = Progress(chapter.id);
+            return progress != null && (progress.completed || progress.section == section ||
+                progress.Entry(section) != null || section == chapter.sections[0].id);
+        }
+        public void FinishSection(ChapterDefinition chapter, string section, NarrativeState state = null)
+        {
+            var progress = Progress(chapter.id) ?? throw new InvalidOperationException("Capitolo non avviato.");
+            if (!chapter.HasSection(section)) throw new ArgumentException("Scena inesistente.");
+            if (!progress.completedSections.Contains(section)) progress.completedSections.Add(section);
+            int next = Array.FindIndex(chapter.sections, s => s.id == section) + 1;
+            if (next < chapter.sections.Length && progress.Entry(chapter.sections[next].id) == null)
+                progress.entries.Add(new SectionCheckpoint
+                { section = chapter.sections[next].id, state = (state ?? progress.checkpoint).Copy() });
+        }
+        public void Upgrade()
+        {
+            if (version != 1) return;
+            autoAdvance = true;
+            foreach (var progress in chapters)
+            {
+                progress.entries ??= new List<SectionCheckpoint>();
+                progress.completedSections ??= new List<string>();
+                var chapter = StoryCatalog.Find(progress.chapterId);
+                if (chapter == null) continue;
+                int current = Array.FindIndex(chapter.sections, s => s.id == progress.section);
+                for (int i = 0; i < chapter.sections.Length; i++)
+                {
+                    if (!progress.completed && i > current) break;
+                    string id = chapter.sections[i].id;
+                    var state = id == progress.section ? progress.checkpoint.Copy() : storyState.Copy();
+                    if (id != progress.section) state.nextScene = state.nextFrom = "";
+                    progress.entries.Add(new SectionCheckpoint { section = id, state = state });
+                    if (progress.completed || i < current) progress.completedSections.Add(id);
+                }
+            }
+            version = 2;
         }
         public void Complete(string chapterId, NarrativeState state)
         {

@@ -73,7 +73,7 @@ public static class CaregiverChecks
             var recovery = new ProfileStore(directory); recovery.Load();
             Check(recovery.Profiles.Any(p => p.id == a.id) && recovery.Problems.Count == 1, "corruption recovers backup with notice");
             Check(File.ReadAllText(path) == "{broken", "damaged file preserved");
-            string future = JsonUtility.ToJson(b).Replace("\"version\":1", "\"version\":9");
+            string future = JsonUtility.ToJson(b).Replace("\"version\":" + b.version, "\"version\":9");
             File.WriteAllText(Path.Combine(directory, b.id + ".json"), future);
             recovery.Load();
             Check(recovery.Problems.Any(p => p.Contains("recente")) && !recovery.Profiles.Any(p => p.id == b.id), "future format preserved without downgrade");

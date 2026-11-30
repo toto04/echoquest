@@ -32,7 +32,7 @@ namespace EchoQuest.Caregiver
                 float scale = element.panel?.scaledPixelsPerPoint ?? 1;
                 return new Rect(element.worldBound.position * scale, element.worldBound.size * scale);
             };
-            if (invoke != null) node.invoked += () => { invoke(); return true; };
+            if (invoke != null) node.invoked += () => { if (!element.enabledInHierarchy) return false; invoke(); return true; };
             node.focusChanged += (_, focused) => { if (focused && element.focusable) element.Focus(); };
             element.RegisterCallback<FocusInEvent>(_ =>
             {
@@ -51,6 +51,17 @@ namespace EchoQuest.Caregiver
                 });
             }
             return node;
+        }
+        public void SetEnabled(VisualElement element, bool enabled)
+        {
+            element.SetEnabled(enabled);
+            var node = m_Nodes[element];
+            node.state = enabled ? node.state & ~AccessibilityState.Disabled : node.state | AccessibilityState.Disabled;
+        }
+        public void SetSelected(VisualElement element, bool selected)
+        {
+            var node = m_Nodes[element];
+            node.state = selected ? node.state | AccessibilityState.Selected : node.state & ~AccessibilityState.Selected;
         }
         public void Toggle(VisualElement element, bool value, string valueText)
         {

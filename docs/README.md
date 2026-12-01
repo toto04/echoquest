@@ -19,6 +19,7 @@ Start here if you are new to the project, human or AI.
 | [storie-e-capitoli.md](storie-e-capitoli.md) | Plan for an expandable game: several stories, each with its chapters, an audio menu, saved progress, new instruments (maracas) |
 | [caregiver-e-progressi.md](caregiver-e-progressi.md) | Piano: Unity e area caregiver sul PC, controller ESP32-C6, profili locali, ripresa, sblocchi e repliche; conservazione modalità dev e build desktop |
 | [demo/](demo/README.md) | Plan for the shareable demo: current state of the Unity project, automated web build, debug UI and demo shell, with task lists |
+| [hardware-prototype-c3.md](hardware-prototype-c3.md) | First hand-held controller prototype (ESP32-C3 Super Mini, MPU-6050, 6 buttons, INMP441): decisions, pin map, wiring diagram, the serial wiring test, and what is open for later prototypes |
 | [development-workflow.md](development-workflow.md) | How we work: AI-assisted development with Claude Code, PlatformIO and the Unity CLI, and the rules for changes |
 | [music/](music/README.md) | Music composition guidelines for battles: the fixed four-note palette, writing calls and backing loops, the battle cue sheet, the snippet format and checks for AI agents, a worked example, and open questions |
 

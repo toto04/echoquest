@@ -15,7 +15,9 @@ This repo contains the controller firmware, the HID protocol spec, and host tool
   - `src/imu.cpp`: `ImuSource`, `FakeImu`, `createImu()`. `src/imu_qmi8658.cpp`: QMI8658 driver (gyro-bias calibration at boot). `include/gyro_bias.h`: stillness detection + continuous bias tracking (pure, tested). `include/orientation_filter.h`: Mahony fusion, axis remap, protocol sign conventions (pure, tested).
   - `src/ui.cpp` + `src/touch_axs5106.cpp`: LCD status screen and two touch buttons (only when `HAS_LCD`; no-ops otherwise). `include/i2c_bus.h`: the I2C bus shared by IMU and touch.
   - `test/test_logic/`: native unit tests (descriptor sizes, packing, parsing, debouncer, orientation filter signs).
+  - `hwtest/c3-supermini/`: standalone PlatformIO project, serial-only wiring test for the ESP32-C3 Super Mini prototype (not the controller firmware; run `pio run -t upload -t monitor` from that folder). Its pin map mirrors `docs/hardware-prototype-c3.md`.
 - `docs/`: project vision, architecture and design decisions, roadmap, Unity test-scene plan, development workflow. Read `docs/README.md` for context; update `docs/roadmap.md` when a milestone moves.
+  - `docs/hardware-prototype-c3.md`: first hand-held controller prototype (ESP32-C3 Super Mini): decisions, pin map, wiring, open questions. Read it before touching that board's wiring or firmware.
   - `docs/demo/`: plan for the shareable web demo (current state, web build, debug UI) with task IDs. Read `docs/demo/README.md` before working on the demo, the web build or the debug UI; tick tasks there when done.
   - `docs/music/`: composition guidelines for battle music (palette, calls, backing, cue sheet, snippet format and checks). Read `docs/music/README.md` before composing or generating any music.
 - `protocol/hid-report.md`: **single source of truth** for report byte layouts. The Unity C# layout (`unity/EchoQuestTest/Assets/EchoQuest/Scripts/EchoQuestController.cs`) mirrors it.

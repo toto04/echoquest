@@ -49,7 +49,9 @@ so the host can't tell them apart.
 The Waveshare board is a self-contained test unit: plug in USB, pair, and you
 have buttons, real orientation and visible haptic feedback, with no wiring.
 Neither board is the final controller; the form factor is an
-[open question](vision.md#open-questions).
+[open question](vision.md#open-questions). The first hand-held prototype uses
+an **ESP32-C3 Super Mini** with an MPU-6050 and six buttons; its wiring is agreed,
+its firmware profile is not written yet ([hardware-prototype-c3.md](hardware-prototype-c3.md)).
 
 ### Firmware
 

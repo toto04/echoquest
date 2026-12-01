@@ -89,6 +89,9 @@ step toward point 1.
 
 These are deliberately undecided. Record decisions in this file when they are made.
 
+The first hand-held prototype (2026-12-01) settles some of these for now: one hand, 4 note buttons plus
+Yes/No, USB power, no haptics yet. See [hardware-prototype-c3.md](hardware-prototype-c3.md).
+
 - **Game design:** genre, mechanics, story, session length, target age range.
 - **How orientation is used:** absolute pointing, relative turning, gestures?
   This decides whether yaw drift matters and whether a magnetometer or a

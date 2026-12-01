@@ -65,6 +65,18 @@ commands, and connection/disconnection events that the game can turn into sound.
 Choose motors and a driver, implement a `HapticDriver` for them, and define
 the first vibration patterns (pattern IDs 1+). Keep the disconnect failsafe.
 
+### 4b. Hand-held controller prototype: ESP32-C3 Super Mini (wiring agreed 2026-12-01)
+
+USB-powered, one-hand controller: 4 note buttons, Yes/No under the thumb, MPU-6050, INMP441 microphone
+wired but unused, no haptics. Decisions, pin map and open questions: [hardware-prototype-c3.md](hardware-prototype-c3.md).
+
+- [x] Choose parts, agree the pin map and wiring diagram.
+- [x] Serial wiring test (`firmware/hwtest/c3-supermini/`): pin levels, shorts, I2C, IMU, mic, guided button test. Builds with no warnings.
+- [x] Run the wiring test on the breadboard: all checks pass (2026-12-01).
+- [ ] Run it again after soldering.
+- [ ] Controller firmware for the board: `BOARD_C3_SUPERMINI` profile, MPU-6050 driver, body frame and axis map, first-edge debouncer.
+- [ ] Before a closed enclosure: erase pairings with a button combination (BOOT won't be reachable).
+
 ### 5. Game prototype
 
 Once the game design questions in [vision.md](vision.md#open-questions) are

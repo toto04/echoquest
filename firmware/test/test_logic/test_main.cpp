@@ -314,6 +314,39 @@ void test_bias_tracker_needs_one_g() {
     TEST_ASSERT_FALSE(t.still());
 }
 
+void test_bias_tracker_recovers_from_failed_calibration() {
+    // Booted in the hand: no usable boot bias. The first rest must measure the
+    // bias even though it is far from the starting value, then keep tracking.
+    const float zero[3] = {0, 0, 0};
+    const float trueBias[3] = {-0.2f, 1.9f, -2.4f};
+    orientation::GyroBiasTracker t;
+    t.reset(zero, /*trusted=*/false);
+    uint32_t seed = 3;
+    for (int i = 0; i < 224 * 3; i++) {
+        float g[3] = {trueBias[0] + noise(seed, 0.3f), trueBias[1] + noise(seed, 0.3f), trueBias[2] + noise(seed, 0.3f)};
+        float a[3] = {noise(seed, 0.01f), noise(seed, 0.01f), 1 + noise(seed, 0.01f)};
+        t.update(g, a, DT);
+    }
+    TEST_ASSERT_TRUE(t.trusted());
+    TEST_ASSERT_TRUE(t.still());
+    for (int i = 0; i < 3; i++) TEST_ASSERT_FLOAT_WITHIN(0.1f, trueBias[i], t.bias()[i]);
+}
+
+void test_bias_tracker_untrusted_ignores_fast_steady_turn() {
+    // Before any bias is known, a steady turn faster than any plausible bias is not "still".
+    const float zero[3] = {0, 0, 0};
+    orientation::GyroBiasTracker t;
+    t.reset(zero, /*trusted=*/false);
+    for (int i = 0; i < 224 * 3; i++) {
+        float g[3] = {0, 0, 40};
+        float a[3] = {0, 0, 1};
+        t.update(g, a, DT);
+    }
+    TEST_ASSERT_FALSE(t.still());
+    TEST_ASSERT_FALSE(t.trusted());
+    TEST_ASSERT_EQUAL_FLOAT(0, t.bias()[2]);
+}
+
 void test_still_board_does_not_drift_in_yaw() {
     // End to end, as the QMI8658 driver does it: a still board, tilted, whose boot
     // calibration left a 0.5 dps error on every axis. Without tracking this drifts
@@ -363,6 +396,8 @@ int main() {
     RUN_TEST(test_bias_tracker_ignores_motion);
     RUN_TEST(test_bias_tracker_ignores_slow_steady_turn);
     RUN_TEST(test_bias_tracker_needs_one_g);
+    RUN_TEST(test_bias_tracker_recovers_from_failed_calibration);
+    RUN_TEST(test_bias_tracker_untrusted_ignores_fast_steady_turn);
     RUN_TEST(test_still_board_does_not_drift_in_yaw);
     return UNITY_END();
 }

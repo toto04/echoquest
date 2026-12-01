@@ -42,7 +42,8 @@ void logInput(const protocol::InputState& s) {
     for (size_t i = 0; i < sizeof(raw); i++) snprintf(hex + i * 3, 4, "%02X ", raw[i]);
     LOG("input", "btn=0x%04X hat=%u yaw=%7.2f pitch=%6.2f roll=%7.2f | tx=%lu %s| %s", s.buttons, s.hat,
         protocol::axisToDegrees(s.axes[0]), protocol::axisToDegrees(s.axes[1]), protocol::axisToDegrees(s.axes[2]),
-        (unsigned long)reportsSent, ble_hid::isReady() ? "" : "(no host) ", hex);
+        (unsigned long)reportsSent,
+        ble_hid::isReady() ? "" : ble_hid::isConnected() ? "(host connected, notifications off) " : "(no host) ", hex);
 #endif
 }
 

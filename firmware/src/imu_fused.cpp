@@ -80,10 +80,14 @@ bool FusedImu::begin() {
             sumG[1] / n, sumG[2] / n, spread, spread <= IMU_CALIBRATION_MAX_SPREAD_DPS ? "" : ", moving: retrying");
         if (spread <= IMU_CALIBRATION_MAX_SPREAD_DPS) break;
     }
-    if (bestSpread > IMU_CALIBRATION_MAX_SPREAD_DPS) {
-        LOG("imu", "WARNING: board never still during calibration; bias will be refined once it rests");
+    // A window taken while moving is no bias estimate at all (tens of dps off);
+    // zero is closer. The tracker measures the real one at the first rest.
+    biasTrusted_ = bestSpread <= IMU_CALIBRATION_MAX_SPREAD_DPS;
+    if (!biasTrusted_) {
+        LOG("imu", "WARNING: board never still during calibration; bias will be measured the first time it rests");
+        for (int i = 0; i < 3; i++) bestBias[i] = 0;
     }
-    biasTracker_.reset(bestBias);
+    biasTracker_.reset(bestBias, biasTrusted_);
     filter_.initFromAccel(bestAccel[0], bestAccel[1], bestAccel[2]);
     lastSampleUs_ = micros();
     ok_ = true;
@@ -112,6 +116,10 @@ bool FusedImu::read(uint32_t, Orientation& out) {
     // The accelerometer still corrects pitch/roll.
     const bool still = biasTracker_.update(g, a, dt);
     const float* bias = biasTracker_.bias();
+    if (!biasTrusted_ && biasTracker_.trusted()) {
+        biasTrusted_ = true;
+        LOG("imu", "bias measured at rest: %.2f %.2f %.2f dps", bias[0], bias[1], bias[2]);
+    }
     float rate[3];
     for (int i = 0; i < 3; i++) rate[i] = still ? 0.0f : (g[i] - bias[i]) * orientation::DEG_TO_RAD_F;
     filter_.update(rate[0], rate[1], rate[2], a[0], a[1], a[2], dt);

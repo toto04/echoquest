@@ -53,7 +53,9 @@ subscribed) or CONNECTED (reports flowing).
 
 - **Keep the board still for about 1 s after reset**, while the screen says
   `Hold still: calibrating`. The firmware measures the gyro bias then, and retries
-  for a few seconds if the board moves.
+  for a few seconds if the board moves. If it never gets a still moment, yaw drifts
+  until the board first rests for about 1 s; the bias is measured then
+  (`imu: bias measured at rest` in the log).
 - **Yaw is 0 at boot.** Pitch and roll are absolute, measured against gravity.
   There's no magnetometer, so yaw has no absolute reference. Whenever the board
   rests (the dot right of the angles turns **green**), the firmware re-learns the
@@ -152,6 +154,8 @@ Keep the monitor open for the steps below.
 3. The serial log shows `ble: connected`, `ble: secured: encrypted=yes bonded=yes`,
    and `ble: host enabled input notifications`. The screen status turns green
    (CONNECTED), and the `input:` lines show a `tx=` count instead of `(no host)`.
+   `(host connected, notifications off)` means the link is up but the host hasn't
+   subscribed to input reports, so nothing is sent.
 4. Optional: run `joy.cpl` (Game Controllers) → Properties. Buttons 1/2 light up
    when you touch A/B, and X/Y/Z follow yaw/pitch/roll.
 

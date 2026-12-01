@@ -39,7 +39,9 @@ void buildDeviceName() {
 class ServerCallbacks : public NimBLEServerCallbacks {
     void onConnect(NimBLEServer*, NimBLEConnInfo& info) override {
         connHandle = info.getConnHandle();
-        subscribed = false;
+        // Don't reset `subscribed` here: with a bonded host the stack restores
+        // the stored subscription on encryption, and that callback can come
+        // before this one (seen on the ESP32-C3). onDisconnect clears it.
         LOG("ble", "connected: %s (handle %u, interval %.2f ms)", info.getAddress().toString().c_str(),
             info.getConnHandle(), info.getConnInterval() * 1.25f);
     }

@@ -64,6 +64,7 @@ class FusedImu : public ImuSource {
     uint32_t lastSampleUs_ = 0;
     uint32_t lastLogMs_ = 0;
     bool ok_ = false;
+    bool biasTrusted_ = false;   // boot calibration or tracker has measured the bias at rest
     uint32_t errorCount_ = 0;
 };
 

@@ -10,7 +10,7 @@ static_assert(HAPTIC_MOTOR_COUNT >= 1 && HAPTIC_MOTOR_COUNT <= 8, "StubHapticDri
 void StubHapticDriver::begin() {
     if (HAPTIC_STUB_PIN != NO_PIN) {
         pinMode(HAPTIC_STUB_PIN, OUTPUT);
-        digitalWrite(HAPTIC_STUB_PIN, LOW);
+        digitalWrite(HAPTIC_STUB_PIN, HAPTIC_STUB_ACTIVE_LOW ? HIGH : LOW);
     }
     refreshOutputs();
 }
@@ -79,7 +79,7 @@ uint8_t StubHapticDriver::activeIntensity() const {
 void StubHapticDriver::refreshOutputs() {
     // Active motors always have intensity > 0 (intensity 0 is a stop command).
     uint8_t maxIntensity = activeIntensity();
-    if (HAPTIC_STUB_PIN != NO_PIN) digitalWrite(HAPTIC_STUB_PIN, maxIntensity > 0 ? HIGH : LOW);
+    if (HAPTIC_STUB_PIN != NO_PIN) digitalWrite(HAPTIC_STUB_PIN, (maxIntensity > 0) != HAPTIC_STUB_ACTIVE_LOW ? HIGH : LOW);
 #ifdef RGB_BUILTIN
     if (HAPTIC_STUB_USE_RGB_LED) {
         // Magenta, scaled down so full intensity isn't blinding.

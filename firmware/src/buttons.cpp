@@ -3,6 +3,7 @@
 #include <Arduino.h>
 
 #include <array>
+#include <type_traits>
 
 #include "config.h"
 #include "debouncer.h"
@@ -15,7 +16,11 @@ namespace {
 enum HatDir : uint8_t { HAT_UP, HAT_RIGHT, HAT_DOWN, HAT_LEFT, HAT_DIRS };
 constexpr uint8_t HAT_PINS[HAT_DIRS] = {HAT_PIN_UP, HAT_PIN_RIGHT, HAT_PIN_DOWN, HAT_PIN_LEFT};
 
-std::array<Debouncer, BUTTON_COUNT> buttonDb;
+// Buttons use the profile's debounce style; the hat and BOOT keep the default.
+using ButtonDebouncer = std::conditional_t<DEBOUNCE_FIRST_EDGE, FirstEdgeDebouncer, Debouncer>;
+constexpr uint32_t BUTTON_DEBOUNCE_MS = DEBOUNCE_FIRST_EDGE ? DEBOUNCE_LOCKOUT_MS : DEBOUNCE_MS;
+
+std::array<ButtonDebouncer, BUTTON_COUNT> buttonDb;
 Debouncer hatDb[HAT_DIRS];
 Debouncer bondClearDb;
 
@@ -34,7 +39,7 @@ bool readPressed(uint8_t pin) { return digitalRead(pin) == LOW; }
 void begin() {
     for (uint8_t i = 0; i < BUTTON_COUNT; i++) {
         pinMode(BUTTON_PINS[i], INPUT_PULLUP);
-        buttonDb[i] = Debouncer(DEBOUNCE_MS);
+        buttonDb[i] = ButtonDebouncer(BUTTON_DEBOUNCE_MS);
     }
     if (HAT_ENABLED) {
         for (uint8_t i = 0; i < HAT_DIRS; i++) {

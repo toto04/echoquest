@@ -22,8 +22,13 @@
 #include <stdarg.h>
 
 // ---------------------------------------------------------------------------
-// Pin map. Mirrors docs/hardware-prototype-c3.md: change both together.
+// Pin map: taken from the controller firmware's BOARD_C3_SUPERMINI profile in
+// firmware/include/config.h, so the two can't drift apart.
 // ---------------------------------------------------------------------------
+
+#include "config.h"
+
+static_assert(BOARD == BOARD_C3_SUPERMINI, "build with -DBOARD=BOARD_C3_SUPERMINI");
 
 struct ButtonDef {
     const char* name;
@@ -31,21 +36,19 @@ struct ButtonDef {
 };
 
 // Order = HID button order: Notes 1-4 = buttons 1-4, Yes = 5, No = 6.
-// Notes sit on the GPIO 0-4 edge of the board (GPIO 2 is skipped: it is a
-// strapping pin). If the index finger ends up at the other end of the row,
-// reverse the four note pins here; no rewiring needed.
-constexpr ButtonDef BUTTONS[] = {
-    {"Note 1", 4}, {"Note 2", 3}, {"Note 3", 1}, {"Note 4", 0}, {"Yes", 5}, {"No", 6},
+static_assert(BUTTON_COUNT == 6, "this test expects 4 notes + Yes + No");
+constexpr ButtonDef BUTTONS[BUTTON_COUNT] = {
+    {"Note 1", BUTTON_PINS[0]}, {"Note 2", BUTTON_PINS[1]}, {"Note 3", BUTTON_PINS[2]},
+    {"Note 4", BUTTON_PINS[3]}, {"Yes", BUTTON_PINS[4]},    {"No", BUTTON_PINS[5]},
 };
-constexpr size_t BUTTON_COUNT = sizeof(BUTTONS) / sizeof(BUTTONS[0]);
 
-constexpr uint8_t PIN_I2C_SDA = 7;
-constexpr uint8_t PIN_I2C_SCL = 10;
-constexpr uint8_t PIN_MIC_SCK = 21;  // INMP441 SCK (bit clock, ESP -> mic)
-constexpr uint8_t PIN_MIC_WS = 8;    // INMP441 WS (word select, ESP -> mic); also the onboard LED
-constexpr uint8_t PIN_MIC_SD = 20;   // INMP441 SD (audio data, mic -> ESP)
-constexpr uint8_t PIN_SPARE = 2;     // strapping pin, nothing connected
-constexpr uint8_t PIN_LED = 8;       // onboard blue LED, active low
+constexpr uint8_t PIN_I2C_SDA = I2C_PIN_SDA;
+constexpr uint8_t PIN_I2C_SCL = I2C_PIN_SCL;
+constexpr uint8_t PIN_MIC_SCK = MIC_PIN_SCK;  // INMP441 SCK (bit clock, ESP -> mic)
+constexpr uint8_t PIN_MIC_WS = MIC_PIN_WS;    // INMP441 WS (word select, ESP -> mic); also the onboard LED
+constexpr uint8_t PIN_MIC_SD = MIC_PIN_SD;    // INMP441 SD (audio data, mic -> ESP)
+constexpr uint8_t PIN_SPARE = 2;              // strapping pin, nothing connected
+constexpr uint8_t PIN_LED = 8;                // onboard blue LED, active low
 
 // ---------------------------------------------------------------------------
 // Tuning
@@ -54,7 +57,7 @@ constexpr uint8_t PIN_LED = 8;       // onboard blue LED, active low
 constexpr uint32_t BOUNCE_QUIET_US = 15000;  // an edge burst is over after this much silence
 constexpr uint32_t MIN_REPRESS_MS = 100;     // presses closer than this get flagged
 constexpr uint32_t I2C_HZ = 400000;
-constexpr uint8_t MPU_ADDR = 0x68;           // AD0 tied to GND
+constexpr uint8_t MPU_ADDR = MPU6050_I2C_ADDR; // AD0 tied to GND
 constexpr uint8_t MPU_ADDR_ALT = 0x69;       // AD0 high
 constexpr uint32_t MIC_RATE_HZ = 16000;      // SCK = 64 x 16 kHz = 1.024 MHz
 constexpr float MIC_FULL_SCALE = 8388608.0f; // 2^23: INMP441 samples are 24-bit

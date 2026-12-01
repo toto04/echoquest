@@ -5,17 +5,17 @@ This repo contains the controller firmware, the HID protocol spec, and host tool
 
 ## Layout
 
-- `firmware/`: PlatformIO project, ESP32-C6, Arduino core 3.x via the pioarduino platform (pinned URL in `platformio.ini`), NimBLE-Arduino 2.x.
-  - Envs: `waveshare-c6-lcd147` (default; Waveshare ESP32-C6-Touch-LCD-1.47 with QMI8658 IMU, JD9853 LCD, AXS5106L touch; adds Arduino_GFX), `esp32-c6-devkitc-1` (GPIO buttons, FakeImu), `release` (DevKitC-1, no logging), `native` (tests).
+- `firmware/`: PlatformIO project, ESP32-C6 and ESP32-C3, Arduino core 3.x via the pioarduino platform (pinned URL in `platformio.ini`), NimBLE-Arduino 2.x.
+  - Envs: `waveshare-c6-lcd147` (default; Waveshare ESP32-C6-Touch-LCD-1.47 with QMI8658 IMU, JD9853 LCD, AXS5106L touch; adds Arduino_GFX), `esp32-c6-devkitc-1` (GPIO buttons, FakeImu), `release` (DevKitC-1, no logging), `c3-supermini` (hand-held prototype: ESP32-C3 Super Mini, MPU-6050, 6 buttons), `native` (tests).
   - `include/config.h`: **all** pins, button count, VID/PID, timing, as per-board profiles (`BOARD_*`, set by `-DBOARD=` in `platformio.ini`). Change hardware settings here only.
   - `include/protocol.h`: HID report descriptor, report IDs, pack/parse. Pure C++, no Arduino deps.
   - `src/main.cpp`: wiring only (setup/loop). Keep it thin.
   - `src/ble_hid.cpp`: HID-over-GATT service on NimBLE, advertising, bonding, output-report queue.
   - `src/buttons.cpp`: debounced GPIO buttons and hat. `src/haptics.cpp`: `HapticDriver` and the stub.
-  - `src/imu.cpp`: `ImuSource`, `FakeImu`, `createImu()`. `src/imu_qmi8658.cpp`: QMI8658 driver (gyro-bias calibration at boot). `include/gyro_bias.h`: stillness detection + continuous bias tracking (pure, tested). `include/orientation_filter.h`: Mahony fusion, axis remap, protocol sign conventions (pure, tested).
+  - `src/imu.cpp`: `ImuSource`, `FakeImu`, `createImu()`. `src/imu_fused.cpp`: `FusedImu`, shared by real sensors (gyro-bias calibration at boot, bias tracking, axis remap, Mahony). `src/imu_qmi8658.cpp`, `src/imu_mpu6050.cpp`: chip drivers (identity, config, data-ready, raw sample). `include/gyro_bias.h`: stillness detection + continuous bias tracking (pure, tested). `include/orientation_filter.h`: Mahony fusion, axis remap, protocol sign conventions (pure, tested).
   - `src/ui.cpp` + `src/touch_axs5106.cpp`: LCD status screen and two touch buttons (only when `HAS_LCD`; no-ops otherwise). `include/i2c_bus.h`: the I2C bus shared by IMU and touch.
   - `test/test_logic/`: native unit tests (descriptor sizes, packing, parsing, debouncer, orientation filter signs).
-  - `hwtest/c3-supermini/`: standalone PlatformIO project, serial-only wiring test for the ESP32-C3 Super Mini prototype (not the controller firmware; run `pio run -t upload -t monitor` from that folder). Its pin map mirrors `docs/hardware-prototype-c3.md`.
+  - `hwtest/c3-supermini/`: standalone PlatformIO project, serial-only wiring test for the ESP32-C3 Super Mini prototype (not the controller firmware; run `pio run -t upload -t monitor` from that folder). It takes its pins from the `BOARD_C3_SUPERMINI` profile in `config.h`.
 - `docs/`: project vision, architecture and design decisions, roadmap, Unity test-scene plan, development workflow. Read `docs/README.md` for context; update `docs/roadmap.md` when a milestone moves.
   - `docs/hardware-prototype-c3.md`: first hand-held controller prototype (ESP32-C3 Super Mini): decisions, pin map, wiring, open questions. Read it before touching that board's wiring or firmware.
   - `docs/demo/`: plan for the shareable web demo (current state, web build, debug UI) with task IDs. Read `docs/demo/README.md` before working on the demo, the web build or the debug UI; tick tasks there when done.
@@ -54,7 +54,7 @@ tools/publish_demo.sh --dry-run             # GitHub release demo-<date> from th
 
 ## Verify a change
 
-1. `pio run -e waveshare-c6-lcd147 -e esp32-c6-devkitc-1 -e release`: all must build with no warnings.
+1. `pio run -e waveshare-c6-lcd147 -e esp32-c6-devkitc-1 -e release -e c3-supermini`: all must build with no warnings. If `config.h` changed, also build `hwtest/c3-supermini` (`pio run` in that folder).
 2. `pio test -e native`: must pass.
 3. `python tools/hid_probe.py selftest`: must pass.
 4. On hardware: follow the manual test steps in `README.md`.
@@ -79,7 +79,7 @@ After **any** descriptor change:
 - Logging goes through the `LOG(tag, fmt, ...)` macro in `include/log.h`, gated by `ECHO_DEBUG`.
 - Pure logic (anything testable without hardware) goes in header-only files under `include/` with tests in `test/test_logic/`.
 - Haptics must stop on disconnect (failsafe in `main.cpp`). Keep that behaviour when replacing the stub driver.
-- New IMU: implement `ImuSource` (feed `orientation::MahonyFilter`, map axes with `IMU_AXIS_MAP`), add an `IMU_DRIVER_*` value in `config.h`, and add a case in `createImu()`.
+- New IMU: derive from `FusedImu` and implement its three chip hooks (calibration, `IMU_AXIS_MAP` remap and Mahony fusion come with it), add an `IMU_DRIVER_*` value in `config.h`, and add a case in `createImu()`.
 - New board: add a `BOARD_*` profile in `config.h` and an env in `platformio.ini`. Boards must produce identical HID reports.
 - The I2C bus and the LCD are only touched from the loop task; keep it that way, or add locking.
 - Touch-button, IMU-axis and pin changes don't affect the HID descriptor, so there's no PID bump or re-pairing.

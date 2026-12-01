@@ -100,8 +100,12 @@ void loop() {
     view.hapticIntensity = haptics.activeIntensity();
     ui::update(now, view);
 
-    if (now - lastReportMs >= INPUT_REPORT_INTERVAL_MS) {
-        lastReportMs = now;
+    // Report every INPUT_REPORT_INTERVAL_MS, and right away when a button
+    // changes, so press timing doesn't wait for the next tick.
+    const bool tick = now - lastReportMs >= INPUT_REPORT_INTERVAL_MS;
+    const bool buttonsChanged = lastSentValid && (buttons::mask() | ui::buttonMask()) != lastSent.buttons;
+    if (tick || buttonsChanged) {
+        if (tick) lastReportMs = now;
         const protocol::InputState state = buildInputState();
         if (!ble_hid::isReady()) {
             lastSentValid = false;
@@ -110,7 +114,7 @@ void loop() {
             lastSentValid = true;
             reportsSent++;
         }
-        if (now - lastLogMs >= LOG_INPUT_INTERVAL_MS) {
+        if (tick && now - lastLogMs >= LOG_INPUT_INTERVAL_MS) {
             lastLogMs = now;
             logInput(state);
             reportsSent = 0;

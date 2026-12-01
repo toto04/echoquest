@@ -34,6 +34,9 @@ ImuSource& createImu() {
 #elif IMU_DRIVER == IMU_DRIVER_QMI8658
     static Qmi8658Imu imu;
     return imu;
+#elif IMU_DRIVER == IMU_DRIVER_MPU6050
+    static Mpu6050Imu imu;
+    return imu;
 #else
 #error "Unknown IMU_DRIVER in config.h"
 #endif

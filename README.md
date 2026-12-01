@@ -5,7 +5,7 @@ It appears to the OS as a standard HID gamepad (HID over GATT) and accepts
 vendor-defined haptic commands from the game.
 
 - Project docs (idea, architecture, roadmap, workflow): [`docs/`](docs/README.md)
-- Firmware: [`firmware/`](firmware/) (ESP32-C6, PlatformIO, Arduino core 3.x, NimBLE)
+- Firmware: [`firmware/`](firmware/) (ESP32-C6 and ESP32-C3, PlatformIO, Arduino core 3.x, NimBLE)
 - Report layout: [`protocol/hid-report.md`](protocol/hid-report.md)
 - Host probe tool: [`tools/hid_probe.py`](tools/hid_probe.py)
 - Unity test scene: [`unity/EchoQuestTest/`](unity/EchoQuestTest/), see [`docs/unity-test-scene.md`](docs/unity-test-scene.md#running-it)
@@ -20,8 +20,9 @@ root contains firmware and tools as well; it is not a Unity project.
 |---|---|---|---|
 | `waveshare-c6-lcd147` (default) | Waveshare ESP32-C6-Touch-LCD-1.47 | 2 on-screen touch buttons (HID buttons 1, 2) | onboard QMI8658A |
 | `esp32-c6-devkitc-1` | Espressif ESP32-C6-DevKitC-1 | 8 GPIO buttons + 4-way hat | `FakeImu` sine sweep |
+| `c3-supermini` | Hand-held prototype 1: ESP32-C3 Super Mini | 6 buttons: Notes 1–4 (HID buttons 1–4), Yes (5), No (6) | MPU-6050 (GY-521) |
 
-Both boards send the same HID reports, so hosts and Unity can't tell them apart.
+All boards send the same HID reports, so hosts and Unity can't tell them apart.
 
 ## Quick start
 
@@ -29,6 +30,7 @@ Both boards send the same HID reports, so hosts and Unity can't tell them apart.
 cd firmware
 pio run -t upload -t monitor                          # Waveshare board (default env)
 pio run -e esp32-c6-devkitc-1 -t upload -t monitor    # DevKitC-1 ("USB" port)
+pio run -e c3-supermini -t upload -t monitor          # ESP32-C3 Super Mini prototype
 ```
 
 `pio run` downloads the pinned pioarduino platform and libraries on the first run.
@@ -92,6 +94,30 @@ Buttons connect between the pin and GND (internal pull-ups).
 
 With nothing wired, it still works: buttons read released, the hat reads
 centered, and `FakeImu` sweeps yaw, pitch and roll as slow sine waves.
+
+## ESP32-C3 Super Mini (hand-held prototype 1)
+
+Wiring, pin map and the decisions behind them: [`docs/hardware-prototype-c3.md`](docs/hardware-prototype-c3.md).
+Check new wiring first with the serial wiring test in `firmware/hwtest/c3-supermini/`.
+
+| Function | GPIO |
+|---|---|
+| Notes 1–4 → HID buttons 1–4 | 4, 3, 1, 0 |
+| Yes → HID button 5, No → HID button 6 | 5, 6 |
+| MPU-6050 I2C SDA / SCL (address 0x68) | 7 / 10 |
+| Haptic stub: onboard blue LED, lit while a command plays | 8 (active low) |
+| Clear pairings (hold 3 s) | 9 (BOOT button) |
+| INMP441 mic SCK / WS / SD: wired, **not used** by this firmware | 21 / 8 / 20 |
+
+- **Keep it still for about 1 s after plugging in**, so the gyro bias can be
+  measured (`imu: calibration ...` in the log). Laying it on the table is easiest.
+- **Buttons use first-edge debounce:** a press is reported on its first edge, with no
+  added delay, and is sent at once rather than at the next 10 ms report. Further changes
+  on that button are ignored for `DEBOUNCE_LOCKOUT_MS` (40 ms).
+- **IMU axes:** `IMU_AXIS_MAP` in `config.h` is provisional. Run the axis wizard
+  (key `a` in the wiring test) on the assembled controller, paste the line it prints,
+  then check the signs: in the rest pose, turn right → yaw increases; tip the forward
+  end (away from the wrist) up → pitch positive; lower the right side → roll positive.
 
 ## Manual test steps
 
@@ -174,6 +200,7 @@ For `haptic 0 200 500` the serial log shows:
 
 Waveshare: the haptic bar fills magenta to about 80% (200/255) for 500 ms, and GPIO 7 goes HIGH.
 DevKitC-1: GPIO 5 goes HIGH and the RGB LED glows magenta.
+ESP32-C3 Super Mini: the onboard blue LED lights for 500 ms.
 Disconnecting the host during a long command stops all motors (`haptic: all motors STOP`).
 
 ## Troubleshooting

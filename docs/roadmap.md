@@ -13,6 +13,7 @@ Last updated: 2026-12-01.
 | Host probe tool | `tools/hid_probe.py`: list, monitor, haptic, descriptor, selftest | Self-test passes; used against real hardware |
 | DevKitC-1 profile | 8 GPIO buttons, 4-way hat, `FakeImu`, RGB LED haptic stand-in | Hardware-tested |
 | Unity test scene | `unity/EchoQuestTest` (Unity 6000.6.8f1): custom Input System layout for the controller, a critter that mirrors orientation, A = colour, B = hop | Runs in the Editor with the real controller on macOS; decoded values checked against raw report bytes |
+| ESP32-C3 Super Mini profile (hand-held prototype 1) | 6 GPIO buttons (first-edge debounce), MPU-6050 with Mahony fusion, LED haptic stub; wiring test in `firmware/hwtest/c3-supermini` | Wiring test passed on the breadboard; firmware builds, not yet tested on the board |
 | Waveshare ESP32-C6-Touch-LCD-1.47 profile | Real QMI8658A IMU with Mahony fusion, LCD status screen, 2 touch buttons, default env | Builds; orientation signs unit-tested. Hardware checklist in the [README](../README.md#imu-axes-check-once-per-board-design) |
 
 ### Known gaps and things to check on hardware
@@ -74,7 +75,9 @@ wired but unused, no haptics. Decisions, pin map and open questions: [hardware-p
 - [x] Serial wiring test (`firmware/hwtest/c3-supermini/`): pin levels, shorts, I2C, IMU, mic, guided button test. Builds with no warnings.
 - [x] Run the wiring test on the breadboard: all checks pass (2026-12-01).
 - [ ] Run it again after soldering.
-- [ ] Controller firmware for the board: `BOARD_C3_SUPERMINI` profile, MPU-6050 driver, body frame and axis map, first-edge debouncer.
+- [x] Controller firmware (env `c3-supermini`): `BOARD_C3_SUPERMINI` profile, MPU-6050 driver on a shared `FusedImu`, first-edge debouncer, immediate button reports, LED haptic stub. Builds with no warnings; native tests pass.
+- [ ] Test it on the board: pairing, `hid_probe.py monitor`, Unity.
+- [ ] Agree the rest pose, set `IMU_AXIS_MAP` with the axis wizard, check the signs.
 - [ ] Before a closed enclosure: erase pairings with a button combination (BOOT won't be reachable).
 
 ### 5. Game prototype

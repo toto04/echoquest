@@ -20,8 +20,8 @@ class HapticDriver {
 };
 
 // Placeholder until motors exist: logs every command, drives HAPTIC_STUB_PIN
-// HIGH while any motor is active, and optionally lights the onboard RGB LED
-// with brightness = intensity.
+// active (HIGH, or LOW if HAPTIC_STUB_ACTIVE_LOW) while any motor is active,
+// and optionally lights the onboard RGB LED with brightness = intensity.
 class StubHapticDriver : public HapticDriver {
    public:
     void begin() override;

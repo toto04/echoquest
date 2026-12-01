@@ -159,6 +159,32 @@ void test_debouncer_millis_wraparound() {
     TEST_ASSERT_TRUE(db.update(true, 4));  // 10 ms later across the wrap
 }
 
+void test_first_edge_debouncer_reports_first_edge() {
+    FirstEdgeDebouncer db(40);
+    TEST_ASSERT_FALSE(db.update(false, 0));
+    TEST_ASSERT_TRUE(db.update(true, 5));    // press accepted on the first edge, no delay
+    TEST_ASSERT_TRUE(db.update(false, 6));   // bounce inside the lockout: ignored
+    TEST_ASSERT_TRUE(db.update(true, 7));
+    TEST_ASSERT_TRUE(db.update(false, 44));  // still locked out (39 ms)
+    TEST_ASSERT_FALSE(db.update(false, 45)); // lockout over: release accepted
+    TEST_ASSERT_FALSE(db.update(true, 50));  // release bounce: ignored
+    TEST_ASSERT_TRUE(db.update(true, 200));  // next real press
+}
+
+void test_first_edge_debouncer_keeps_short_tap() {
+    FirstEdgeDebouncer db(40);
+    TEST_ASSERT_TRUE(db.update(true, 100));
+    TEST_ASSERT_TRUE(db.update(false, 120));   // released after 20 ms: inside the lockout
+    TEST_ASSERT_FALSE(db.update(false, 140));  // reported when the lockout ends, not lost
+}
+
+void test_first_edge_debouncer_millis_wraparound() {
+    FirstEdgeDebouncer db(40);
+    TEST_ASSERT_TRUE(db.update(true, 0xFFFFFFF0));
+    TEST_ASSERT_TRUE(db.update(false, 0x10));   // 32 ms later across the wrap: locked out
+    TEST_ASSERT_FALSE(db.update(false, 0x20));  // 48 ms later: accepted
+}
+
 // Body frame: X forward, Y left, Z up. A still accelerometer reads "up".
 static const float D2R = orientation::DEG_TO_RAD_F;
 
@@ -323,6 +349,9 @@ int main() {
     RUN_TEST(test_haptic_stop_semantics);
     RUN_TEST(test_debouncer_ignores_bounce);
     RUN_TEST(test_debouncer_millis_wraparound);
+    RUN_TEST(test_first_edge_debouncer_reports_first_edge);
+    RUN_TEST(test_first_edge_debouncer_keeps_short_tap);
+    RUN_TEST(test_first_edge_debouncer_millis_wraparound);
     RUN_TEST(test_orientation_flat_is_zero);
     RUN_TEST(test_orientation_nose_up_is_positive_pitch);
     RUN_TEST(test_orientation_right_down_is_positive_roll);

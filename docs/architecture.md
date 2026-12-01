@@ -37,21 +37,21 @@ change independently.
 
 ### Hardware
 
-The target MCU is the **Espressif ESP32-C6** (RISC-V, BLE 5, Wi-Fi 6, 802.15.4).
-Two development boards are supported today. Both produce identical HID reports,
-so the host can't tell them apart.
+The development boards use the **Espressif ESP32-C6** (RISC-V, BLE 5, Wi-Fi 6, 802.15.4);
+the first hand-held prototype uses the smaller **ESP32-C3** (RISC-V, BLE 5). All
+supported boards produce identical HID reports, so the host can't tell them apart.
 
 | Board | PlatformIO env | Inputs | Orientation | Extras |
 |---|---|---|---|---|
 | **Waveshare ESP32-C6-Touch-LCD-1.47** (current test unit) | `waveshare-c6-lcd147` (default) | 2 on-screen touch buttons → HID buttons 1–2 | Onboard **QMI8658A** 6-axis IMU (I2C) | 1.47" JD9853 LCD (172×320) showing BLE state, live angles and a haptic bar |
 | **Espressif ESP32-C6-DevKitC-1** | `esp32-c6-devkitc-1` | 8 GPIO buttons + 4-way hat | `FakeImu` sine sweep (no sensor) | RGB LED as a haptic stand-in |
+| **ESP32-C3 Super Mini** (hand-held prototype 1) | `c3-supermini` | 6 buttons: Notes 1–4, Yes, No → HID buttons 1–6 | **MPU-6050** on a GY-521 breakout (I2C) | Onboard LED as a haptic stand-in; INMP441 mic wired but unused |
 
 The Waveshare board is a self-contained test unit: plug in USB, pair, and you
 have buttons, real orientation and visible haptic feedback, with no wiring.
-Neither board is the final controller; the form factor is an
-[open question](vision.md#open-questions). The first hand-held prototype uses
-an **ESP32-C3 Super Mini** with an MPU-6050 and six buttons; its wiring is agreed,
-its firmware profile is not written yet ([hardware-prototype-c3.md](hardware-prototype-c3.md)).
+The ESP32-C3 Super Mini is the first hand-held prototype, held in one hand
+([hardware-prototype-c3.md](hardware-prototype-c3.md)). None of these is the final
+controller; the form factor is still an [open question](vision.md#open-questions).
 
 ### Firmware
 
@@ -66,8 +66,9 @@ One module per concern; `main.cpp` only wires them together:
 | `include/config.h` | **All** board-specific settings: pins, button count, VID/PID, timing, IMU axis map. Per-board profiles selected by `-DBOARD=` |
 | `include/protocol.h` | HID report descriptor, report IDs, pack/parse functions. Pure C++, unit-tested on the host |
 | `src/ble_hid.cpp` | HID-over-GATT service on NimBLE: advertising, Just Works bonding with LE Secure Connections, input notifications, output-report queue |
-| `src/buttons.cpp` + `include/debouncer.h` | Debounced GPIO buttons and hat; hold BOOT 3 s to erase pairings |
-| `src/imu.cpp`, `src/imu_qmi8658.cpp` | `ImuSource` interface; `FakeImu`; QMI8658 driver with gyro-bias calibration at boot |
+| `src/buttons.cpp` + `include/debouncer.h` | Debounced GPIO buttons and hat; hold BOOT 3 s to erase pairings. Two debouncers: stable-for-10 ms (default) and first-edge with a lockout (C3 prototype, for accurate press timing) |
+| `src/imu.cpp`, `src/imu_fused.cpp` | `ImuSource` interface; `FakeImu`; `FusedImu`, shared by real sensors: gyro-bias calibration at boot, bias tracking, axis remap, Mahony fusion |
+| `src/imu_qmi8658.cpp`, `src/imu_mpu6050.cpp` | Chip drivers on `FusedImu`: identity check, configuration, data-ready, raw sample. The MPU-6050 driver accepts common clones (MPU-6500 etc.) |
 | `include/gyro_bias.h` | Stillness detection and continuous gyro-bias tracking (holds yaw at rest). Pure, unit-tested |
 | `include/orientation_filter.h` | Mahony 6-axis sensor fusion, axis remapping, protocol sign conventions. Pure, unit-tested |
 | `src/haptics.cpp` | `HapticDriver` interface and a stub that logs, drives a GPIO and shows activity |

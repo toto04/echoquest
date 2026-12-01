@@ -78,6 +78,9 @@ Host-side total: 16 bytes.
 - **Roll:** −180°..+180°. Positive = right side down.
 - **Body frame:** the controller lying flat, screen up, in the LCD's landscape
   orientation. "Forward"/"nose" is the top edge of the screen.
+  On the hand-held ESP32-C3 prototype (no screen): "forward" points away from the
+  wrist, and "up" is straight up when the controller is held in its rest pose
+  ([hardware-prototype-c3.md](../docs/hardware-prototype-c3.md)).
 - **Zero reference:** pitch and roll are absolute (measured against gravity; 0 = flat).
   Yaw is relative: 0 at power-on, with no absolute reference (no magnetometer).
   The firmware holds yaw and re-learns the gyro bias while the controller is at

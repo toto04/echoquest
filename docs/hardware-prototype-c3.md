@@ -5,9 +5,10 @@ development boards (see [architecture.md](architecture.md#hardware)) for space
 reasons. This page records what has been decided, the wiring, how to check the
 wiring before soldering, and what is still open.
 
-Status (2026-12-01): parts chosen, wiring agreed, serial wiring test written
-(`firmware/hwtest/c3-supermini/`). The controller firmware for this board is
-not started yet.
+Status (2026-12-01): parts chosen, wiring agreed and checked on the breadboard
+with the serial wiring test (`firmware/hwtest/c3-supermini/`). Controller
+firmware written (env `c3-supermini`); it builds, but it has not been tested
+on the board yet, and the IMU axis map is provisional.
 
 ## Parts
 
@@ -143,25 +144,40 @@ choose the debounce lockout in the controller firmware.
 Do the whole check on the breadboard, then again after soldering. Solder
 bridges only show up in the second run.
 
-The pin map is duplicated at the top of `src/main.cpp`. When the board profile
-goes into `include/config.h`, keep the two in step (or make the wiring test
-include `config.h`).
+The wiring test takes its pins from the `BOARD_C3_SUPERMINI` profile in
+`firmware/include/config.h`, so the test and the controller firmware can't drift apart.
 
-## Next: the controller firmware for this board
+## Controller firmware for this board
 
-To do when we start the firmware (not started yet):
+Env `c3-supermini` in `firmware/platformio.ini` (board `nologo_esp32c3_super_mini`,
+same pinned platform), profile `BOARD_C3_SUPERMINI` in `config.h`:
 
-- [ ] Add a `BOARD_C3_SUPERMINI` profile to `config.h` and an env to `platformio.ini`
-  (board `nologo_esp32c3_super_mini`, same pinned platform). No LCD, no hat, `HAPTIC_STUB_PIN = NO_PIN`.
-- [ ] MPU-6050 `ImuSource` (`IMU_DRIVER_MPU6050`) that feeds the Mahony filter. It must accept clone WHO_AM_I values.
-- [ ] Define the body frame for a hand-held controller: which way is "forward" and what the rest pose
-  (pitch = roll = 0) is. Proposal: forward = away from the wrist (opposite the GY-521 pin header),
-  up = straight up in the rest pose. Then set `IMU_AXIS_MAP` with the axis wizard and
-  check the signs as in the README.
-- [ ] Debouncer that reports a press on the **first** edge (accurate timing) and then ignores changes for a
-  lockout chosen from the measured bounce. Keep it pure and unit-tested, like `debouncer.h`.
-  Note that the input report is rebuilt every 10 ms, and BLE adds its connection interval on top.
-- [ ] Check that NimBLE HID behaves on the C3 as on the C6: pairing, reconnection, range in the closed case.
+```sh
+cd firmware
+pio run -e c3-supermini -t upload -t monitor
+```
+
+It is the same BLE HID gamepad as the development boards, with the same reports:
+the six buttons are HID buttons 1–6, the hat reads centered, and yaw/pitch/roll come from the MPU-6050.
+The microphone is not used.
+
+| Part | How it's done |
+|---|---|
+| IMU | `Mpu6050Imu` (`src/imu_mpu6050.cpp`): 200 Hz, gyro ±1000 °/s (fast shakes stay in range), accel ±4 g, ~98 Hz low-pass, polled through the data-ready flag. Accepts clone WHO_AM_I values (MPU-6500 etc.). Calibration, bias tracking and fusion are shared with the QMI8658 in `FusedImu` (`src/imu_fused.cpp`) |
+| Debounce | `FirstEdgeDebouncer` (`include/debouncer.h`, unit-tested): the press or release is accepted on its first edge, then the pin is ignored for `DEBOUNCE_LOCKOUT_MS` (40 ms). A tap shorter than the lockout is still reported, with its release at the end of the lockout |
+| Report timing | A button change is sent immediately, not at the next 10 ms tick (true for every board). BLE then adds its connection interval |
+| Haptics | Stub only: the onboard blue LED (GPIO 8, active low) is lit while a haptic command plays, so Unity haptics can be tested. GPIO 8 also goes to the mic's WS input, which is harmless while the mic has no clock |
+| Pairing reset | Hold BOOT for 3 s, as on the other boards |
+
+Still to do on the hardware:
+
+- [ ] Body frame: proposal is forward = away from the wrist (opposite the GY-521 pin header) and
+  up = straight up in the rest pose (that pose gives pitch = roll = 0). Agree on the rest pose, then run
+  the axis wizard (key `a` in the wiring test) on the assembled controller, paste its line into
+  `IMU_AXIS_MAP` in `config.h` (it is `{+1, +2, +3}` for now), and check the signs as in the README.
+- [ ] Check `DEBOUNCE_LOCKOUT_MS` against the worst bounce from the guided button test (`g`).
+- [ ] Check that NimBLE HID behaves on the C3 as on the C6: pairing, reconnection, `hid_probe.py monitor`,
+  Unity, and range in the closed case.
 
 ## Open for future prototypes
 

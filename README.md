@@ -104,7 +104,7 @@ Check new wiring first with the serial wiring test in `firmware/hwtest/c3-superm
 
 | Function | GPIO |
 |---|---|
-| Notes 1–4 → HID buttons 1–4 | 4, 3, 1, 0 |
+| Notes 1–4 → HID buttons 1–4 | 0, 1, 3, 4 |
 | Yes → HID button 5, No → HID button 6 | 5, 6 |
 | MPU-6050 I2C SDA / SCL (address 0x68) | 7 / 10 |
 | Haptic stub: onboard blue LED, lit while a command plays | 8 (active low) |

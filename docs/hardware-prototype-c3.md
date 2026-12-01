@@ -48,11 +48,11 @@ The four quirky pins each get a job their quirk can't break:
 
 | GPIO | Function | Board edge | Notes |
 |---|---|---|---|
-| 4 | Note 1 (HID button 1) | fingers | |
-| 3 | Note 2 (HID button 2) | fingers | |
+| 4 | Note 4 (HID button 4) | fingers | |
+| 3 | Note 3 (HID button 3) | fingers | |
 | 2 | spare, leave unconnected | fingers | strapping pin |
-| 1 | Note 3 (HID button 3) | fingers | |
-| 0 | Note 4 (HID button 4) | fingers | |
+| 1 | Note 2 (HID button 2) | fingers | |
+| 0 | Note 1 (HID button 1) | fingers | |
 | 5 | Yes (HID button 5) | thumb | |
 | 6 | No (HID button 6) | thumb | |
 | 7 | I2C SDA → GY-521 SDA | thumb | |
@@ -62,9 +62,11 @@ The four quirky pins each get a job their quirk can't break:
 | 20 | I2S SD ← INMP441 SD | thumb | |
 | 21 | I2S SCK → INMP441 SCK | thumb | |
 
-The note order along the edge (4, 3, 1, 0) follows the pins from the USB end.
-If the index finger ends up at the other end, reverse the four note pins in
-software; there's no need to rewire.
+Note 1 is on GPIO 0, at the far end of the row from USB; Notes 2–4 follow
+toward the USB end (GPIO 1, 3, 4). This is the reverse of the first draft,
+changed in software to match how the prototype is wired. To flip the order
+again, reverse the four note pins in `BUTTON_PINS` (`config.h`); there's no
+need to rewire.
 
 ## Wiring diagram
 
@@ -74,11 +76,11 @@ software; there's no need to rewire.
        GY-521 / mic ── 5V ┤ 5V    G5  ├── Yes ──┐
    all GND returns ── GND ┤ GND   G6  ├── No  ──┤ (thumb edge)
   GY-521 VCC, mic VDD ─── ┤ 3V3   G7  ├── GY-521 SDA
-            Note 1 ────── ┤ G4    G8  ├── INMP441 WS   (onboard LED)
-            Note 2 ────── ┤ G3    G9  ├── (BOOT, leave free)
+            Note 4 ────── ┤ G4    G8  ├── INMP441 WS   (onboard LED)
+            Note 3 ────── ┤ G3    G9  ├── (BOOT, leave free)
        (unconnected)      ┤ G2    G10 ├── GY-521 SCL
-            Note 3 ────── ┤ G1    G20 ├── INMP441 SD
-            Note 4 ────── ┤ G0    G21 ├── INMP441 SCK
+            Note 2 ────── ┤ G1    G20 ├── INMP441 SD
+            Note 1 ────── ┤ G0    G21 ├── INMP441 SCK
       (finger edge)       └───────────┘
    Check the silkscreen: some Super Mini clones order the pins differently.
 

@@ -172,9 +172,10 @@ constexpr uint8_t TOUCH_BUTTON_B_INDEX = 1;
 // active low, also mic WS), 9 (BOOT). 18/19 are the USB port.
 
 // Notes 1-4 on the GPIO 0-4 edge (fingers), Yes/No on the other edge (thumb).
-// HID buttons: Notes 1-4 = buttons 1-4, Yes = 5, No = 6. If the index finger
-// sits at the other end of the note row, reverse the first four entries.
-constexpr std::array<uint8_t, 6> BUTTON_PINS = {4, 3, 1, 0, 5, 6};
+// HID buttons: Notes 1-4 = buttons 1-4, Yes = 5, No = 6. Note 1 is GPIO 0, at
+// the far end of the row from USB (reversed from the first draft to match the
+// wiring). To flip the note order again, reverse the first four entries.
+constexpr std::array<uint8_t, 6> BUTTON_PINS = {0, 1, 3, 4, 5, 6};
 // Report a press on its first edge (accurate timing), then ignore the pin for
 // DEBOUNCE_LOCKOUT_MS.
 constexpr bool DEBOUNCE_FIRST_EDGE = true;

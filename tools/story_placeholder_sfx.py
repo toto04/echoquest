@@ -1,8 +1,8 @@
 """Compose the PROVISIONAL prologue sound cues (p00_sfx_XX.wav, mono 48 kHz 16-bit).
 
 Placeholders until real recordings are found. Sources: the Sonniss GDC 2026 game audio bundle
-(parts 1, 2 and 5, royalty-free), plus simple synthesis (piano-like tones, claps, whistle) where the
-bundle has nothing suitable. Every pitched note follows docs/music: the four button pitches
+(parts 1, 2 and 5, royalty-free), CC0 recorded piano, ocarina, bells, claps and audiences from music/samples,
+plus procedural backing and comic effects. Every pitched note follows docs/music: the four button pitches
 D4 F4 A4 C5 (01-palette.md), and the orchestra's song is the draft in 06-worked-example.md, whose
 head C5 A4 F4 loses its third note to Sbuffo.
 
@@ -43,6 +43,7 @@ import wave
 from array import array
 
 sys.path.insert(0, __file__.rsplit("/tools/", 1)[0])
+from tools.music import recorded
 from tools.music import grid as music  # noqa: E402
 
 SR = 48000
@@ -120,61 +121,16 @@ def resample(x, rate):
 
 
 def piano(freq, dur=2.0, vel=0.7, damp=None, cents=0.0, sag=0.0, wobble=0.0):
-    """A simple piano-like tone: inharmonic partials with exponential decay and a hammer click.
-
-    Out-of-tune options (in cents, 100 = one semitone): `cents` detunes the whole note,
-    `sag` bends it by that much over the first second, `wobble` adds a slow, seasick vibrato.
-    """
-    n = int(dur * SR)
-    out = [0.0] * n
-    inharm = 0.0004
-    bent = cents != 0.0 or sag != 0.0 or wobble != 0.0
-    for k in range(1, 9):
-        fk = k * freq * math.sqrt(1 + inharm * k * k)
-        if fk > SR / 2.2:
-            break
-        amp = vel / k ** 1.3 * (1.0 if k == 1 else 0.8)
-        decay = (1.2 + 0.6 * k) * (freq / 261.6) ** 0.5
-        ph = random.random() * 2 * math.pi
-        w = 2 * math.pi * fk / SR
-        if not bent:
-            for i in range(n):
-                out[i] += amp * math.exp(-decay * i / SR) * math.sin(w * i + ph)
-        else:
-            for i in range(n):
-                t = i / SR
-                c = cents + sag * min(1.0, t) + wobble * math.sin(2 * math.pi * 3.2 * t)
-                ph += w * 2 ** (c / 1200)
-                out[i] += amp * math.exp(-decay * t) * math.sin(ph)
-    for i in range(int(0.004 * SR)):  # attack
-        out[i] *= i / (0.004 * SR)
-    click = biquad([random.uniform(-1, 1) * math.exp(-i / (0.003 * SR)) for i in range(int(0.02 * SR))], "bp", 2500, 1.0)
-    mix(out, click, 0, 0.15 * vel)
-    if damp:  # key released: fast decay after `damp` seconds
-        d0 = int(damp * SR)
-        for i in range(d0, n):
-            out[i] *= math.exp(-(i - d0) / (0.04 * SR))
-    return out
+    return recorded.piano(freq, dur, vel, damp, cents, sag, wobble)
 
 
-_CLAPS = ["v_Clap_rr1", "v_Clap_rr2", "v_Clap_rr3", "v_Clap_rr4", "v_SoloClap_vl3"]
 _clap_turn = [0]
 
 
 def clap():
-    """A real hand clap (VCSL, CC0), a different recording each time so a row of claps is not robotic.
-    Playtest 2026-11-30: the synthesised clap did not sound like hands."""
-    name = _CLAPS[_clap_turn[0] % len(_CLAPS)]
+    sound = recorded.clap(_clap_turn[0])
     _clap_turn[0] += 1
-    with wave.open(f"{MONO}/{name}.wav") as w:
-        data = array("h", w.readframes(w.getnframes()))
-    x = [v / 32768 for v in data]
-    peak = max(abs(v) for v in x) or 1.0
-    for i, v in enumerate(x):  # drop the silence before the attack
-        if abs(v) > 0.05 * peak:
-            x = x[max(0, i - 24):]
-            break
-    return fade([v * 0.9 / peak for v in x[: int(0.45 * SR)]], 0.0, 0.08)
+    return sound
 
 
 def wind_whistle(dur=2.0, f0=900.0, f1=1300.0, q=18.0, seed=3):
@@ -275,29 +231,8 @@ BELL_NOTES = {"F": ("A5", "C6"), "Dm7": ("A5", "C6"), "Bb": ("F5", "D5"), "Csus4
 
 
 # The flute of the whole story is an ocarina (VCSL, CC0): playtest 2026-11-30, the recorder was too high and harsh.
-OCARINA = [("v_StdOcarina_Sus_D4", 293.66), ("v_StdOcarina_Sus_E4", 329.63), ("v_StdOcarina_Sus_A4", 440.0),
-           ("v_StdOcarina_Sus_C5", 523.25)]
-_OCARINA_CACHE = {}
-
-
 def ocarina(freq, dur, level=0.09, staccato=False):
-    """One ocarina note `dur` seconds long, soft (RMS about `level`), a little darker than the raw recording.
-    staccato = cut short, as if out of breath."""
-    name, base = min(OCARINA, key=lambda s: abs(math.log(freq / s[1])))
-    if name not in _OCARINA_CACHE:
-        raw = load(name)
-        peak = max(abs(v) for v in raw) or 1.0
-        start = next((i for i, v in enumerate(raw) if abs(v) > 0.03 * peak), 0)
-        _OCARINA_CACHE[name] = raw[start:]
-    src, ratio = _OCARINA_CACHE[name], freq / base
-    length = 0.13 if staccato else dur
-    n = min(int((length + 0.15) * SR), int((len(src) - 2) / ratio))
-    x = [src[int(i * ratio)] + (src[int(i * ratio) + 1] - src[int(i * ratio)]) * (i * ratio - int(i * ratio)) for i in range(n)]
-    x = biquad(x, "lp", 2600)
-    x = fade(x, 0.04 if not staccato else 0.01, 0.05 if staccato else 0.15)
-    rms = math.sqrt(sum(v * v for v in x[: int(0.3 * SR)]) / max(1, min(len(x), int(0.3 * SR))))
-    gain = min(level / max(rms, 1e-9), 0.85 / max(abs(v) for v in x))
-    return [v * gain for v in x]
+    return recorded.ocarina(freq, dur, level / .13, staccato)
 
 
 def flute(freq, dur, vel=0.5, breath=0.08):
@@ -882,7 +817,8 @@ for letter, nome in (("D", "re"), ("F", "fa"), ("A", "la"), ("C", "do")):
     for register in ("normale",) + CHOSEN:
         name = f"x_piano_{nome}" + ("" if register == "normale" else f"_{register}")
         if selected(name):
-            save(name, fade(key_note(register, letter, 4.0, held=True), 0, 0.3), -4)
+            # Retain the high acoustic keys' body while leaving peaks below -1 dBFS.
+            save(name, fade(key_note(register, letter, 4.0, held=True), 0, 0.3), -1.8 if register == "acuto" else -4)
 
 if selected(cue2(1)):  # the piano, a little out of tune (Sbuffo shook it): two soft notes, the last one rings and wavers
     x = silence(6.2)
@@ -1034,12 +970,8 @@ if selected(cue4(3)):  # the "diploma": a bright little ta-dà on the piano and 
     mix(x, campanella("F5", 0.5, 2.0), 0.32)
     mix(x, campanella("C6", 0.35, 2.0), 0.34)
     save(cue4(3), fade(x, 0, 0.8), -4)
-if selected(cue4(4)):  # a short applause that speeds up and gets lost (playtest 2026-11-30: it was too long)
-    times = [0.0, 0.32, 0.64, 0.9, 1.1, 1.26, 1.38, 1.47, 1.6]
-    x = silence(times[-1] + 0.6)
-    for k, tt in enumerate(times):
-        mix(x, clap(), tt, 0.9 if k < 6 else 0.7)
-    save(cue4(4), x, -6)
+if selected(cue4(4)):  # a real small audience, with its natural room tail
+    save(cue4(4), recorded.applause(2.2, small=True), -6)
 if selected(cue4(5)):  # a light breath of wind moves in the room again
     save(cue4(5), fade(biquad(load("storm", 6.0, 10.0), "lp", 900), 1.2, 1.5), -10)
 if selected(cue4(6)):  # a long blow, then a small funny puff of air
@@ -1132,8 +1064,6 @@ REG_T, REG_C = "grave", "acuto"
 # sample, principal frequency measured from its spectrum (Hz)
 TIMPANI = [("v_Timpani1_Hit_v3_rr3_Sum", 90.0), ("v_Timpani2_Hit_v3_rr1_Sum", 122.0), ("v_Timpani3_Hit_v3_rr1_Sum", 142.0),
            ("v_Timpani4_Hit_v3_rr1_Sum", 169.0), ("v_Timpani5_Hit_v3_rr1_Sum", 191.0)]
-CHIMES = {"D5": ("v_sus_D4_r01_main", NOTE["D5"]), "F5": ("v_sus_Fs4_r01_main", NOTE["F#5"]),
-          "A5": ("v_sus_A4_r01_main", NOTE["A5"]), "C6": ("v_sus_C5_r01_main", NOTE["C6"])}
 
 
 def onset_trimmed(x, threshold=0.02):
@@ -1203,27 +1133,8 @@ def drum_button(note, dur=0.6, vel=0.8):
     return [v * gain for v in x]
 
 
-def compressed_chime(name):
-    data = array("h", subprocess.check_output([
-        "ffmpeg", "-v", "error", "-i", f"{MONO}/{name}.wav",
-        "-af", "acompressor=threshold=0.04:ratio=6:attack=0.3:release=80",
-        "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]))
-    return onset_trimmed([v / 32768 for v in data])
-
-
 def campana(note, dur=3.0, vel=0.7, damp=None):
-    """Acoustic bell: consistent attack level, with the original pitch and ringing tail.
-    Normalise before damping so the long/short exercise changes duration alone.
-    """
-    name, base = CHIMES[note]
-    x = pitched(cached(compressed_chime, name), NOTE[note] / base)
-    attack = x[:int(.15 * SR)]
-    rms = math.sqrt(sum(v * v for v in attack) / len(attack))
-    gain = min(.25 * vel / rms, .85 / max(abs(v) for v in x))
-    x = [v * gain for v in x]
-    stop = damp if damp is not None else dur
-    x = x[: int((stop + (0.06 if damp is not None else 0.6)) * SR)]
-    return fade(x, 0.0, 0.06 if damp is not None else 0.6)
+    return recorded.bell(NOTE[note], dur, vel, damp)
 
 
 def call_with(spec, register, instrument, tail=1.5, vel=0.8):
@@ -1593,11 +1504,8 @@ for half, bars in (("a", slice(0, 2)), ("b", slice(2, 4))):  # the lullaby in tw
         spec = dict(SPECS_C["c_ninna_nanna"], id=f"c_ninna_nanna_{half}", bars=SPECS_C["c_ninna_nanna"]["bars"][bars])
         save_call(name, call_with(spec, REG_C, campana), gain=0.8)
 stems(SPECS_C["loop_ninna_nanna"], REG_C, ("L0",), "x_c05_ninna_base")
-if selected("x_c05_applauso"):  # a very soft applause, "so as not to wake anyone"
-    x = silence(2.2)
-    for k in range(9):
-        mix(x, clap(), 0.12 + k * 0.19 + random.uniform(-0.03, 0.03), 0.5 + 0.5 * math.sin(math.pi * k / 8))
-    save("x_c05_applauso", fade(biquad(x, "lp", 2500), 0.0, 0.4), -20)
+if selected("x_c05_applauso"):  # very soft, so as not to wake anyone
+    save("x_c05_applauso", recorded.applause(2.2, small=True), -20)
 
 
 # ---- Chapter 4: the flute (docs/capitoli-4-5.md, music/library/capitolo_04_flauto.yaml)
@@ -1935,9 +1843,7 @@ if selected("x_o05_finale"):  # "uno, due, tre" on the baton, then on four the w
     mix(x, chimes(4.0, density=5.0, vel=0.35, seed=31), at + 1.0)
     save("x_o05_finale", fade(x, 0, 1.0), -4)
 if selected(co(5, 2)):  # a big warm applause, the chimes ringing happily inside it
-    x = silence(5.0)
-    for k in range(70):
-        mix(x, clap(), random.uniform(0.0, 4.2), random.uniform(0.3, 0.8))
+    x = recorded.applause(5.0)
     mix(x, chimes(4.0, density=6.0, vel=0.35, seed=41), 0.5)
     save(co(5, 2), fade(biquad(x, "lp", 6000), 0.2, 1.0), -6)
 if selected(co(99, 1)):  # the chimes softly; underneath, the flute and the piano remember the head of the song

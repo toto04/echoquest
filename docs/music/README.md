@@ -17,6 +17,10 @@ They build on the earlier report, [`reports/Audio rhythm game music design.md`](
 | [07-open-questions.md](07-open-questions.md) | deciding or researching: team decisions, playtest questions, unread sources, experiments |
 | [resources.md](resources.md) | going deeper: an annotated reading list |
 
+The current foreground recordings, audience sounds and licences are documented in
+[the source bank](../../music/samples/README.md). The offline generator shares
+these timbres between buttons, demonstrations and orchestral cues.
+
 ## The rules card
 
 If you read nothing else, read this.

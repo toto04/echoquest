@@ -205,8 +205,9 @@ sente davvero, con uno strumento diverso ogni volta (`03`–`06`, `09`–`12`).
   attribuzione; vietato rivenderli così come sono o usarli per addestrare AI): vento (`18`, `19`, `22`,
   `23`), porta e fogli (`19`), oggetto che cade (`13`), frugare (`14`), colpi di bacchetta (`16`),
   sedia che scricchiola (`01`), risata lontana (`15`).
-- **Sintetizzati** come segnaposto: pianoforte, tamburo, campanella, flauto, applausi (`07`, `08`) e il
-  fischio del vento (`23`).
+- Pianoforte, ocarina, campanelle e clap usano **registrazioni CC0**; gli applausi di pubblico
+  sono registrazioni continue. Fonti e dettagli in [music/samples](../../../../../music/samples/README.md).
+  Alcuni accompagnamenti e suoni comici restano procedurali.
 - Mancano ancora dentro i suoni composti: passi, porta che si apre e voci sottovoce (`01`), passi (`07`),
   qualcuno che si schiarisce la voce (`13`).
 
@@ -310,7 +311,8 @@ Le voci sono in `Audio/Voice` (battute) e `Audio/Interazioni` (risposte, `eq_t�
 `docs/registrazioni-capitoli-2-3.txt`. Il tamburo e la campanella sono **registrazioni vere**, non sintesi:
 timpani e campane a mano della [Versilian Community Sample Library](https://github.com/sgossner/VCSL)
 (licenza CC0, nessun obbligo), accordati sulle note dei pulsanti (tamburo Re3-Do4, campanella Re5-Do6).
-I campioni scaricati stanno in `~/.cache/echoquest-sfx/vcsl`, convertiti in `mono/` con il prefisso `v_`
+Le campane a mano sono conservate in `music/samples`, con manifest e licenza.
+Le altre percussioni sorgente stanno in `~/.cache/echoquest-sfx/vcsl`, convertite in `mono/` con il prefisso `v_`
 (l'elenco è nel generatore). I suoni si rigenerano con:
 
 ```sh

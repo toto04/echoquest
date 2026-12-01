@@ -1,6 +1,6 @@
 # Roadmap and status
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 ## Where we are
 
@@ -283,3 +283,19 @@ recognise Italian sì/no and English yes/no; changing language invalidates old
 answers and restarts the scene while preserving a menu pause.
 English recording and beat-alignment pipelines retain the Italian assets.
 See [recordings, checks and listening limits](english/README.md).
+
+### Recorded foreground sounds and applause (2026-12-01)
+
+Piano, ocarina and hand-chime recordings now share one offline sampler across
+buttons, examples and orchestral cues. Solo claps retain their natural decay;
+small and concert audiences use continuous CC0 recordings instead of overlapping
+random claps. Includes 35 documented source recordings and 256 updated game WAVs,
+including the English finale. Playable percussion, narration and musical grids
+retain their existing contracts.
+
+Verification: 25 Python tests passed; 71 music specs checked with zero errors and
+six existing warnings; English audit found zero missing recordings; Unity
+6000.6.8f1 imported and decoded all 256 changed clips. Source hashes, format,
+foreground levels, duration comparisons and clipping were checked. Full subjective
+headphone listening remains pending. Some stylised backing and comic effects
+remain procedural. See [sources and rendering](../music/samples/README.md).

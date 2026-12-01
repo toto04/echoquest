@@ -1,0 +1,349 @@
+{
+  "vcsl_revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "samples": [
+    {
+      "id": "piano_C2",
+      "instrument": "piano",
+      "note": "C2",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "3e93d799d43a0564391456a4b89e55c4418cd96bd48b82c97adfebd39c28b110"
+    },
+    {
+      "id": "piano_D2",
+      "instrument": "piano",
+      "note": "D2",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_D2_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D2_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "4161aa5011c6a7d98b819e4580d5ed986849f5d6bb1ec9e83b82fc9f92e697f2"
+    },
+    {
+      "id": "piano_E2",
+      "instrument": "piano",
+      "note": "E2",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_E2_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E2_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "6cee8282bb1538d4146f6bb1e3da8943ca24aa0602392142a7978042b193a0f8"
+    },
+    {
+      "id": "piano_Gs2",
+      "instrument": "piano",
+      "note": "G#2",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_G%232_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#2_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "f90dc79cacf16017121414cc294e88e6726bfa5c15f63d7fb6228eed15aa005b"
+    },
+    {
+      "id": "piano_C3",
+      "instrument": "piano",
+      "note": "C3",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "eb12828caad7bc6e32da58644f4a02c1286a20e75bee02e14ea622d0cbef7765"
+    },
+    {
+      "id": "piano_D3",
+      "instrument": "piano",
+      "note": "D3",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_D3_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "041f9313609e89cc3a6da1f14914050333812c90f5b8a55ec4924c83eca272cc"
+    },
+    {
+      "id": "piano_E3",
+      "instrument": "piano",
+      "note": "E3",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_E3_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E3_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "f20c9b0ea63518bd4580c987652f50ffc28083225ce4897e9693ecfdcc4f3805"
+    },
+    {
+      "id": "piano_Fs3",
+      "instrument": "piano",
+      "note": "F#3",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_F%233_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#3_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "ac015eb7b9ff870d11aaf6dc51e3873985415678374bfc87f08b08ccc9d083cd"
+    },
+    {
+      "id": "piano_Gs3",
+      "instrument": "piano",
+      "note": "G#3",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_G%233_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#3_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "4b32693ea4efc7b8996d49f796b1cb2ce43ce7879adc9bebda675667489a2fee"
+    },
+    {
+      "id": "piano_As3",
+      "instrument": "piano",
+      "note": "A#3",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_A%233_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#3_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "dfd458a87c6b2a22a51d5927a5fa1f897d05ab1d26f24bb7706663d1cad1622e"
+    },
+    {
+      "id": "piano_C4",
+      "instrument": "piano",
+      "note": "C4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "28cd09774d51eb76f329ee190c5ef653233c1cf76e1d514c415b4154a7a4fa31"
+    },
+    {
+      "id": "piano_D4",
+      "instrument": "piano",
+      "note": "D4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_D4_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D4_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "c378f6c3ba2aa0d883c13d5e1583254f643e9f322b636a49acd458a3e17bf51d"
+    },
+    {
+      "id": "piano_E4",
+      "instrument": "piano",
+      "note": "E4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_E4_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "817ad1b43c32b93d3fcc3f01bffeb8be62ccb2d6f0d745524206254948a4b3f7"
+    },
+    {
+      "id": "piano_Fs4",
+      "instrument": "piano",
+      "note": "F#4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_F%234_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "564203e85516ad9ea87aa975179fa715f5fbc2d93ece3113c2a1a89e25a87a9f"
+    },
+    {
+      "id": "piano_Gs4",
+      "instrument": "piano",
+      "note": "G#4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_G%234_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "afd8f126ece05f1b23126fa0203145ad0b852b67f047d37e3e6da36a1acfd867"
+    },
+    {
+      "id": "piano_As4",
+      "instrument": "piano",
+      "note": "A#4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_A%234_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#4_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "7b578cdcfed375baf3c5fb5b49df3521e95e10ce555153577f908f328faed384"
+    },
+    {
+      "id": "piano_C5",
+      "instrument": "piano",
+      "note": "C5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C5_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "972052411a9e31e64b5d8fe1734abdf5a57331976d8a0bca6d31f88f9ddd3ddc"
+    },
+    {
+      "id": "piano_Ds5",
+      "instrument": "piano",
+      "note": "D#5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_D%235_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#5_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "f69ccceff7a073f48c3db50edefd6e288a1d9655681f5f5298e9e42d96398213"
+    },
+    {
+      "id": "piano_Fs5",
+      "instrument": "piano",
+      "note": "F#5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_F%235_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#5_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "292c3bec88daea32af90bf48943931302e678ddb1d6387cf9ebc0761af0f2e40"
+    },
+    {
+      "id": "piano_A5",
+      "instrument": "piano",
+      "note": "A5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_A5_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A5_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "0f8ff9ee9eb685b0bdc1e18c1c342f1d89513398279b1f010586add96fc73aa8"
+    },
+    {
+      "id": "piano_C6",
+      "instrument": "piano",
+      "note": "C6",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C6_v2_rr1_Player.wav",
+      "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C6_v2_rr1_Player.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "f0ab52fd974d3d6382ede6cbddc51245067be77bdaf296664014e5c7a313dc10"
+    },
+    {
+      "id": "ocarina_D4",
+      "instrument": "ocarina",
+      "note": "D4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_D4.wav",
+      "source": "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_D4.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "6774775e46462f4907e6f7eaddf02e1dff1b3a195cd78593663a137031c18f44"
+    },
+    {
+      "id": "ocarina_Fs4",
+      "instrument": "ocarina",
+      "note": "F#4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_F%234.wav",
+      "source": "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_F#4.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "0f73fc8e8c8533b074d72fa25b067fb63f6ae65f1a0a47df190e54e4b6bce900"
+    },
+    {
+      "id": "ocarina_A4",
+      "instrument": "ocarina",
+      "note": "A4",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_A4.wav",
+      "source": "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_A4.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "21329d7eaaddff2f74e2e4d7c6be9a2f0a7474e4235b6679e90d64db94c10a48"
+    },
+    {
+      "id": "ocarina_C5",
+      "instrument": "ocarina",
+      "note": "C5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_C5.wav",
+      "source": "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_C5.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "780f06db3b6c6ddb2f03d532da3feae3d45ca57fe776df58f2d29191bda9598f"
+    },
+    {
+      "id": "clap_1",
+      "instrument": "clap",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/SoloClap_vl1.wav",
+      "source": "Idiophones/Struck Idiophones/Claps/SoloClap_vl1.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "c3d1aa1cc51cb1ff0cdfd4dfbaeca506ce0b9f5fa4a414d6c357f400053e4ef3"
+    },
+    {
+      "id": "clap_2",
+      "instrument": "clap",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/SoloClap_vl2.wav",
+      "source": "Idiophones/Struck Idiophones/Claps/SoloClap_vl2.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "a4e506bd1cfeddbfdaa4ac9dcd045074e7778b1dfd53768fc75b123b5050acba"
+    },
+    {
+      "id": "clap_3",
+      "instrument": "clap",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/SoloClap_vl3.wav",
+      "source": "Idiophones/Struck Idiophones/Claps/SoloClap_vl3.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "2097f75a5e174dfe6d83b7640f0559518ec1dff685fd0ae12bf7fbf43872afb9"
+    },
+    {
+      "id": "clap_4",
+      "instrument": "clap",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/SoloClap_vl4.wav",
+      "source": "Idiophones/Struck Idiophones/Claps/SoloClap_vl4.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "57ca7f75e31ae495b7af19e189ee305cbc7cc82de803b8a358580129374abe81"
+    },
+    {
+      "id": "applause_19",
+      "instrument": "applause",
+      "url": "https://bigsoundbank.com/UPLOAD/bwf-en/0019.wav",
+      "source": "https://bigsoundbank.com/s0019.html",
+      "creator": "Joseph Sardin",
+      "license": "CC0-1.0",
+      "sha256": "02cdb1cd1b529637681b46756f693b7c126328426612f6ff8339b2587d8dbebb"
+    },
+    {
+      "id": "applause_2363",
+      "instrument": "applause",
+      "url": "https://bigsoundbank.com/UPLOAD/bwf-en/2363.wav",
+      "source": "https://bigsoundbank.com/s2363.html",
+      "creator": "Dorian Clair",
+      "license": "CC0-1.0",
+      "sha256": "97bb4cf0b0d10e13ab28fffaf822e691c8d8ef1dce4b0e93d0c97565b2e83f64"
+    },
+    {
+      "id": "bell_D4",
+      "instrument": "bell",
+      "note": "D5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_D4_r01_main.wav",
+      "source": "Idiophones/Struck Idiophones/Hand Chimes/sus_D4_r01_main.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "62dfe3d69a9da284dc287637e1799314471b014b1e42f6da1e9e673c23a9e955"
+    },
+    {
+      "id": "bell_F#4",
+      "instrument": "bell",
+      "note": "F#5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_F%234_r01_main.wav",
+      "source": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#4_r01_main.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "8374f54f7fb0a98207b42764aa0f27a2a2ca145da5493693fe6c4182d375d5ce"
+    },
+    {
+      "id": "bell_A4",
+      "instrument": "bell",
+      "note": "A5",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_A4_r01_main.wav",
+      "source": "Idiophones/Struck Idiophones/Hand Chimes/sus_A4_r01_main.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "e3dbe731fa90a03f6d7101732d03ac4350cdd302d4831f2bb9e1fb0c96604c72"
+    },
+    {
+      "id": "bell_C5",
+      "instrument": "bell",
+      "note": "C6",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C5_r01_main.wav",
+      "source": "Idiophones/Struck Idiophones/Hand Chimes/sus_C5_r01_main.wav",
+      "creator": "Versilian Studios / VCSL",
+      "license": "CC0-1.0",
+      "sha256": "8a9e433923627e001b23e2060d2465ec04274f7e80ff9ede8cc50d010ee40524"
+    }
+  ]
+}

@@ -1,15 +1,15 @@
-"""Small pure-Python instruments for EchoQuest music snippets (mono, 48 kHz, lists of floats).
+"""Offline instruments for EchoQuest music snippets (mono, 48 kHz, lists of floats).
 
-No dependencies: docs/music/05-format-and-pipeline.md proposes FluidSynth and a GeneralUser GS bank
-for final renders; until those are installed, these placeholder instruments render the same grid
-specs. The piano is the same model as tools/story_placeholder_sfx.py, so the button timbre the child
-hears in the battle matches the piano of the prologue and Scene 1.
+Foreground piano, flute and bells use CC0 recordings shared with the story generator.
+Other backing and comic instruments remain procedural.
 """
 from __future__ import annotations
 
 import math
 import random
 import re
+
+from . import recorded
 
 SR = 48000
 _rng = random.Random(7)
@@ -135,33 +135,7 @@ def _adsr(dur: float, a: float, d: float, s: float, r: float, total: float | Non
 # ---------------------------------------------------------------- pitched instruments
 
 def piano(freq: float, dur: float = 2.0, vel: float = 0.7, damp: float | None = None, bright: float = 0.0) -> list[float]:
-    """Inharmonic partials with exponential decay and a hammer click (as story_placeholder_sfx.piano).
-    `bright` > 0 lifts the upper partials, the way a harder touch does."""
-    n = int(dur * SR)
-    out = [0.0] * n
-    inharm = 0.0004
-    for k in range(1, 9):
-        fk = k * freq * math.sqrt(1 + inharm * k * k)
-        if fk > SR / 2.2:
-            break
-        amp = vel / k ** (1.3 - 0.5 * bright) * (1.0 if k == 1 else 0.8)
-        decay = (1.2 + 0.6 * k) * (freq / 261.6) ** 0.5
-        ph = _rng.random() * 2 * math.pi
-        w = 2 * math.pi * fk / SR
-        g = math.exp(-decay / SR)
-        e = amp
-        for i in range(n):
-            out[i] += e * math.sin(w * i + ph)
-            e *= g
-    for i in range(int(0.004 * SR)):
-        out[i] *= i / (0.004 * SR)
-    click = biquad([_rng.uniform(-1, 1) * math.exp(-i / (0.003 * SR)) for i in range(int(0.02 * SR))], "bp", 2500, 1.0)
-    mix(out, click, 0, (0.15 + 0.15 * bright) * vel)
-    if damp:
-        d0 = int(damp * SR)
-        for i in range(d0, n):
-            out[i] *= math.exp(-(i - d0) / (0.04 * SR))
-    return out
+    return recorded.piano(freq, dur, vel, damp)
 
 
 def pizz(freq: float, dur: float = 0.6, vel: float = 0.7) -> list[float]:
@@ -219,11 +193,7 @@ def pan_flute(freq: float, dur: float, vel: float = 0.6) -> list[float]:
 
 
 def flute(freq: float, dur: float, vel: float = 0.5) -> list[float]:
-    env = _adsr(dur, 0.07, 0.05, 0.9, 0.15)
-    vib = [freq * 2 ** (12 * math.sin(2 * math.pi * 5.2 * i / SR) * min(1, i / (0.3 * SR)) / 1200) for i in range(len(env))]
-    out = _osc(_FLUTE, vib, [e * vel for e in env])
-    air = biquad(noise(len(env)), "bp", min(freq * 2, 8000), 2.0)
-    return [o + 0.08 * vel * env[i] * air[i] for i, o in enumerate(out)]
+    return recorded.ocarina(freq, dur, vel)
 
 
 def bassoon(freq: float, dur: float, vel: float = 0.6) -> list[float]:
@@ -256,13 +226,7 @@ def brass(freq: float, dur: float, vel: float = 0.7) -> list[float]:
 
 
 def celesta(freq: float, dur: float = 1.0, vel: float = 0.5) -> list[float]:
-    n = int(dur * SR)
-    out = [0.0] * n
-    for ratio, amp, tau in ((1.0, 1.0, 0.5), (4.0, 0.35, 0.12), (8.2, 0.12, 0.05)):
-        w, ph = 2 * math.pi * freq * ratio / SR, _rng.random() * 6.283
-        for i in range(n):
-            out[i] += vel * amp * math.exp(-i / (tau * SR)) * math.sin(w * i + ph)
-    return out
+    return recorded.bell(freq, dur, vel)
 
 
 def marimba(freq: float, dur: float = 0.8, vel: float = 0.5) -> list[float]:

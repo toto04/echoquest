@@ -52,8 +52,6 @@ namespace EchoQuest.Caregiver
         private bool m_HintGiven;
         private string m_Notice = "", m_ProfileNameDraft = "";
         private float m_NextDevices;
-        private readonly List<Button> m_MenuButtons = new List<Button>();
-        private int m_ControllerIndex;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatic() => Instance = null;
@@ -150,30 +148,8 @@ namespace EchoQuest.Caregiver
                 m_NextDevices = Time.unscaledTime + 1;
                 RefreshDevices();
             }
-            var pad = EchoQuestController.current;
-            if (pad == null || m_MenuButtons.Count == 0) return;
-            // The same four finger buttons can browse and activate the audio menu.
-            if (pad.TryGetChildControl<UnityEngine.InputSystem.Controls.ButtonControl>("button1")?.wasPressedThisFrame == true)
-                FocusMenu(-1);
-            if (pad.TryGetChildControl<UnityEngine.InputSystem.Controls.ButtonControl>("button2")?.wasPressedThisFrame == true)
-                FocusMenu(1);
-            if (pad.TryGetChildControl<UnityEngine.InputSystem.Controls.ButtonControl>("button3")?.wasPressedThisFrame == true)
-            {
-                var button = m_MenuButtons[Mathf.Clamp(m_ControllerIndex, 0, m_MenuButtons.Count - 1)];
-                using var ev = NavigationSubmitEvent.GetPooled(); ev.target = button; button.SendEvent(ev);
-            }
-            if (pad.TryGetChildControl<UnityEngine.InputSystem.Controls.ButtonControl>("button4")?.wasPressedThisFrame == true)
-                m_Accessibility?.Announce(ScreenDescription(), true);
-        }
-        private void FocusMenu(int direction)
-        {
-            for (int i = 0; i < m_MenuButtons.Count; i++)
-            {
-                m_ControllerIndex = (m_ControllerIndex + direction + m_MenuButtons.Count) % m_MenuButtons.Count;
-                if (!m_MenuButtons[m_ControllerIndex].enabledInHierarchy) continue;
-                m_MenuButtons[m_ControllerIndex].Focus();
-                break;
-            }
+            // The controller plays the game only; the caregiver drives these pages
+            // with keyboard, mouse or screen reader.
         }
         private bool CanResume => m_ResumeFromPause && StorySession.Active && StorySession.Profile == m_Profile &&
             StorySession.Player != null && StorySession.Player.Paused &&
@@ -264,7 +240,7 @@ namespace EchoQuest.Caregiver
         private void Render(string focusName = null)
         {
             m_Accessibility?.Dispose();
-            Root.Clear(); m_MenuButtons.Clear(); m_ControllerIndex = -1; m_IntroTitle = null;
+            Root.Clear(); m_IntroTitle = null;
             Root.styleSheets.Clear();
             var sheet = Resources.Load<StyleSheet>("Caregiver/menu");
             if (sheet != null) Root.styleSheets.Add(sheet);
@@ -965,8 +941,7 @@ namespace EchoQuest.Caregiver
         {
             var button = new Button(action) { text = text, name = name };
             foreach (string c in classes.Split(' ')) button.AddToClassList(c);
-            parent.Add(button); m_MenuButtons.Add(button);
-            button.RegisterCallback<FocusInEvent>(_ => m_ControllerIndex = m_MenuButtons.IndexOf(button));
+            parent.Add(button);
             m_Accessibility.Add(button, spokenLabel ?? text, AccessibilityRole.Button, action);
             return button;
         }

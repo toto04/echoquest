@@ -76,7 +76,9 @@ Le sezioni seguenti conservano i requisiti e le tappe del piano; lo stato di ver
 1. Il caregiver apre l'area dedicata, crea o seleziona il profilo locale, controlla
    controller e microfono e imposta le modalità. Avvia quindi il menu del bambino.
 2. Il bambino sceglie «Continua» oppure una storia e un capitolo. Il menu è utilizzabile
-   tramite audio e controller; l'adulto ha anche una rappresentazione a schermo.
+   tramite audio, tastiera, mouse o lettore di schermo; l'adulto ha anche una
+   rappresentazione a schermo. Il controller serve solo a giocare: il menu lo ignora
+   (decisione del 2 dicembre 2026, dopo la prova con il prototipo ESP32-C3).
 3. Un capitolo bloccato spiega cosa manca per sbloccarlo. Un capitolo in corso offre
    «Riprendi» e «Ricomincia»; uno completato offre «Rigioca».
 4. Alla pausa o all'uscita il gioco conserva l'ultimo punto di ripresa valido.

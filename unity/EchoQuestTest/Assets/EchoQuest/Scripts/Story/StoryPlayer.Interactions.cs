@@ -9,9 +9,10 @@ namespace EchoQuest.Story
 {
     public partial class StoryPlayer
     {
-        [Header("Physical thumb buttons (0 = unassigned; keyboard S/Y and N available)")]
-        [Range(0, 16)] public int yesThumbButton;
-        [Range(0, 16)] public int noThumbButton;
+        // HID button numbers of the thumb buttons (protocol/hid-report.md, "Button meaning").
+        [Header("Physical thumb buttons (HID 5 and 6; 0 = unassigned; keyboard S/Y and N always work)")]
+        [Range(0, 16)] public int yesThumbButton = 5;
+        [Range(0, 16)] public int noThumbButton = 6;
 
         private readonly Queue<(int button, double time)> m_InteractionInput = new();
         private bool m_CapturingInteraction, m_InteractionPassed, m_InteractionAttempted;

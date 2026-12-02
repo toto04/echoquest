@@ -189,8 +189,8 @@ MonoBehaviour:
   ducking: 1
   headFollowsController: 0
   headYawOffset: 0
-  yesThumbButton: 0
-  noThumbButton: 0
+  yesThumbButton: 5
+  noThumbButton: 6
   sequence: {fileID: 4900000, guid: 42ba39f2515adf0cabd2a503d67f64e4, type: 3}
   staging: {fileID: 4900000, guid: eb3381afb21df97b6884d64b849fba6d, type: 3}
   clips:

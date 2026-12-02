@@ -70,11 +70,12 @@ Riferimenti:
 | `Spazio` | Pausa; durante un’attesa di scelta conferma il primo pulsante valido |
 | `Backspace` | Ricomincia la sezione |
 
-I due numeri HID fisici del pollice non sono documentati nel protocollo:
-non si presume che siano 5 e 6. `yesThumbButton` e `noThumbButton` nell’Inspector
-restano a zero, non associati, finché si proverà il controller. S/Y e N funzionano
-indipendentemente da questa associazione. I valori logici 5 e 6 usati dalla
-regia significano Sì e No e non sono numeri di cablaggio.
+I pulsanti del pollice sono i pulsanti HID 5 (Sì) e 6 (No) del controller
+(`protocol/hid-report.md`, «Button meaning»), fissati con il primo prototipo
+ESP32-C3. `yesThumbButton` e `noThumbButton` valgono 5 e 6; a zero il pulsante non
+è associato. S/Y e N funzionano indipendentemente da questa associazione. I valori
+logici 5 e 6 usati dalla regia significano Sì e No: coincidono con i numeri HID,
+ma restano due cose distinte.
 
 ## Punti di prova nella scena
 

@@ -97,6 +97,7 @@ and a scheduled missing-note exercise. These are wired into the 93-item Scene 1;
 - [x] Prepare the implementation plan and 11 new lines, all with Antonio Farina.
 - [x] Import the [received lines](audio-da-completare-scena1.md) and shorten repeated button instructions.
 - [x] Separate note keys 1–4 from Yes/No (Y/N); leave physical thumb mapping unassigned until hardware testing.
+- [x] Map the thumb buttons to HID 5 (Yes) and 6 (No), as wired on the ESP32-C3 prototype.
 - [x] Implement interaction timing, retries and input handling, with pure-rule and Play-mode checks.
 - [x] Edit script/audio, regenerate CSVs/scenes and complete both final branches in Play tests.
 - [ ] Verify the complete flow in headphones with the controller.

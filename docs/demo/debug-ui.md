@@ -183,8 +183,8 @@ All built. Head tracking from the controller has not been tried with hardware.
 
 - The content of `ControllerDebugHud`: device, report rate, raw bytes, buttons,
   hat, angles, device list.
-- Mapping of the Yes and No thumb buttons, editable at run time. Today both are
-  unassigned, so a controller cannot answer questions.
+- Mapping of the Yes and No thumb buttons, editable at run time. By default
+  Yes is HID button 5 and No is button 6, as on the hand-held controller.
 - Recentre yaw: in the Room tab ("Face forward").
 - Haptics test: motor, intensity, duration. Shown as "not implemented" until
   roadmap milestone 2.

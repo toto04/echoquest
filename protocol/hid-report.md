@@ -69,6 +69,19 @@ All multi-byte fields are **little-endian**.
 
 Host-side total: 16 bytes.
 
+### Button meaning
+
+The game reads buttons by number, so every controller keeps this assignment:
+
+| Button | Hand-held controller | Waveshare test board |
+|---|---|---|
+| 1–4 | Note buttons, index to little finger | 1, 2 = touch A, B |
+| 5 | Yes (thumb) | — |
+| 6 | No (thumb) | — |
+| 7–16 | unused | unused |
+
+In Unity, `StoryPlayer.yesThumbButton` and `noThumbButton` hold 5 and 6.
+
 ### Orientation axes
 
 - **Unit:** all three angles use the same scale, `degrees = value × 180 / 32767`

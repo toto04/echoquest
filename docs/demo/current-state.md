@@ -84,7 +84,7 @@ back to the generic "press 1 to 4 to pick a branch".
 | Source | What works today |
 |---|---|
 | Keyboard | Everything. Space pause, R repeat, N skip (or No during a question), Backspace restart, arrows turn the head, Home recentre, 1 to 4 note buttons, S or Y yes, N no, F9 record |
-| EchoQuest controller | Buttons 1 to 4 as note buttons. Yes and No need `yesThumbButton` and `noThumbButton` set on the `Storia` object; both are 0 (unassigned), so **a controller alone cannot answer yes/no questions** |
+| EchoQuest controller | Buttons 1 to 4 as note buttons, 5 Yes, 6 No (`yesThumbButton` and `noThumbButton` on the `Storia` object). Game only: the caregiver menu ignores the controller, and the story ignores it while the menu is open |
 | Controller orientation | Used only by the critter scene. The story scenes do not read yaw, pitch or roll; the listener's head turns with the arrow keys only |
 | Mouse, touch, standard gamepads | Nothing |
 | Haptics from Unity | Not implemented (roadmap milestone 2) |

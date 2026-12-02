@@ -13,6 +13,9 @@ namespace EchoQuest.DebugUi
         private readonly StoryPlayer m_Player;
         private readonly List<string> m_Sections;
         private readonly List<string> m_Rows = new List<string>();
+        // The items m_Rows describes. Kept with the rows: a button in this panel can switch the section in the
+        // middle of a GUI pass, and the rows must stay what this pass laid out.
+        private readonly List<StoryItem> m_RowItems = new List<StoryItem>();
         private string m_RowsSection;
         private int m_Missing;
         private bool m_Subtitles;
@@ -27,9 +30,11 @@ namespace EchoQuest.DebugUi
         {
             m_RowsSection = m_Player.section;
             m_Rows.Clear();
+            m_RowItems.Clear();
             m_Missing = 0;
             foreach (var item in m_Player.SectionItems)
             {
+                m_RowItems.Add(item);
                 bool audio = m_Player.HasAudio(item);
                 if (!audio) m_Missing++;
                 string what = item.Kind switch
@@ -48,7 +53,9 @@ namespace EchoQuest.DebugUi
         public override void Draw()
         {
             var p = m_Player;
-            if (m_RowsSection != p.section) BuildRows();
+            // Rebuild only at the start of a GUI pass (Layout), so every event of the pass sees the same rows.
+            if (Event.current.type == EventType.Layout && (m_RowsSection != p.section || m_RowItems.Count != p.SectionItems.Count))
+                BuildRows();
 
             GUILayout.BeginHorizontal();
             if (Ui.Button(p.Paused ? "Play" : "Pause")) p.TogglePause();
@@ -80,7 +87,10 @@ namespace EchoQuest.DebugUi
             Ui.Text(GameLanguage.T("Difficoltà effettiva: ", "Effective difficulty: ") + p.EffectiveDifficulty + (p.DifficultySupported ? "" : GameLanguage.T(" (esercizio originale)", " (original exercise)")));
             bool wind = Ui.Toggle(GameLanguage.T("Movimento del vento", "Wind movement"), p.Dynamics.windMotion);
             if (wind != p.Dynamics.windMotion) p.SetWindMotion(wind);
-            if (!p.HasSpatializer) Ui.Text(GameLanguage.T("Ascolto stereo: resa binaurale non configurata.", "Stereo audio: binaural spatialisation is not configured."));
+            if (!p.HasSpatializer) Ui.Text(!EchoQuest.Audio.BinauralAudio.OutputIsStereo
+                ? GameLanguage.T("Binaurale spento: Unity vede l'uscita audio come mono (" + AudioSettings.driverCapabilities + "). Scegli un'uscita stereo e riavvia.",
+                                 "Binaural off: Unity sees the audio output as mono (" + AudioSettings.driverCapabilities + "). Pick a stereo output and restart.")
+                : GameLanguage.T("Ascolto stereo: resa binaurale non configurata.", "Stereo audio: binaural spatialisation is not configured."));
 
             // Development only: audio pitch and every wait scale together (StoryPlayer.Clock.cs).
             GUILayout.BeginHorizontal();
@@ -110,12 +120,11 @@ namespace EchoQuest.DebugUi
             }
 
             Ui.Header($"Timeline: {m_Rows.Count} items, {m_Missing} without audio. Click to jump.");
-            var items = p.SectionItems;
             for (int i = 0; i < m_Rows.Count; i++)
             {
                 var r = GUILayoutUtility.GetRect(100f, 20f, GUILayout.ExpandWidth(true));
-                if (Ui.ButtonAt(new Rect(r.x, r.y, r.width, r.height - 1f), m_Rows[i], items[i] == item, Ui.RowText))
-                    p.JumpTo(items[i].Id);
+                if (Ui.ButtonAt(new Rect(r.x, r.y, r.width, r.height - 1f), m_Rows[i], m_RowItems[i] == item, Ui.RowText))
+                    p.JumpTo(m_RowItems[i].Id);
             }
         }
 
@@ -401,7 +410,11 @@ namespace EchoQuest.DebugUi
             for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
             {
                 string name = System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
-                if (Ui.Button(name, i == active) && i != active) SceneManager.LoadScene(i);
+                if (Ui.Button(name, i == active) && i != active)
+                {
+                    EchoQuest.Caregiver.CaregiverApp.Instance?.LeaveForDevelopment();
+                    SceneManager.LoadScene(i);
+                }
             }
 
             Ui.Header("Screen");

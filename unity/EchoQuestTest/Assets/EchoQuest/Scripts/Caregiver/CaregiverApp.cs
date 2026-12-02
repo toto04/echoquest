@@ -185,6 +185,18 @@ namespace EchoQuest.Caregiver
             if (m_Profile == null) { ShowProfiles(); return; }
             Page = "settings"; Render();
         }
+        /// <summary>A development tool (the debug overlay's scene list) takes over: end any session and close
+        /// the menu without resuming. A story scene doesn't start while the menu is open, so a scene loaded
+        /// behind it would stay silent.</summary>
+        public void LeaveForDevelopment()
+        {
+            StorySession.EnterDevelopment();
+            if (!m_Open) return;
+            m_Open = false; m_ResumeFromPause = false;
+            m_Speech.Stop();
+            Page = "home"; Root.style.display = DisplayStyle.None;
+            m_Accessibility?.Dispose(); m_Accessibility = null;
+        }
         public void OnDevelopmentMode()
         {
             // Debug commands leave the managed session: show the scene for development.

@@ -7,13 +7,19 @@ namespace EchoQuest.Audio
     public static class BinauralAudio
     {
         public const string SpatializerName = "Steam Audio Spatializer";
+        /// <summary>The project mixes in stereo, but Unity downmixes to the driver's layout. On a mono driver
+        /// (also what Unity reports for devices it can't map, such as the 10-channel GoXLR Mini) Steam Audio's
+        /// binaural output is silent, so spatial sources fall back to Unity's own panning.</summary>
+        public static bool OutputIsStereo =>
+            AudioSettings.GetConfiguration().speakerMode == AudioSpeakerMode.Stereo &&
+            AudioSettings.driverCapabilities != AudioSpeakerMode.Mono;
         public static bool Available
         {
             get
             {
 #if STEAMAUDIO_ENABLED
                 return AudioSettings.GetSpatializerPluginName() == SpatializerName &&
-                    !SteamAudio.SteamAudioSettings.Singleton.hrtfDisabled && AudioSettings.GetConfiguration().speakerMode == AudioSpeakerMode.Stereo;
+                    !SteamAudio.SteamAudioSettings.Singleton.hrtfDisabled && OutputIsStereo;
 #else
                 return false;
 #endif

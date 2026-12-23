@@ -2,7 +2,7 @@
 
 How the EchoQuest pieces fit together, and why they are built this way. For the
 byte-level report format see [`protocol/hid-report.md`](../protocol/hid-report.md);
-for flashing and hardware tests see the [root README](../README.md).
+for flashing and hardware tests see [controller setup](controller-setup.md).
 
 ## System overview
 

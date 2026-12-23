@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">The controller and the game</title>
+<desc id="d">Four note buttons, D, F, A and C, sit on the edge under the fingers. Yes and No sit under the thumb. The controller sends buttons and orientation to the computer over Bluetooth LE. The way back, for vibration, is dashed because it isn't finished.</desc>
+<rect width="960" height="380" rx="18" fill="#1f0c20"/>
+<path d="M0 312C170 270 330 350 520 322S820 290 960 318V362a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18Z" fill="#3a1838"/>
+<path d="M0 326C170 296 330 352 520 334S820 312 960 330" fill="none" stroke="#f4a26b" stroke-width="2"/>
+<g fill="none" stroke="#6b4668" stroke-width="2"><rect x="60" y="120" width="340" height="112" rx="34" fill="#2d1530"/></g>
+<g text-anchor="middle" font-weight="700" font-size="22" fill="#1f0c20">
+<circle cx="112" cy="120" r="27" fill="#f4a26b"/><text x="112" y="128">D</text>
+<circle cx="190" cy="120" r="27" fill="#f5e6d3"/><text x="190" y="128">F</text>
+<circle cx="268" cy="120" r="27" fill="#f4a26b"/><text x="268" y="128">A</text>
+<circle cx="346" cy="120" r="27" fill="#f5e6d3"/><text x="346" y="128">C</text></g>
+<g text-anchor="middle" font-size="15" fill="#d9c3d3"><text x="112" y="78">index</text><text x="190" y="78">middle</text><text x="268" y="78">ring</text><text x="346" y="78">little</text>
+<text x="230" y="288">thumb</text></g>
+<g text-anchor="middle" font-weight="700" font-size="17" fill="#fff4e6"><rect x="140" y="212" width="82" height="42" rx="21" fill="#5a2a57" stroke="#f4a26b" stroke-width="2"/><text x="181" y="239">Yes</text>
+<rect x="238" y="212" width="82" height="42" rx="21" fill="#5a2a57" stroke="#f4a26b" stroke-width="2"/><text x="279" y="239">No</text></g>
+<text x="230" y="182" text-anchor="middle" font-size="15" fill="#d9c3d3">motion sensor: yaw, pitch, roll</text>
+<g fill="none" stroke-width="3"><path d="M424 158H652" stroke="#f4a26b"/><path d="M642 149l12 9-12 9" stroke="#f4a26b"/><path d="M656 206H428" stroke="#a987a3" stroke-dasharray="7 8"/><path d="M438 197l-12 9 12 9" stroke="#a987a3"/></g>
+<g text-anchor="middle" font-size="15"><text x="538" y="122" fill="#fff4e6" font-weight="700">Bluetooth LE gamepad</text><text x="538" y="144" fill="#d9c3d3">buttons and orientation</text><text x="538" y="232" fill="#d9c3d3">vibration, not finished</text></g>
+<rect x="684" y="98" width="216" height="140" rx="16" fill="#2d1530" stroke="#6b4668" stroke-width="2"/>
+<g text-anchor="middle"><text x="792" y="152" font-size="20" font-weight="700" fill="#fff4e6">The game, in Unity</text><text x="792" y="180" font-size="15" fill="#d9c3d3">on a computer,</text><text x="792" y="201" font-size="15" fill="#d9c3d3">with headphones on</text></g>
+</svg>

@@ -57,7 +57,7 @@ tools/publish_demo.sh --dry-run             # GitHub release demo-<date> from th
 1. `pio run -e waveshare-c6-lcd147 -e esp32-c6-devkitc-1 -e release -e c3-supermini`: all must build with no warnings. If `config.h` changed, also build `hwtest/c3-supermini` (`pio run` in that folder).
 2. `pio test -e native`: must pass.
 3. `python tools/hid_probe.py selftest`: must pass.
-4. On hardware: follow the manual test steps in `README.md`.
+4. On hardware: follow the manual test steps in `docs/controller-setup.md`.
 
 ## Changing the HID descriptor or report layout: re-pair required
 

@@ -138,7 +138,7 @@ constexpr bool HAPTIC_STUB_ACTIVE_LOW = false;
 constexpr bool HAPTIC_STUB_USE_RGB_LED = false;     // this board has no RGB LED
 
 // Body frame: board flat, screen up, LCD landscape; X = toward the top edge of
-// the screen. See "IMU axes" in README.md.
+// the screen. See "IMU axes" in docs/controller-setup.md.
 constexpr int8_t IMU_AXIS_MAP[3] = {+1, +2, +3};
 
 #define HAS_LCD 1
@@ -230,7 +230,7 @@ constexpr uint8_t MPU6050_I2C_ADDR = 0x68;          // AD0 tied to GND
 // IMU_AXIS_MAP (per board, above) maps sensor axes onto the controller's body
 // frame: body X = forward, Y = left, Z = up. Entry i is the sensor axis
 // feeding body axis i: +1/+2/+3 = sensor X/Y/Z, negative = inverted. Check
-// with the "IMU axes" steps in README.md and fix it if, say, tilting the
+// with the "IMU axes" steps in docs/controller-setup.md and fix it if, say, tilting the
 // forward end up doesn't give positive pitch.
 // Gyro bias is measured at boot over this many samples (~0.9 s) once the board
 // is still; up to IMU_CALIBRATION_ATTEMPTS windows are tried. After boot the

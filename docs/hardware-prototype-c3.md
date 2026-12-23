@@ -176,7 +176,8 @@ Still to do on the hardware:
 - [ ] Body frame: proposal is forward = away from the wrist (opposite the GY-521 pin header) and
   up = straight up in the rest pose (that pose gives pitch = roll = 0). Agree on the rest pose, then run
   the axis wizard (key `a` in the wiring test) on the assembled controller, paste its line into
-  `IMU_AXIS_MAP` in `config.h` (it is `{+1, +2, +3}` for now), and check the signs as in the README.
+  `IMU_AXIS_MAP` in `config.h` (it is `{+1, +2, +3}` for now), and check the signs as in
+  [controller setup](controller-setup.md).
 - [ ] Check `DEBOUNCE_LOCKOUT_MS` against the worst bounce from the guided button test (`g`).
 - [ ] Check that NimBLE HID behaves on the C3 as on the C6: pairing, reconnection, `hid_probe.py monitor`,
   Unity, and range in the closed case.

@@ -14,11 +14,11 @@ Last updated: 2026-12-01.
 | DevKitC-1 profile | 8 GPIO buttons, 4-way hat, `FakeImu`, RGB LED haptic stand-in | Hardware-tested |
 | Unity test scene | `unity/EchoQuestTest` (Unity 6000.6.8f1): custom Input System layout for the controller, a critter that mirrors orientation, A = colour, B = hop | Runs in the Editor with the real controller on macOS; decoded values checked against raw report bytes |
 | ESP32-C3 Super Mini profile (hand-held prototype 1) | 6 GPIO buttons (first-edge debounce), MPU-6050 with Mahony fusion, LED haptic stub; wiring test in `firmware/hwtest/c3-supermini` | Wiring test passed on the breadboard; firmware builds, not yet tested on the board |
-| Waveshare ESP32-C6-Touch-LCD-1.47 profile | Real QMI8658A IMU with Mahony fusion, LCD status screen, 2 touch buttons, default env | Builds; orientation signs unit-tested. Hardware checklist in the [README](../README.md#imu-axes-check-once-per-board-design) |
+| Waveshare ESP32-C6-Touch-LCD-1.47 profile | Real QMI8658A IMU with Mahony fusion, LCD status screen, 2 touch buttons, default env | Builds; orientation signs unit-tested. Hardware checklist in [controller setup](controller-setup.md#imu-axes-check-once-per-board-design) |
 
 ### Known gaps and things to check on hardware
 
-- **Waveshare board checklist** (from the README): IMU axis signs
+- **Waveshare board checklist** (from [controller setup](controller-setup.md)): IMU axis signs
   (`IMU_AXIS_MAP`), touch-to-screen mapping, LCD colours and orientation, and
   whether the BOOT button is GPIO 9 or 8.
 - **Yaw can drift during motion** (no magnetometer). At rest it is held and the

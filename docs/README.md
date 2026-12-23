@@ -7,6 +7,7 @@ Start here if you are new to the project, human or AI.
 | [vision.md](vision.md) | The idea: who EchoQuest is for, what the game and controller are meant to be, guiding principles, and what is still undecided |
 | [architecture.md](architecture.md) | How the pieces fit together: controller hardware, firmware, BLE HID protocol, host tools, Unity. Includes the design decisions and why we made them |
 | [roadmap.md](roadmap.md) | Where the project is now, what's been verified, and what comes next |
+| [controller-setup.md](controller-setup.md) | Supported boards, flashing, wiring, pairing, manual hardware tests, troubleshooting |
 | [unity-test-scene.md](unity-test-scene.md) | The next milestone: a small Unity scene to try the controller end to end, and how it will be built |
 | [scena1-interattiva.md](scena1-interattiva.md) | Five approved Scene 1 changes, reuse of existing recordings, new voice lines and gameplay verification |
 | [capitoli-2-3.md](capitoli-2-3.md), [capitoli-4-5.md](capitoli-4-5.md) | Chapters 2-5 of the story: the drum, the bell, the flute and the final concert; interaction ladders, decisions and open questions |
@@ -25,6 +26,6 @@ Start here if you are new to the project, human or AI.
 
 Reference material that lives elsewhere in the repo:
 
-- [`../README.md`](../README.md): supported boards, flashing, manual hardware test steps, troubleshooting.
+- [`../README.md`](../README.md): what EchoQuest is, the demo and its keys, quick start.
 - [`../protocol/hid-report.md`](../protocol/hid-report.md): **single source of truth** for the HID report byte layout.
 - [`../CLAUDE.md`](../CLAUDE.md): short operating instructions for AI coding agents (layout, commands, conventions).

@@ -9,7 +9,7 @@ pairing, commits and anything that leaves the machine.
 
 1. **Small, verifiable steps.** Every change has a check that doesn't need a
    human: a build, unit tests, a self-test or a probe command. Hardware checks
-   are written down as manual steps in the [README](../README.md#manual-test-steps).
+   are written down as manual steps in [controller setup](controller-setup.md#manual-test-steps).
 2. **One source of truth per concern.** Pins and board settings live only in
    `firmware/include/config.h`; the report layout only in
    `protocol/hid-report.md` (code mirrors it); agent instructions in `CLAUDE.md`.

@@ -23,7 +23,7 @@ first scene (see [roadmap.md](roadmap.md#2-haptics-from-unity)).
 ## Running it
 
 1. Power the controller. It reconnects to an already-paired Mac by itself
-   (first time: pair it in System Settings → Bluetooth, see the [README](../README.md#1b-pair-on-macos)).
+   (first time: pair it in System Settings → Bluetooth, see [controller setup](controller-setup.md#1b-pair-on-macos)).
 2. Open `unity/EchoQuestTest` with Unity **6000.6.8f1** (Unity Hub, or `unity open unity/EchoQuestTest`).
 3. Open `Assets/EchoQuest/Scenes/ControllerTest.unity` and press **Play**.
 4. Hold the controller flat, screen up, top edge pointing at the screen.

@@ -127,4 +127,4 @@ Built by Claude Code driving the Unity Editor through the **Unity CLI**
 - [x] Controller detected with a custom layout; buttons, hat and angles decode correctly (checked against raw bytes).
 - [ ] **By hand:** turning, tilting and rolling the controller moves the critter the same way, with correct signs.
 - [ ] **By hand:** A changes colour, B hops, holding A + B for 1 s recenters yaw.
-- [x] "How to run the test scene" documented (above, linked from the root README).
+- [x] "How to run the test scene" documented (above, linked from the [docs index](README.md)).

@@ -29,13 +29,16 @@ You don't need the controller. A keyboard will do:
 |---|---|
 | `1` `2` `3` `4` | the four notes: D, F, A, C |
 | `Y` or `S` | yes |
-| `N` | no, or skip when nobody is asking |
-| `Space` | pause and resume |
+| `N` | no, when there's a question |
+| `Space` | pause and resume, or confirm when there's a choice to make |
 | `R` | repeat the last line |
 | `←` `→` | turn your head, `Home` faces forward again |
 | `Backspace` | restart the scene |
 | `Esc` | pause and open the menu |
 | `F2` | voice guide for the menus |
+
+Careful with `N` when nobody has asked anything: it skips the line, which is a
+development shortcut, and the game stops saving that child's progress.
 
 ## The story
 
@@ -44,9 +47,10 @@ choose between the drum and the little bell, and play the other one next. The
 flute comes after both, and the concert is last. Puff remembers some of your
 choices along the way.
 
-It's narrated in Italian and English. If the computer has a microphone, a child
-can say yes or no out loud. The game recognises the word on the computer itself
-and sends no audio anywhere. The buttons always work too.
+It's narrated in Italian and English. With spoken answers turned on in the
+profile's settings and a microphone, a child can say yes or no out loud. The game
+recognises the word on the computer itself and sends no audio anywhere. The
+buttons always work too.
 
 Each child gets a profile with their own progress and difficulty, saved on that
 computer.
@@ -96,7 +100,9 @@ speech recognition, then add `unity/EchoQuestTest` in Unity Hub. The root of the
 repository isn't a Unity project.
 
 `F1` opens the debug panel, in the demo too. It jumps to any scene, plays the story
-up to three times faster and shows the line being spoken.
+up to three times faster and shows the line being spoken. Jumping around or forcing
+an answer also stops saving progress, so don't try it on a child's profile halfway
+through the story.
 
 ![The debug panel open over the piano chapter, with playback controls, speed, the text of the current line and the list of sounds in the scene.](docs/images/debug-overlay.webp)
 
